@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EngelCode Hub – Spiele-Launcher herunterladen</title>
+<meta name="description" content="EngelCode Hub: alle Spiele von EngelCode an einem Ort. Kostenlos für Windows 10 und 11.">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; } body { margin: 0; background: #0a0a0b; color: #fff; font: 16px/1.6 Inter, "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  header { display: flex; align-items: center; gap: 14px; padding: 26px 0; } header img { width: 44px; }
+  header b { font: 900 18px Montserrat, "Arial Black", sans-serif; letter-spacing: .16em; } header span { color: #a1a1aa; letter-spacing: .5em; font-size: 11px; display: block; }
+  .hero { padding: 80px 0 60px; } h1 { font: 900 clamp(38px, 6vw, 68px)/1.02 Montserrat, "Arial Black", sans-serif; margin: 0 0 22px; letter-spacing: .01em; }
+  .hero p { color: #a1a1aa; font-size: 19px; max-width: 620px; margin: 0 0 34px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; } a.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 12px; background: #fff; color: #000; font-weight: 700; text-decoration: none; }
+  a.btn.o { background: none; color: #fff; border: 1px solid #45454c; } a.btn:hover { filter: brightness(.9); }
+  .small { color: #6e6e78; font-size: 14px; margin-top: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; padding: 30px 0 80px; }
+  .f { background: #18181b; border: 1px solid #2c2c31; border-radius: 16px; padding: 22px; } .f b { display: block; margin-bottom: 6px; } .f span { color: #a1a1aa; font-size: 14.5px; }
+  footer { border-top: 1px solid #2c2c31; padding: 24px 0 40px; color: #6e6e78; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="logo.svg" alt=""><div><b>ENGELCODE</b><span>HUB</span></div></header>
+  <section class="hero">
+    <h1>Alle Spiele von<br>EngelCode. Ein Launcher.</h1>
+    <p>Lade Spiele herunter, bekomme Updates automatisch und starte alles mit einem Klick. Kostenlos für Windows 10 und 11.</p>
+    <div class="btns"><a class="btn" id="dl64" href="#">⬇ Download für Windows (64 Bit)</a><a class="btn o" id="dl32" href="#">32 Bit</a></div>
+    <div class="small" id="ver">Kostenloses EngelCode-Konto erforderlich (E-Mail oder Google).</div>
+  </section>
+  <div class="grid">
+    <div class="f"><b>Automatische Updates</b><span>Spiele und Launcher bleiben immer aktuell.</span></div>
+    <div class="f"><b>Ein Konto für alles</b><span>Mit E-Mail oder Google anmelden – in allen EngelCode-Spielen.</span></div>
+    <div class="f"><b>DLCs &amp; Neuigkeiten</b><span>Erweiterungen mit einem Klick, Ankündigungen direkt im Spiel.</span></div>
+    <div class="f"><b>32 &amp; 64 Bit</b><span>Läuft auch auf älteren PCs.</span></div>
+  </div>
+  <footer>© 2026 EngelCode</footer>
+</div>
+<script>
+fetch('catalog.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (c) {
+  var L = c.launcher; if (!L || !L.downloads) { document.getElementById('ver').textContent = 'Der Download ist bald verfügbar.'; return; }
+  if (L.downloads.x64) document.getElementById('dl64').href = L.downloads.x64;
+  if (L.downloads.ia32) document.getElementById('dl32').href = L.downloads.ia32;
+  document.getElementById('ver').textContent = 'Version ' + L.version + ' · Kostenloses EngelCode-Konto erforderlich (E-Mail oder Google).';
+}).catch(function () {});
+</script>
+</body>
+</html>
