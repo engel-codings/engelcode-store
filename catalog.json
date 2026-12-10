@@ -65,6 +65,11 @@
       "dlcs": [],
       "history": [
         {
+          "version": "2.7.3",
+          "date": "2026-12-10T21:19:30.653Z",
+          "changelog": ""
+        },
+        {
           "version": "2.7.2",
           "date": "2026-12-10T00:06:08.247Z",
           "changelog": ""
@@ -75,26 +80,26 @@
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.7.2/rostwald-2.7.2-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.7.3/rostwald-2.7.3-win-x64.zip"
           ],
-          "size": 74081751,
-          "installedSize": 150672112,
-          "sha256": "8f29adc48cbfc08b24c0bfe7c076b9aa53d0528d71bb2e08c53735eb41efa39a",
-          "exe": "Rostwald 2.7.2 64-Bit.exe"
+          "size": 74082150,
+          "installedSize": 150672544,
+          "sha256": "a16d4ec11387a931490ec7ae1b44abdf482cce50bdc1c7ce75c4f492dc0d4d48",
+          "exe": "Rostwald.exe"
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.7.2/rostwald-2.7.2-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.7.3/rostwald-2.7.3-win-ia32.zip"
           ],
-          "size": 75351233,
-          "installedSize": 163443440,
-          "sha256": "d9c5f2d7ad43138887359dad153e6dc5e0a3ce0d9927fbb01802c0e9b7c5802d",
-          "exe": "Rostwald 2.7.2 32-Bit.exe"
+          "size": 75351102,
+          "installedSize": 163443872,
+          "sha256": "5d28de774b9f48edd3d008dfc64ee897368cc57f69f9a87fb89943fb6e8f2b3e",
+          "exe": "Rostwald.exe"
         }
       },
-      "version": "2.7.2",
+      "version": "2.7.3",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-10T16:02:26.186Z",
+      "updated": "2026-12-10T21:19:30.653Z",
       "maintenance": {
         "active": false,
         "message": "",
@@ -150,5 +155,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-10T16:02:26.186Z"
+  "updated": "2026-12-10T21:19:30.653Z"
 }
