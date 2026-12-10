@@ -37,8 +37,11 @@
       "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-hero.png",
       "screenshots": [
         "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-shot1.png",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-shot2.png",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-shot3.png"
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgtzli5-screenshot-2026-12-10-013752.png",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgtzsc4-screenshot-2026-12-10-013824.png",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgtzyc1-screenshot-2026-12-10-013847.png",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgu04n2-screenshot-2026-12-10-013932.png",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgu0aoa-screenshot-2026-12-10-013950.png"
       ],
       "videos": [],
       "requirements": {
@@ -91,7 +94,7 @@
       },
       "version": "2.7.2",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-10T00:27:47.819Z",
+      "updated": "2026-12-10T00:41:35.467Z",
       "maintenance": {
         "active": true,
         "message": "Das Spiel ist bald Verfügbar!",
@@ -147,5 +150,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-10T00:28:43.024Z"
+  "updated": "2026-12-10T00:41:35.467Z"
 }
