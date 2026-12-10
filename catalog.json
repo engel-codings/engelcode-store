@@ -91,7 +91,12 @@
       },
       "version": "2.7.2",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-10T00:06:08.247Z"
+      "updated": "2026-12-10T00:06:08.247Z",
+      "maintenance": {
+        "active": true,
+        "message": "Das Spiel ist bald Verfügbar!",
+        "until": null
+      }
     },
     {
       "id": "orbit",
@@ -154,5 +159,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-10T00:09:51.884Z"
+  "updated": "2026-12-10T00:24:19.881Z"
 }
