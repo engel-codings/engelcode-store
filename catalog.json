@@ -138,9 +138,21 @@
       "history": []
     }
   ],
-  "announcements": [],
+  "announcements": [
+    {
+      "id": "nmxgsspp9",
+      "title": "Launcher Release",
+      "text": "Hallo Freunde, Hiermit Feiern wir den release unseres launchers  :)",
+      "date": "2026-12-10T00:07:34.941Z",
+      "level": "info",
+      "showInGame": true,
+      "showInLauncher": true,
+      "gameId": null,
+      "until": null
+    }
+  ],
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-10T00:06:08.247Z"
+  "updated": "2026-12-10T00:08:21.461Z"
 }
