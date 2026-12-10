@@ -97,7 +97,7 @@
       "updated": "2026-12-10T00:41:35.467Z",
       "maintenance": {
         "active": false,
-        "message": "Das Spiel ist bald Verfügbar!",
+        "message": "",
         "until": null
       }
     },
@@ -150,5 +150,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-10T15:50:00.994Z"
+  "updated": "2026-12-10T15:55:55.068Z"
 }
