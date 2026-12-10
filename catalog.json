@@ -30,7 +30,7 @@
         "Singleplayer",
         "Offline"
       ],
-      "status": "comingsoon",
+      "status": "earlyaccess",
       "featured": true,
       "description": "Mitten im tiefen Wald, mit nichts als einem rostigen Auto und deinem Werkzeug: In **Rostwald** reparierst und baust du Autos Teil für Teil, sammelst Vorräte, überlebst Hunger, Kälte und die Nacht – und baust dir nach und nach deine eigene Werkstatt auf.\n\n## Was dich erwartet\n- Autos Schraube für Schraube zerlegen, reparieren, tunen und fahren\n- Gegenstände wirklich in die Hand nehmen und tragen – kein Zauber-Inventar\n- Rucksack und Kofferraum für Vorräte\n- Eigene Werkstatt mit Hebebühne, Kundenaufträgen und Verkaufsinseraten\n- Schrottplatz-Autos aufbauen und gewinnbringend verkaufen\n- Ein treuer Hund begleitet dich\n- Komplett offline spielbar",
       "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-cover.png",
@@ -60,7 +60,38 @@
       "options": [],
       "offlineMode": true,
       "dlcs": [],
-      "history": []
+      "history": [
+        {
+          "version": "2.7.2",
+          "date": "2026-12-10T00:06:08.247Z",
+          "changelog": ""
+        }
+      ],
+      "kickMinutes": 5,
+      "live": {},
+      "builds": {
+        "x64": {
+          "parts": [
+            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.7.2/rostwald-2.7.2-win-x64.zip"
+          ],
+          "size": 74081751,
+          "installedSize": 150672112,
+          "sha256": "8f29adc48cbfc08b24c0bfe7c076b9aa53d0528d71bb2e08c53735eb41efa39a",
+          "exe": "Rostwald 2.7.2 64-Bit.exe"
+        },
+        "ia32": {
+          "parts": [
+            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.7.2/rostwald-2.7.2-win-ia32.zip"
+          ],
+          "size": 75351233,
+          "installedSize": 163443440,
+          "sha256": "d9c5f2d7ad43138887359dad153e6dc5e0a3ce0d9927fbb01802c0e9b7c5802d",
+          "exe": "Rostwald 2.7.2 32-Bit.exe"
+        }
+      },
+      "version": "2.7.2",
+      "releaseDate": "2026-12-10",
+      "updated": "2026-12-10T00:06:08.247Z"
     },
     {
       "id": "orbit",
@@ -111,5 +142,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-09T23:50:47.387Z"
+  "updated": "2026-12-10T00:06:08.247Z"
 }
