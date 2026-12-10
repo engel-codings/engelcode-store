@@ -30,7 +30,7 @@
         "Singleplayer",
         "Offline"
       ],
-      "status": "earlyaccess",
+      "status": "comingsoon",
       "featured": true,
       "description": "Mitten im tiefen Wald, mit nichts als einem rostigen Auto und deinem Werkzeug: In **Rostwald** reparierst und baust du Autos Teil für Teil, sammelst Vorräte, überlebst Hunger, Kälte und die Nacht – und baust dir nach und nach deine eigene Werkstatt auf.\n\n## Was dich erwartet\n- Autos Schraube für Schraube zerlegen, reparieren, tunen und fahren\n- Gegenstände wirklich in die Hand nehmen und tragen – kein Zauber-Inventar\n- Rucksack und Kofferraum für Vorräte\n- Eigene Werkstatt mit Hebebühne, Kundenaufträgen und Verkaufsinseraten\n- Schrottplatz-Autos aufbauen und gewinnbringend verkaufen\n- Ein treuer Hund begleitet dich\n- Komplett offline spielbar",
       "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-cover.png",
@@ -91,7 +91,7 @@
       },
       "version": "2.7.2",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-10T00:06:08.247Z",
+      "updated": "2026-12-10T00:27:47.819Z",
       "maintenance": {
         "active": true,
         "message": "Das Spiel ist bald Verfügbar!",
@@ -159,5 +159,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-10T00:27:01.668Z"
+  "updated": "2026-12-10T00:27:47.819Z"
 }
