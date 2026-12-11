@@ -289,3 +289,8 @@ main { flex: 1; }
 .rtag.r-top .lb, .rtag.r-good .lb { color: #34d399; } .rtag.r-mid .lb { color: #fbbf24; } .rtag.r-bad .lb { color: #f87171; } .rtag.r-none .lb { color: var(--dim); font-weight: 500; }
 .rtag.big { font-size: 15px; margin: 10px 0 4px; } .rtag.big .st { font-size: 18px; } .rtag.link { cursor: pointer; } .rtag.link:hover .lb { text-decoration: underline; }
 .dlhero .rtag { justify-content: center; display: flex; margin: 12px auto 0; } .hinfo .rtag { margin: 0 0 10px; } .gcard .rtag { display: flex; }
+
+.acclist { display: grid; gap: 4px; max-height: 460px; overflow: auto; margin-top: 12px; }
+.accrow { display: grid; grid-template-columns: 30px 1.2fr 1.6fr 90px 110px; gap: 12px; align-items: center; padding: 8px 10px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; color: var(--text); }
+.accrow:hover { background: var(--bg3); } .accrow > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 900px) { .accrow { grid-template-columns: 30px 1fr; } .accrow > :nth-child(n+3) { display: none; } }

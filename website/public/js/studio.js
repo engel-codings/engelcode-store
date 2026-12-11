@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -43,7 +43,7 @@ async function countOpen() {
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, accounts: tAccounts }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -346,9 +346,9 @@ async function saleAct(kind, u, g) {
     // E-Mails gehen automatisch über Gmail: nach dem Freischalten die Rechnung (PDF), beim Ablehnen ein Hinweis
     if (kind === 'grant' && p.price > 0) await sendInvoice(u, g);
     if (kind === 'reject') await sendNotice({ uid: u, kind: 'reject', item: g });
-    if (kind === 'revoke' && confirm('Dem Spieler eine E-Mail schicken, dass die Lizenz entfernt wurde?')) await sendNotice({ uid: u, kind: 'revoke', item: g });
+    if (kind === 'revoke') await sendNotice({ uid: u, kind: 'revoke', item: g });
   } catch (e) { toast(e.message, 'error'); }
-  countOpen(); showTab();
+  countOpen(); if (ST.tab === 'accounts' && $('#accOut')) return accDetail(u); showTab();
 }
 async function makeKeys() {
   const id = $('#kGame').value; const n = Math.min(200, Math.max(1, parseInt($('#kNum').value, 10) || 1)); const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const out = [];
@@ -393,10 +393,40 @@ async function modAct(a, u, r) {
     toast('Erledigt', 'ok');
     const usr = await findUserById(u);
     if (usr.email) await sendNotice({ uid: u, kind: a, reason, days });
-    countOpen(); if ($('#ruOut')) $('#ruOut').innerHTML = userCardHtml(usr, r);
+    countOpen(); if (ST.tab === 'accounts' && $('#accOut')) return accDetail(u); if ($('#ruOut')) $('#ruOut').innerHTML = userCardHtml(usr, r);
   } catch (e) { toast(e.message, 'error'); }
 }
 async function findUserById(id) { const [p, priv, mod] = await Promise.all([DB.get(`players/${id}`).catch(() => null), DB.get(`private/${id}`).catch(() => null), DB.get(`moderation/${id}`).catch(() => null)]); const m = mod || {}; const b = m.ban; return { id, name: p?.name || priv?.name || '?', email: priv?.email || '', code: codeOf(id), ban: b && (b.type === 'perma' || (b.until && b.until > Date.now())) ? b : null, warnings: Object.values(m.warnings || {}).length, history: Object.values(m.history || {}).sort((a, x) => (x.t || 0) - (a.t || 0)).slice(0, 15) }; }
+
+// ---------- Konten (alle Spieler verwalten) ----------
+async function tAccounts() {
+  let players = {}, priv = {}, err = '';
+  try { players = (await DB.get('players')) || {}; } catch (e) { err = e.message; }
+  try { priv = (await DB.get('private')) || {}; } catch (e) { err = e.status === 401 ? 'Damit E-Mails in der Liste erscheinen, fehlt noch eine Zeile in den Firebase-Regeln (siehe Chat mit Claude). Suchen nach Name und Code geht trotzdem.' : e.message; }
+  const ids = [...new Set([...Object.keys(players), ...Object.keys(priv)])];
+  ST.accounts = ids.map((id) => { const p = players[id] || {}; const pr = priv[id] || {}; return { id, name: p.name || pr.name || '?', email: pr.email || '', code: codeOf(id), seen: Math.max(p.seen || 0, p.hub?.t || 0), hub: !!p.hub }; }).sort((a, b) => (b.seen || 0) - (a.seen || 0));
+  return `<div class="shrow"><h1 class="sh">Konten</h1><span class="mut">${ST.accounts.length} Konten</span></div>${err ? `<div class="callout">ℹ️ ${esc(err)}</div>` : ''}
+    <div class="box"><div class="coupon"><input class="in" id="accQ" placeholder="Suchen nach Name, E-Mail oder Freundescode" autocomplete="off"></div>
+    <div class="acclist" id="accList">${accRows('')}</div></div><div id="accOut"></div>`;
+}
+function accRows(q) {
+  q = q.trim().toLowerCase(); const list = (ST.accounts || []).filter((a) => !q || a.name.toLowerCase().includes(q) || a.email.toLowerCase().includes(q) || a.code.toLowerCase() === q.toLowerCase());
+  return list.slice(0, 200).map((a) => `<button class="accrow" data-sx="acc" data-u="${esc(a.id)}"><span class="av sm" style="--h:${[...a.name].reduce((x, c) => x + c.charCodeAt(0), 0) % 360}"><b>${esc(a.name.slice(0, 1).toUpperCase())}</b></span><b data-notr>${esc(a.name)}</b><span class="mut" data-notr>${esc(a.email)}</span><span class="mut" data-notr>${esc(a.code)}</span><small class="mut">${a.seen ? fmtTime(a.seen) : '–'}</small></button>`).join('') + (list.length > 200 ? `<p class="mut">… und ${list.length - 200} weitere – bitte genauer suchen.</p>` : '') || '<p class="mut">Keine Treffer.</p>';
+}
+async function accDetail(id) {
+  const out = $('#accOut'); out.innerHTML = '<div class="box"><p class="mut">Lade …</p></div>';
+  const [u, lic, pur] = await Promise.all([findUserById(id), DB.get(`licenses/${id}`).catch(() => null), DB.get(`purchases/${id}`).catch(() => null)]);
+  const prods = products(); const L = lic || {};
+  out.innerHTML = `${userCardHtml(u, '')}
+    <div class="box"><h3>Konto-Aktionen</h3><div class="btnrow" style="margin-top:0">
+      <button class="btn" data-sx="accreset" data-e="${esc(u.email)}" ${u.email ? '' : 'disabled'}>🔑 Passwort-Reset-Mail senden</button>
+      ${u.email ? `<a class="btn ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(u.email)}" target="_blank" rel="noopener">✉️ E-Mail schreiben</a>` : ''}
+      <button class="btn ghost" data-sx="copy" data-v="${esc(u.id)}">Konto-ID kopieren</button></div>
+      <p class="note">Die Reset-Mail kommt von Firebase (Absender „noreply@orbit-game-8f095.firebaseapp.com“). Der Spieler setzt damit selbst ein neues Passwort. Bei Google-Konten gibt es kein Passwort.</p></div>
+    <div class="box"><h3>Spiele &amp; Käufe</h3>${prods.map(([pid, l]) => { const p = (pur || {})[pid]; return `<div class="kv"><span data-notr>${esc(l)}${p && !p.canceled ? ` <small class="mut">· ${{ pending: 'Anfrage offen', done: 'gekauft', revoked: 'entzogen', rejected: 'abgelehnt' }[p.status] || esc(p.status)}${p.invoice ? ' · ' + esc(p.invoice) : ''}</small>` : ''}</span><b>${L[pid] ? `<span class="pill ok">Besitzt es</span> <button class="btn sm ghost" data-sx="revoke" data-u="${esc(id)}" data-g="${esc(pid)}">Entziehen</button>` : `<button class="btn sm" data-sx="grant" data-u="${esc(id)}" data-g="${esc(pid)}">Freischalten / schenken</button>`}</b></div>`; }).join('') || '<p class="mut">Keine kostenpflichtigen Produkte.</p>'}</div>`;
+  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'accQ') $('#accList').innerHTML = accRows(e.target.value); });
 
 // ---------- Launcher ----------
 async function tLauncher() {
@@ -537,6 +567,9 @@ document.addEventListener('click', async (e) => {
     case 'ruser': case 'rfind': { const out = $('#ruOut'); try { const u = k === 'ruser' ? await findUserById(d.u) : await findUser($('#ruQ').value); out.innerHTML = userCardHtml(u, d.r); out.scrollIntoView({ behavior: 'smooth' }); } catch (er) { out.innerHTML = `<p class="mut">${esc(er.message)}</p>`; } return; }
     case 'mod': return modAct(d.a, d.u, d.r);
     case 'savelauncher': return saveLauncher();
+    case 'acc': return accDetail(d.u);
+    case 'accreset': { if (!confirm(`Passwort-Reset-Mail an ${d.e} senden?`)) return; try { await Auth.reset(d.e); toast(`Reset-Mail an ${d.e} verschickt ✓`, 'ok'); } catch (er) { toast(er.message, 'error'); } return; }
+    case 'copy': try { await navigator.clipboard.writeText(d.v); toast('Kopiert', 'ok'); } catch { toast(d.v); } return;
     case 'reinv': { if (b.textContent.includes('RE-') && !confirm('Rechnung erneut an den Spieler senden?')) return; b.disabled = true; await sendInvoice(d.u, d.g, true); b.disabled = false; return showTab(); }
     case 'mailtest': try { const r = await mailApi('test'); toast(`Test-E-Mail an ${r.to} verschickt ✓`, 'ok'); } catch (er) { toast(er.message, 'error'); } return;
     case 'invprev': try { const r = await mailApi('preview'); const bin = atob(r.pdf); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); window.open(URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })), '_blank'); } catch (er) { toast(er.message, 'error'); } return;
