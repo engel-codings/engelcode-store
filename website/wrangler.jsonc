@@ -1,0 +1,9 @@
+{
+  // EngelCode-Website auf Cloudflare (nur statische Dateien – Store-Daten kommen live aus GitHub und Firebase)
+  "name": "engelcode",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}

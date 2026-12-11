@@ -1,0 +1,410 @@
+// EngelCode – Website: Seiten (Store, Spiel, Neuigkeiten & Updates, Download, Konto)
+'use strict';
+const S = { route: { name: 'home' }, licenses: {}, purchases: {}, heroIdx: 0 };
+const view = () => $('#view');
+
+// ---------- Hilfen ----------
+const loc = (o, k) => { if (!o) return ''; const src = o[k] || ''; if (i18n.lang === 'de') return src; return o[`${k}_${i18n.lang}`] || src; };
+function date(d) { try { return new Date(d).toLocaleDateString(i18n.locale(), { day: '2-digit', month: 'long', year: 'numeric' }); } catch { return d || ''; } }
+function dateShort(d) { try { return new Date(d).toLocaleDateString(i18n.locale(), { day: '2-digit', month: 'short', year: 'numeric' }); } catch { return d || ''; } }
+function size(b) { if (!b) return '–'; if (b >= 1024 ** 3) return (b / 1024 ** 3).toFixed(2).replace('.', i18n.lang === 'en' ? '.' : ',') + ' GB'; return Math.round(b / 1024 ** 2) + ' MB'; }
+function md(t) {
+  const lines = esc(t || '').split('\n'); let out = '', list = false;
+  const inl = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  for (const l of lines) {
+    if (/^\s*[-*•] /.test(l)) { if (!list) { out += '<ul>'; list = true; } out += `<li>${inl(l.replace(/^\s*[-*•] /, ''))}</li>`; continue; }
+    if (list) { out += '</ul>'; list = false; }
+    if (/^### /.test(l)) out += `<h4>${inl(l.slice(4))}</h4>`; else if (/^##? /.test(l)) out += `<h3>${inl(l.replace(/^##? /, ''))}</h3>`; else if (l.trim()) out += `<p>${inl(l)}</p>`;
+  }
+  return out + (list ? '</ul>' : '');
+}
+const plain = (t, n = 160) => { const s = String(t || '').replace(/[#*_>\[\]()`-]/g, ' ').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + ' …' : s; };
+function toast(text, type = '') { const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = text; $('#toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 4200); }
+function modal(html, cls = '') { const m = $('#modal'); m.innerHTML = `<div class="dialog ${cls}"><button class="x" data-close aria-label="Schließen">✕</button>${html}</div>`; m.classList.remove('hidden'); document.body.classList.add('noscroll'); }
+function closeModal() { const m = $('#modal'); m.classList.add('hidden'); m.innerHTML = ''; document.body.classList.remove('noscroll'); }
+const money = (n, cur = 'EUR') => { try { return new Intl.NumberFormat(i18n.locale(), { style: 'currency', currency: cur }).format(n || 0); } catch { return (n || 0).toFixed(2) + ' ' + cur; } };
+const ICON = {
+  win: '<svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.2H3zM11.5 4.3 21 3v8.6h-9.5zM3 12.6h7.5v7.1L3 18.6zm8.5 0H21V21l-9.5-1.4z"/></svg>',
+  dl: '<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  user: '<svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>',
+  globe: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15 15 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8zM12 4c.8 1.1 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.9 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.8 2h3a15 15 0 0 0 1.3 3.9A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.9A15 15 0 0 0 8.1 8zM12 20c-.8-1.1-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.9-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.3 5.9a15 15 0 0 0 1.3-3.9h3a8 8 0 0 1-4.3 3.9zm1.7-5.9a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4z"/></svg>',
+  android: '<svg viewBox="0 0 24 24"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A9.5 9.5 0 0 0 2 17h20a9.5 9.5 0 0 0-4.4-7.5zM7 14.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>',
+  web: '<svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4v10h16V8z"/></svg>',
+};
+const MODES = { single: 'Einzelspieler', local: 'Lokal', online: 'Online', coop: 'Koop', pvp: 'PvP' };
+const LANGNAMES = { de: 'Deutsch', en: 'Englisch', ru: 'Russisch' };
+
+// ---------- Preise & Besitz ----------
+const isPaid = (it) => !!(it && it.pricing && it.pricing.paid);
+const owns = (g, d) => { const it = d || g; if (!isPaid(it)) return true; if (Auth.isOwner()) return true; return !!S.licenses[Pricing.itemId(g.id, d && d.id)]; };
+const quote = (g, d) => Pricing.quote(Catalog.data, (d || g).pricing, Pricing.itemId(g.id, d && d.id));
+function priceTag(q) { return `<span class="price" data-notr>${q.old ? `<span class="disc">−${q.pct} %</span><s>${money(q.old, q.cur)}</s>` : ''}<b>${money(q.now, q.cur)}</b></span>`; }
+function priceText(g) {
+  if (g.status === 'comingsoon') return '<span class="soon">Demnächst</span>';
+  if (!isPaid(g)) return '<b>Kostenlos</b>';
+  if (Auth.user && owns(g) && !Auth.isOwner()) return '<span class="owned">Im Besitz</span>';
+  return priceTag(quote(g));
+}
+async function loadLicenses() {
+  if (!Auth.user) { S.licenses = {}; S.purchases = {}; return; }
+  const [l, p] = await Promise.all([DB.get(`licenses/${Auth.user.id}`).catch(() => null), DB.get(`purchases/${Auth.user.id}`).catch(() => null)]);
+  S.licenses = l || {}; S.purchases = p || {};
+}
+const activeSales = () => (Catalog.data?.sales || []).filter((e) => e.active !== false && e.banner !== false && Pricing.inRange(e.from, e.until, Date.now()));
+function endsIn(until) { const t = Pricing.ts(until, true); const d = Math.ceil((t - Date.now()) / 86400000); return d <= 0 ? 'heute' : d === 1 ? 'morgen' : d < 8 ? `in ${d} Tagen` : 'am ' + date(until); }
+
+// ---------- Launcher-Download (immer die neueste Version aus dem Store) ----------
+function launcherInfo() {
+  const L = Catalog.data?.launcher;
+  if (L && L.downloads && (L.downloads.x64 || L.downloads.ia32)) return L;
+  return null;
+}
+let RELEASES = null;
+async function launcherReleases() {
+  if (RELEASES) return RELEASES;
+  const cached = store.get('relCache'); if (cached && Date.now() - cached.t < 30 * 60000) return (RELEASES = cached.list);
+  try {
+    const r = await fetch(`https://api.github.com/repos/${CFG.store.owner}/${CFG.store.repo}/releases?per_page=60`, { headers: { Accept: 'application/vnd.github+json' } });
+    const list = r.ok ? await r.json() : [];
+    RELEASES = list.filter((x) => /^launcher-v/.test(x.tag_name) && !x.draft).map((x) => ({ version: x.tag_name.replace('launcher-v', ''), date: x.published_at, notes: x.body || '', downloads: Object.fromEntries((x.assets || []).map((a) => [/ia32|32/.test(a.name) ? 'ia32' : 'x64', a.browser_download_url])) }));
+    store.set('relCache', { list: RELEASES, t: Date.now() });
+  } catch { RELEASES = []; }
+  return RELEASES;
+}
+/** Verlauf aller Launcher-Versionen: Katalog (mit Übersetzung) + GitHub-Releases als Ergänzung */
+async function launcherHistory() {
+  const c = Catalog.data || {}; const out = [...(c.launcherHistory || [])];
+  if (c.launcher && c.launcher.version && !out.some((x) => x.version === c.launcher.version)) out.unshift(c.launcher);
+  for (const r of await launcherReleases()) if (!out.some((x) => x.version === r.version)) out.push(r);
+  return out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+}
+function dlButtons(big = false) {
+  const L = launcherInfo();
+  if (!L) return `<div class="dlbtns"><button class="btn primary ${big ? 'xl' : ''}" disabled>${ICON.win} Download folgt in Kürze</button></div>`;
+  return `<div class="dlbtns"><a class="btn primary ${big ? 'xl' : ''}" href="${esc(L.downloads.x64 || L.downloads.ia32)}" data-dl>${ICON.win} EngelCode Hub herunterladen</a>
+    ${L.downloads.ia32 && L.downloads.x64 ? `<a class="btn ghost ${big ? 'lg' : 'sm'}" href="${esc(L.downloads.ia32)}" data-dl>32-Bit-Version</a>` : ''}</div>
+    <small class="dlmeta">Version <span data-notr>${esc(L.version)}</span> · ${date(L.date)} · Windows 10/11</small>`;
+}
+
+// ---------- Neuigkeiten-Feed: Ankündigungen + Spiel-Updates + Launcher-Updates ----------
+async function feed() {
+  const c = Catalog.data || {}; const items = [];
+  for (const a of c.announcements || []) if (a.showOnWeb !== false) items.push({ kind: 'news', id: 'n-' + a.id, date: a.date, title: loc(a, 'title'), text: loc(a, 'text'), game: a.gameId && Catalog.game(a.gameId), level: a.level, image: a.image });
+  for (const g of Catalog.games()) for (const h of uniqHist(g).slice(0, 12)) items.push({ kind: 'update', id: `u-${g.id}-${h.version}`, date: h.date, title: `${g.title} ${h.version}`, text: loc(h, 'changelog'), game: g, version: h.version });
+  for (const L of await launcherHistory()) items.push({ kind: 'launcher', id: 'l-' + L.version, date: L.date, title: `EngelCode Hub ${L.version}`, text: loc(L, 'notes'), version: L.version, mandatory: L.mandatory });
+  return items.filter((x) => x.date).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+const uniqHist = (g) => { const seen = new Set(); return (g.history || []).filter((h) => h && h.version && !seen.has(h.version) && seen.add(h.version)); };
+const KIND = { news: 'Ankündigung', update: 'Spiel-Update', launcher: 'Launcher-Update' };
+function feedCard(x, big = false) {
+  const img = x.image || (x.game && (x.game.hero || x.game.cover)) || '/assets/launcher-card.svg';
+  return `<a class="ncard ${big ? 'big' : ''} k-${x.kind}" href="/neuigkeiten/${encodeURIComponent(x.id)}" data-link>
+    <div class="nimg"><img src="${esc(img)}" alt="" loading="lazy"><span class="kind">${KIND[x.kind]}</span></div>
+    <div class="nbody"><small>${dateShort(x.date)}${x.game ? ` · <span data-notr>${esc(x.game.title)}</span>` : ''}</small><b data-notr>${esc(x.title)}</b><p data-notr>${esc(plain(x.text, big ? 220 : 120))}</p><span class="more">Weiterlesen →</span></div></a>`;
+}
+
+// ---------- Seiten ----------
+function gameCard(g) {
+  const q = isPaid(g) && g.status !== 'comingsoon' ? quote(g) : null;
+  return `<a class="gcard" href="/spiel/${encodeURIComponent(g.id)}" data-link><div class="cov"><img src="${esc(g.cover)}" alt="" loading="lazy">${q && q.old ? `<span class="badge">−${q.pct} %</span>` : g.status === 'comingsoon' ? '<span class="badge light">Demnächst</span>' : ''}${g.maintenance?.active ? '<span class="badge warn">Wartung</span>' : ''}</div>
+    <small>${esc(loc(g, 'genre') || 'Spiel')}</small><b data-notr>${esc(g.title)}</b><div class="pr">${priceText(g)}</div></a>`;
+}
+function heroHtml(list) {
+  if (!list.length) return '';
+  const g = list[S.heroIdx % list.length];
+  return `<section class="hero"><div class="hmain"><img class="hbg" src="${esc(g.hero || g.cover)}" alt=""><div class="hshade"></div>
+    <div class="hinfo">${g.logo ? `<img class="hlogo" src="${esc(g.logo)}" alt="${esc(g.title)}">` : `<h1 class="display" data-notr>${esc(g.title)}</h1>`}
+      <p>${esc(loc(g, 'tagline') || plain(loc(g, 'description'), 140))}</p>
+      <div class="hprice">${priceText(g)}</div>
+      <div class="hbtns"><a class="btn primary lg" href="/spiel/${encodeURIComponent(g.id)}" data-link>${g.status === 'comingsoon' ? 'Mehr erfahren' : isPaid(g) && !owns(g) ? 'Jetzt kaufen' : 'Jetzt spielen'}</a>${g.status !== 'comingsoon' ? `<a class="btn ghost lg" href="/download" data-link>${ICON.dl} Launcher laden</a>` : ''}</div></div></div>
+    ${list.length > 1 ? `<div class="hthumbs">${list.map((x, i) => `<button class="${i === S.heroIdx % list.length ? 'on' : ''}" data-hero="${i}"><img src="${esc(x.cover)}" alt=""><span data-notr>${esc(x.title)}</span><i></i></button>`).join('')}</div>` : ''}</section>`;
+}
+function adsHtml() {
+  const now = Date.now(); const ads = (Catalog.data?.promos || []).filter((p) => p.active !== false && (!p.until || Pricing.ts(p.until, true) > now) && p.web !== false);
+  const card = (p) => {
+    let price = '';
+    if (p.product) { const [gid, did] = String(p.product).split('--'); const g = Catalog.game(gid); const d = did && g ? (g.dlcs || []).find((x) => x.id === did) : null; if (g && isPaid(d || g)) { const q = quote(g, d); price = priceTag(q); } }
+    else if (p.priceText) price = `<span class="price" data-notr>${p.discount ? `<span class="disc">${esc(p.discount)}</span>` : ''}${p.oldPrice ? `<s>${esc(p.oldPrice)}</s>` : ''}<b>${esc(p.priceText)}</b></span>`;
+    const btn = p.product ? `<a class="btn sm primary" href="/spiel/${encodeURIComponent(String(p.product).split('--')[0])}" data-link>Zum Angebot</a>` : (p.buttons || []).map((b) => `<a class="btn sm ${b.primary === false ? 'ghost' : 'primary'}" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(loc(b, 'label'))}</a>`).join('');
+    return `<div class="promo ${p.kind === 'sponsor' ? 'sponsor' : ''}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<div class="pb">${p.badge ? `<span class="pill">${esc(loc(p, 'badge'))}</span>` : ''}<b data-notr>${esc(loc(p, 'title'))}</b><p data-notr>${esc(loc(p, 'text'))}</p>${price}<div class="pact">${btn}</div>${p.kind === 'sponsor' && p.sponsor ? `<small class="spons">Gesponsert von <span data-notr>${esc(p.sponsor)}</span></small>` : ''}</div></div>`;
+  };
+  const own = ads.filter((p) => p.kind !== 'sponsor'), sp = ads.filter((p) => p.kind === 'sponsor');
+  return (own.length ? `<section class="sec"><div class="sech"><h2>Mehr von EngelCode</h2><span class="tagline">Werbung</span></div><div class="promos">${own.map(card).join('')}</div></section>` : '')
+    + (sp.length ? `<section class="sec"><div class="sech"><h2>Partner &amp; Sponsoren</h2><span class="tagline">Anzeige</span></div><div class="promos">${sp.map(card).join('')}</div></section>` : '');
+}
+async function pageHome() {
+  const games = Catalog.games();
+  const released = games.filter((g) => g.status !== 'comingsoon'), soon = games.filter((g) => g.status === 'comingsoon');
+  const deals = released.filter((g) => isPaid(g) && quote(g).old);
+  const news = (await feed()).slice(0, 4);
+  return `${heroHtml(heroList())}
+    ${activeSales().map((e) => `<a class="salebar" href="/angebote" data-link><span class="pct" data-notr>−${e.pct}%</span><span class="st"><b data-notr>${esc(loc(e, 'title'))}</b><small>${esc(loc(e, 'text') || 'Spiele im Angebot')}${e.until ? ' · endet ' + endsIn(e.until) : ''}</small></span><span class="btn sm primary">Zu den Angeboten</span></a>`).join('')}
+    ${deals.length ? `<section class="sec"><div class="sech"><h2>Angebote</h2><a href="/angebote" data-link class="more">Alle anzeigen →</a></div><div class="grid">${deals.map(gameCard).join('')}</div></section>` : ''}
+    <section class="sec"><div class="sech"><h2>Spiele</h2><span class="tagline">${released.length === 1 ? '1 Spiel' : released.length + ' Spiele'}</span></div><div class="grid">${released.map(gameCard).join('') || '<p class="mut">Bald gibt es hier die ersten Spiele.</p>'}</div></section>
+    ${soon.length ? `<section class="sec"><div class="sech"><h2>Demnächst</h2></div><div class="grid">${soon.map(gameCard).join('')}</div></section>` : ''}
+    ${news.length ? `<section class="sec"><div class="sech"><h2>Neuigkeiten &amp; Updates</h2><a href="/neuigkeiten" data-link class="more">Alle anzeigen →</a></div><div class="ngrid">${news.map((x, i) => feedCard(x, i === 0)).join('')}</div></section>` : ''}
+    ${adsHtml()}
+    <section class="band"><img src="/assets/mark.svg" alt=""><div><h2>Ein Launcher. Alle Spiele von EngelCode.</h2><p>Automatische Updates, Freunde, Chat, Cloud-Spielstände und ein Konto für alles.</p></div>${dlButtons()}</section>`;
+}
+function pageDeals() {
+  const games = Catalog.games().filter((g) => g.status !== 'comingsoon' && isPaid(g) && quote(g).old);
+  return `<div class="ph"><h1>Angebote</h1></div>${activeSales().map((e) => `<div class="salebar"><span class="pct" data-notr>−${e.pct}%</span><span class="st"><b data-notr>${esc(loc(e, 'title'))}</b><small>${esc(loc(e, 'text') || '')}${e.until ? ' · endet ' + endsIn(e.until) : ''}</small></span></div>`).join('')}
+    ${games.length ? `<div class="grid" style="margin-top:26px">${games.map(gameCard).join('')}</div>` : '<div class="empty"><h3>Gerade keine Angebote</h3><p>Schau bald wieder vorbei.</p></div>'}`;
+}
+
+function pageGame(id) {
+  const g = Catalog.game(id); if (!g || g.hidden) return pageNotFound();
+  document.title = `${g.title} – EngelCode`;
+  const media = [...(g.videos || []).map((v) => ({ v })), ...[g.hero, ...(g.screenshots || [])].filter(Boolean).map((i) => ({ i }))];
+  const mi = Math.min(S.mediaIdx || 0, Math.max(0, media.length - 1)); const cur = media[mi];
+  const q = isPaid(g) ? quote(g) : null; const L = launcherInfo();
+  const pend = Auth.user && S.purchases[g.id] && S.purchases[g.id].status === 'pending' && !S.purchases[g.id].canceled;
+  let action;
+  if (g.status === 'comingsoon') action = `<button class="btn primary block lg" disabled>Demnächst verfügbar</button>`;
+  else if (g.maintenance?.active) action = `<button class="btn primary block lg" disabled>Wartungsarbeiten</button><p class="note">${esc(loc(g.maintenance, 'message') || 'Das Spiel ist gerade nicht verfügbar.')}</p>`;
+  else if (isPaid(g) && !owns(g)) action = pend ? `<button class="btn primary block lg" disabled>Zahlung wird geprüft …</button><p class="note">Verwendungszweck <b data-notr>${esc(S.purchases[g.id].ref || '')}</b></p>` : `<button class="btn primary block lg" data-buy="${esc(g.id)}">Jetzt kaufen</button>`;
+  else action = `<a class="btn primary block lg" href="engelcode://game/${encodeURIComponent(g.id)}">${ICON.play} Im Launcher spielen</a>`;
+  const links = (g.links || []).map((l) => `<a class="btn ghost block" href="${esc(l.url)}" target="_blank" rel="noopener">${ICON[l.icon] || ICON.web} ${esc(loc(l, 'label'))}</a>`).join('');
+  const req = g.requirements || {}; const rk = [['os', 'Betriebssystem'], ['cpu', 'Prozessor'], ['ram', 'Arbeitsspeicher'], ['gpu', 'Grafik'], ['storage', 'Speicherplatz']];
+  const reqCol = (o, t) => o ? `<div><h4>${t}</h4>${rk.filter(([k]) => o[k]).map(([k, l]) => `<div class="kv"><span>${l}</span><b data-notr>${esc(o[k])}</b></div>`).join('')}</div>` : '';
+  const hist = uniqHist(g);
+  return `<div class="gp"><div class="gph"><h1 class="display" data-notr>${esc(g.title)}</h1><div class="gtags">${(g.tags || []).slice(0, 6).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div>
+  <div class="gpgrid"><div class="gpmain">
+    <div class="gal">${cur ? (cur.v ? `<video src="${esc(cur.v)}" controls autoplay muted playsinline></video>` : `<img src="${esc(cur.i)}" alt="">`) : ''}</div>
+    ${media.length > 1 ? `<div class="thumbs">${media.map((x, i) => `<button class="${i === mi ? 'on' : ''}" data-media="${i}">${x.v ? `<span class="vt">${ICON.play}</span>` : `<img src="${esc(x.i)}" alt="" loading="lazy">`}</button>`).join('')}</div>` : ''}
+    ${loc(g, 'tagline') ? `<p class="lead" data-notr>${esc(loc(g, 'tagline'))}</p>` : ''}
+    <div class="desc" data-notr>${md(loc(g, 'description'))}</div>
+    ${(g.dlcs || []).length ? `<h2 class="h2">Erweiterungen</h2><div class="dlcs">${g.dlcs.map((d) => { const paid = isPaid(d); const o = owns(g, d); return `<div class="dlc">${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ''}<div><b data-notr>${esc(loc(d, 'title'))}</b><p data-notr>${esc(plain(loc(d, 'description'), 140))}</p><div class="dlcf">${paid ? (o && Auth.user && !Auth.isOwner() ? '<span class="owned">Im Besitz</span>' : priceTag(quote(g, d))) : `<b>${esc(d.price || 'Kostenlos')}</b>`}${paid && !o && owns(g) ? `<button class="btn sm primary" data-buy="${esc(g.id)}" data-dlc="${esc(d.id)}">Kaufen</button>` : ''}</div></div></div>`; }).join('')}</div>` : ''}
+    ${hist.length ? `<div class="h2row"><h2 class="h2">Updates</h2><a class="more" href="/updates/${encodeURIComponent(g.id)}" data-link>Alle Patch Notes →</a></div><div class="patches">${hist.slice(0, 3).map((h) => patchHtml(g, h)).join('')}</div>` : ''}
+    ${req.minimum || req.recommended ? `<h2 class="h2">Systemanforderungen</h2><div class="req">${reqCol(req.minimum, 'Mindestens')}${reqCol(req.recommended, 'Empfohlen')}</div>` : ''}
+  </div>
+  <aside class="gpside">
+    ${g.logo ? `<img class="slogo" src="${esc(g.logo)}" alt="">` : `<img class="scov" src="${esc(g.cover)}" alt="">`}
+    <div class="sprice">${g.status === 'comingsoon' ? '<span class="pill light">Demnächst</span>' : isPaid(g) ? (owns(g) && Auth.user && !Auth.isOwner() ? '<span class="owned">In deiner Bibliothek</span>' : `${priceTag(q)}${q.old && q.label ? `<small>${esc(q.label)}${q.until ? ' · endet ' + endsIn(q.until) : ''}</small>` : ''}`) : '<b class="free">Kostenlos</b>'}</div>
+    ${action}
+    ${g.status !== 'comingsoon' ? `<a class="btn ghost block" href="/download" data-link>${ICON.dl} EngelCode Hub herunterladen</a>` : ''}
+    ${links}
+    <p class="note">Gespielt wird im EngelCode Hub – mit deinem EngelCode-Konto. Dasselbe Konto gilt für den Launcher, die Website und alle Spiele.</p>
+    <div class="info">${[['Entwickler', g.developer || 'EngelCode'], ['Genre', loc(g, 'genre')], ['Version', g.version], ['Download', g.builds?.x64?.size ? size(g.builds.x64.size) : ''], ['Erschienen', g.releaseDate ? date(g.releaseDate) : ''], ['Spielmodi', (g.modes || []).map((m) => i18n.tr(MODES[m] || m)).join(', ')], ['Sprachen', (g.languages || []).map((l) => i18n.tr(LANGNAMES[l] || l)).join(', ')], ['Plattform', g.builds?.x64 && g.builds?.ia32 ? 'Windows 32/64 Bit' : g.builds?.x64 ? 'Windows 64 Bit' : g.status === 'comingsoon' ? '' : 'Windows'], ['Altersfreigabe', g.age && g.age !== '0' ? 'USK ' + g.age : g.age === '0' ? 'USK 0' : '']].filter(([, v]) => v).map(([k, v]) => `<div class="kv"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+  </aside></div></div>`;
+}
+function patchHtml(g, h, open = false) {
+  return `<article class="patch ${open ? 'open' : ''}"><div class="ph2"><b>Version <span data-notr>${esc(h.version)}</span></b><small>${date(h.date)}</small></div><div class="pbody" data-notr>${md(loc(h, 'changelog') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`;
+}
+async function pageUpdatesIndex() {
+  const L = (await launcherHistory())[0];
+  const rows = [{ href: '/updates/launcher', img: '/assets/launcher-card.svg', title: 'EngelCode Hub', sub: L ? `Version ${L.version} · ${dateShort(L.date)}` : 'Noch keine Version' },
+    ...Catalog.games().filter((g) => uniqHist(g).length).map((g) => { const h = uniqHist(g)[0]; return { href: `/updates/${encodeURIComponent(g.id)}`, img: g.hero || g.cover, title: g.title, sub: `Version ${h.version} · ${dateShort(h.date)}` }; })];
+  return `<div class="ph"><h1>Patch Notes</h1><p class="mut">Was sich in den Spielen und im Launcher geändert hat. Updates installiert der EngelCode Hub automatisch.</p></div>
+    <div class="pnlist">${rows.map((r) => `<a class="pnrow" href="${r.href}" data-link><img src="${esc(r.img)}" alt=""><div><b data-notr>${esc(r.title)}</b><small>${esc(r.sub)}</small></div><span class="more">Ansehen →</span></a>`).join('')}</div>`;
+}
+async function pageUpdates(id) {
+  if (id === 'launcher') {
+    const list = await launcherHistory();
+    return `<div class="ph"><a class="back" href="/neuigkeiten" data-link>← Neuigkeiten</a><h1>EngelCode Hub – Patch Notes</h1><p class="mut">Alle Versionen des Launchers. Updates kommen automatisch – einfach den Launcher starten.</p></div>
+      <div class="patches wide">${list.map((L) => `<article class="patch open"><div class="ph2"><b>EngelCode Hub <span data-notr>${esc(L.version)}</span></b>${L.mandatory ? '<span class="pill warn">Pflicht-Update</span>' : ''}<small>${date(L.date)}</small></div><div class="pbody" data-notr>${md(loc(L, 'notes') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`).join('') || '<div class="empty"><h3>Noch keine Launcher-Updates</h3></div>'}</div>`;
+  }
+  const g = Catalog.game(id); if (!g) return pageNotFound();
+  return `<div class="ph"><a class="back" href="/spiel/${encodeURIComponent(g.id)}" data-link>← ${esc(g.title)}</a><h1><span data-notr>${esc(g.title)}</span> – Patch Notes</h1><p class="mut">Updates installiert der EngelCode Hub automatisch.</p></div>
+    <div class="patches wide">${uniqHist(g).map((h, i) => patchHtml(g, h, i < 3)).join('') || '<div class="empty"><h3>Noch keine Updates</h3></div>'}</div>`;
+}
+async function pageNews(filter) {
+  const all = await feed(); const f = filter || 'all';
+  const list = f === 'all' ? all : all.filter((x) => x.kind === f);
+  return `<div class="ph"><h1>Neuigkeiten &amp; Updates</h1><p class="mut">Ankündigungen, Spiel-Updates und Launcher-Updates von EngelCode.</p></div>
+    <div class="chips">${[['all', 'Alle'], ['news', 'Ankündigungen'], ['update', 'Spiel-Updates'], ['launcher', 'Launcher-Updates']].map(([k, l]) => `<a class="chip ${f === k ? 'on' : ''}" href="/neuigkeiten${k === 'all' ? '' : '?f=' + k}" data-link>${l}</a>`).join('')}</div>
+    ${list.length ? `<div class="ngrid list">${list.map((x, i) => feedCard(x, i === 0 && f === 'all')).join('')}</div>` : '<div class="empty"><h3>Noch nichts da</h3></div>'}`;
+}
+async function pageNewsItem(id) {
+  const x = (await feed()).find((y) => y.id === id); if (!x) return pageNotFound();
+  const img = x.image || (x.game && (x.game.hero || x.game.cover));
+  return `<article class="article"><a class="back" href="/neuigkeiten" data-link>← Neuigkeiten</a>${img ? `<img class="aimg" src="${esc(img)}" alt="">` : ''}
+    <div class="ameta"><span class="pill ${x.kind === 'news' && x.level === 'important' ? 'light' : ''}">${KIND[x.kind]}</span><small>${date(x.date)}</small></div>
+    <h1 data-notr>${esc(x.title)}</h1><div class="desc" data-notr>${md(x.text || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div>
+    <div class="abtns">${x.game ? `<a class="btn primary" href="/spiel/${encodeURIComponent(x.game.id)}" data-link>Zum Spiel</a>` : ''}${x.kind === 'update' ? `<a class="btn ghost" href="/updates/${encodeURIComponent(x.game.id)}" data-link>Alle Patch Notes</a>` : ''}${x.kind === 'launcher' ? `<a class="btn ghost" href="/updates/launcher" data-link>Alle Launcher-Updates</a>` : ''}<a class="btn ghost" href="/download" data-link>${ICON.dl} Launcher laden</a></div></article>`;
+}
+async function pageDownload() {
+  const L = launcherInfo(); const hist = (await launcherHistory()).slice(0, 3);
+  return `<section class="dlhero"><img src="/assets/mark.svg" alt=""><h1 class="display">ENGELCODE HUB</h1><p>Alle Spiele von EngelCode an einem Ort – mit automatischen Updates, Freunden, Chat und Cloud-Spielständen.</p>${dlButtons(true)}</section>
+    <div class="steps3">${[['1', 'Herunterladen', 'Lade das Setup für Windows herunter. Es ist immer die neueste Version.'], ['2', 'Installieren', 'Setup starten und den Schritten folgen. Danach aktualisiert sich der Launcher von selbst.'], ['3', 'Anmelden & spielen', 'Mit deinem EngelCode-Konto anmelden – oder direkt eins erstellen.']].map(([n, t, d]) => `<div class="step"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+    <div class="dlgrid"><div><h2 class="h2">Neu im Launcher</h2>${hist.length ? `<div class="patches">${hist.map((x) => `<article class="patch open"><div class="ph2"><b>Version <span data-notr>${esc(x.version)}</span></b><small>${date(x.date)}</small></div><div class="pbody" data-notr>${md(loc(x, 'notes') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`).join('')}</div><a class="more" href="/updates/launcher" data-link>Alle Launcher-Updates →</a>` : '<p class="mut">Noch keine Versionshinweise.</p>'}</div>
+      <div><h2 class="h2">Systemanforderungen</h2><div class="info">${[['Betriebssystem', 'Windows 10 oder 11'], ['Architektur', '64 Bit (32 Bit verfügbar)'], ['Speicherplatz', 'ca. 300 MB + Spiele'], ['Internet', 'für Anmeldung und Updates']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+      <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>`;
+}
+function pageNotFound() { return `<div class="empty big"><h1 class="display">404</h1><h3>Diese Seite gibt es nicht.</h3><a class="btn primary" href="/" data-link>Zum Store</a></div>`; }
+
+// ---------- Konto ----------
+function authBox(mode = 'login') {
+  return `<div class="authbox"><img src="/assets/mark.svg" alt="" class="amark"><h2>${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'Passwort vergessen' : 'Anmelden'}</h2>
+    <p class="mut">Ein EngelCode-Konto für die Website, den Hub und alle Spiele von EngelCode.</p>
+    ${mode !== 'reset' ? `<button class="btn white block lg" data-auth="google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Mit Google ${mode === 'register' ? 'registrieren' : 'anmelden'}</button><div class="or"><span>oder</span></div>` : ''}
+    <form id="authForm" data-mode="${mode}">${mode === 'register' ? '<label class="fl">Spielername<input class="in" name="name" maxlength="20" autocomplete="nickname" required></label>' : ''}
+      <label class="fl">E-Mail<input class="in" name="email" type="email" autocomplete="email" required></label>
+      ${mode !== 'reset' ? `<label class="fl">Passwort${mode === 'login' ? '<a class="fr" data-auth-mode="reset">Vergessen?</a>' : ''}<input class="in" name="pw" type="password" autocomplete="${mode === 'register' ? 'new-password' : 'current-password'}" required minlength="6"></label>` : ''}
+      ${mode === 'register' ? '<label class="fl">Passwort wiederholen<input class="in" name="pw2" type="password" autocomplete="new-password" required></label>' : ''}
+      <div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
+    <p class="aswitch">${mode === 'login' ? 'Noch kein Konto? <a data-auth-mode="register">Jetzt registrieren</a>' : 'Schon ein Konto? <a data-auth-mode="login">Anmelden</a>'}</p></div>`;
+}
+function loginModal(mode = 'login') { modal(authBox(mode), 'auth'); }
+function pageAccount() {
+  if (!Auth.user) return `<div class="center">${authBox(S.authMode || 'login')}</div>`;
+  const u = Auth.user; const lic = Object.entries(S.licenses); const pend = Object.entries(S.purchases).filter(([, p]) => p && p.status === 'pending' && !p.canceled);
+  const title = (id) => { const [g, d] = id.split('--'); const G = Catalog.game(g); if (!G) return id; const D = d && (G.dlcs || []).find((x) => x.id === d); return D ? `${G.title} – ${D.title}` : G.title; };
+  return `<div class="ph"><h1>Mein Konto</h1></div><div class="acc">
+    <div class="box"><div class="prof"><span class="av" style="--h:${[...u.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc(u.name.slice(0, 1).toUpperCase())}</b></span><div><b data-notr>${esc(u.name)}</b><small data-notr>${esc(u.email || '')}</small></div></div>
+      <div class="kv"><span>Freundescode</span><b data-notr>${esc(u.code)}</b></div><div class="kv"><span>Anmeldung</span><b>${u.google ? 'Google-Konto' : 'E-Mail & Passwort'}</b></div>
+      <div class="btnrow"><button class="btn ghost" data-acc="rename">Spielernamen ändern</button>${!u.google ? '<button class="btn ghost" data-acc="pw">Passwort ändern</button>' : ''}<button class="btn ghost" data-acc="logout">Abmelden</button></div></div>
+    <div class="box"><h3>Meine Käufe</h3>${pend.map(([id, p]) => `<div class="kv"><span data-notr>${esc(title(id))}</span><b><span class="pill warn">Zahlung wird geprüft</span> <small data-notr>${esc(p.ref || '')}</small></b></div>`).join('')}${lic.map(([id, l]) => `<div class="kv"><span data-notr>${esc(title(id))}</span><b><span class="pill ok">${l.by === 'key' ? 'Schlüssel eingelöst' : 'Gekauft'}</span></b></div>`).join('') || (pend.length ? '' : '<p class="mut">Noch keine Käufe. Kostenlose Spiele kannst du direkt im Launcher spielen.</p>')}
+      <div class="btnrow"><button class="btn ghost" data-acc="redeem">Spielschlüssel einlösen</button></div></div>
+    <div class="box"><h3>EngelCode Hub</h3><p class="mut">Mit diesem Konto meldest du dich im Launcher und in allen Spielen von EngelCode an.</p>${dlButtons()}</div>
+    ${Auth.isOwner() ? `<div class="box owner"><h3>Owner</h3><p class="mut">Du bist als Owner angemeldet. Im Studio verwaltest du den Store – genau wie im Launcher.</p><a class="btn primary" href="/studio" data-link>Studio öffnen</a></div>` : ''}</div>`;
+}
+
+// ---------- Kaufen (wie im Launcher) ----------
+const BUY = { g: null, d: null, code: '', coupon: null };
+async function sha256hex(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+const pmIcon = (t) => ({ paypal: '🅿️', link: '💳', bank: '🏦', key: '🔑' }[t] || '💳');
+function buyDialog(gid, did) {
+  if (!Auth.user) { toast('Bitte zuerst anmelden.'); return loginModal(); }
+  const g = Catalog.game(gid); const d = did ? (g.dlcs || []).find((x) => x.id === did) : null; const it = d || g;
+  if (BUY.g !== g || BUY.d !== d) Object.assign(BUY, { g, d, code: '', coupon: null });
+  const q = Pricing.quote(Catalog.data, it.pricing, Pricing.itemId(g.id, d && d.id), { coupon: BUY.coupon });
+  const list = (Catalog.data.payments || []).filter((p) => p.active !== false && (it.pricing.methods || []).includes(p.id)); const pay = list.filter((p) => p.type !== 'key'); const hasKey = list.some((p) => p.type === 'key');
+  modal(`<h2>${esc(d ? loc(d, 'title') : g.title)} kaufen</h2><div class="buyhead"><img src="${esc(d ? d.image || g.cover : g.cover)}" alt=""><div><b data-notr>${esc(d ? `${g.title} – ${loc(d, 'title')}` : g.title)}</b><div>${priceTag(q)}</div>${q.couponOff ? `<small class="ok">Rabattcode: −${money(q.couponOff, q.cur)}</small>` : ''}</div></div>
+    ${pay.length ? `<div class="fl"><span>Zahlungsart wählen</span>${pay.map((p, i) => `<label class="pm"><input type="radio" name="pm" value="${esc(p.id)}" ${i ? '' : 'checked'}><span class="pmi">${pmIcon(p.type)}</span><span><b>${esc(loc(p, 'name'))}</b>${loc(p, 'note') ? `<small>${esc(loc(p, 'note'))}</small>` : ''}</span></label>`).join('')}</div>
+      ${(Catalog.data.coupons || []).length ? `<div class="coupon"><input class="in" id="cpIn" maxlength="30" placeholder="Rabattcode" value="${esc(BUY.code)}" data-notr><button class="btn ghost" data-buyx="coupon">Anwenden</button></div>` : ''}
+      <label class="check"><input type="checkbox" id="buyOk"> <span>Ich möchte das Spiel sofort nach der Zahlung nutzen und stimme zu, dass EngelCode vor Ablauf der Widerrufsfrist mit der Bereitstellung beginnt. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.</span></label>
+      <button class="btn primary block lg" data-buyx="pay">Weiter zur Zahlung · ${money(q.now, q.cur)}</button>` : !hasKey ? '<p class="mut">Gerade ist keine Zahlungsart verfügbar.</p>' : ''}
+    ${hasKey ? `<div class="keybox"><b>🔑 Spielschlüssel einlösen</b><div class="coupon"><input class="in" id="keyIn" maxlength="40" placeholder="XXXXX-XXXXX-XXXXX" data-notr><button class="btn primary" data-buyx="redeem">Einlösen</button></div></div>` : ''}`, 'buy');
+}
+async function doBuy(action) {
+  const { g, d } = BUY; const it = d || g; const id = Pricing.itemId(g.id, d && d.id);
+  if (action === 'coupon') {
+    const code = $('#cpIn').value.trim().toUpperCase(); if (!code) { BUY.coupon = null; BUY.code = ''; return buyDialog(g.id, d && d.id); }
+    const h = await sha256hex('ec-coupon:' + code); const c = (Catalog.data.coupons || []).find((x) => x.h === h && x.active !== false);
+    const q = c && Pricing.quote(Catalog.data, it.pricing, id, { coupon: c });
+    if (!c || !q.couponOff) return toast('Dieser Rabattcode gilt hier nicht oder ist abgelaufen.', 'error');
+    BUY.coupon = c; BUY.code = code; buyDialog(g.id, d && d.id); return toast('Rabattcode angewendet', 'ok');
+  }
+  if (action === 'redeem') {
+    const raw = $('#keyIn').value; const clean = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (clean.length < 10) return toast('Ungültiger Code.', 'error');
+    const h = (await sha256hex(clean)).slice(0, 40);
+    try {
+      const k = await DB.get(`keys/${h}`).catch(() => null); if (!k || !k.game) throw new Error('Dieser Code ist ungültig.');
+      if (k.usedBy && k.usedBy !== Auth.user.id) throw new Error('Dieser Code wurde schon eingelöst.');
+      if (!k.usedBy) await DB.put(`keys/${h}/usedBy`, Auth.user.id);
+      await DB.put(`licenses/${Auth.user.id}/${k.game}`, { by: 'key', key: h, t: SV });
+      await loadLicenses(); closeModal(); toast('Freigeschaltet! Du findest es jetzt im Launcher.', 'ok'); render();
+    } catch (e) { toast(e.message, 'error'); }
+    return;
+  }
+  if (action === 'pay') {
+    const pmId = $('input[name="pm"]:checked')?.value; if (!pmId) return toast('Bitte eine Zahlungsart wählen.', 'error');
+    if (!$('#buyOk').checked) return toast('Bitte bestätige den Hinweis zum Widerrufsrecht.', 'error');
+    const pm = Catalog.data.payments.find((p) => p.id === pmId); const q = Pricing.quote(Catalog.data, it.pricing, id, { coupon: BUY.coupon });
+    const cur = it.pricing.currency || 'EUR'; const ref = `EC-${Auth.user.code}-${id.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12)}`;
+    try {
+      await DB.put(`purchases/${Auth.user.id}/${id}`, { status: 'pending', method: pm.id, methodName: pm.name, price: q.now, currency: cur, ref, note: [q.label, BUY.coupon ? 'Code ' + (BUY.coupon.hint || '') : '', 'Website'].filter(Boolean).join(' · '), name: Auth.user.name, email: Auth.user.email || '', t: SV });
+    } catch (e) { return toast(e.message, 'error'); }
+    const title = d ? `${g.title} – ${d.title}` : g.title;
+    const fill = (s) => String(s || '').replace(/\{preis\}|\{price\}/gi, q.now.toFixed(2)).replace(/\{ref\}|\{zweck\}/gi, encodeURIComponent(ref)).replace(/\{spiel\}|\{game\}/gi, encodeURIComponent(title));
+    let url = ''; if (pm.type === 'paypal' && pm.url) url = /\{(preis|price)\}/i.test(pm.url) ? fill(pm.url) : pm.url.replace(/\/+$/, '') + '/' + q.now.toFixed(2) + cur; else if (pm.type === 'link' && pm.url) url = fill(pm.url);
+    if (!/^https:\/\//i.test(url)) url = ''; if (url) window.open(url, '_blank', 'noopener');
+    await loadLicenses(); render();
+    modal(`<h2>Fast geschafft!</h2><p>Bitte schließe die Zahlung über <b>${esc(loc(pm, 'name'))}</b> ab.${url ? ' Die Bezahlseite wurde in einem neuen Tab geöffnet.' : ''}</p>
+      <div class="box"><div class="kv"><span>Betrag</span><b data-notr>${money(q.now, cur)}</b></div><div class="kv"><span>Verwendungszweck</span><b data-notr class="sel">${esc(ref)}</b></div>${pm.type === 'bank' && pm.info ? `<pre class="bank" data-notr>${esc(loc(pm, 'info'))}</pre>` : ''}</div>
+      <p class="note">Gib bei der Zahlung den Verwendungszweck an. Sobald EngelCode die Zahlung bestätigt hat, ist das Spiel in deinem Launcher freigeschaltet.</p>${url ? `<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">Bezahlseite erneut öffnen</a> ` : ''}<button class="btn primary" data-close>Fertig</button>`);
+  }
+}
+
+function heroList() { const g = Catalog.games(); const f = g.filter((x) => x.featured !== false).slice(0, 6); return f.length ? f : g; }
+function swapHero() { const el = $('.hero'); const list = heroList(); if (!el || list.length < 2) return; const tmp = document.createElement('div'); tmp.innerHTML = heroHtml(list); const n = tmp.firstElementChild; n.classList.add('swap'); el.replaceWith(n); }
+
+// ---------- Router ----------
+const ROUTES = [
+  [/^\/$/, () => pageHome()], [/^\/angebote$/, () => pageDeals()], [/^\/spiel\/([^/]+)$/, (m) => pageGame(decodeURIComponent(m[1]))],
+  [/^\/neuigkeiten$/, () => pageNews(new URLSearchParams(location.search).get('f'))], [/^\/neuigkeiten\/(.+)$/, (m) => pageNewsItem(decodeURIComponent(m[1]))],
+  [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccount()],
+  [/^\/studio(\/.*)?$/, () => (typeof pageStudio === 'function' ? pageStudio() : pageNotFound())],
+];
+let renderSeq = 0;
+async function render(keepScroll) {
+  const seq = ++renderSeq; const path = location.pathname.replace(/\/+$/, '') || '/';
+  let html = null; for (const [re, fn] of ROUTES) { const m = re.exec(path); if (m) { html = await fn(m); break; } }
+  if (seq !== renderSeq) return;
+  if (html == null) html = pageNotFound();
+  if (!/^\/spiel\//.test(path)) document.title = 'EngelCode – Spiele & EngelCode Hub';
+  const v = view(); const y = window.scrollY;
+  v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''}">${html}</div>`;
+  if (!keepScroll) window.scrollTo(0, 0); else window.scrollTo(0, y);
+  $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
+  if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
+}
+function go(url) { if (url === location.pathname + location.search) return render(); history.pushState(null, '', url); render(); }
+function headerHtml() {
+  const u = Auth.user;
+  $('#acct').innerHTML = u ? `<a class="me" href="/konto" data-link><span class="av sm" style="--h:${[...u.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc(u.name.slice(0, 1).toUpperCase())}</b></span><span data-notr>${esc(u.name)}</span></a>${Auth.isOwner() ? '<a class="btn sm ghost" href="/studio" data-link>Studio</a>' : ''}`
+    : `<a class="btn sm ghost" data-auth-open>${ICON.user}<span class="lbl">Anmelden</span></a>`;
+  $('#langSel').value = i18n.lang;
+}
+
+// ---------- Ereignisse ----------
+document.addEventListener('click', async (e) => {
+  const a = e.target.closest('a[data-link]');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.target !== '_blank') { e.preventDefault(); closeModal(); $('#nav').classList.remove('open'); return go(a.getAttribute('href')); }
+  if (e.target.closest('[data-close]') || e.target.id === 'modal') return closeModal();
+  if (e.target.closest('[data-auth-open]')) return loginModal();
+  const am = e.target.closest('[data-auth-mode]'); if (am) { S.authMode = am.dataset.authMode; if ($('#modal').classList.contains('hidden')) return render(); return loginModal(am.dataset.authMode); }
+  if (e.target.closest('[data-auth="google"]')) { try { await Auth.google(); afterLogin(); } catch (er) { const el = $('#aerr'); if (el) el.textContent = er.message; else toast(er.message, 'error'); } return; }
+  const h = e.target.closest('[data-hero]'); if (h) { S.heroIdx = +h.dataset.hero; S.heroPause = Date.now(); return swapHero(); }
+  const mi = e.target.closest('[data-media]'); if (mi) { S.mediaIdx = +mi.dataset.media; return render(true); }
+  const b = e.target.closest('[data-buy]'); if (b) return buyDialog(b.dataset.buy, b.dataset.dlc);
+  const bx = e.target.closest('[data-buyx]'); if (bx) return doBuy(bx.dataset.buyx);
+  if (e.target.closest('#burger')) return $('#nav').classList.toggle('open');
+  const ac = e.target.closest('[data-acc]');
+  if (ac) {
+    const k = ac.dataset.acc;
+    if (k === 'logout') { Auth.logout(); return go('/'); }
+    if (k === 'redeem') { BUY.g = null; modal(`<h2>Spielschlüssel einlösen</h2><p class="mut">Gib deinen Code ein. Das Spiel ist danach sofort in deinem Launcher.</p><div class="coupon"><input class="in" id="keyIn" maxlength="40" placeholder="XXXXX-XXXXX-XXXXX" data-notr><button class="btn primary" data-buyx="redeem">Einlösen</button></div>`); return; }
+    if (k === 'rename') { modal(`<h2>Spielernamen ändern</h2><p class="mut">Jeder Name gibt es nur einmal. Er gilt im Launcher, auf der Website und in allen Spielen.</p><form id="nameForm"><input class="in" name="n" maxlength="20" value="${esc(Auth.user.name)}" required><div class="aerr" id="nerr"></div><button class="btn primary block" type="submit">Speichern</button></form>`); return; }
+    if (k === 'pw') { try { await Auth.reset(Auth.user.email); toast('E-Mail zum Ändern des Passworts verschickt.', 'ok'); } catch (er) { toast(er.message, 'error'); } return; }
+  }
+});
+document.addEventListener('submit', async (e) => {
+  if (e.target.id === 'authForm') {
+    e.preventDefault(); const f = new FormData(e.target); const mode = e.target.dataset.mode; const err = $('#aerr'); const btn = e.target.querySelector('button[type=submit]'); err.textContent = '';
+    try {
+      btn.disabled = true;
+      if (mode === 'reset') { await Auth.reset(f.get('email')); err.className = 'aerr ok'; err.textContent = 'E-Mail verschickt – schau in dein Postfach.'; return; }
+      if (mode === 'register') { if (f.get('pw') !== f.get('pw2')) throw new Error('Die Passwörter stimmen nicht überein.'); await Auth.register(f.get('name'), f.get('email'), f.get('pw')); }
+      else await Auth.login(f.get('email'), f.get('pw'));
+      afterLogin();
+    } catch (er) { err.className = 'aerr'; err.textContent = er.message; } finally { btn.disabled = false; }
+  }
+  if (e.target.id === 'nameForm') {
+    e.preventDefault(); try { await Auth.setName(new FormData(e.target).get('n')); closeModal(); toast('Spielername gespeichert', 'ok'); render(); } catch (er) { $('#nerr').textContent = er.message; }
+  }
+});
+async function afterLogin() {
+  closeModal(); await loadLicenses(); toast(`Willkommen, ${Auth.user.name}!`, 'ok');
+  if (Auth.user.needsName) { modal(`<h2>Wähle deinen Spielernamen</h2><p class="mut">So sehen dich andere Spieler. Jeder Name gibt es nur einmal.</p><form id="nameForm"><input class="in" name="n" maxlength="20" required><div class="aerr" id="nerr"></div><button class="btn primary block" type="submit">Speichern</button></form>`); }
+  render(true);
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('auth', headerHtml);
+window.addEventListener('popstate', () => render());
+
+// ---------- Start ----------
+(async () => {
+  const lang = store.get('lang') || i18n.guess(); i18n.set(lang); i18n.apply();
+  $('#langSel').innerHTML = Object.entries(i18n.LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('#langSel').onchange = (e) => { store.set('lang', e.target.value); location.reload(); };
+  headerHtml();
+  const cached = store.get('catalog'); if (cached) { Catalog.data = cached; render(); }
+  await Catalog.load(); await Auth.restore(); await loadLicenses(); headerHtml(); render(!!cached);
+  $('#year').textContent = new Date().getFullYear();
+  S.heroTimer = setInterval(() => { if (location.pathname === '/' && !document.hidden && $('.hero') && Date.now() - (S.heroPause || 0) > 20000) { S.heroIdx++; swapHero(); } }, 8000);
+  // Änderungen aus dem Studio erscheinen ohne Neuladen
+  setInterval(async () => { if (document.hidden || location.pathname.startsWith('/studio')) return; const sha = await Catalog.latestSha().catch(() => null); if (sha && sha !== Catalog.sha) { await Catalog.load(sha); if (!$('#modal').classList.contains('hidden')) return; render(true); } }, 5 * 60 * 1000);
+})();

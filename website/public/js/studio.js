@@ -1,0 +1,496 @@
+// EngelCode – Website-Studio (nur für den Owner): alles verwalten wie im Launcher.
+// Schutz: 1) Anmeldung mit dem Owner-Konto  2) GitHub-Schlüssel mit Schreibrechten (bleibt nur in diesem Browser)
+// 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
+'use strict';
+const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
+const STABS = [['overview', 'Übersicht'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const C = () => Catalog.data || {};
+const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
+const dval = (d) => (d ? String(d).slice(0, 10) : '');
+const clone = (o) => JSON.parse(JSON.stringify(o ?? null));
+const cnt = (max) => `<small class="cnt" data-max="${max}"></small>`;
+function fmtTime(t) { if (!t) return ''; const d = Date.now() - t; if (d < 3600e3) return `vor ${Math.max(1, Math.round(d / 60e3))} Min.`; if (d < 86400e3) return `vor ${Math.round(d / 3600e3)} Std.`; return dateShort(t); }
+
+// ---------- Einstieg ----------
+function pageStudio() {
+  if (!Auth.user) return `<div class="center">${authBox('login')}</div>`;
+  if (!Auth.isOwner()) return `<div class="empty big"><h1 class="display">🔒</h1><h3>Nur für den Owner</h3><p>Das Studio ist nur für EngelCode freigeschaltet.</p><a class="btn primary" href="/" data-link>Zum Store</a></div>`;
+  if (!GH.token || ST.gh === false) return connectHtml();
+  return `<div class="studio"><aside class="snav"><div class="shead"><b>Studio</b><small>Angemeldet als <span data-notr>${esc(Auth.user.name)}</span></small></div>
+    ${STABS.map(([k, l]) => `<button class="${ST.tab === k ? 'on' : ''}" data-st="${k}">${l}${k === 'sales' && ST.data.openSales ? `<i>${ST.data.openSales}</i>` : ''}${k === 'reports' && ST.data.openReports ? `<i>${ST.data.openReports}</i>` : ''}</button>`).join('')}
+    <a class="btn ghost sm block" href="/" data-link style="margin-top:14px">← Zum Store</a></aside>
+    <section class="smain" id="smain"><div class="loading"><img src="/assets/mark.svg" alt=""></div></section></div>`;
+}
+function connectHtml() {
+  return `<div class="center"><div class="authbox" style="max-width:560px;text-align:left"><img src="/assets/mark.svg" alt="" class="amark"><h2 style="text-align:center">Studio verbinden</h2>
+    <p class="mut" style="text-align:center">Einmal deinen GitHub-Schlüssel eintragen – derselbe wie im Launcher-Studio. Er wird nur in diesem Browser gespeichert und nur an GitHub geschickt.</p>
+    <label class="fl">GitHub-Schlüssel<input class="in" id="ghTok" type="password" placeholder="ghp_… oder github_pat_…" autocomplete="off" data-notr></label><div class="aerr" id="ghErr">${ST.gh === false ? 'Der gespeicherte Schlüssel funktioniert nicht mehr. Bitte neu eintragen.' : ''}</div>
+    <button class="btn primary block lg" data-sx="connect">Verbinden</button>
+    <details class="howto"><summary>Wo bekomme ich den Schlüssel?</summary><ol><li><a href="https://github.com/settings/tokens/new?scopes=repo&description=EngelCode%20Website-Studio" target="_blank" rel="noopener">Diesen Link öffnen</a> (bei GitHub als <b>engel-codings</b> angemeldet).</li><li>Ablaufdatum wählen, „repo“ ist schon angehakt.</li><li>Unten „Generate token“ klicken, den Schlüssel kopieren und hier einfügen.</li></ol></details></div></div>`;
+}
+async function afterStudioRender() {
+  if (!Auth.user || !Auth.isOwner() || !GH.token) return;
+  if (ST.gh == null) { try { await GH.check(); ST.gh = true; } catch (e) { ST.gh = false; toast(e.message, 'error'); return render(); } }
+  if (!ST.fresh) { ST.fresh = true; await Catalog.load(); }
+  countOpen();
+  showTab();
+}
+async function countOpen() {
+  try { const p = (await DB.get('purchases')) || {}; let n = 0; for (const g of Object.values(p)) for (const x of Object.values(g || {})) if (x && x.status === 'pending' && !x.canceled) n++; ST.data.openSales = n; } catch {}
+  try { const r = (await DB.get('reports', '&orderBy=%22t%22&limitToLast=300')) || {}; ST.data.openReports = Object.values(r).filter((x) => !x.status || x.status === 'open').length; } catch {}
+  $$('.snav button').forEach((b) => { const k = b.dataset.st; const n = k === 'sales' ? ST.data.openSales : k === 'reports' ? ST.data.openReports : 0; b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i>${n}</i>`); });
+}
+function showTab() {
+  const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect }[ST.tab];
+  Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
+}
+function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
+function log(s) { ST.log.push(s); const el = $('.slog'); if (el) el.innerHTML = ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join(''); }
+/** Speichern mit Sperre, Fehleranzeige und Hinweis */
+async function run(label, fn) {
+  if (ST.busy) return; ST.busy = true; ST.log = []; $$('[data-sx="save"], .smain .btn.primary').forEach((b) => (b.disabled = true)); log(label + ' …');
+  try { const r = await fn(); log('Fertig ✓ – Spieler sehen die Änderung in wenigen Sekunden.'); toast('Gespeichert – ist jetzt live.', 'ok'); return r ?? true; }
+  catch (e) { log('Fehler: ' + e.message); toast(e.message, 'error'); return false; }
+  finally { ST.busy = false; $$('.smain .btn').forEach((b) => (b.disabled = false)); }
+}
+async function translateNote(objs) { const notes = []; for (const [o, f] of objs) { notes.push(...(await TR.fields(o, f, log))); if (notes.length) break; } if (notes.length) log('Hinweis: ' + notes[0]); }
+function counters() { $$('.smain textarea[maxlength], .smain input[maxlength]:not([type=date]):not([type=number]):not([type=datetime-local]):not(#suQ):not(#ruQ):not(#kNum)').forEach((el) => { if (el.dataset.cnt) return; el.dataset.cnt = 1; const s = document.createElement('small'); s.className = 'cnt'; const upd = () => { s.textContent = `${el.value.length} / ${el.maxLength}`; s.classList.toggle('full', el.value.length >= el.maxLength); }; el.addEventListener('input', upd); upd(); el.insertAdjacentElement('afterend', s); }); }
+
+// ---------- Übersicht ----------
+function tOverview() {
+  const c = C(); const games = c.games || []; const L = c.launcher;
+  return `<h1 class="sh">Übersicht</h1><div class="stats">${[[games.length, 'Spiele'], [(c.announcements || []).length, 'Ankündigungen'], [ST.data.openSales ?? '–', 'Offene Käufe'], [ST.data.openReports ?? '–', 'Offene Meldungen']].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="sgrid2"><div class="box"><h3>Spiele</h3>${games.map((g) => `<div class="kv"><span data-notr>${esc(g.title)}</span><b>${g.maintenance?.active ? '<span class="pill warn">Wartung</span> ' : ''}${g.status === 'comingsoon' ? '<span class="pill">Demnächst</span>' : `<span class="pill ok">Live ${esc(g.version || '')}</span>`} <button class="btn sm ghost" data-sx="editgame" data-id="${esc(g.id)}">Bearbeiten</button></b></div>`).join('')}</div>
+      <div class="box"><h3>Launcher</h3><div class="kv"><span>Aktuelle Version</span><b data-notr>${L ? esc(L.version) : '–'}</b></div><div class="kv"><span>Download auf der Website</span><b>${L && L.downloads ? '<span class="pill ok">Automatisch aktuell</span>' : '<span class="pill warn">Noch keine Version hochgeladen</span>'}</b></div>
+      <div class="kv"><span>Letzte Änderung im Store</span><b>${c.updated ? dateShort(c.updated) + ' ' + new Date(c.updated).toLocaleTimeString(i18n.locale(), { hour: '2-digit', minute: '2-digit' }) : '–'}</b></div>
+      <p class="note" style="margin-top:12px">Neue Spiel-Versionen und Launcher-Updates lädst du im Launcher-Studio hoch (große Dateien gehen nur dort). Alles andere kannst du hier ändern.</p></div></div>`;
+}
+
+// ---------- Spiele ----------
+function tGames() {
+  if (ST.edit) return gameForm();
+  const games = C().games || [];
+  return `<div class="shrow"><h1 class="sh">Spiele</h1><button class="btn primary" data-sx="newgame">＋ Neues Spiel</button></div>
+    <div class="slist">${games.map((g) => `<div class="srow"><img src="${esc(g.cover)}" alt=""><div><b data-notr>${esc(g.title)}</b><small>${g.status === 'comingsoon' ? 'Demnächst' : 'Version ' + esc(g.version || '–')}${g.hidden ? ' · versteckt' : ''}${isPaid(g) ? ' · ' + money(g.pricing.price, g.pricing.currency) : ' · kostenlos'}</small></div><button class="btn sm" data-sx="editgame" data-id="${esc(g.id)}">Bearbeiten</button></div>`).join('') || '<p class="mut">Noch keine Spiele.</p>'}</div>`;
+}
+function gameForm() {
+  const f = ST.form; const isNew = !ST.edit.id; const req = f.requirements || (f.requirements = { minimum: {}, recommended: {} });
+  const p = f.pricing || (f.pricing = { paid: false }); const pms = C().payments || [];
+  const inp = (k, l, max, ph = '', type = 'text') => `<label class="fl">${l}<input class="in" data-g="${k}" type="${type}" maxlength="${max}" value="${esc(get(f, k) ?? '')}" placeholder="${esc(ph)}"></label>`;
+  const area = (k, l, max, rows = 6) => `<label class="fl">${l}<textarea class="in" data-g="${k}" maxlength="${max}" rows="${rows}">${esc(get(f, k) ?? '')}</textarea></label>`;
+  const rk = [['os', 'Betriebssystem'], ['cpu', 'Prozessor'], ['ram', 'Arbeitsspeicher'], ['gpu', 'Grafik'], ['storage', 'Speicherplatz']];
+  const mediaBox = (k, l, multi) => { const v = f[k]; const list = multi ? v || [] : v ? [v] : []; return `<div class="fl"><span>${l}</span><div class="media">${list.map((u, i) => `<div class="mitem">${/\.(mp4|webm)(\?|$)/i.test(u) ? `<video src="${esc(u)}" muted></video>` : `<img src="${esc(u)}" alt="">`}<button data-sx="mrm" data-k="${k}" data-i="${i}" title="Entfernen">✕</button>${multi && i ? `<button class="ml" data-sx="mleft" data-k="${k}" data-i="${i}" title="Nach vorne">←</button>` : ''}</div>`).join('')}
+    <label class="madd"><input type="file" accept="${k === 'videos' ? 'video/mp4,video/webm' : 'image/png,image/jpeg,image/webp,image/gif'}" ${multi ? 'multiple' : ''} data-up="${k}" hidden>＋ ${multi || !list.length ? 'Hochladen' : 'Ersetzen'}</label></div></div>`; };
+  return `<div class="shrow"><div><a class="back" data-sx="back">← Spiele</a><h1 class="sh">${isNew ? 'Neues Spiel' : esc(f.title)}</h1></div><div class="btnrow" style="margin:0">${!isNew ? `<a class="btn ghost" href="/spiel/${encodeURIComponent(f.id)}" target="_blank">Ansehen ↗</a>` : ''}<button class="btn primary" data-sx="savegame">Speichern</button></div></div>
+  <div class="callout">ℹ️ Neue Versionen (Spieldateien) und DLC-Dateien lädst du im Launcher-Studio hoch – große Dateien gehen nur dort. Alles andere änderst du hier.</div>
+  <div class="box"><h3>Grunddaten</h3><div class="f2">${inp('title', 'Titel', 60)}${isNew ? inp('id', 'Kennung <em>klein, ohne Leerzeichen – z. B. rostwald</em>', 30) : `<div class="fl"><span>Kennung</span><div class="in ro" data-notr>${esc(f.id)}</div></div>`}</div>
+    <div class="f3">${inp('genre', 'Genre', 60, 'Survival · Simulation')}${inp('developer', 'Entwickler', 40, 'EngelCode')}${inp('releaseDate', 'Erscheinungsdatum', 10, '', 'date')}</div>
+    ${inp('tagline', 'Kurzbeschreibung', 120, 'Ein Satz, der neugierig macht')}${area('description', 'Beschreibung <em>Markdown: ## Überschrift, - Aufzählung, **fett**</em>', 6000, 10)}
+    <div class="f3">${inp('tagsText', 'Tags <em>mit Komma getrennt</em>', 200, 'Survival, Autos, Open World')}<label class="fl">Status<select class="in" data-g="status"><option value="released" ${f.status !== 'comingsoon' ? 'selected' : ''}>Veröffentlicht</option><option value="comingsoon" ${f.status === 'comingsoon' ? 'selected' : ''}>Demnächst</option></select></label><label class="fl">Altersfreigabe (USK)<select class="in" data-g="age">${['', '0', '6', '12', '16', '18'].map((a) => `<option value="${a}" ${String(f.age ?? '') === a ? 'selected' : ''}>${a ? 'USK ' + a : '–'}</option>`).join('')}</select></label></div>
+    <div class="checks">${[['featured', 'Groß auf der Startseite'], ['hidden', 'Versteckt'], ['markNew', 'Als „Neu“ markieren'], ['offlineMode', 'Hat Offline-Modus']].map(([k, l]) => `<label class="check"><input type="checkbox" data-g="${k}" ${f[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+    <div class="f3"><div class="fl"><span>Spielmodi</span><div class="checks">${Object.entries(MODES).map(([k, l]) => `<label class="check"><input type="checkbox" data-gm="${k}" ${(f.modes || []).includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>
+      <div class="fl"><span>Sprachen</span><div class="checks">${Object.entries(LANGNAMES).map(([k, l]) => `<label class="check"><input type="checkbox" data-gl="${k}" ${(f.languages || []).includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>${inp('priority', 'Reihenfolge <em>höher = weiter vorne</em>', 4, '0', 'number')}</div></div>
+  <div class="box"><h3>Bilder &amp; Videos</h3><div class="f3">${mediaBox('cover', 'Cover (hoch, 3:4)')}${mediaBox('hero', 'Banner (breit, 16:9)')}${mediaBox('logo', 'Logo (optional, durchsichtig)')}</div>${mediaBox('screenshots', 'Screenshots', true)}${mediaBox('videos', 'Videos (MP4, max. 25 MB)', true)}</div>
+  <div class="box"><h3>Preis</h3><div class="seg">${[['0', 'Kostenlos'], ['1', 'Kostenpflichtig']].map(([v, l]) => `<button class="${(p.paid ? '1' : '0') === v ? 'on' : ''}" data-sx="paid" data-v="${v}">${l}</button>`).join('')}</div>
+    ${p.paid ? `<div class="f3" style="margin-top:14px"><label class="fl">Preis<input class="in" data-gp="price" inputmode="decimal" maxlength="9" value="${esc(p.price != null ? String(p.price).replace('.', ',') : '')}" placeholder="9,99"></label><label class="fl">Währung<select class="in" data-gp="currency">${['EUR', 'USD', 'CHF', 'GBP', 'RUB'].map((c) => `<option ${(p.currency || 'EUR') === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label><label class="fl">Angebotspreis <em>optional</em><input class="in" data-gp="salePrice" inputmode="decimal" maxlength="9" value="${esc(p.salePrice ? String(p.salePrice).replace('.', ',') : '')}"></label></div>
+      <div class="f3"><label class="fl">Angebot ab<input class="in" type="date" data-gp="saleFrom" value="${dval(p.saleFrom)}"></label><label class="fl">Angebot bis<input class="in" type="date" data-gp="saleUntil" value="${dval(p.saleUntil)}"></label><label class="fl">Name des Angebots<input class="in" data-gp="saleLabel" maxlength="40" value="${esc(p.saleLabel || '')}" placeholder="Launch-Angebot"></label></div>
+      <div class="fl"><span>Zahlungsarten</span><div class="checks">${pms.map((pm) => `<label class="check"><input type="checkbox" data-gpm="${esc(pm.id)}" ${(p.methods || []).includes(pm.id) ? 'checked' : ''}> ${pmIcon(pm.type)} <span data-notr>${esc(pm.name)}</span></label>`).join('') || '<span class="mut">Zuerst unter „Zahlungsarten“ anlegen.</span>'}</div></div>` : '<p class="note">Jeder mit EngelCode-Konto kann das Spiel kostenlos spielen.</p>'}</div>
+  <div class="box"><h3>Wartungsarbeiten</h3><label class="check"><input type="checkbox" data-gmt="active" ${f.maintenance?.active ? 'checked' : ''}> Wartung aktiv – das Spiel kann nicht gestartet werden</label><div class="f2"><label class="fl">Meldung<input class="in" data-gmt="message" maxlength="200" value="${esc(f.maintenance?.message || '')}" placeholder="Wir spielen gerade ein Update ein."></label><label class="fl">Voraussichtlich bis<input class="in" type="datetime-local" data-gmt="until" value="${esc((f.maintenance?.until || '').slice(0, 16))}"></label></div></div>
+  <div class="box"><h3>Links <em class="mut" style="font-weight:500">z. B. Android-App, Browser-Version</em></h3>${(f.links || []).map((l, i) => `<div class="f3 lrow2"><label class="fl">Text<input class="in" data-gk="${i}.label" maxlength="50" value="${esc(l.label || '')}"></label><label class="fl">Adresse<input class="in" data-gk="${i}.url" maxlength="300" value="${esc(l.url || '')}" placeholder="https://"></label><label class="fl">Symbol<select class="in" data-gk="${i}.icon">${[['web', 'Browser'], ['android', 'Android'], ['win', 'Windows']].map(([v, n]) => `<option value="${v}" ${l.icon === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="btn sm danger" data-sx="lrm" data-i="${i}">✕</button></div>`).join('')}<button class="btn sm ghost" data-sx="ladd">＋ Link</button></div>
+  <div class="box"><h3>Systemanforderungen</h3><div class="f2">${['minimum', 'recommended'].map((lvl) => `<div><b class="sub">${lvl === 'minimum' ? 'Mindestens' : 'Empfohlen'}</b>${rk.map(([k, l]) => `<label class="fl">${l}<input class="in" data-gr="${lvl}.${k}" maxlength="60" value="${esc((req[lvl] || {})[k] || '')}"></label>`).join('')}</div>`).join('')}</div></div>
+  ${(f.dlcs || []).length ? `<div class="box"><h3>Erweiterungen (DLCs)</h3>${f.dlcs.map((d, i) => `<div class="dlcedit"><div class="f2"><label class="fl">Name<input class="in" data-gd="${i}.title" maxlength="60" value="${esc(d.title || '')}"></label><label class="fl">Preis-Text <em>wenn kostenlos</em><input class="in" data-gd="${i}.price" maxlength="20" value="${esc(d.price || '')}"></label></div><label class="fl">Beschreibung<textarea class="in" data-gd="${i}.description" maxlength="800" rows="3">${esc(d.description || '')}</textarea></label>
+    <div class="f3"><label class="check"><input type="checkbox" data-gdp="${i}.paid" ${d.pricing?.paid ? 'checked' : ''}> Kostenpflichtig</label><label class="fl">Preis<input class="in" data-gdp="${i}.price" inputmode="decimal" value="${esc(d.pricing?.price ? String(d.pricing.price).replace('.', ',') : '')}"></label><label class="fl">Angebotspreis<input class="in" data-gdp="${i}.salePrice" inputmode="decimal" value="${esc(d.pricing?.salePrice ? String(d.pricing.salePrice).replace('.', ',') : '')}"></label></div></div>`).join('')}<p class="note">Zahlungsarten der DLCs = die des Spiels.</p></div>` : ''}
+  ${(f.history || []).length ? `<div class="box"><h3>Patch Notes</h3><p class="note">Texte der Versionen nachträglich verbessern – erscheinen auf der Website und im Launcher.</p>${f.history.slice(0, 10).map((h, i) => `<label class="fl">Version <span data-notr>${esc(h.version)}</span> · ${dateShort(h.date)}<textarea class="in" data-gh="${i}" maxlength="4000" rows="4">${esc(h.changelog || '')}</textarea></label>`).join('')}</div>` : ''}
+  <div class="btnrow"><button class="btn primary lg" data-sx="savegame">Speichern</button>${!isNew ? '<button class="btn danger" data-sx="delgame">Spiel löschen</button>' : ''}</div>`;
+}
+function get(o, path) { return path.split('.').reduce((a, k) => (a == null ? a : a[k]), o); }
+function readGameForm() {
+  const f = ST.form; if (!f) return;
+  $$('[data-g]').forEach((el) => { const k = el.dataset.g; f[k] = el.type === 'checkbox' ? el.checked : el.value; });
+  f.tags = String(f.tagsText || '').split(',').map((s) => s.trim()).filter(Boolean);
+  if ($('[data-gm]')) f.modes = $$('[data-gm]').filter((x) => x.checked).map((x) => x.dataset.gm);
+  if ($('[data-gl]')) f.languages = $$('[data-gl]').filter((x) => x.checked).map((x) => x.dataset.gl);
+  f.maintenance = f.maintenance || { active: false, message: '' }; $$('[data-gmt]').forEach((el) => { f.maintenance[el.dataset.gmt] = el.type === 'checkbox' ? el.checked : el.value; });
+  $$('[data-gp]').forEach((el) => { f.pricing[el.dataset.gp] = el.value; }); if ($('[data-gpm]')) f.pricing.methods = $$('[data-gpm]').filter((x) => x.checked).map((x) => x.dataset.gpm);
+  $$('[data-gr]').forEach((el) => { const [l, k] = el.dataset.gr.split('.'); f.requirements[l] = f.requirements[l] || {}; f.requirements[l][k] = el.value; });
+  $$('[data-gk]').forEach((el) => { const [i, k] = el.dataset.gk.split('.'); f.links[i][k] = el.value; });
+  $$('[data-gd]').forEach((el) => { const [i, k] = el.dataset.gd.split('.'); f.dlcs[i][k] = el.value; });
+  $$('[data-gdp]').forEach((el) => { const [i, k] = el.dataset.gdp.split('.'); const d = f.dlcs[i]; d.pricing = d.pricing || {}; d.pricing[k] = el.type === 'checkbox' ? el.checked : el.value; });
+  $$('[data-gh]').forEach((el) => { f.history[+el.dataset.gh].changelog = el.value; });
+}
+function openGame(id) {
+  const g = id ? clone((C().games || []).find((x) => x.id === id)) : { id: '', title: '', status: 'comingsoon', developer: 'EngelCode', modes: ['single'], languages: ['de'], tags: [], links: [], dlcs: [], screenshots: [], videos: [], featured: true };
+  g.tagsText = (g.tags || []).join(', '); g.links = g.links || []; g.dlcs = g.dlcs || [];
+  ST.edit = { id: id || null }; ST.form = g; ST.tab = 'games'; showTab();
+}
+async function saveGame() {
+  readGameForm(); const f = ST.form; const isNew = !ST.edit.id;
+  if (!f.title.trim()) return toast('Bitte einen Titel eintragen.', 'error');
+  if (isNew) { f.id = String(f.id || f.title).toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 30); if (!f.id) return toast('Bitte eine Kennung eintragen.', 'error'); if ((C().games || []).some((g) => g.id === f.id)) return toast('Diese Kennung gibt es schon.', 'error'); }
+  // Preis prüfen
+  const p = f.pricing; let pricing = { paid: false };
+  if (p.paid) {
+    const price = num(p.price), sale = num(p.salePrice);
+    if (!(price > 0)) return toast('Bitte einen Preis über 0 eintragen.', 'error'); if (sale && sale >= price) return toast('Der Angebotspreis muss kleiner sein.', 'error');
+    if (!(p.methods || []).length) return toast('Bitte mindestens eine Zahlungsart aktivieren.', 'error');
+    if (sale && p.saleFrom && p.saleUntil && p.saleFrom > p.saleUntil) return toast('Das Angebot endet vor seinem Start.', 'error');
+    pricing = { paid: true, price, currency: p.currency || 'EUR', salePrice: sale || null, saleFrom: sale && p.saleFrom ? p.saleFrom : null, saleUntil: sale && p.saleUntil ? p.saleUntil : null, saleLabel: sale ? (p.saleLabel || '').trim() : '', methods: p.methods };
+  }
+  for (const l of f.links) if (l.url && !/^https?:\/\//i.test(l.url)) return toast(`Link „${l.label}“: Die Adresse muss mit https:// beginnen.`, 'error');
+  const mt = f.maintenance || {}; const maint = { active: !!mt.active, message: String(mt.message || '').trim(), until: mt.until ? new Date(mt.until).toISOString() : null };
+  const ok = await run('Speichere ' + f.title, async () => {
+    const fields = { title: f.title.trim(), tagline: f.tagline || '', description: f.description || '', genre: f.genre || '', developer: f.developer || 'EngelCode', releaseDate: f.releaseDate || '', status: f.status, age: f.age || '', tags: f.tags, featured: !!f.featured, hidden: !!f.hidden, markNew: !!f.markNew, offlineMode: !!f.offlineMode,
+      modes: f.modes, languages: f.languages, priority: parseInt(f.priority, 10) || 0, cover: f.cover || '', hero: f.hero || '', logo: f.logo || '', screenshots: f.screenshots || [], videos: f.videos || [], pricing, maintenance: maint,
+      links: f.links.filter((l) => l.url), requirements: f.requirements };
+    const tmp = { ...fields, _tr: clone((C().games || []).find((x) => x.id === f.id)?._tr) || {} };
+    for (const k of ['tagline', 'description', 'genre']) for (const l of ['en', 'ru']) { const old = (C().games || []).find((x) => x.id === f.id); if (old && old[`${k}_${l}`]) tmp[`${k}_${l}`] = old[`${k}_${l}`]; }
+    await translateNote([[tmp, TRF.game], [tmp.maintenance, TRF.maint], ...tmp.links.map((l) => [l, TRF.link])]);
+    const hist = (f.history || []).map((h) => ({ ...h })); for (const h of hist.slice(0, 3)) await translateNote([[h, TRF.hist]]);
+    const dlcs = (f.dlcs || []).map((d) => { const dp = d.pricing || {}; const paid = !!dp.paid; return { ...d, pricing: paid ? { paid: true, price: num(dp.price), salePrice: num(dp.salePrice) || null, currency: pricing.currency || 'EUR', methods: pricing.methods || (C().payments || []).map((x) => x.id) } : { paid: false } }; });
+    for (const d of dlcs) await translateNote([[d, TRF.dlc]]);
+    await GH.updateCatalog((c) => {
+      c.games = c.games || []; let g = c.games.find((x) => x.id === f.id);
+      if (!g) { g = { id: f.id, history: [], dlcs: [] }; c.games.push(g); }
+      Object.assign(g, tmp); if (hist.length) g.history = hist; if (dlcs.length) g.dlcs = dlcs.map((d) => ({ ...(g.dlcs || []).find((x) => x.id === d.id), ...d }));
+      g.updated = new Date().toISOString(); delete g.tagsText;
+    }, `Website-Studio: ${f.title}`);
+  });
+  if (ok) { ST.edit = { id: f.id }; ST.form = null; openGame(f.id); }
+}
+async function uploadMedia(key, files) {
+  const f = ST.form; readGameForm(); const gid = f.id || String(f.title || 'neu').toLowerCase().replace(/[^\w]+/g, '-');
+  for (const file of files) {
+    const lim = key === 'videos' ? 25 : 10; if (file.size > lim * 1024 * 1024) { toast(`${file.name} ist zu groß (max. ${lim} MB).`, 'error'); continue; }
+    const name = `${uid('w')}-${file.name.toLowerCase().replace(/[^\w.]+/g, '-')}`; const path = `media/${gid}/${name}`;
+    toast(`Lade ${file.name} hoch …`);
+    try { await GH.putBytes(path, new Uint8Array(await file.arrayBuffer()), `Medien: ${gid}/${name}`); const url = GH.rawUrl(path);
+      if (['screenshots', 'videos'].includes(key)) f[key] = [...(f[key] || []), url]; else f[key] = url; }
+    catch (e) { toast(e.message, 'error'); }
+  }
+  toast('Hochgeladen – zum Übernehmen „Speichern“ klicken.', 'ok'); showTab();
+}
+
+// ---------- Wartung (schnell) ----------
+function tMaint() {
+  return `<h1 class="sh">Wartungsarbeiten</h1><p class="mut">Ist die Wartung aktiv, kann das Spiel im Launcher nicht gestartet werden – laufende Spiele zeigen die Meldung an. Änderungen sind in wenigen Sekunden überall da.</p>
+    ${(C().games || []).map((g) => `<div class="box"><div class="shrow"><h3 data-notr>${esc(g.title)}</h3><label class="switch"><input type="checkbox" data-mt="${esc(g.id)}" ${g.maintenance?.active ? 'checked' : ''}><i></i></label></div>
+      <div class="f2"><label class="fl">Meldung<input class="in" data-mtm="${esc(g.id)}" maxlength="200" value="${esc(g.maintenance?.message || '')}" placeholder="Wir spielen gerade ein Update ein."></label><label class="fl">Voraussichtlich bis<input class="in" type="datetime-local" data-mtu="${esc(g.id)}" value="${esc((g.maintenance?.until || '').slice(0, 16))}"></label></div>
+      <button class="btn sm primary" data-sx="savemaint" data-id="${esc(g.id)}">${g.maintenance?.active ? 'Meldung aktualisieren' : 'Speichern'}</button></div>`).join('')}`;
+}
+async function saveMaint(id, forceActive) {
+  const active = forceActive ?? $(`[data-mt="${CSS.escape(id)}"]`).checked; const message = $(`[data-mtm="${CSS.escape(id)}"]`).value.trim(); const u = $(`[data-mtu="${CSS.escape(id)}"]`).value;
+  const mt = { active, message, until: u ? new Date(u).toISOString() : null };
+  await run(`Wartung ${active ? 'an' : 'aus'}`, async () => {
+    await GH.updateCatalog((c) => { const g = c.games.find((x) => x.id === id); if (g) g.maintenance = { ...mt, _tr: (g.maintenance || {})._tr }; }, `Wartung ${active ? 'an' : 'aus'}: ${id}`);
+    if (active && message) { const t = { ...mt }; await translateNote([[t, TRF.maint]]); if (t.message_en) await GH.updateCatalog((c) => { const g = c.games.find((x) => x.id === id); if (g && g.maintenance?.message === message) Object.assign(g.maintenance, t); }, `Wartung übersetzt: ${id}`); }
+  });
+  showTab();
+}
+
+// ---------- Ankündigungen ----------
+function tNews() {
+  if (ST.newsEdit) { const a = ST.newsEdit; return `<a class="back" data-sx="newsback">← Ankündigungen</a><h1 class="sh">${a.id ? 'Ankündigung bearbeiten' : 'Neue Ankündigung'}</h1><div class="box">
+    <label class="fl">Titel<input class="in" id="nT" maxlength="90" value="${esc(a.title || '')}"></label><label class="fl">Text <em>Markdown</em><textarea class="in" id="nX" maxlength="3000" rows="10">${esc(a.text || '')}</textarea></label>
+    <div class="f3"><label class="fl">Spiel<select class="in" id="nG"><option value="">– Allgemein –</option>${(C().games || []).map((g) => `<option value="${esc(g.id)}" ${a.gameId === g.id ? 'selected' : ''}>${esc(g.title)}</option>`).join('')}</select></label><label class="fl">Wichtigkeit<select class="in" id="nL"><option value="normal">Normal</option><option value="important" ${a.level === 'important' ? 'selected' : ''}>Wichtig</option></select></label>
+      <div class="fl"><span>Bild <em>optional</em></span><div class="media">${a.image ? `<div class="mitem"><img src="${esc(a.image)}"><button data-sx="nimgrm">✕</button></div>` : ''}<label class="madd"><input type="file" accept="image/*" data-up="news" hidden>＋ Bild</label></div></div></div>
+    <div class="checks">${[['showOnWeb', 'Auf der Website'], ['showInLauncher', 'Im Launcher'], ['showInGame', 'Im Spiel einblenden']].map(([k, l]) => `<label class="check"><input type="checkbox" data-nf="${k}" ${a[k] !== false ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+    <div class="btnrow"><button class="btn primary lg" data-sx="savenews">${a.id ? 'Speichern' : 'Veröffentlichen'}</button>${a.id ? '<button class="btn danger" data-sx="delnews">Löschen</button>' : ''}</div></div>`; }
+  const list = C().announcements || [];
+  return `<div class="shrow"><h1 class="sh">Ankündigungen</h1><button class="btn primary" data-sx="newnews">＋ Neue Ankündigung</button></div>
+    <div class="slist">${list.map((a) => `<div class="srow"><div><b data-notr>${esc(a.title)}</b><small>${dateShort(a.date)}${a.level === 'important' ? ' · Wichtig' : ''}${a.gameId ? ' · ' + esc(Catalog.game(a.gameId)?.title || a.gameId) : ''}</small></div><button class="btn sm" data-sx="editnews" data-id="${esc(a.id)}">Bearbeiten</button></div>`).join('') || '<p class="mut">Noch keine Ankündigungen.</p>'}</div>`;
+}
+async function saveNews() {
+  const a = ST.newsEdit; a.title = $('#nT').value.trim(); a.text = $('#nX').value.trim(); a.gameId = $('#nG').value || null; a.level = $('#nL').value;
+  $$('[data-nf]').forEach((el) => { a[el.dataset.nf] = el.checked; });
+  if (!a.title || !a.text) return toast('Bitte Titel und Text eintragen.', 'error');
+  const isNew = !a.id; if (isNew) { a.id = uid('n'); a.date = new Date().toISOString(); }
+  const ok = await run(isNew ? 'Veröffentliche Ankündigung' : 'Speichere Ankündigung', async () => {
+    const t = clone(a); await translateNote([[t, TRF.news]]);
+    await GH.updateCatalog((c) => { c.announcements = c.announcements || []; const i = c.announcements.findIndex((x) => x.id === t.id); if (i >= 0) c.announcements[i] = { ...c.announcements[i], ...t }; else c.announcements.unshift(t); }, `Ankündigung: ${t.title}`);
+  });
+  if (ok) { ST.newsEdit = null; showTab(); }
+}
+
+// ---------- Werbung ----------
+function tAds() {
+  if (ST.adEdit) { const p = ST.adEdit; const prods = []; for (const g of C().games || []) { prods.push([g.id, g.title]); for (const d of g.dlcs || []) prods.push([`${g.id}--${d.id}`, `${g.title} – ${d.title}`]); }
+    return `<a class="back" data-sx="adback">← Werbung</a><h1 class="sh">${p._new ? 'Neue Werbung' : 'Werbung bearbeiten'}</h1><div class="box">
+    <div class="seg">${[['own', 'Eigene Werbung'], ['sponsor', 'Sponsor / Partner']].map(([v, l]) => `<button class="${(p.kind || 'own') === v ? 'on' : ''}" data-sx="adkind" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="f2" style="margin-top:14px"><label class="fl">Titel<input class="in" data-a="title" maxlength="60" value="${esc(p.title || '')}"></label><label class="fl">Badge <em>z. B. Bald verfügbar</em><input class="in" data-a="badge" maxlength="40" value="${esc(p.badge || '')}"></label></div>
+    <label class="fl">Text<textarea class="in" data-a="text" maxlength="300" rows="3">${esc(p.text || '')}</textarea></label>
+    ${p.kind === 'sponsor' ? `<label class="fl">Sponsor-Name<input class="in" data-a="sponsor" maxlength="40" value="${esc(p.sponsor || '')}"></label>` : ''}
+    <div class="fl"><span>Bild</span><div class="media">${p.image ? `<div class="mitem wide"><img src="${esc(p.image)}"><button data-sx="aimgrm">✕</button></div>` : ''}<label class="madd"><input type="file" accept="image/*" data-up="ad" hidden>＋ Bild (breit, 16:7)</label></div></div>
+    <div class="f3"><label class="fl">Produkt verknüpfen <em>zeigt Live-Preis &amp; Rabatt</em><select class="in" data-a="product"><option value="">– keins –</option>${prods.map(([v, l]) => `<option value="${esc(v)}" ${p.product === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label><label class="fl">Preis-Text <em>ohne Produkt</em><input class="in" data-a="priceText" maxlength="30" value="${esc(p.priceText || '')}" placeholder="2,99 €"></label><div class="f2" style="gap:10px"><label class="fl">Alter Preis<input class="in" data-a="oldPrice" maxlength="30" value="${esc(p.oldPrice || '')}"></label><label class="fl">Rabatt-Badge<input class="in" data-a="discount" maxlength="12" value="${esc(p.discount || '')}" placeholder="−40 %"></label></div></div>
+    <div class="fl"><span>Knöpfe</span>${(p.buttons || []).map((b, i) => `<div class="f3 lrow2"><label class="fl">Text<input class="in" data-ab="${i}.label" maxlength="30" value="${esc(b.label || '')}"></label><label class="fl">Adresse<input class="in" data-ab="${i}.url" maxlength="300" value="${esc(b.url || '')}" placeholder="https://"></label><span></span><button class="btn sm danger" data-sx="abrm" data-i="${i}">✕</button></div>`).join('')}<button class="btn sm ghost" data-sx="abadd" style="align-self:flex-start">＋ Knopf</button></div>
+    <div class="f3"><label class="fl">Platz im Launcher<select class="in" data-a="place"><option value="">Unten im Store</option><option value="top" ${p.place === 'top' ? 'selected' : ''}>Oben als Banner</option></select></label><label class="fl">Anzeigen bis <em>optional</em><input class="in" type="date" data-a="until" value="${dval(p.until)}"></label><div class="checks"><label class="check"><input type="checkbox" data-ac="active" ${p.active !== false ? 'checked' : ''}> Aktiv</label><label class="check"><input type="checkbox" data-ac="web" ${p.web !== false ? 'checked' : ''}> Auf der Website</label></div></div>
+    <div class="btnrow"><button class="btn primary lg" data-sx="savead">Speichern</button>${!p._new ? '<button class="btn danger" data-sx="delad">Löschen</button>' : ''}</div></div>`; }
+  const list = C().promos || [];
+  return `<div class="shrow"><h1 class="sh">Werbung</h1><button class="btn primary" data-sx="newad">＋ Neue Werbung</button></div><div class="slist">${list.map((p) => `<div class="srow">${p.image ? `<img class="wide" src="${esc(p.image)}" alt="">` : ''}<div><b data-notr>${esc(p.title)}</b><small>${p.kind === 'sponsor' ? 'Sponsor' : 'Eigene'}${p.active === false ? ' · pausiert' : ''}${p.until ? ' · bis ' + dateShort(p.until) : ''}</small></div><button class="btn sm" data-sx="editad" data-id="${esc(p.id)}">Bearbeiten</button></div>`).join('') || '<p class="mut">Noch keine Werbung.</p>'}</div>`;
+}
+function readAd() { const p = ST.adEdit; $$('[data-a]').forEach((el) => { p[el.dataset.a] = el.value; }); $$('[data-ac]').forEach((el) => { p[el.dataset.ac] = el.checked; }); $$('[data-ab]').forEach((el) => { const [i, k] = el.dataset.ab.split('.'); p.buttons[i][k] = el.value; }); }
+async function saveAd() {
+  readAd(); const p = ST.adEdit; if (!p.title.trim()) return toast('Bitte einen Titel eintragen.', 'error');
+  for (const b of p.buttons || []) if (b.url && !/^https?:\/\//i.test(b.url)) return toast('Knopf-Adressen müssen mit https:// beginnen.', 'error');
+  const ok = await run('Speichere Werbung', async () => {
+    const t = clone(p); delete t._new; t.buttons = (t.buttons || []).filter((b) => b.url && b.label); t.until = t.until || null;
+    await translateNote([[t, TRF.promo], ...t.buttons.map((b) => [b, TRF.btn])]);
+    await GH.updateCatalog((c) => { c.promos = c.promos || []; const i = c.promos.findIndex((x) => x.id === t.id); if (i >= 0) c.promos[i] = t; else c.promos.push(t); }, `Werbung: ${t.title}`);
+  });
+  if (ok) { ST.adEdit = null; showTab(); }
+}
+
+// ---------- Zahlungsarten ----------
+const PMT = [['paypal', 'PayPal (PayPal.me-Link)'], ['link', 'Bezahl-Link (Stripe, Ko-fi, Shop …)'], ['bank', 'Überweisung'], ['key', 'Spielschlüssel einlösen']];
+function tPayments() {
+  ST.pay = ST.pay || clone(C().payments || []);
+  return `<h1 class="sh">Zahlungsarten</h1><p class="mut">Hier anlegen, dann beim Spiel unter „Preis“ aktivieren. Kaufanfragen siehst du unter „Verkäufe“.</p>
+    ${ST.pay.map((p, i) => `<div class="box ${p.active === false ? 'off' : ''}"><div class="f3"><label class="fl">Art<select class="in" data-pm="${i}.type">${PMT.map(([v, l]) => `<option value="${v}" ${p.type === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="fl">Name für Käufer<input class="in" data-pm="${i}.name" maxlength="40" value="${esc(p.name || '')}"></label><label class="check" style="align-self:end"><input type="checkbox" data-pmc="${i}" ${p.active !== false ? 'checked' : ''}> Aktiv</label></div>
+      ${['paypal', 'link'].includes(p.type) ? `<label class="fl">Link<input class="in" data-pm="${i}.url" maxlength="400" value="${esc(p.url || '')}" placeholder="${p.type === 'paypal' ? 'https://paypal.me/deinname' : 'https://…?betrag={preis}&zweck={ref}'}" data-notr></label>` : ''}
+      ${p.type === 'bank' ? `<label class="fl">Bankdaten<textarea class="in" data-pm="${i}.info" maxlength="600" rows="3">${esc(p.info || '')}</textarea></label>` : ''}
+      <label class="fl">Hinweis für Käufer<input class="in" data-pm="${i}.note" maxlength="200" value="${esc(p.note || '')}"></label><div style="text-align:right"><button class="btn sm danger" data-sx="pmrm" data-i="${i}">Entfernen</button></div></div>`).join('') || '<p class="mut">Noch keine Zahlungsarten.</p>'}
+    <div class="btnrow">${PMT.map(([v, l]) => `<button class="btn sm ghost" data-sx="pmadd" data-t="${v}">＋ ${pmIcon(v)} ${l.split(' (')[0]}</button>`).join('')}</div><div class="btnrow"><button class="btn primary lg" data-sx="savepm">Speichern</button></div>`;
+}
+function readPm() { $$('[data-pm]').forEach((el) => { const [i, k] = el.dataset.pm.split('.'); ST.pay[i][k] = el.value; }); $$('[data-pmc]').forEach((el) => { ST.pay[+el.dataset.pmc].active = el.checked; }); }
+async function savePm() {
+  readPm();
+  for (const p of ST.pay) { if (!p.name.trim()) return toast('Bitte jeder Zahlungsart einen Namen geben.', 'error'); if (['paypal', 'link'].includes(p.type) && !/^https:\/\//i.test(p.url || '')) return toast(`„${p.name}“: Link mit https:// eintragen.`, 'error'); if (p.type === 'bank' && !String(p.info || '').trim()) return toast(`„${p.name}“: Bankdaten eintragen.`, 'error'); }
+  const ok = await run('Speichere Zahlungsarten', async () => { const list = clone(ST.pay); for (const p of list) await translateNote([[p, TRF.payment]]); await GH.updateCatalog((c) => { c.payments = list; }, 'Zahlungsarten (Website)'); });
+  if (ok) { ST.pay = null; showTab(); }
+}
+
+// ---------- Rabatte & Aktionen ----------
+function products() { const out = []; for (const g of C().games || []) { if (isPaid(g)) out.push([g.id, g.title]); for (const d of g.dlcs || []) if (isPaid(d)) out.push([`${g.id}--${d.id}`, `${g.title} – ${d.title}`]); } return out; }
+function tDeals() {
+  ST.deals = ST.deals || { sales: clone(C().sales || []), coupons: clone(C().coupons || []) }; const D = ST.deals; const now = Date.now();
+  const stat = (e) => (e.active === false ? '<span class="pill">Pausiert</span>' : !Pricing.inRange(e.from, e.until, now) ? (Pricing.ts(e.from) > now ? '<span class="pill">Geplant</span>' : '<span class="pill">Abgelaufen</span>') : '<span class="pill ok">Läuft</span>');
+  const items = (kind, i, sel) => `<select class="in" multiple size="4" data-di="${kind}.${i}">${products().map(([v, l]) => `<option value="${esc(v)}" ${(sel || []).includes(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  return `<h1 class="sh">Rabatte &amp; Aktionen</h1><p class="mut">Sales senken den Preis automatisch und erscheinen als Banner. Rabattcodes geben Käufer beim Bezahlen ein. Es gilt immer der günstigste Preis, ein Code kommt obendrauf.</p>
+    <h2 class="h2">Sales</h2>${D.sales.map((e, i) => `<div class="box"><div class="shrow"><b data-notr>${esc(e.title || 'Neue Aktion')}</b>${stat(e)}</div><div class="f3"><label class="fl">Name<input class="in" data-ds="${i}.title" maxlength="50" value="${esc(e.title || '')}"></label><label class="fl">Rabatt %<input class="in" type="number" min="1" max="95" data-ds="${i}.pct" value="${esc(e.pct || '')}"></label><div class="checks"><label class="check"><input type="checkbox" data-dsc="${i}.active" ${e.active !== false ? 'checked' : ''}> Aktiv</label><label class="check"><input type="checkbox" data-dsc="${i}.banner" ${e.banner !== false ? 'checked' : ''}> Banner</label></div></div>
+      <div class="f3"><label class="fl">Von<input class="in" type="date" data-ds="${i}.from" value="${dval(e.from)}"></label><label class="fl">Bis<input class="in" type="date" data-ds="${i}.until" value="${dval(e.until)}"></label><label class="fl">Banner-Text<input class="in" data-ds="${i}.text" maxlength="200" value="${esc(e.text || '')}"></label></div>
+      <div class="fl"><span>Gilt für <em>nichts markiert = alles · Strg für mehrere</em></span>${items('sales', i, e.items)}</div><div style="text-align:right"><button class="btn sm danger" data-sx="drm" data-k="sales" data-i="${i}">Entfernen</button></div></div>`).join('') || '<p class="mut">Noch keine Aktionen.</p>'}
+    <button class="btn ghost" data-sx="dadd" data-k="sales">＋ Sale</button>
+    <h2 class="h2">Rabattcodes</h2>${D.coupons.map((c, i) => `<div class="box"><div class="shrow"><b data-notr>${esc(c.h ? c.hint : c.code || 'Neuer Code')}</b>${stat(c)}</div><div class="f3">${c.h ? `<div class="fl"><span>Code</span><div class="in ro" data-notr>${esc(c.hint)}</div></div>` : `<label class="fl">Code<input class="in" data-dc="${i}.code" maxlength="30" value="${esc(c.code || '')}" placeholder="WINTER20" data-notr></label>`}<label class="fl">Rabatt %<input class="in" type="number" min="0" max="100" data-dc="${i}.pct" value="${esc(c.pct || '')}"></label><label class="fl">oder Betrag €<input class="in" inputmode="decimal" data-dc="${i}.amount" value="${esc(c.amount ? String(c.amount).replace('.', ',') : '')}"></label></div>
+      <div class="f3"><label class="fl">Gültig ab<input class="in" type="date" data-dc="${i}.from" value="${dval(c.from)}"></label><label class="fl">Gültig bis<input class="in" type="date" data-dc="${i}.until" value="${dval(c.until)}"></label><label class="check" style="align-self:end"><input type="checkbox" data-dcc="${i}" ${c.active !== false ? 'checked' : ''}> Aktiv</label></div>
+      <label class="fl">Notiz (nur für dich)<input class="in" data-dc="${i}.label" maxlength="50" value="${esc(c.label || '')}"></label><div class="fl"><span>Gilt für</span>${items('coupons', i, c.items)}</div><div style="text-align:right"><button class="btn sm danger" data-sx="drm" data-k="coupons" data-i="${i}">Entfernen</button></div></div>`).join('') || '<p class="mut">Noch keine Rabattcodes.</p>'}
+    <button class="btn ghost" data-sx="dadd" data-k="coupons">＋ Rabattcode</button><div class="btnrow"><button class="btn primary lg" data-sx="savedeals">Speichern</button></div>`;
+}
+function readDeals() {
+  const D = ST.deals; $$('[data-ds]').forEach((el) => { const [i, k] = el.dataset.ds.split('.'); D.sales[i][k] = el.value; }); $$('[data-dsc]').forEach((el) => { const [i, k] = el.dataset.dsc.split('.'); D.sales[i][k] = el.checked; });
+  $$('[data-dc]').forEach((el) => { const [i, k] = el.dataset.dc.split('.'); D.coupons[i][k] = el.value; }); $$('[data-dcc]').forEach((el) => { D.coupons[+el.dataset.dcc].active = el.checked; });
+  $$('[data-di]').forEach((el) => { const [kind, i] = el.dataset.di.split('.'); D[kind][i].items = [...el.selectedOptions].map((o) => o.value); });
+}
+async function saveDeals() {
+  readDeals(); const D = ST.deals;
+  for (const e of D.sales) { if (!String(e.title).trim()) return toast('Bitte jeder Aktion einen Namen geben.', 'error'); const p = parseInt(e.pct, 10); if (!(p >= 1 && p <= 95)) return toast('Rabatt zwischen 1 und 95 %.', 'error'); if (e.from && e.until && e.from > e.until) return toast(`„${e.title}“: Ende vor Start.`, 'error'); }
+  const seen = new Set(); const coupons = [];
+  for (const c of D.coupons) {
+    const code = (c.h ? c.hint : String(c.code || '')).trim().toUpperCase(); if (!c.h && !/^[A-Z0-9-]{4,30}$/.test(code)) return toast('Rabattcode: 4–30 Zeichen (Buchstaben, Zahlen, Bindestrich).', 'error');
+    if (seen.has(code)) return toast(`Der Code ${code} ist doppelt.`, 'error'); seen.add(code);
+    const amount = num(c.amount); const pct = amount ? 0 : parseInt(c.pct, 10) || 0; if (!amount && !(pct > 0)) return toast(`${code}: Prozent oder Betrag eintragen.`, 'error');
+    coupons.push({ h: c.h || (await sha256hex('ec-coupon:' + code)), hint: code, label: c.label || '', pct: Math.min(100, pct), amount, from: c.from || null, until: c.until || null, items: c.items || [], active: c.active !== false });
+  }
+  const sales = D.sales.map((e) => ({ id: e.id || uid('sale'), title: e.title.trim(), text: e.text || '', pct: parseInt(e.pct, 10), from: e.from || null, until: e.until || null, items: e.items || [], banner: e.banner !== false, active: e.active !== false }));
+  const ok = await run('Speichere Rabatte', async () => { for (const s of sales) await translateNote([[s, TRF.sale]]); await GH.updateCatalog((c) => { c.sales = sales; c.coupons = coupons; }, 'Rabatte & Aktionen (Website)'); });
+  if (ok) { ST.deals = null; showTab(); }
+}
+
+// ---------- Verkäufe (Firebase – nur Owner) ----------
+async function tSales() {
+  let d; try { d = (await DB.get('purchases')) || {}; } catch (e) { return `<h1 class="sh">Verkäufe</h1><div class="callout">${e.status === 401 ? 'Die Firebase-Regeln für Käufe fehlen noch (siehe Chat mit Claude).' : esc(e.message)}</div>`; }
+  const keys = (await DB.get('keys').catch(() => null)) || {};
+  const list = []; for (const [u, gs] of Object.entries(d)) for (const [g, p] of Object.entries(gs || {})) if (p && !p.canceled) list.push({ uid: u, game: g, code: codeOf(u), ...p });
+  list.sort((a, b) => (b.t || 0) - (a.t || 0)); ST.salesList = list;
+  const f = ST.salesFilter || 'pending'; const shown = list.filter((p) => (f === 'all' ? true : p.status === f));
+  const title = (id) => { const [g, dd] = id.split('--'); const G = Catalog.game(g); if (!G) return id; const D = dd && (G.dlcs || []).find((x) => x.id === dd); return D ? `${G.title} – ${D.title}` : G.title; };
+  const sum = list.filter((p) => p.status === 'done').reduce((a, p) => a + (p.price || 0), 0); const kl = Object.entries(keys).map(([h, k]) => ({ h, ...k })).sort((a, b) => (b.created || 0) - (a.created || 0));
+  return `<h1 class="sh">Verkäufe</h1><div class="stats">${[[list.filter((p) => p.status === 'pending').length, 'Offene Anfragen'], [list.filter((p) => p.status === 'done').length, 'Verkauft'], [money(sum), 'Umsatz (bestätigt)'], [`${kl.filter((k) => k.usedBy).length}/${kl.length}`, 'Schlüssel eingelöst']].map(([n, l]) => `<div class="stat"><b data-notr>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <div class="box"><div class="shrow"><h3>Kaufanfragen</h3><div class="seg">${[['pending', 'Offen'], ['done', 'Freigeschaltet'], ['all', 'Alle']].map(([v, l]) => `<button class="${f === v ? 'on' : ''}" data-sx="sfilter" data-v="${v}">${l}</button>`).join('')}</div></div>
+      ${shown.map((p) => `<div class="sale"><div><b data-notr>${esc(p.name || '?')} <span class="mut">· ${esc(title(p.game))}</span></b><small data-notr>${money(p.price, p.currency)} · ${esc(p.methodName || p.method || '')} · Zweck <b class="sel">${esc(p.ref || '')}</b> · ${fmtTime(p.t)}</small><small data-notr>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : 'E-Mail unbekannt'} · ${esc(p.code)}${p.note ? ' · ' + esc(p.note) : ''}</small></div>
+        <div class="sa">${p.status === 'pending' ? `<button class="btn sm primary" data-sx="grant" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Freischalten</button><button class="btn sm" data-sx="reject" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Ablehnen</button>` : p.status === 'done' ? `<span class="pill ok">Freigeschaltet</span><button class="btn sm" data-sx="revoke" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Entziehen</button>` : `<span class="pill">${{ rejected: 'Abgelehnt', revoked: 'Entzogen' }[p.status] || esc(p.status)}</span>`}</div></div>`).join('') || '<p class="mut">Keine Einträge.</p>'}</div>
+    <div class="box"><h3>Spielschlüssel</h3><p class="note">Jeder Schlüssel funktioniert genau einmal. Den vollen Code siehst du nur direkt nach dem Erstellen.</p>${products().length ? `<div class="f3"><label class="fl">Produkt<select class="in" id="kGame">${products().map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label><label class="fl">Anzahl<input class="in" id="kNum" type="number" min="1" max="200" value="5"></label><button class="btn primary" data-sx="mkkeys" style="align-self:end;margin-bottom:14px">Erstellen</button></div>` : '<p class="mut">Zuerst ein Spiel kostenpflichtig stellen.</p>'}
+      ${ST.newKeys ? `<div class="newkeys"><b>Neue Schlüssel – jetzt kopieren:</b><pre data-notr>${esc(ST.newKeys.join('\n'))}</pre><button class="btn sm primary" data-sx="copykeys">Alle kopieren</button></div>` : ''}
+      <div class="klist">${kl.map((k) => `<div class="kv"><span data-notr>…${esc(k.hint || '')} · ${esc(title(k.game))} · ${fmtTime(k.created)}</span><b>${k.usedBy ? '<span class="pill ok">Eingelöst</span>' : `<span class="pill">Frei</span> <button class="btn sm ghost" data-sx="delkey" data-h="${esc(k.h)}">Löschen</button>`}</b></div>`).join('')}</div></div>
+    <div class="box"><h3>Spieler freischalten oder beschenken</h3><div class="coupon"><input class="in" id="suQ" maxlength="40" placeholder="Spielername oder Freundescode"><button class="btn" data-sx="finduser">Suchen</button></div><div id="suOut"></div></div>`;
+}
+async function findUser(q) {
+  q = String(q || '').trim(); let id = null;
+  if (/^[A-Z0-9]{6}$/i.test(q)) id = await DB.get(`codes/${q.toUpperCase()}`).catch(() => null);
+  if (!id) id = await DB.get(`names/${encodeURIComponent(keyOf(q))}`).catch(() => null);
+  if (!id) throw new Error('Spieler nicht gefunden.');
+  const [p, priv, mod, lic] = await Promise.all([DB.get(`players/${id}`).catch(() => null), DB.get(`private/${id}`).catch(() => null), DB.get(`moderation/${id}`).catch(() => null), DB.get(`licenses/${id}`).catch(() => null)]);
+  const m = mod || {}; const b = m.ban;
+  return { id, name: p?.name || priv?.name || '?', email: priv?.email || '', code: codeOf(id), seen: Math.max(p?.seen || 0, p?.hub?.t || 0), licenses: lic || {}, ban: b && (b.type === 'perma' || (b.until && b.until > Date.now())) ? b : null, warnings: Object.values(m.warnings || {}).length, history: Object.values(m.history || {}).sort((a, x) => (x.t || 0) - (a.t || 0)).slice(0, 15) };
+}
+async function saleAct(kind, u, g) {
+  const p = (ST.salesList || []).find((x) => x.uid === u && x.game === g) || {};
+  const msg = { grant: `${p.name || 'Diesem Spieler'} freischalten? Prüfe vorher, ob das Geld angekommen ist.`, reject: `Kaufanfrage von ${p.name || 'diesem Spieler'} ablehnen?`, revoke: 'Lizenz wieder entziehen (z. B. nach Rückbuchung)?' }[kind];
+  if (!confirm(msg)) return;
+  try {
+    if (kind === 'grant') { await DB.put(`licenses/${u}/${g}`, { by: 'owner', note: 'Website', t: SV }); await DB.patch(`purchases/${u}/${g}`, { status: 'done', handled: SV }).catch(() => {}); }
+    if (kind === 'reject') await DB.patch(`purchases/${u}/${g}`, { status: 'rejected', handled: SV });
+    if (kind === 'revoke') { const l = await DB.get(`licenses/${u}/${g}`).catch(() => null); if (l && l.key) await DB.del(`keys/${l.key}`).catch(() => {}); await DB.del(`licenses/${u}/${g}`); await DB.patch(`purchases/${u}/${g}`, { status: 'revoked', handled: SV }).catch(() => {}); }
+    toast({ grant: 'Freigeschaltet – der Spieler sieht es sofort im Launcher.', reject: 'Abgelehnt', revoke: 'Lizenz entfernt' }[kind], 'ok');
+    if (kind !== 'revoke' && p.email && confirm('E-Mail an den Spieler schreiben?')) { const t = Catalog.game(g.split('--')[0])?.title || g; location.href = `mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(kind === 'grant' ? `Dein Kauf: ${t} ist freigeschaltet` : `Deine Kaufanfrage für ${t}`)}&body=${encodeURIComponent(kind === 'grant' ? `Hallo ${p.name},\n\nvielen Dank für deinen Kauf! ${t} ist jetzt in deiner Bibliothek im EngelCode Hub.\n\nViel Spaß!\nEngelCode` : `Hallo ${p.name},\n\nleider konnten wir zu deiner Kaufanfrage für ${t} (Verwendungszweck ${p.ref}) keine Zahlung finden. Falls du schon bezahlt hast, antworte einfach auf diese E-Mail.\n\nViele Grüße\nEngelCode`)}`; }
+  } catch (e) { toast(e.message, 'error'); }
+  countOpen(); showTab();
+}
+async function makeKeys() {
+  const id = $('#kGame').value; const n = Math.min(200, Math.max(1, parseInt($('#kNum').value, 10) || 1)); const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const out = [];
+  try {
+    for (let i = 0; i < n; i++) { const r = crypto.getRandomValues(new Uint8Array(15)); const raw = [...r].map((b) => A[b % A.length]).join(''); const key = raw.match(/.{5}/g).join('-'); const h = (await sha256hex(raw)).slice(0, 40); await DB.put(`keys/${h}`, { game: id, created: SV, hint: key.slice(-5) }); out.push(key); }
+    ST.newKeys = out; toast(`${out.length} Schlüssel erstellt`, 'ok'); showTab();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ---------- Meldungen & Strafen ----------
+async function tReports() {
+  let d; try { d = (await DB.get('reports', '&orderBy=%22t%22&limitToLast=300')) || {}; } catch (e) { return `<h1 class="sh">Meldungen</h1><div class="callout">${e.status === 401 ? 'Die Firebase-Regeln für Meldungen fehlen noch.' : esc(e.message)}</div>`; }
+  const list = Object.entries(d).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.t || 0) - (a.t || 0)); const f = ST.repFilter || 'open';
+  const shown = list.filter((r) => (f === 'open' ? !r.status || r.status === 'open' : f === 'done' ? r.status && r.status !== 'open' : true));
+  const ids = [...new Set(shown.flatMap((r) => [r.from, r.target]))]; const names = {}; await Promise.all(ids.map(async (u) => { const p = await DB.get(`players/${u}/name`).catch(() => null); const pr = await DB.get(`private/${u}`).catch(() => null); names[u] = { name: p || pr?.name || '?', email: pr?.email || '' }; }));
+  return `<h1 class="sh">Meldungen</h1><div class="seg" style="margin-bottom:16px">${[['open', 'Offen'], ['done', 'Erledigt'], ['all', 'Alle']].map(([v, l]) => `<button class="${f === v ? 'on' : ''}" data-sx="rfilter" data-v="${v}">${l}</button>`).join('')}</div>
+    ${shown.map((r) => `<div class="box rep"><div class="shrow"><div><b data-notr>${esc(names[r.target]?.name)}</b> <span class="mut">gemeldet von <span data-notr>${esc(names[r.from]?.name)}</span> · ${fmtTime(r.t)}</span></div>${r.status && r.status !== 'open' ? '<span class="pill ok">Erledigt</span>' : '<span class="pill warn">Offen</span>'}</div>
+      <p class="rtext" data-notr>${esc(r.reason ? r.reason + ' – ' : '')}${esc(r.text || '')}</p>${(r.chat || []).length ? `<details><summary>Chatverlauf (${r.chat.length})</summary>${r.chat.map((m) => `<div class="cl" data-notr><b>${esc(m.name || '')}:</b> ${esc(m.text || '')}</div>`).join('')}</details>` : ''}
+      <small class="mut" data-notr>Gemeldet: ${esc(names[r.target]?.email || 'E-Mail unbekannt')} · Melder: ${esc(names[r.from]?.email || '–')}</small>
+      <div class="btnrow"><button class="btn sm" data-sx="ruser" data-u="${esc(r.target)}" data-r="${esc(r.id)}">Spieler ansehen &amp; bestrafen</button>${!r.status || r.status === 'open' ? `<button class="btn sm ghost" data-sx="rdone" data-r="${esc(r.id)}">Als erledigt markieren</button>` : ''}</div></div>`).join('') || '<p class="mut">Keine Meldungen.</p>'}
+    <div class="box"><h3>Spieler suchen</h3><div class="coupon"><input class="in" id="ruQ" maxlength="40" placeholder="Spielername oder Freundescode"><button class="btn" data-sx="rfind">Suchen</button></div></div><div id="ruOut"></div>`;
+}
+function userCardHtml(u, reportId) {
+  return `<div class="box ucard"><div class="prof"><span class="av"><b>${esc((u.name || '?').slice(0, 1).toUpperCase())}</b></span><div><b data-notr>${esc(u.name)}</b><small data-notr>${esc(u.email || 'E-Mail unbekannt')} · ${esc(u.code)}</small></div>${u.ban ? `<span class="pill warn">${u.ban.type === 'perma' ? 'Dauerhaft gesperrt' : 'Gesperrt bis ' + dateShort(u.ban.until)}</span>` : ''}</div>
+    <div class="kv"><span>Verwarnungen</span><b>${u.warnings}</b></div>${u.history.map((h) => `<div class="kv"><span>${{ warn: 'Verwarnung', tempban: 'Zeitsperre', permaban: 'Dauersperre', unban: 'Entsperrt' }[h.action] || esc(h.action)}${h.days ? ` (${h.days} Tage)` : ''}</span><b data-notr>${esc(h.reason || '')} · ${fmtTime(h.t)}</b></div>`).join('')}
+    <label class="fl" style="margin-top:12px">Grund<input class="in" id="modReason" maxlength="200" placeholder="z. B. Beleidigungen im Chat"></label>
+    <div class="btnrow"><button class="btn sm" data-sx="mod" data-a="warn" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Verwarnen</button><select class="in" id="modDays" style="width:auto;height:34px"><option value="1">1 Tag</option><option value="3">3 Tage</option><option value="7" selected>7 Tage</option><option value="30">30 Tage</option></select><button class="btn sm" data-sx="mod" data-a="tempban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Zeitsperre</button><button class="btn sm danger" data-sx="mod" data-a="permaban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Dauerhaft sperren</button>${u.ban ? `<button class="btn sm ghost" data-sx="mod" data-a="unban" data-u="${esc(u.id)}">Entsperren</button>` : ''}</div>
+    <p class="note">Nach der Strafe öffnet sich eine fertige E-Mail an den Spieler.</p></div>`;
+}
+async function modAct(a, u, r) {
+  const reason = $('#modReason')?.value.trim() || ''; const days = parseInt($('#modDays')?.value, 10) || 7;
+  if (a !== 'unban' && !reason) return toast('Bitte einen Grund eintragen.', 'error');
+  if (!confirm({ warn: 'Spieler verwarnen?', tempban: `Spieler für ${days} Tage sperren?`, permaban: 'Spieler dauerhaft sperren?', unban: 'Sperre aufheben?' }[a])) return;
+  try {
+    const by = Auth.user.id;
+    if (a === 'warn') await DB.post(`moderation/${u}/warnings`, { reason, t: SV, by });
+    if (a === 'tempban') await DB.put(`moderation/${u}/ban`, { type: 'temp', until: Date.now() + days * 86400000, reason, t: SV, by });
+    if (a === 'permaban') await DB.put(`moderation/${u}/ban`, { type: 'perma', until: null, reason, t: SV, by });
+    if (a === 'unban') await DB.del(`moderation/${u}/ban`);
+    await DB.post(`moderation/${u}/history`, { action: a, reason, days: a === 'tempban' ? days : null, t: SV, by, report: r || null });
+    if (r) await DB.patch(`reports/${r}`, { status: 'done', action: a, handled: SV }).catch(() => {});
+    toast('Erledigt', 'ok');
+    const usr = await findUserById(u);
+    if (usr.email && a !== 'unban') { const sub = { warn: 'Verwarnung für dein EngelCode-Konto', tempban: 'Dein EngelCode-Konto wurde vorübergehend gesperrt', permaban: 'Dein EngelCode-Konto wurde gesperrt' }[a]; const body = `Hallo ${usr.name},\n\n${{ warn: 'du hast eine Verwarnung erhalten', tempban: `dein Konto ist für ${days} Tage gesperrt`, permaban: 'dein Konto wurde dauerhaft gesperrt' }[a]}.\nGrund: ${reason}\n\nBei Fragen antworte einfach auf diese E-Mail.\n\nEngelCode`; location.href = `mailto:${encodeURIComponent(usr.email)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; }
+    countOpen(); if ($('#ruOut')) $('#ruOut').innerHTML = userCardHtml(usr, r);
+  } catch (e) { toast(e.message, 'error'); }
+}
+async function findUserById(id) { const [p, priv, mod] = await Promise.all([DB.get(`players/${id}`).catch(() => null), DB.get(`private/${id}`).catch(() => null), DB.get(`moderation/${id}`).catch(() => null)]); const m = mod || {}; const b = m.ban; return { id, name: p?.name || priv?.name || '?', email: priv?.email || '', code: codeOf(id), ban: b && (b.type === 'perma' || (b.until && b.until > Date.now())) ? b : null, warnings: Object.values(m.warnings || {}).length, history: Object.values(m.history || {}).sort((a, x) => (x.t || 0) - (a.t || 0)).slice(0, 15) }; }
+
+// ---------- Launcher ----------
+async function tLauncher() {
+  const c = C(); const L = c.launcher; const hist = await launcherHistory();
+  return `<h1 class="sh">Launcher</h1><div class="box"><div class="kv"><span>Aktuelle Version</span><b data-notr>${L ? esc(L.version) : '–'}</b></div><div class="kv"><span>Veröffentlicht</span><b>${L ? date(L.date) : '–'}</b></div>
+    <div class="kv"><span>Download-Knopf auf der Website</span><b>${L && L.downloads ? '<span class="pill ok">zeigt automatisch auf ' + esc(L.version) + '</span>' : '<span class="pill warn">Noch keine Version im Store</span>'}</b></div>
+    <p class="note" style="margin-top:12px">Neue Launcher-Versionen lädst du im Launcher unter Studio → Launcher-Update hoch. Danach zeigt der Download-Knopf hier auf der Website automatisch auf die neue Setup-Datei – du musst nichts ändern.</p></div>
+    ${L ? `<div class="box"><h3>Versionshinweise ${esc(L.version)}</h3><textarea class="in" id="lNotes" maxlength="4000" rows="8">${esc(L.notes || '')}</textarea><label class="check"><input type="checkbox" id="lMand" ${L.mandatory ? 'checked' : ''}> Pflicht-Update (Spieler müssen aktualisieren)</label><button class="btn primary" data-sx="savelauncher">Speichern</button></div>` : ''}
+    <div class="box"><h3>Alle Versionen</h3>${hist.map((x) => `<div class="kv"><span data-notr>${esc(x.version)}</span><b>${date(x.date)}</b></div>`).join('') || '<p class="mut">Noch keine.</p>'}</div>`;
+}
+async function saveLauncher() {
+  const notes = $('#lNotes').value; const mandatory = $('#lMand').checked;
+  await run('Speichere Launcher-Hinweise', async () => { const t = { notes, _tr: clone(C().launcher?._tr) || {} }; await translateNote([[t, TRF.launcher]]);
+    await GH.updateCatalog((c) => { if (!c.launcher) return; Object.assign(c.launcher, t, { mandatory }); c.launcherHistory = (c.launcherHistory || []).map((x) => (x.version === c.launcher.version ? { ...x, ...t, mandatory } : x)); }, 'Launcher-Hinweise (Website)'); });
+  showTab();
+}
+
+// ---------- Übersetzungen & Verbindung ----------
+function tTranslate() {
+  return `<h1 class="sh">Übersetzungen</h1><p class="mut">Deine deutschen Texte werden beim Speichern automatisch auf Englisch und Russisch übersetzt. Hier kannst du alles auf einmal nachholen – z. B. wenn das Tageslimit erreicht war.</p>
+    <div class="box"><label class="fl">E-Mail für den Übersetzer <em>erhöht das Tageslimit auf 50.000 Zeichen</em><input class="in" id="trMail" type="email" value="${esc(store.get('trEmail') || '')}" data-notr></label><button class="btn ghost sm" data-sx="savemail">Speichern</button></div>
+    <div class="box"><h3>Alles übersetzen</h3><p class="note">Übersetzt nur Texte, die sich geändert haben oder noch fehlen.</p><button class="btn primary" data-sx="trall">Jetzt übersetzen</button></div>`;
+}
+async function translateAll() {
+  await run('Übersetze alle Texte', async () => {
+    const f = await GH.getFile('catalog.json'); const c = JSON.parse(f.text); const jobs = [];
+    for (const g of c.games || []) { jobs.push([g, TRF.game], [g.maintenance, TRF.maint]); for (const h of (g.history || []).slice(0, 5)) jobs.push([h, TRF.hist]); for (const d of g.dlcs || []) jobs.push([d, TRF.dlc]); for (const l of g.links || []) jobs.push([l, TRF.link]); }
+    for (const a of c.announcements || []) jobs.push([a, TRF.news]); for (const p of c.promos || []) { jobs.push([p, TRF.promo]); for (const b of p.buttons || []) jobs.push([b, TRF.btn]); }
+    for (const p of c.payments || []) jobs.push([p, TRF.payment]); for (const s of c.sales || []) jobs.push([s, TRF.sale]); if (c.launcher) jobs.push([c.launcher, TRF.launcher]);
+    for (const [o, fl] of jobs) { const n = await TR.fields(o, fl, log); if (n.length) { log('Hinweis: ' + n[0]); break; } }
+    await GH.updateCatalog((cur) => {
+      const copy = (a, b, fl) => { if (!a || !b) return; for (const k of fl) for (const l of ['en', 'ru']) if (b[`${k}_${l}`] && a[k] === b[k]) { a[`${k}_${l}`] = b[`${k}_${l}`]; a._tr = { ...(a._tr || {}), [`${k}_${l}`]: b._tr?.[`${k}_${l}`] }; } };
+      for (const g of cur.games || []) { const s = (c.games || []).find((x) => x.id === g.id); if (!s) continue; copy(g, s, TRF.game); copy(g.maintenance, s.maintenance, TRF.maint); (g.history || []).forEach((h, i) => copy(h, s.history?.[i], TRF.hist)); (g.dlcs || []).forEach((d) => copy(d, (s.dlcs || []).find((x) => x.id === d.id), TRF.dlc)); (g.links || []).forEach((l, i) => copy(l, s.links?.[i], TRF.link)); }
+      for (const a of cur.announcements || []) copy(a, (c.announcements || []).find((x) => x.id === a.id), TRF.news);
+      for (const p of cur.promos || []) { const s = (c.promos || []).find((x) => x.id === p.id); copy(p, s, TRF.promo); (p.buttons || []).forEach((b, i) => copy(b, s?.buttons?.[i], TRF.btn)); }
+      for (const p of cur.payments || []) copy(p, (c.payments || []).find((x) => x.id === p.id), TRF.payment); for (const s of cur.sales || []) copy(s, (c.sales || []).find((x) => x.id === s.id), TRF.sale); copy(cur.launcher, c.launcher, TRF.launcher);
+    }, 'Übersetzungen (Website)');
+  });
+}
+function tConnect() { return `<h1 class="sh">Verbindung</h1><div class="box"><div class="kv"><span>Store</span><b data-notr>${CFG.store.owner}/${CFG.store.repo}</b></div><div class="kv"><span>GitHub-Schlüssel</span><b><span class="pill ok">Verbunden</span></b></div><div class="kv"><span>Konto</span><b data-notr>${esc(Auth.user.name)} (Owner)</b></div>
+  <p class="note" style="margin-top:12px">Der Schlüssel liegt nur in diesem Browser. Auf fremden Geräten nach der Arbeit trennen.</p><div class="btnrow"><button class="btn danger" data-sx="disconnect">Schlüssel aus diesem Browser löschen</button></div></div>`; }
+
+// ---------- Ereignisse ----------
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-st]'); if (t && $('.studio')) { ST.tab = t.dataset.st; ST.edit = null; ST.form = null; ST.newsEdit = null; ST.adEdit = null; ST.pay = null; ST.deals = null; ST.newKeys = null; ST.log = []; return showTab(); }
+  const b = e.target.closest('[data-sx]'); if (!b) return; const d = b.dataset; const k = d.sx;
+  if (k === 'connect') { const v = $('#ghTok').value.trim(); if (!v) return; GH.token = v; try { await GH.check(); ST.gh = true; toast('Studio verbunden', 'ok'); render(); } catch (er) { GH.token = null; ST.gh = null; $('#ghErr').textContent = er.message; } return; }
+  if (!Auth.isOwner() || !GH.token) return;
+  switch (k) {
+    case 'disconnect': if (confirm('GitHub-Schlüssel aus diesem Browser löschen?')) { GH.token = null; ST.gh = null; render(); } return;
+    case 'newgame': return openGame(null);
+    case 'editgame': return openGame(d.id);
+    case 'back': ST.edit = null; ST.form = null; return showTab();
+    case 'savegame': return saveGame();
+    case 'delgame': { if (prompt(`Zum Löschen den Titel „${ST.form.title}“ eintippen:`) !== ST.form.title) return; const id = ST.form.id; const ok = await run('Lösche Spiel', () => GH.updateCatalog((c) => { c.games = c.games.filter((g) => g.id !== id); }, `Spiel gelöscht: ${id}`)); if (ok) { ST.edit = null; ST.form = null; showTab(); } return; }
+    case 'paid': readGameForm(); ST.form.pricing.paid = d.v === '1'; return showTab();
+    case 'mrm': readGameForm(); if (Array.isArray(ST.form[d.k])) ST.form[d.k].splice(+d.i, 1); else ST.form[d.k] = ''; return showTab();
+    case 'mleft': { readGameForm(); const a = ST.form[d.k]; const i = +d.i; [a[i - 1], a[i]] = [a[i], a[i - 1]]; return showTab(); }
+    case 'ladd': readGameForm(); ST.form.links.push({ label: '', url: '', icon: 'web' }); return showTab();
+    case 'lrm': readGameForm(); ST.form.links.splice(+d.i, 1); return showTab();
+    case 'savemaint': return saveMaint(d.id);
+    case 'newnews': ST.newsEdit = { showOnWeb: true, showInLauncher: true, showInGame: false, level: 'normal' }; return showTab();
+    case 'editnews': ST.newsEdit = clone((C().announcements || []).find((x) => x.id === d.id)); return showTab();
+    case 'newsback': ST.newsEdit = null; return showTab();
+    case 'nimgrm': ST.newsEdit.title = $('#nT').value; ST.newsEdit.text = $('#nX').value; ST.newsEdit.image = ''; return showTab();
+    case 'savenews': return saveNews();
+    case 'delnews': { if (!confirm('Ankündigung löschen?')) return; const id = ST.newsEdit.id; const ok = await run('Lösche Ankündigung', () => GH.updateCatalog((c) => { c.announcements = (c.announcements || []).filter((x) => x.id !== id); }, 'Ankündigung gelöscht')); if (ok) { ST.newsEdit = null; showTab(); } return; }
+    case 'newad': ST.adEdit = { id: uid('ad'), _new: true, kind: 'own', buttons: [], active: true, web: true }; return showTab();
+    case 'editad': ST.adEdit = clone((C().promos || []).find((x) => x.id === d.id)); ST.adEdit.buttons = ST.adEdit.buttons || []; return showTab();
+    case 'adback': ST.adEdit = null; return showTab();
+    case 'adkind': readAd(); ST.adEdit.kind = d.v; return showTab();
+    case 'abadd': readAd(); ST.adEdit.buttons.push({ label: '', url: '' }); return showTab();
+    case 'abrm': readAd(); ST.adEdit.buttons.splice(+d.i, 1); return showTab();
+    case 'aimgrm': readAd(); ST.adEdit.image = ''; return showTab();
+    case 'savead': return saveAd();
+    case 'delad': { if (!confirm('Werbung löschen?')) return; const id = ST.adEdit.id; const ok = await run('Lösche Werbung', () => GH.updateCatalog((c) => { c.promos = (c.promos || []).filter((x) => x.id !== id); }, 'Werbung gelöscht')); if (ok) { ST.adEdit = null; showTab(); } return; }
+    case 'pmadd': readPm(); ST.pay.push({ id: uid('pm'), type: d.t, name: { paypal: 'PayPal', link: 'Kreditkarte & mehr', bank: 'Überweisung', key: 'Spielschlüssel' }[d.t], url: '', info: '', note: '', active: true }); return showTab();
+    case 'pmrm': readPm(); ST.pay.splice(+d.i, 1); return showTab();
+    case 'savepm': return savePm();
+    case 'dadd': readDeals(); ST.deals[d.k].push(d.k === 'sales' ? { id: uid('sale'), title: '', pct: 20, items: [], banner: true, active: true } : { code: '', pct: 10, items: [], active: true }); return showTab();
+    case 'drm': readDeals(); ST.deals[d.k].splice(+d.i, 1); return showTab();
+    case 'savedeals': return saveDeals();
+    case 'sfilter': ST.salesFilter = d.v; return showTab();
+    case 'grant': case 'reject': case 'revoke': return saleAct(k, d.u, d.g);
+    case 'mkkeys': return makeKeys();
+    case 'copykeys': try { await navigator.clipboard.writeText(ST.newKeys.join('\n')); toast('Kopiert', 'ok'); } catch { toast('Bitte markieren und kopieren.'); } return;
+    case 'delkey': if (confirm('Schlüssel löschen?')) { await DB.del(`keys/${d.h}`).catch((er) => toast(er.message, 'error')); showTab(); } return;
+    case 'finduser': { const out = $('#suOut'); try { const u = await findUser($('#suQ').value); const prods = products(); out.innerHTML = `<div class="kv"><span data-notr>${esc(u.name)} · ${esc(u.email || '')} · ${esc(u.code)}</span></div>${prods.map(([id, l]) => `<div class="kv"><span data-notr>${esc(l)}</span><b>${u.licenses[id] ? `<span class="pill ok">Besitzt es</span> <button class="btn sm ghost" data-sx="revoke" data-u="${esc(u.id)}" data-g="${esc(id)}">Entziehen</button>` : `<button class="btn sm primary" data-sx="grant" data-u="${esc(u.id)}" data-g="${esc(id)}">Schenken / freischalten</button>`}</b></div>`).join('') || '<p class="mut">Noch keine kostenpflichtigen Produkte.</p>'}`; } catch (er) { out.innerHTML = `<p class="mut">${esc(er.message)}</p>`; } return; }
+    case 'rfilter': ST.repFilter = d.v; return showTab();
+    case 'rdone': await DB.patch(`reports/${d.r}`, { status: 'done', handled: SV }).catch((er) => toast(er.message, 'error')); countOpen(); return showTab();
+    case 'ruser': case 'rfind': { const out = $('#ruOut'); try { const u = k === 'ruser' ? await findUserById(d.u) : await findUser($('#ruQ').value); out.innerHTML = userCardHtml(u, d.r); out.scrollIntoView({ behavior: 'smooth' }); } catch (er) { out.innerHTML = `<p class="mut">${esc(er.message)}</p>`; } return; }
+    case 'mod': return modAct(d.a, d.u, d.r);
+    case 'savelauncher': return saveLauncher();
+    case 'savemail': store.set('trEmail', $('#trMail').value.trim() || null); toast('Gespeichert', 'ok'); return;
+    case 'trall': return translateAll();
+  }
+});
+document.addEventListener('change', async (e) => {
+  const up = e.target.closest('[data-up]'); if (up && up.files.length) {
+    const k = up.dataset.up; const files = [...up.files];
+    if (k === 'news' || k === 'ad') {
+      const file = files[0]; if (file.size > 10 * 1024 * 1024) return toast('Bild ist zu groß (max. 10 MB).', 'error');
+      if (k === 'news') { ST.newsEdit.title = $('#nT').value; ST.newsEdit.text = $('#nX').value; } else readAd();
+      const path = `media/${k === 'news' ? 'news' : 'start'}/${uid('w')}-${file.name.toLowerCase().replace(/[^\w.]+/g, '-')}`; toast('Lade Bild hoch …');
+      try { await GH.putBytes(path, new Uint8Array(await file.arrayBuffer()), 'Medien: ' + path); (k === 'news' ? ST.newsEdit : ST.adEdit).image = GH.rawUrl(path); toast('Hochgeladen', 'ok'); } catch (er) { toast(er.message, 'error'); }
+      return showTab();
+    }
+    return uploadMedia(k, files);
+  }
+  const mt = e.target.closest('[data-mt]'); if (mt) return saveMaint(mt.dataset.mt, mt.checked);
+});
