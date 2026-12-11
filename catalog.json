@@ -5,13 +5,13 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "1.4.5",
+    "version": "1.4.6",
     "notes": "",
     "mandatory": false,
-    "date": "2026-12-11T23:06:13.858Z",
+    "date": "2026-12-11T23:33:35.029Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v1.4.5/EngelCode-Hub-Setup-1.4.5-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v1.4.5/EngelCode-Hub-Setup-1.4.5-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v1.4.6/EngelCode-Hub-Setup-1.4.6-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v1.4.6/EngelCode-Hub-Setup-1.4.6-ia32.exe"
     },
     "_tr": {}
   },
@@ -351,7 +351,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T23:11:14.883Z",
+  "updated": "2026-12-11T23:33:35.772Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -397,6 +397,12 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "1.4.6",
+      "date": "2026-12-11T23:33:35.029Z",
+      "notes": "",
+      "mandatory": false
+    },
     {
       "version": "1.4.5",
       "date": "2026-12-11T23:06:13.858Z",
