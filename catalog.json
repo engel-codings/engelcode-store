@@ -179,14 +179,9 @@
       "updated": "2026-12-11T16:22:44.394Z",
       "maintenance": {
         "active": false,
-        "message": "BETA RELEASE INCOMING :)",
-        "until": "2027-02-15T13:00",
-        "_tr": {
-          "message_en": "e41ddc4cd5b8",
-          "message_ru": "e41ddc4cd5b8"
-        },
-        "message_en": "BETA RELEASE COMING SOON :)",
-        "message_ru": "СКОРО ВЫХОДИТ БЕТА-ВЕРСИЯ :)"
+        "message": "",
+        "until": null,
+        "_tr": {}
       },
       "markNew": true,
       "hidden": false,
@@ -314,5 +309,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T16:23:10.911Z"
+  "updated": "2026-12-11T16:24:16.907Z"
 }
