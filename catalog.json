@@ -351,7 +351,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T21:34:47.664Z",
+  "updated": "2026-12-11T21:38:54.092Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -378,22 +378,22 @@
       "name": "Überweisung",
       "url": "",
       "info": "KontoInhaber: Max Hofmann\nIBAN: DE27 2559 1413 0063 0748 00",
-      "note": "Verwendungszweck: Deine Email-Adresse zum Zuordnen!",
+      "note": "Rechnung:  Per Email nach Abgeschlossener Transaktion, Sowie Freischaltung durch ein Teammitglied. [ Dauer: Bis 24 Stunden ]",
       "active": true,
       "_tr": {
         "name_en": "1a3c4867dc08",
         "name_ru": "1a3c4867dc08",
         "info_en": "7684e3e6f0c0",
         "info_ru": "7684e3e6f0c0",
-        "note_en": "8f37a343b27f",
-        "note_ru": "8f37a343b27f"
+        "note_en": "689d038caeb0",
+        "note_ru": "689d038caeb0"
       },
       "name_en": "Transfer",
       "name_ru": "Перевод",
       "info_en": "Account holder: Max Hofmann\nIBAN: DE27 2559 1413 0063 0748 00",
       "info_ru": "Владелец счета: Макс Хофманн\nIBAN: DE27 2559 1413 0063 0748 00",
-      "note_en": "Purpose: Your email address for assignment!",
-      "note_ru": "Назначение платежа: ваш адрес электронной почты для привязки!"
+      "note_en": "Invoice:  By email after the transaction has been completed and approved by a team member. [Duration: Up to 24 hours]",
+      "note_ru": "Счет:  по электронной почте после завершения транзакции, а также после активации членом команды. [Продолжительность: до 24 часов]"
     }
   ],
   "launcherHistory": [
