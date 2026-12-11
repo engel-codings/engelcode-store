@@ -12,7 +12,21 @@
       "text": "Behalte alle Abos, Verträge und Raten im Blick und verpasse nie wieder eine Kündigungsfrist. Hinweis: AboWächter nutzt ein eigenes, getrenntes Konto – nicht dein EngelCode-Konto.",
       "badge": "Bald verfügbar · eigenes Konto",
       "image": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/promo-abowaechter.png",
-      "buttons": []
+      "buttons": [],
+      "_tr": {
+        "title_en": "011f74815956",
+        "title_ru": "011f74815956",
+        "text_en": "6d8bb7071b30",
+        "text_ru": "6d8bb7071b30",
+        "badge_en": "06a39a01c177",
+        "badge_ru": "06a39a01c177"
+      },
+      "title_en": "Subscription Monitor",
+      "title_ru": "AboWächter",
+      "text_en": "Keep track of all your subscriptions, contracts and installments and never miss a cancellation deadline again. Note: SubscriptionGuardian uses its own, separate account – not your EngelCode account.",
+      "text_ru": "Следите за всеми подписками, договорами и платежами и никогда больше не пропускайте сроки расторжения. Примечание: AboWächter использует свой собственный отдельный аккаунт, а не ваш аккаунт EngelCode.",
+      "badge_en": "Coming soon · Your own account",
+      "badge_ru": "Скоро доступно · Собственный аккаунт"
     },
     {
       "id": "promomxi9uogz",
@@ -24,9 +38,29 @@
         {
           "primary": true,
           "label": "Warenkorb €89,95",
-          "url": "https://de.holy.com/collections/neueinsteiger-packs/products/starter-set-deluxe?preselect=44591014740233%2C44591014773001%2C48282097516809%2C56029295673609%2C56800994328841"
+          "url": "https://de.holy.com/collections/neueinsteiger-packs/products/starter-set-deluxe?preselect=44591014740233%2C44591014773001%2C48282097516809%2C56029295673609%2C56800994328841",
+          "_tr": {
+            "label_en": "efe5a022fa97",
+            "label_ru": "efe5a022fa97"
+          },
+          "label_en": "Shopping cart €89.95",
+          "label_ru": "Корзина 89,95 €"
         }
-      ]
+      ],
+      "_tr": {
+        "title_en": "09b4b916f089",
+        "title_ru": "09b4b916f089",
+        "text_en": "98880693aa73",
+        "text_ru": "98880693aa73",
+        "badge_en": "68aa2cfa2107",
+        "badge_ru": "68aa2cfa2107"
+      },
+      "title_en": "HOLY – Deluxe Starter Set",
+      "title_ru": "HOLY — стартовый набор Deluxe",
+      "text_en": "HOLY is the alternative to sugary energy drinks & soft drinks – and combines great taste with a clear conscience. Zero sugar & premium ingredients such as vitamins, electrolytes & fiber. And all with fewer than 20 calories per 500 ml drink.",
+      "text_ru": "HOLY — это альтернатива чрезмерно сладким энергетическим и безалкогольным напиткам, сочетающая в себе отличный вкус и отсутствие чувства вины. Без сахара и с первоклассными ингредиентами, такими как витамины, электролиты и клетчатка. И все это при содержании менее 20 калорий на 500 мл напитка.",
+      "badge_en": "Black Month Deal",
+      "badge_ru": "Акция «Черный месяц»"
     }
   ],
   "games": [
@@ -135,7 +169,13 @@
       "maintenance": {
         "active": true,
         "message": "BETA RELEASE INCOMING :)",
-        "until": "2027-02-15T13:00"
+        "until": "2027-02-15T13:00",
+        "_tr": {
+          "message_en": "e41ddc4cd5b8",
+          "message_ru": "e41ddc4cd5b8"
+        },
+        "message_en": "BETA RELEASE COMING SOON :)",
+        "message_ru": "СКОРО ВЫХОДИТ БЕТА-ВЕРСИЯ :)"
       },
       "markNew": false,
       "hidden": false,
@@ -183,12 +223,24 @@
         {
           "label": "Android-App (APK)",
           "url": "https://github.com/engel-codings/Orbit/releases/latest/download/Orbit.apk",
-          "icon": "android"
+          "icon": "android",
+          "_tr": {
+            "label_en": "70fcbf8f108e",
+            "label_ru": "70fcbf8f108e"
+          },
+          "label_en": "Android app (APK)",
+          "label_ru": "Приложение для Android (APK)"
         },
         {
           "label": "Browser · iPhone & iPad (Apple)",
           "url": "https://engel-codings.github.io/Orbit/",
-          "icon": "web"
+          "icon": "web",
+          "_tr": {
+            "label_en": "e421c2651932",
+            "label_ru": "e421c2651932"
+          },
+          "label_en": "Browser · iPhone & iPad (Apple)",
+          "label_ru": "Браузер · iPhone и iPad (Apple)"
         }
       ],
       "requirements": {
@@ -201,7 +253,21 @@
       "options": [],
       "offlineMode": false,
       "dlcs": [],
-      "history": []
+      "history": [],
+      "_tr": {
+        "tagline_en": "52a29b6aa11d",
+        "tagline_ru": "52a29b6aa11d",
+        "description_en": "bae4be752c28",
+        "description_ru": "bae4be752c28",
+        "genre_en": "8809fb206f21",
+        "genre_ru": "8809fb206f21"
+      },
+      "tagline_en": "Jump from planet to planet across the universe.",
+      "tagline_ru": "Перемещайся по Вселенной с планеты на планету.",
+      "description_en": "Jump from planet to planet, dodge asteroids, and fly ever deeper into the universe. **Orbit – Planet Jump** is quick to learn and difficult to master.\n\n## Play Anywhere\n- **PC:** Here in the EngelCode Hub – you are automatically logged in with your EngelCode account\n- **Android:** as an app\n- **Apple (iPhone & iPad) and browsers:** on any device, no installation required\n\nYour account and your progress are the same everywhere.",
+      "description_ru": "Перепрыгивай с планеты на планету, уклоняйся от астероидов и лети все дальше вглубь Вселенной. **Orbit – Planet Jump** быстро осваивается, но трудно дается в совершенстве.\n\n## Играть везде\n- **ПК:** здесь, в хабе EngelCode — вы автоматически авторизованы в своей учетной записи EngelCode\n- **Android:** в виде приложения\n- **Apple (iPhone и iPad) и браузер:** на любом устройстве, без установки\n\nТвоя учетная запись и прогресс одинаковы везде.",
+      "genre_en": "Arcade · Skill",
+      "genre_ru": "Аркада · Ловкость"
     }
   ],
   "announcements": [
@@ -229,5 +295,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T12:35:40.870Z"
+  "updated": "2026-12-11T12:37:45.664Z"
 }
