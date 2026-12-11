@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -43,7 +43,7 @@ async function countOpen() {
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -57,6 +57,17 @@ async function run(label, fn) {
 }
 async function translateNote(objs) { const notes = []; for (const [o, f] of objs) { notes.push(...(await TR.fields(o, f, log))); if (notes.length) break; } if (notes.length) log('Hinweis: ' + notes[0]); }
 function counters() { $$('.smain textarea[maxlength], .smain input[maxlength]:not([type=date]):not([type=number]):not([type=datetime-local]):not(#suQ):not(#ruQ):not(#kNum)').forEach((el) => { if (el.dataset.cnt) return; el.dataset.cnt = 1; const s = document.createElement('small'); s.className = 'cnt'; const upd = () => { s.textContent = `${el.value.length} / ${el.maxLength}`; s.classList.toggle('full', el.value.length >= el.maxLength); }; el.addEventListener('input', upd); upd(); el.insertAdjacentElement('afterend', s); }); }
+
+// ---------- E-Mail über den Website-Server (Gmail) ----------
+async function mailApi(path, body) {
+  const r = await fetch('/api/mail/' + path, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (await Auth.token()) }, body: JSON.stringify(body || {}) });
+  const d = await r.json().catch(() => ({})); if (!r.ok || d.error) throw new Error(d.error || 'E-Mail-Versand fehlgeschlagen'); return d;
+}
+async function sendInvoice(u, g, resend) {
+  try { const r = await mailApi('invoice', { uid: u, item: g, resend: !!resend }); if (r.skipped) toast(r.reason); else if (r.already) toast(`Rechnung ${r.nr} wurde schon verschickt.`); else toast(`Rechnung ${r.nr} an ${r.email} verschickt ✓`, 'ok'); return r; }
+  catch (e) { toast('Rechnung: ' + e.message, 'error'); return null; }
+}
+async function sendNotice(body) { try { const r = await mailApi('notice', body); toast(`E-Mail an ${r.email} verschickt ✓`, 'ok'); } catch (e) { toast('E-Mail: ' + e.message, 'error'); } }
 
 // ---------- Übersicht ----------
 function tOverview() {
@@ -307,8 +318,8 @@ async function tSales() {
   const sum = list.filter((p) => p.status === 'done').reduce((a, p) => a + (p.price || 0), 0); const kl = Object.entries(keys).map(([h, k]) => ({ h, ...k })).sort((a, b) => (b.created || 0) - (a.created || 0));
   return `<h1 class="sh">Verkäufe</h1><div class="stats">${[[list.filter((p) => p.status === 'pending').length, 'Offene Anfragen'], [list.filter((p) => p.status === 'done').length, 'Verkauft'], [money(sum), 'Umsatz (bestätigt)'], [`${kl.filter((k) => k.usedBy).length}/${kl.length}`, 'Schlüssel eingelöst']].map(([n, l]) => `<div class="stat"><b data-notr>${n}</b><span>${l}</span></div>`).join('')}</div>
     <div class="box"><div class="shrow"><h3>Kaufanfragen</h3><div class="seg">${[['pending', 'Offen'], ['done', 'Freigeschaltet'], ['all', 'Alle']].map(([v, l]) => `<button class="${f === v ? 'on' : ''}" data-sx="sfilter" data-v="${v}">${l}</button>`).join('')}</div></div>
-      ${shown.map((p) => `<div class="sale"><div><b data-notr>${esc(p.name || '?')} <span class="mut">· ${esc(title(p.game))}</span></b><small data-notr>${money(p.price, p.currency)} · ${esc(p.methodName || p.method || '')} · Zweck <b class="sel">${esc(p.ref || '')}</b> · ${fmtTime(p.t)}</small><small data-notr>${p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : 'E-Mail unbekannt'} · ${esc(p.code)}${p.note ? ' · ' + esc(p.note) : ''}</small></div>
-        <div class="sa">${p.status === 'pending' ? `<button class="btn sm primary" data-sx="grant" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Freischalten</button><button class="btn sm" data-sx="reject" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Ablehnen</button>` : p.status === 'done' ? `<span class="pill ok">Freigeschaltet</span><button class="btn sm" data-sx="revoke" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Entziehen</button>` : `<span class="pill">${{ rejected: 'Abgelehnt', revoked: 'Entzogen' }[p.status] || esc(p.status)}</span>`}</div></div>`).join('') || '<p class="mut">Keine Einträge.</p>'}</div>
+      ${shown.map((p) => `<div class="sale"><div><b data-notr>${esc(p.name || '?')} <span class="mut">· ${esc(title(p.game))}</span></b><small data-notr>${money(p.price, p.currency)} · ${esc(p.methodName || p.method || '')} · Zweck <b class="sel">${esc(p.ref || '')}</b> · ${fmtTime(p.t)}</small><small data-notr>${p.email ? `<a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(p.email)}" target="_blank" rel="noopener">${esc(p.email)}</a>` : 'E-Mail unbekannt'} · ${esc(p.code)}${p.note ? ' · ' + esc(p.note) : ''}</small></div>
+        <div class="sa">${p.status === 'pending' ? `<button class="btn sm primary" data-sx="grant" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Freischalten</button><button class="btn sm" data-sx="reject" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Ablehnen</button>` : p.status === 'done' ? `<span class="pill ok">Freigeschaltet</span>${p.price > 0 ? (p.invoice ? `<button class="btn sm ghost" data-sx="reinv" data-u="${esc(p.uid)}" data-g="${esc(p.game)}" title="Rechnung erneut senden">🧾 ${esc(p.invoice)}</button>` : `<button class="btn sm" data-sx="reinv" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">🧾 Rechnung senden</button>`) : ''}<button class="btn sm" data-sx="revoke" data-u="${esc(p.uid)}" data-g="${esc(p.game)}">Entziehen</button>` : `<span class="pill">${{ rejected: 'Abgelehnt', revoked: 'Entzogen' }[p.status] || esc(p.status)}</span>`}</div></div>`).join('') || '<p class="mut">Keine Einträge.</p>'}</div>
     <div class="box"><h3>Spielschlüssel</h3><p class="note">Jeder Schlüssel funktioniert genau einmal. Den vollen Code siehst du nur direkt nach dem Erstellen.</p>${products().length ? `<div class="f3"><label class="fl">Produkt<select class="in" id="kGame">${products().map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label><label class="fl">Anzahl<input class="in" id="kNum" type="number" min="1" max="200" value="5"></label><button class="btn primary" data-sx="mkkeys" style="align-self:end;margin-bottom:14px">Erstellen</button></div>` : '<p class="mut">Zuerst ein Spiel kostenpflichtig stellen.</p>'}
       ${ST.newKeys ? `<div class="newkeys"><b>Neue Schlüssel – jetzt kopieren:</b><pre data-notr>${esc(ST.newKeys.join('\n'))}</pre><button class="btn sm primary" data-sx="copykeys">Alle kopieren</button></div>` : ''}
       <div class="klist">${kl.map((k) => `<div class="kv"><span data-notr>…${esc(k.hint || '')} · ${esc(title(k.game))} · ${fmtTime(k.created)}</span><b>${k.usedBy ? '<span class="pill ok">Eingelöst</span>' : `<span class="pill">Frei</span> <button class="btn sm ghost" data-sx="delkey" data-h="${esc(k.h)}">Löschen</button>`}</b></div>`).join('')}</div></div>
@@ -332,7 +343,10 @@ async function saleAct(kind, u, g) {
     if (kind === 'reject') await DB.patch(`purchases/${u}/${g}`, { status: 'rejected', handled: SV });
     if (kind === 'revoke') { const l = await DB.get(`licenses/${u}/${g}`).catch(() => null); if (l && l.key) await DB.del(`keys/${l.key}`).catch(() => {}); await DB.del(`licenses/${u}/${g}`); await DB.patch(`purchases/${u}/${g}`, { status: 'revoked', handled: SV }).catch(() => {}); }
     toast({ grant: 'Freigeschaltet – der Spieler sieht es sofort im Launcher.', reject: 'Abgelehnt', revoke: 'Lizenz entfernt' }[kind], 'ok');
-    if (kind !== 'revoke' && p.email && confirm('E-Mail an den Spieler schreiben?')) { const t = Catalog.game(g.split('--')[0])?.title || g; location.href = `mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(kind === 'grant' ? `Dein Kauf: ${t} ist freigeschaltet` : `Deine Kaufanfrage für ${t}`)}&body=${encodeURIComponent(kind === 'grant' ? `Hallo ${p.name},\n\nvielen Dank für deinen Kauf! ${t} ist jetzt in deiner Bibliothek im EngelCode Hub.\n\nViel Spaß!\nEngelCode` : `Hallo ${p.name},\n\nleider konnten wir zu deiner Kaufanfrage für ${t} (Verwendungszweck ${p.ref}) keine Zahlung finden. Falls du schon bezahlt hast, antworte einfach auf diese E-Mail.\n\nViele Grüße\nEngelCode`)}`; }
+    // E-Mails gehen automatisch über Gmail: nach dem Freischalten die Rechnung (PDF), beim Ablehnen ein Hinweis
+    if (kind === 'grant' && p.price > 0) await sendInvoice(u, g);
+    if (kind === 'reject') await sendNotice({ uid: u, kind: 'reject', item: g });
+    if (kind === 'revoke' && confirm('Dem Spieler eine E-Mail schicken, dass die Lizenz entfernt wurde?')) await sendNotice({ uid: u, kind: 'revoke', item: g });
   } catch (e) { toast(e.message, 'error'); }
   countOpen(); showTab();
 }
@@ -362,7 +376,7 @@ function userCardHtml(u, reportId) {
     <div class="kv"><span>Verwarnungen</span><b>${u.warnings}</b></div>${u.history.map((h) => `<div class="kv"><span>${{ warn: 'Verwarnung', tempban: 'Zeitsperre', permaban: 'Dauersperre', unban: 'Entsperrt' }[h.action] || esc(h.action)}${h.days ? ` (${h.days} Tage)` : ''}</span><b data-notr>${esc(h.reason || '')} · ${fmtTime(h.t)}</b></div>`).join('')}
     <label class="fl" style="margin-top:12px">Grund<input class="in" id="modReason" maxlength="200" placeholder="z. B. Beleidigungen im Chat"></label>
     <div class="btnrow"><button class="btn sm" data-sx="mod" data-a="warn" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Verwarnen</button><select class="in" id="modDays" style="width:auto;height:34px"><option value="1">1 Tag</option><option value="3">3 Tage</option><option value="7" selected>7 Tage</option><option value="30">30 Tage</option></select><button class="btn sm" data-sx="mod" data-a="tempban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Zeitsperre</button><button class="btn sm danger" data-sx="mod" data-a="permaban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Dauerhaft sperren</button>${u.ban ? `<button class="btn sm ghost" data-sx="mod" data-a="unban" data-u="${esc(u.id)}">Entsperren</button>` : ''}</div>
-    <p class="note">Nach der Strafe öffnet sich eine fertige E-Mail an den Spieler.</p></div>`;
+    <p class="note">Der Spieler bekommt automatisch eine E-Mail (über Gmail).</p></div>`;
 }
 async function modAct(a, u, r) {
   const reason = $('#modReason')?.value.trim() || ''; const days = parseInt($('#modDays')?.value, 10) || 7;
@@ -378,7 +392,7 @@ async function modAct(a, u, r) {
     if (r) await DB.patch(`reports/${r}`, { status: 'done', action: a, handled: SV }).catch(() => {});
     toast('Erledigt', 'ok');
     const usr = await findUserById(u);
-    if (usr.email && a !== 'unban') { const sub = { warn: 'Verwarnung für dein EngelCode-Konto', tempban: 'Dein EngelCode-Konto wurde vorübergehend gesperrt', permaban: 'Dein EngelCode-Konto wurde gesperrt' }[a]; const body = `Hallo ${usr.name},\n\n${{ warn: 'du hast eine Verwarnung erhalten', tempban: `dein Konto ist für ${days} Tage gesperrt`, permaban: 'dein Konto wurde dauerhaft gesperrt' }[a]}.\nGrund: ${reason}\n\nBei Fragen antworte einfach auf diese E-Mail.\n\nEngelCode`; location.href = `mailto:${encodeURIComponent(usr.email)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; }
+    if (usr.email) await sendNotice({ uid: u, kind: a, reason, days });
     countOpen(); if ($('#ruOut')) $('#ruOut').innerHTML = userCardHtml(usr, r);
   } catch (e) { toast(e.message, 'error'); }
 }
@@ -423,6 +437,28 @@ async function publishRelease(id) {
     await GH.updateCatalog((c) => { c.launcher = L; c.launcherHistory = [{ version: L.version, date: L.date, notes: L.notes, notes_en: L.notes_en, notes_ru: L.notes_ru, mandatory }, ...(c.launcherHistory || []).filter((x) => x.version !== L.version)].slice(0, 40); }, `Launcher ${r.version} (Website)`);
   });
   RELEASES = null; store.set('relCache', null); showTab();
+}
+
+// ---------- Rechnungen & E-Mail ----------
+async function tBilling() {
+  let s = {}, inv = {}, st = {}; let err = '';
+  try { s = (await DB.get('billing/settings')) || {}; inv = (await DB.get('billing/invoices')) || {}; } catch (e) { err = e.status === 401 ? 'Die Firebase-Regel für „billing“ fehlt noch (siehe Chat mit Claude).' : e.message; }
+  try { st = await (await fetch('/api/mail/status')).json(); } catch {}
+  const list = Object.values(inv).sort((a, b) => (b.date || 0) - (a.date || 0));
+  return `<h1 class="sh">Rechnungen &amp; E-Mail</h1>${err ? `<div class="callout">⚠️ ${esc(err)}</div>` : ''}
+    <div class="box"><h3>E-Mail-Versand</h3><div class="kv"><span>Absender</span><b data-notr>${esc(st.from || '–')}</b></div><div class="kv"><span>Status</span><b>${st.configured ? '<span class="pill ok">Eingerichtet</span>' : '<span class="pill warn">Gmail-App-Passwort fehlt noch</span>'}</b></div>
+      <p class="note" style="margin-top:10px">Automatisch verschickt werden: die Rechnung (PDF) nach dem Freischalten, ein Hinweis beim Ablehnen einer Kaufanfrage und E-Mails bei Verwarnung oder Sperre.</p>
+      <div class="btnrow"><button class="btn ghost" data-sx="mailtest" ${st.configured ? '' : 'disabled'}>Test-E-Mail an mich</button><button class="btn ghost" data-sx="invprev">Rechnungs-Vorschau (PDF)</button></div></div>
+    <div class="box"><h3>Rechnungsdaten</h3><p class="note">Name und vollständige Anschrift sind in Deutschland Pflicht auf jeder Rechnung. Ohne Anschrift werden keine Rechnungen verschickt.</p>
+      <label class="fl">Name / Firma<input class="in" id="bName" maxlength="80" value="${esc(s.name || 'EngelCode – Max Hofmann')}"></label>
+      <label class="fl">Anschrift<textarea class="in" id="bAddr" maxlength="200" rows="3" placeholder="Straße Hausnummer&#10;PLZ Ort">${esc(s.address || '')}</textarea></label>
+      <div class="f3"><label class="fl">E-Mail für Rückfragen<input class="in" id="bMail" type="email" maxlength="80" value="${esc(s.contactEmail || 'engelcode.support@gmail.com')}"></label>
+        <label class="fl">Umsatzsteuer<select class="in" id="bTax"><option value="klein" ${s.taxMode !== 'ust' ? 'selected' : ''}>Kleinunternehmer (§ 19 UStG)</option><option value="ust" ${s.taxMode === 'ust' ? 'selected' : ''}>Mit Umsatzsteuer</option></select></label>
+        <label class="fl">Steuersatz %<input class="in" id="bRate" type="number" min="0" max="30" value="${esc(s.vatRate ?? 19)}"></label></div>
+      <label class="fl">Steuernummer oder USt-IdNr. <em>bei Umsatzsteuer Pflicht</em><input class="in" id="bTaxId" maxlength="40" value="${esc(s.taxId || '')}"></label>
+      <label class="fl">Zusatztext unten auf der Rechnung <em>optional</em><textarea class="in" id="bFoot" maxlength="300" rows="2">${esc(s.footer || 'Bei Fragen antworte einfach auf diese E-Mail.')}</textarea></label>
+      <button class="btn primary" data-sx="savebilling">Speichern</button></div>
+    <div class="box"><h3>Verschickte Rechnungen</h3>${list.map((x) => `<div class="kv"><span data-notr>${esc(x.nr)} · ${esc(x.title)} · ${esc(x.name || '')} · ${money(x.amounts?.gross ?? x.price, x.currency)}</span><b>${x.sent ? `<small class="mut">${dateShort(x.sent)}</small>` : '<span class="pill warn">nicht gesendet</span>'} <button class="btn sm ghost" data-sx="reinv" data-u="${esc(x.uid)}" data-g="${esc(x.item)}">Erneut senden</button></b></div>`).join('') || '<p class="mut">Noch keine Rechnungen.</p>'}</div>`;
 }
 
 // ---------- Übersetzungen & Verbindung ----------
@@ -501,6 +537,12 @@ document.addEventListener('click', async (e) => {
     case 'ruser': case 'rfind': { const out = $('#ruOut'); try { const u = k === 'ruser' ? await findUserById(d.u) : await findUser($('#ruQ').value); out.innerHTML = userCardHtml(u, d.r); out.scrollIntoView({ behavior: 'smooth' }); } catch (er) { out.innerHTML = `<p class="mut">${esc(er.message)}</p>`; } return; }
     case 'mod': return modAct(d.a, d.u, d.r);
     case 'savelauncher': return saveLauncher();
+    case 'reinv': { if (b.textContent.includes('RE-') && !confirm('Rechnung erneut an den Spieler senden?')) return; b.disabled = true; await sendInvoice(d.u, d.g, true); b.disabled = false; return showTab(); }
+    case 'mailtest': try { const r = await mailApi('test'); toast(`Test-E-Mail an ${r.to} verschickt ✓`, 'ok'); } catch (er) { toast(er.message, 'error'); } return;
+    case 'invprev': try { const r = await mailApi('preview'); const bin = atob(r.pdf); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); window.open(URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })), '_blank'); } catch (er) { toast(er.message, 'error'); } return;
+    case 'savebilling': { const v = { name: $('#bName').value.trim(), address: $('#bAddr').value.trim(), contactEmail: $('#bMail').value.trim(), taxMode: $('#bTax').value, vatRate: parseInt($('#bRate').value, 10) || 19, taxId: $('#bTaxId').value.trim(), footer: $('#bFoot').value.trim() };
+      if (!v.name || !v.address) return toast('Bitte Name und Anschrift eintragen.', 'error'); if (v.taxMode === 'ust' && !v.taxId) return toast('Mit Umsatzsteuer brauchst du eine Steuernummer oder USt-IdNr.', 'error');
+      try { await DB.put('billing/settings', v); toast('Rechnungsdaten gespeichert', 'ok'); } catch (er) { toast(er.status === 401 ? 'Die Firebase-Regel für „billing“ fehlt noch.' : er.message, 'error'); } return; }
     case 'ghrel': { const v = $('#lVer').value.trim().replace(/^v/i, ''); if (!/^\d+(\.\d+){1,3}$/.test(v)) return toast('Bitte eine Versionsnummer wie 1.4.2 eintragen.', 'error'); window.open(`https://github.com/${CFG.store.owner}/${CFG.store.repo}/releases/new?tag=launcher-v${v}&title=${encodeURIComponent('EngelCode Hub ' + v)}`, '_blank', 'noopener'); return; }
     case 'relreload': $('#relList').innerHTML = '<p class="mut">Lade …</p>'; $('#relList').innerHTML = await releasesHtml(); return;
     case 'relpub': return publishRelease(d.id);

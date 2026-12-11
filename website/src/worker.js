@@ -1,0 +1,171 @@
+// EngelCode – Website-Server (Cloudflare Worker)
+// Liefert die Website aus und verschickt E-Mails über Gmail: Rechnungen nach dem Freischalten, Hinweise zu Käufen und Strafen.
+// Nur das Owner-Konto darf E-Mails auslösen (geprüft über das Firebase-Anmeldetoken). Das Gmail-App-Passwort liegt als
+// geheimer Wert bei Cloudflare (SMTP_PASS) – nie im Code und nie im Browser.
+import { WorkerMailer } from 'worker-mailer';
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+
+const PROJECT = 'orbit-game-8f095';
+const OWNER = 'ut9GJlm8XyZZNhBjwZzsA81vnKj2';
+const DB = 'https://orbit-game-8f095-default-rtdb.europe-west1.firebasedatabase.app';
+const STORE_RAW = 'https://raw.githubusercontent.com/engel-codings/engelcode-store/main/catalog.json';
+const SV = { '.sv': 'timestamp' };
+
+const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- Firebase-Anmeldung prüfen ----------
+let JWKS = null, JWKS_T = 0;
+const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+async function verify(token) {
+  const [h, p, sig] = String(token || '').split('.'); if (!sig) throw new Error('Nicht angemeldet');
+  let head, pay; try { head = JSON.parse(new TextDecoder().decode(b64u(h))); pay = JSON.parse(new TextDecoder().decode(b64u(p))); } catch { throw new Error('Ungültige Anmeldung'); }
+  if (!JWKS || Date.now() - JWKS_T > 3600e3) { JWKS = (await (await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com')).json()).keys; JWKS_T = Date.now(); }
+  const jwk = JWKS.find((k) => k.kid === head.kid); if (!jwk || head.alg !== 'RS256') throw new Error('Ungültige Anmeldung');
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sig), new TextEncoder().encode(`${h}.${p}`));
+  const now = Date.now() / 1000;
+  if (!ok || pay.aud !== PROJECT || pay.iss !== `https://securetoken.google.com/${PROJECT}` || pay.exp < now || !pay.sub) throw new Error('Ungültige Anmeldung');
+  return pay.sub;
+}
+async function fb(token, method, path, body, headers = {}) {
+  const r = await fetch(`${DB}/${path}.json?auth=${token}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  const t = await r.text(); if (!r.ok) { const e = new Error(`Datenbank ${r.status}`); e.status = r.status; throw e; }
+  return { data: t ? JSON.parse(t) : null, etag: r.headers.get('ETag') };
+}
+
+// ---------- E-Mail ----------
+async function sendMail(env, { to, name, subject, html, text, attachments }) {
+  if (!env.SMTP_USER || !env.SMTP_PASS) throw new Error('E-Mail ist noch nicht eingerichtet (Gmail-App-Passwort fehlt).');
+  const mailer = await WorkerMailer.connect({ host: 'smtp.gmail.com', port: 465, secure: true, authType: 'plain', credentials: { username: env.SMTP_USER, password: env.SMTP_PASS } });
+  try { await mailer.send({ from: { name: 'EngelCode', email: env.SMTP_USER }, to: { name: name || to, email: to }, reply: { name: 'EngelCode Support', email: env.SMTP_USER }, subject, html, text, attachments }); }
+  finally { try { await mailer.close(); } catch {} }
+}
+function shell(title, body, foot = '') {
+  return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:Segoe UI,Arial,sans-serif;color:#18181b">
+  <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
+  <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:14px;overflow:hidden">
+  <tr><td style="background:#0b0b0d;padding:22px 28px;color:#fff;font:900 20px Arial Black,Arial,sans-serif;letter-spacing:3px">ENGELCODE</td></tr>
+  <tr><td style="padding:28px"><h1 style="font-size:22px;margin:0 0 14px">${esc(title)}</h1>${body}</td></tr>
+  <tr><td style="padding:18px 28px;background:#fafafa;color:#71717a;font-size:12px;line-height:1.6">${foot || 'EngelCode · Spiele im EngelCode Hub'}</td></tr></table></td></tr></table></body></html>`;
+}
+const toText = (html) => html.replace(/<br\s*\/?>/g, '\n').replace(/<\/(p|tr|h1|h2|li)>/g, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
+
+// ---------- Rechnung ----------
+const money = (n, cur = 'EUR') => new Intl.NumberFormat('de-DE', { style: 'currency', currency: cur }).format(n || 0);
+const deDate = (d) => new Date(d).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Berlin' });
+function amounts(price, settings) {
+  const gross = Math.round((Number(price) || 0) * 100) / 100;
+  if (settings.taxMode === 'ust') { const rate = Number(settings.vatRate) || 19; const net = Math.round((gross / (1 + rate / 100)) * 100) / 100; return { gross, net, vat: Math.round((gross - net) * 100) / 100, rate }; }
+  return { gross, net: gross, vat: 0, rate: 0 };
+}
+async function nextNumber(token) {
+  const year = new Date().toLocaleString('de-DE', { year: 'numeric', timeZone: 'Europe/Berlin' });
+  for (let i = 0; i < 8; i++) {
+    const cur = await fb(token, 'GET', 'billing/counter', undefined, { 'X-Firebase-ETag': 'true' });
+    const c = cur.data && cur.data.year === year ? cur.data : { year, n: 0 };
+    const next = { year, n: (c.n || 0) + 1 };
+    try { await fb(token, 'PUT', 'billing/counter', next, { 'if-match': cur.etag }); return `RE-${year}-${String(next.n).padStart(4, '0')}`; }
+    catch (e) { if (e.status !== 412) throw e; }
+  }
+  throw new Error('Rechnungsnummer konnte nicht vergeben werden – bitte erneut versuchen.');
+}
+async function invoicePdf(inv, s) {
+  const pdf = await PDFDocument.create(); const page = pdf.addPage([595.28, 841.89]);
+  const f = await pdf.embedFont(StandardFonts.Helvetica); const fb2 = await pdf.embedFont(StandardFonts.HelveticaBold);
+  const W = (t) => String(t ?? '').replace(/[^\x20-\x7E\xA0-\xFF€–—„“”‚‘’…•]/g, '');
+  const txt = (t, x, y, size = 10, font = f, color = rgb(0.1, 0.1, 0.12)) => page.drawText(W(t), { x, y, size, font, color });
+  const right = (t, xr, y, size = 10, font = f) => txt(t, xr - font.widthOfTextAtSize(W(t), size), y, size, font);
+  page.drawRectangle({ x: 0, y: 781, width: 595.28, height: 61, color: rgb(0.043, 0.043, 0.05) });
+  txt('ENGELCODE', 50, 805, 20, fb2, rgb(1, 1, 1));
+  txt(`${s.name} · ${String(s.address || '').replace(/\n/g, ', ')}`, 50, 752, 7.5, f, rgb(0.45, 0.45, 0.5));
+  let y = 730; txt(inv.name || 'Kunde', 50, y, 11, fb2); y -= 14; txt(inv.email || '', 50, y, 10);
+  txt('Rechnung', 380, 730, 20, fb2);
+  [['Rechnungsnummer', inv.nr], ['Rechnungsdatum', deDate(inv.date)], ['Leistungsdatum', deDate(inv.date)], ['Kundennummer', inv.code || '']].forEach(([k, v], i) => { txt(k, 380, 704 - i * 15, 9, f, rgb(0.45, 0.45, 0.5)); right(v, 545, 704 - i * 15, 9, fb2); });
+  y = 610; txt(`Vielen Dank für deinen Kauf bei EngelCode!`, 50, y, 11, fb2); y -= 16;
+  txt('Wir stellen dir folgende Leistung in Rechnung:', 50, y, 10);
+  y -= 34; page.drawRectangle({ x: 50, y: y - 6, width: 495, height: 22, color: rgb(0.95, 0.95, 0.96) });
+  txt('Pos.', 58, y, 9, fb2); txt('Beschreibung', 95, y, 9, fb2); right('Menge', 400, y, 9, fb2); right('Betrag', 537, y, 9, fb2);
+  y -= 26; txt('1', 58, y, 10); txt(inv.title, 95, y, 10, fb2); right('1', 400, y, 10); right(money(inv.amounts.gross, inv.currency), 537, y, 10);
+  y -= 14; txt('Digitaler Inhalt (Spielelizenz), freigeschaltet im EngelCode Hub', 95, y, 8.5, f, rgb(0.45, 0.45, 0.5));
+  if (inv.note) { y -= 12; txt(inv.note, 95, y, 8.5, f, rgb(0.45, 0.45, 0.5)); }
+  y -= 22; page.drawLine({ start: { x: 50, y }, end: { x: 545, y }, thickness: 0.7, color: rgb(0.85, 0.85, 0.87) });
+  y -= 20;
+  if (inv.amounts.vat) { txt('Nettobetrag', 360, y, 10); right(money(inv.amounts.net, inv.currency), 537, y); y -= 15; txt(`enthaltene USt. ${inv.amounts.rate} %`, 360, y, 10); right(money(inv.amounts.vat, inv.currency), 537, y); y -= 18; }
+  txt('Gesamtbetrag', 360, y, 12, fb2); right(money(inv.amounts.gross, inv.currency), 537, y, 12, fb2);
+  y -= 40;
+  if (s.taxMode !== 'ust') { txt('Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.', 50, y, 9.5); y -= 15; }
+  txt(`Bezahlt am ${deDate(inv.paid || inv.date)} per ${inv.method || 'Zahlung'}${inv.ref ? ` (Verwendungszweck ${inv.ref})` : ''}.`, 50, y, 9.5); y -= 15;
+  if (s.footer) for (const line of String(s.footer).split('\n').slice(0, 4)) { txt(line, 50, y, 9.5); y -= 13; }
+  const fy = 70; page.drawLine({ start: { x: 50, y: fy + 34 }, end: { x: 545, y: fy + 34 }, thickness: 0.5, color: rgb(0.85, 0.85, 0.87) });
+  const col1 = [s.name, ...String(s.address || '').split('\n')].filter(Boolean).slice(0, 4); const col2 = [s.contactEmail || '', s.taxId ? (s.taxMode === 'ust' ? 'USt-IdNr./St.-Nr.: ' : 'Steuernummer: ') + s.taxId : ''].filter(Boolean);
+  col1.forEach((l, i) => txt(l, 50, fy + 20 - i * 11, 7.5, f, rgb(0.45, 0.45, 0.5))); col2.forEach((l, i) => txt(l, 320, fy + 20 - i * 11, 7.5, f, rgb(0.45, 0.45, 0.5)));
+  return await pdf.saveAsBase64();
+}
+async function titleOf(item) {
+  try { const c = await (await fetch(STORE_RAW, { cf: { cacheTtl: 60 } })).json(); const [g, d] = String(item).split('--'); const G = (c.games || []).find((x) => x.id === g); if (!G) return item; const D = d && (G.dlcs || []).find((x) => x.id === d); return D ? `${G.title} – ${D.title}` : G.title; } catch { return item; }
+}
+async function sendInvoice(env, token, { uid, item, resend }) {
+  const s = (await fb(token, 'GET', 'billing/settings')).data || {};
+  if (!s.name || !s.address) throw new Error('Bitte zuerst im Studio unter „Rechnungen“ Name und Anschrift eintragen – ohne Anschrift ist eine Rechnung in Deutschland nicht gültig.');
+  const p = (await fb(token, 'GET', `purchases/${uid}/${item}`)).data;
+  if (!p || p.status !== 'done') throw new Error('Diese Bestellung ist noch nicht freigeschaltet.');
+  if (!(p.price > 0)) return { skipped: true, reason: 'Kostenlos freigeschaltet – keine Rechnung nötig.' };
+  const priv = (await fb(token, 'GET', `private/${uid}`)).data || {}; const email = priv.email || p.email;
+  if (!email) throw new Error('Für diesen Spieler ist keine E-Mail-Adresse bekannt.');
+  let inv;
+  if (p.invoice) { inv = (await fb(token, 'GET', `billing/invoices/${p.invoice}`)).data; }
+  if (!inv) {
+    const nr = await nextNumber(token);
+    inv = { nr, uid, item, title: await titleOf(item), name: p.name || priv.name || '', email, code: p.ref ? p.ref.split('-')[1] : '', price: p.price, currency: p.currency || 'EUR', method: p.methodName || p.method || '', ref: p.ref || '', note: p.note || '', date: Date.now(), paid: p.handled || Date.now(), amounts: amounts(p.price, s), taxMode: s.taxMode || 'klein' };
+    await fb(token, 'PUT', `billing/invoices/${nr}`, inv);
+  } else if (!resend) return { nr: inv.nr, already: true };
+  const pdf = await invoicePdf(inv, s);
+  const html = shell(`Deine Rechnung ${inv.nr}`, `<p style="line-height:1.6">Hallo ${esc(inv.name || '')},</p><p style="line-height:1.6">vielen Dank für deinen Kauf! <b>${esc(inv.title)}</b> ist jetzt in deiner Bibliothek im EngelCode Hub freigeschaltet. Starte den Launcher – das Spiel steht zum Download bereit.</p>
+    <table width="100%" cellpadding="8" cellspacing="0" style="border:1px solid #e4e4e7;border-radius:10px;margin:16px 0;font-size:14px"><tr><td style="color:#71717a">Rechnungsnummer</td><td align="right"><b>${esc(inv.nr)}</b></td></tr><tr><td style="color:#71717a">Produkt</td><td align="right">${esc(inv.title)}</td></tr>
+    <tr><td style="color:#71717a">Betrag</td><td align="right"><b>${money(inv.amounts.gross, inv.currency)}</b></td></tr><tr><td style="color:#71717a">Bezahlt per</td><td align="right">${esc(inv.method)}</td></tr></table>
+    <p style="line-height:1.6">Die Rechnung findest du als PDF im Anhang.</p><p style="line-height:1.6">Viel Spaß beim Spielen!<br>Dein EngelCode-Team</p>`,
+    `${esc(s.name)} · ${esc(String(s.address).replace(/\n/g, ', '))}${s.contactEmail ? ' · ' + esc(s.contactEmail) : ''}${s.taxMode !== 'ust' ? '<br>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.' : ''}`);
+  await sendMail(env, { to: email, name: inv.name, subject: `Deine Rechnung ${inv.nr} – ${inv.title}`, html, text: toText(html), attachments: [{ filename: `Rechnung-${inv.nr}.pdf`, content: pdf, mimeType: 'application/pdf' }] });
+  await fb(token, 'PATCH', `purchases/${uid}/${item}`, { invoice: inv.nr, invoiceSent: SV });
+  await fb(token, 'PATCH', `billing/invoices/${inv.nr}`, { sent: SV, sentTo: email });
+  return { ok: true, nr: inv.nr, email };
+}
+
+// ---------- Hinweise (Kauf abgelehnt, Verwarnung, Sperre) ----------
+async function sendNotice(env, token, { uid, kind, reason = '', days = 0, item = '' }) {
+  const priv = (await fb(token, 'GET', `private/${uid}`)).data || {}; const pl = (await fb(token, 'GET', `players/${uid}/name`).catch(() => ({ data: null }))).data;
+  const email = priv.email; const name = pl || priv.name || ''; if (!email) throw new Error('Für diesen Spieler ist keine E-Mail-Adresse bekannt.');
+  const title = item ? await titleOf(item) : ''; const p = item ? (await fb(token, 'GET', `purchases/${uid}/${item}`).catch(() => ({ data: null }))).data : null;
+  const T = {
+    reject: [`Deine Kaufanfrage für ${title}`, `<p>Hallo ${esc(name)},</p><p>leider konnten wir zu deiner Kaufanfrage für <b>${esc(title)}</b>${p?.ref ? ` (Verwendungszweck <b>${esc(p.ref)}</b>)` : ''} keine Zahlung finden.</p><p>Falls du schon bezahlt hast, antworte einfach auf diese E-Mail – wir kümmern uns darum.</p><p>Viele Grüße<br>EngelCode</p>`],
+    revoke: [`Deine Lizenz für ${title}`, `<p>Hallo ${esc(name)},</p><p>deine Lizenz für <b>${esc(title)}</b> wurde entfernt${reason ? `: ${esc(reason)}` : ''}.</p><p>Bei Fragen antworte einfach auf diese E-Mail.</p><p>EngelCode</p>`],
+    warn: ['Verwarnung für dein EngelCode-Konto', `<p>Hallo ${esc(name)},</p><p>du hast eine <b>Verwarnung</b> erhalten.</p><p>Grund: ${esc(reason)}</p><p>Bitte halte dich an die Regeln, sonst kann dein Konto gesperrt werden. Bei Fragen antworte einfach auf diese E-Mail.</p><p>EngelCode</p>`],
+    tempban: ['Dein EngelCode-Konto wurde vorübergehend gesperrt', `<p>Hallo ${esc(name)},</p><p>dein Konto ist für <b>${Number(days) || 1} Tage</b> gesperrt.</p><p>Grund: ${esc(reason)}</p><p>Bei Fragen antworte einfach auf diese E-Mail.</p><p>EngelCode</p>`],
+    permaban: ['Dein EngelCode-Konto wurde gesperrt', `<p>Hallo ${esc(name)},</p><p>dein Konto wurde <b>dauerhaft gesperrt</b>.</p><p>Grund: ${esc(reason)}</p><p>Wenn du glaubst, dass das ein Fehler ist, antworte auf diese E-Mail.</p><p>EngelCode</p>`],
+    unban: ['Dein EngelCode-Konto ist wieder freigeschaltet', `<p>Hallo ${esc(name)},</p><p>deine Sperre wurde aufgehoben – du kannst wieder spielen und chatten.</p><p>EngelCode</p>`],
+  }[kind];
+  if (!T) throw new Error('Unbekannte Vorlage');
+  const html = shell(T[0], T[1].replace(/<p>/g, '<p style="line-height:1.6">'));
+  await sendMail(env, { to: email, name, subject: T[0], html, text: toText(html) });
+  return { ok: true, email };
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    if (url.pathname === '/api/mail/status') return json({ configured: !!(env.SMTP_USER && env.SMTP_PASS), from: env.SMTP_USER || null });
+    if (req.method !== 'POST') return json({ error: 'Nur POST' }, 405);
+    try {
+      const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+      const uid = await verify(token); if (uid !== OWNER) return json({ error: 'Nur für den Owner.' }, 403);
+      const body = await req.json().catch(() => ({}));
+      if (url.pathname === '/api/mail/invoice') return json(await sendInvoice(env, token, body));
+      if (url.pathname === '/api/mail/notice') return json(await sendNotice(env, token, body));
+      if (url.pathname === '/api/mail/test') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const html = shell('Test-E-Mail', '<p style="line-height:1.6">Wenn du das liest, funktioniert der E-Mail-Versand über Gmail. 🎉</p>'); await sendMail(env, { to: s.contactEmail || env.SMTP_USER, subject: 'EngelCode – Test-E-Mail', html, text: toText(html) }); return json({ ok: true, to: s.contactEmail || env.SMTP_USER }); }
+      if (url.pathname === '/api/mail/preview') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const inv = { nr: 'RE-VORSCHAU', title: 'Rostwald', name: 'Max Mustermann', email: 'kunde@beispiel.de', code: 'ABC123', price: 9.99, currency: 'EUR', method: 'PayPal', ref: 'EC-ABC123-ROSTWALD', date: Date.now(), amounts: amounts(9.99, s) }; return json({ pdf: await invoicePdf(inv, { name: s.name || 'Dein Name', address: s.address || 'Deine Anschrift', ...s }) }); }
+      return json({ error: 'Unbekannt' }, 404);
+    } catch (e) { return json({ error: e.message || String(e) }, e.message === 'Nicht angemeldet' || /Anmeldung/.test(e.message) ? 401 : 400); }
+  },
+};
