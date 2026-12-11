@@ -33,18 +33,18 @@
       "title": "HOLY - Starter Set Deluxe",
       "text": "HOLY ist die Alternative zu überzuckerten Energys & Softdrinks – und verbindet geilen Geschmack mit gutem Gewissen. Zero Zucker & Premium-Zutaten wie Vitamine, Elektrolyte & Ballaststoffe. Und das bei unter 20 Kalorien pro 500ml Drink.",
       "badge": "Black Month Deal",
-      "image": "C:\\Users\\TopL1nk\\OneDrive\\Desktop\\01-StartersetDeluxe-DE-1_800x.png",
+      "image": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/wmxjelmbc5ol-01-startersetdeluxe-de-1_800x.png",
       "buttons": [
         {
           "primary": true,
-          "label": "Warenkorb €89,95",
+          "label": "Zum Angebot",
           "url": "https://de.holy.com/collections/neueinsteiger-packs/products/starter-set-deluxe?preselect=44591014740233%2C44591014773001%2C48282097516809%2C56029295673609%2C56800994328841",
           "_tr": {
-            "label_en": "efe5a022fa97",
-            "label_ru": "efe5a022fa97"
+            "label_en": "fec91db16686",
+            "label_ru": "fec91db16686"
           },
-          "label_en": "Shopping cart €89.95",
-          "label_ru": "Корзина 89,95 €"
+          "label_en": "To the Offer",
+          "label_ru": "К предложению"
         }
       ],
       "_tr": {
@@ -60,7 +60,17 @@
       "text_en": "HOLY is the alternative to sugary energy drinks & soft drinks – and combines great taste with a clear conscience. Zero sugar & premium ingredients such as vitamins, electrolytes & fiber. And all with fewer than 20 calories per 500 ml drink.",
       "text_ru": "HOLY — это альтернатива чрезмерно сладким энергетическим и безалкогольным напиткам, сочетающая в себе отличный вкус и отсутствие чувства вины. Без сахара и с первоклассными ингредиентами, такими как витамины, электролиты и клетчатка. И все это при содержании менее 20 калорий на 500 мл напитка.",
       "badge_en": "Black Month Deal",
-      "badge_ru": "Акция «Черный месяц»"
+      "badge_ru": "Акция «Черный месяц»",
+      "product": "",
+      "priceText": "89.95",
+      "oldPrice": "",
+      "discount": "",
+      "place": "",
+      "until": null,
+      "active": true,
+      "web": true,
+      "kind": "sponsor",
+      "sponsor": ""
     }
   ],
   "games": [
@@ -322,7 +332,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T17:52:03.770Z",
+  "updated": "2026-12-11T19:54:18.764Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
