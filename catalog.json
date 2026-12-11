@@ -131,7 +131,7 @@
       },
       "version": "2.8.0",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-11T12:34:18.997Z",
+      "updated": "2026-12-11T12:35:40.588Z",
       "maintenance": {
         "active": true,
         "message": "BETA RELEASE INCOMING :)",
@@ -229,5 +229,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T12:34:51.932Z"
+  "updated": "2026-12-11T12:35:40.870Z"
 }
