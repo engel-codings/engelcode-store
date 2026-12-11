@@ -287,27 +287,27 @@
   "announcements": [
     {
       "id": "nmxiyri8z",
-      "title": "BETA RELEASE INCOMING",
-      "text": "Weihnachten steht vor der tür, sowie das neujahr somit wünschen wir euch allen schonmal einen guten rutsch ins neue jahr, und auch wir beginnen das neue jahr mit einem guten start. rostwald kommt als beta raus und ihr könnt es kostenlos spielen ob alleine oder mit euren freunden. die server werden erstmal langsam und begrenzt laufen auf dauer werden wir uns eine neue lösung überlegen. somit bis zum release und wir hoffen ihr schaltet alle ein.\n\nEuer EngelCode - Staff",
+      "title": "Rostwald startet in die Beta",
+      "text": "Weihnachten steht vor der Tür, und das neue Jahr ist auch nicht mehr weit. Wir wünschen euch schöne Feiertage und schon jetzt einen guten Rutsch!\n\nIm neuen Jahr haben wir dann etwas Großes für euch: Am 15.12.2027 startet Rostwald in die Beta. Ihr könnt es kostenlos spielen, allein oder zusammen mit euren Freunden.\n\nDamit ihr wisst, was euch erwartet: Am Anfang laufen die Server noch etwas langsam und nur eingeschränkt. Für später arbeiten wir schon an einer besseren Lösung.\n\nWir sehen uns zum Start, und wir hoffen, ihr seid alle dabei!\n\nEuer EngelCode Staff",
       "gameId": "rostwald",
       "level": "important",
       "showInGame": true,
       "showInLauncher": true,
       "date": "2026-12-11T12:30:08.675Z",
       "_tr": {
-        "title_en": "f6d7b40c06f5",
-        "title_ru": "f6d7b40c06f5",
-        "text_en": "914895b4fcff",
-        "text_ru": "914895b4fcff"
+        "title_en": "da4187e34fda",
+        "title_ru": "da4187e34fda",
+        "text_en": "a3d2effa14da",
+        "text_ru": "a3d2effa14da"
       },
-      "title_en": "BETA RELEASE COMING SOON",
-      "title_ru": "СКОРО ВЫХОДИТ БЕТА-ВЕРСИЯ",
-      "text_en": "Christmas is just around the corner, as is New Year's Eve, so we would like to wish you all a happy New Year in advance, and we, too, will be starting the new year off on the right foot. Rostwald is being released as a beta, and you can play it for free, either on your own or with your friends. To begin with, the servers will run slowly and with limited capacity. In the long term, we will come up with a new solution. So, see you at the release, and we hope you will all tune in.\n\nYour Angel Code – Staff",
-      "text_ru": "Рождество не за горами, как и Новый год, поэтому мы уже сейчас желаем всем вам счастливого Нового года, и мы тоже начнем новый год с хорошего старта. Rostwald выходит в версии бета, и вы можете играть в нее бесплатно, как в одиночку, так и с друзьями. Сначала серверы будут работать медленно и с ограничениями, но со временем мы придумаем новое решение. Итак, до выхода игры, и мы надеемся, что вы все будете с нами.\n\nВаш Код Ангела — Сотрудники"
+      "title_en": "Rostwald launches its beta version",
+      "title_ru": "Rostwald запускает бета-версию",
+      "text_en": "Christmas is just around the corner, and the New Year isn't far off either. We wish you happy holidays and a happy New Year!\n\nIn the new year, we'll have something big for you: Rostwald will enter beta on December 15, 2027. You can play it for free, alone or together with your friends.\n\nSo you know what to expect: At the beginning, the servers will still be running a bit slowly and with limited functionality. We are already working on a better solution for later.\n\nWe'll see you at the start, and we hope you'll all be there!\n\nYour AngelCode Staff",
+      "text_ru": "Рождество уже не за горами, и Новый год тоже совсем близко. Желаем вам счастливых праздников и уже сейчас — счастливого Нового года!\n\nВ новом году у нас для вас кое-что грандиозное: 15.12.2027 г. Rostwald запускается в бета-версии. Вы можете играть в нее бесплатно, в одиночку или вместе со своими друзьями.\n\nЧтобы вы знали, чего ожидать: вначале серверы будут работать немного медленнее и с ограничениями. Мы уже работаем над лучшим решением на будущее.\n\nУвидимся на старте, и мы надеемся, что вы все будете там!\n\nВаша команда EngelCode"
     }
   ],
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T16:24:16.907Z"
+  "updated": "2026-12-11T16:28:35.700Z"
 }
