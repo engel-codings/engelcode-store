@@ -176,7 +176,7 @@
       },
       "version": "3.1.0",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-11T15:38:29.873Z",
+      "updated": "2026-12-11T16:17:12.303Z",
       "maintenance": {
         "active": true,
         "message": "BETA RELEASE INCOMING :)",
@@ -188,12 +188,19 @@
         "message_en": "BETA RELEASE COMING SOON :)",
         "message_ru": "СКОРО ВЫХОДИТ БЕТА-ВЕРСИЯ :)"
       },
-      "markNew": false,
+      "markNew": true,
       "hidden": false,
       "priority": 0,
-      "modes": [],
+      "modes": [
+        "single",
+        "local",
+        "online",
+        "coop"
+      ],
       "languages": [
-        "de"
+        "de",
+        "en",
+        "ru"
       ],
       "_tr": {
         "tagline_en": "59fc29c199f8",
@@ -208,7 +215,8 @@
       "description_en": "In the middle of the deep forest, with nothing but a rusty car and your tools: In **Rostwald**, you repair and build cars piece by piece, gather supplies, survive hunger, cold and the night – and gradually build your own workshop.\n\n## What to expect\n- Disassemble cars screw by screw, repair them, tune them up and drive them\n- Actually pick up and carry items – no magic inventory\n- Backpack and trunk for supplies\n- Own workshop with vehicle lift, customer orders and sales listings\n- Fix up junkyard cars and sell them for a profit\n- A loyal dog accompanies you\n- Can be played completely offline",
       "description_ru": "В чаще леса, имея в своем распоряжении лишь ржавый автомобиль и инструменты: в игре **Rostwald** ты будешь ремонтировать и собирать автомобили деталь за деталью, собирать припасы, бороться с голодом, холодом и ночной темнотой, а также постепенно строить собственную мастерскую.\n\n## Что вас ждет\n- Разбирайте автомобили до последнего винтика, ремонтируйте, тюнингуйте и катайтесь\n- Действительно брать предметы в руки и носить их с собой — никакого волшебного инвентаря\n- Рюкзак и багажник для запасов\n- Собственная мастерская с подъемником, заказы клиентов и объявления о продаже\n- Восстановление автомобилей с авторазборки и их продажа с прибылью\n- Тебя сопровождает верный пес\n- Полностью доступна для игры в автономном режиме",
       "genre_en": "Survival · Simulation",
-      "genre_ru": "Выживание · Симулятор"
+      "genre_ru": "Выживание · Симулятор",
+      "age": "0"
     },
     {
       "id": "orbit",
@@ -306,5 +314,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T15:38:33.677Z"
+  "updated": "2026-12-11T16:17:12.616Z"
 }
