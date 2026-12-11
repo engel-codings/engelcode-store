@@ -111,8 +111,8 @@
       "releaseDate": "2026-12-10",
       "updated": "2026-12-11T00:19:45.273Z",
       "maintenance": {
-        "active": false,
-        "message": "",
+        "active": true,
+        "message": "BETA RELEASE INCOMING !!!",
         "until": null
       }
     },
@@ -165,5 +165,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T00:19:45.273Z"
+  "updated": "2026-12-11T00:32:53.404Z"
 }
