@@ -96,7 +96,6 @@
         "Open World",
         "Simulation",
         "Singleplayer",
-        "Offline",
         "Online + Coop",
         "Sandbox"
       ],
@@ -204,7 +203,7 @@
       },
       "version": "3.1.0",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-11T20:24:16.456Z",
+      "updated": "2026-12-11T20:25:30.269Z",
       "maintenance": {
         "active": false,
         "message": "",
@@ -352,7 +351,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T20:24:16.457Z",
+  "updated": "2026-12-11T20:25:30.269Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
