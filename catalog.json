@@ -309,5 +309,26 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T16:28:35.700Z"
+  "updated": "2026-12-11T17:03:45.909Z",
+  "payments": [
+    {
+      "id": "pmmxj8hsp0",
+      "type": "key",
+      "name": "Spielschlüssel",
+      "url": "",
+      "info": "",
+      "note": "Freischaltung Sofort !",
+      "active": true,
+      "_tr": {
+        "name_en": "1b42659d9c7e",
+        "name_ru": "1b42659d9c7e",
+        "note_en": "01eb1468ae7c",
+        "note_ru": "01eb1468ae7c"
+      },
+      "name_en": "Game key",
+      "name_ru": "Ключ для игры",
+      "note_en": "Activate now!",
+      "note_ru": "Активация немедленно!"
+    }
+  ]
 }
