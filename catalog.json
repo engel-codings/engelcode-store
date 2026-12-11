@@ -4,7 +4,17 @@
     "developer": "EngelCode",
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
-  "launcher": null,
+  "launcher": {
+    "version": "1.4.2",
+    "notes": "",
+    "mandatory": false,
+    "date": "2026-12-11T20:13:50.734Z",
+    "downloads": {
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v1.4.2/EngelCode-Hub-Setup-1.4.2-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v1.4.2/EngelCode-Hub-Setup-1.4.2-ia32.exe"
+    },
+    "_tr": {}
+  },
   "promos": [
     {
       "id": "abowaechter",
@@ -332,7 +342,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T19:54:18.764Z",
+  "updated": "2026-12-11T20:13:51.324Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -375,6 +385,14 @@
       "info_ru": "Владелец счета: Макс Хофманн\nIBAN: DE27 2559 1413 0063 0748 00",
       "note_en": "Payment reference: Email address – From your account – for the code!",
       "note_ru": "Назначение платежа: адрес электронной почты — из вашей учетной записи — для кода!"
+    }
+  ],
+  "launcherHistory": [
+    {
+      "version": "1.4.2",
+      "date": "2026-12-11T20:13:50.734Z",
+      "notes": "",
+      "mandatory": false
     }
   ]
 }
