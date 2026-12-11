@@ -76,7 +76,7 @@ const Auth = {
     const p = await DB.get(`players/${u.localId}`).catch(() => null);
     this.user = { id: u.localId, email: u.email, name: (p && p.name) || u.displayName || (u.email || '').split('@')[0], code: codeOf(u.localId), google: (u.providerUserInfo || []).some((x) => x.providerId === 'google.com'), needsName: !(p && p.name) };
     // E-Mail für den Owner (Meldungen, Käufe) wie im Launcher hinterlegen
-    if (u.email) DB.patch(`private/${u.localId}`, { email: u.email, name: this.user.name }).catch(() => {});
+    if (u.email) DB.patch(`private/${u.localId}`, { email: u.email, name: this.user.name, provider: this.user.google ? 'google' : 'password', web: true }).catch(() => {});
     document.dispatchEvent(new CustomEvent('auth')); return this.user;
   },
   async restore() { const rt = store.get('rt'); if (!rt) return null; try { return await this.session(rt); } catch (e) { if (/neu an/.test(e.message)) store.set('rt', null); return null; } },

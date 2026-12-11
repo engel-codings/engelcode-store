@@ -404,13 +404,19 @@ async function tAccounts() {
   try { players = (await DB.get('players')) || {}; } catch (e) { err = e.message; }
   try { priv = (await DB.get('private')) || {}; } catch (e) { err = e.status === 401 ? 'Damit E-Mails in der Liste erscheinen, fehlt noch eine Zeile in den Firebase-Regeln (siehe Chat mit Claude). Suchen nach Name und Code geht trotzdem.' : e.message; }
   const ids = [...new Set([...Object.keys(players), ...Object.keys(priv)])];
-  ST.accounts = ids.map((id) => { const p = players[id] || {}; const pr = priv[id] || {}; return { id, name: p.name || pr.name || '?', email: pr.email || '', code: codeOf(id), seen: Math.max(p.seen || 0, p.hub?.t || 0), hub: !!p.hub }; }).sort((a, b) => (b.seen || 0) - (a.seen || 0));
-  return `<div class="shrow"><h1 class="sh">Konten</h1><span class="mut">${ST.accounts.length} Konten</span></div>${err ? `<div class="callout">ℹ️ ${esc(err)}</div>` : ''}
-    <div class="box"><div class="coupon"><input class="in" id="accQ" placeholder="Suchen nach Name, E-Mail oder Freundescode" autocomplete="off"></div>
+  // Nur echte EngelCode-Konten (mit E-Mail oder im Hub/Website genutzt) – alte Orbit-Gastkonten ausblenden
+  const all = ids.map((id) => { const p = players[id] || {}; const pr = priv[id] || {}; return { id, name: p.name || pr.name || '?', email: pr.email || '', code: codeOf(id), seen: Math.max(p.seen || 0, p.hub?.t || 0, pr.t || 0), provider: pr.provider || '', guest: !pr.email && !p.hub && !pr.hub && !pr.web }; }).sort((a, b) => (b.seen || 0) - (a.seen || 0));
+  ST.accounts = all; ST.accTab = ST.accTab || 'password';
+  const cnt = { password: all.filter((a) => !a.guest && a.provider === 'password').length, google: all.filter((a) => !a.guest && a.provider === 'google').length, unknown: all.filter((a) => !a.guest && !a.provider).length, guest: all.filter((a) => a.guest).length };
+  return `<div class="shrow"><h1 class="sh">Konten</h1><span class="mut">${all.length - cnt.guest} EngelCode-Konten</span></div>${err ? `<div class="callout">ℹ️ ${esc(err)}</div>` : ''}
+    <div class="box"><div class="seg" style="margin-bottom:12px">${[['password', 'E-Mail-Konten'], ['google', 'Google-Konten'], ['unknown', 'Noch nicht zugeordnet'], ['guest', 'Alte Orbit-Gäste']].map(([k, l]) => `<button class="${ST.accTab === k ? 'on' : ''}" data-sx="acctab" data-v="${k}">${l} (${cnt[k]})</button>`).join('')}</div>
+    ${ST.accTab === 'unknown' ? '<p class="note">Konten, die sich seit dem Update noch nicht neu angemeldet haben. Beim nächsten Anmelden im Launcher oder auf der Website werden sie automatisch als E-Mail- oder Google-Konto einsortiert.</p>' : ST.accTab === 'guest' ? '<p class="note">Alte Gastkonten aus Orbit ohne E-Mail. Ab Orbit 1.7 gibt es keine Gastkonten mehr.</p>' : ''}
+    <div class="coupon"><input class="in" id="accQ" placeholder="Suchen nach Name, E-Mail oder Freundescode" autocomplete="off"></div>
     <div class="acclist" id="accList">${accRows('')}</div></div><div id="accOut"></div>`;
 }
 function accRows(q) {
-  q = q.trim().toLowerCase(); const list = (ST.accounts || []).filter((a) => !q || a.name.toLowerCase().includes(q) || a.email.toLowerCase().includes(q) || a.code.toLowerCase() === q.toLowerCase());
+  q = q.trim().toLowerCase(); const t = ST.accTab || 'password';
+  const list = (ST.accounts || []).filter((a) => (t === 'guest' ? a.guest : !a.guest && (t === 'unknown' ? !a.provider : a.provider === t))).filter((a) => !q || a.name.toLowerCase().includes(q) || a.email.toLowerCase().includes(q) || a.code.toLowerCase() === q.toLowerCase());
   return list.slice(0, 200).map((a) => `<button class="accrow" data-sx="acc" data-u="${esc(a.id)}"><span class="av sm" style="--h:${[...a.name].reduce((x, c) => x + c.charCodeAt(0), 0) % 360}"><b>${esc(a.name.slice(0, 1).toUpperCase())}</b></span><b data-notr>${esc(a.name)}</b><span class="mut" data-notr>${esc(a.email)}</span><span class="mut" data-notr>${esc(a.code)}</span><small class="mut">${a.seen ? fmtTime(a.seen) : '–'}</small></button>`).join('') + (list.length > 200 ? `<p class="mut">… und ${list.length - 200} weitere – bitte genauer suchen.</p>` : '') || '<p class="mut">Keine Treffer.</p>';
 }
 async function accDetail(id) {
@@ -568,6 +574,7 @@ document.addEventListener('click', async (e) => {
     case 'mod': return modAct(d.a, d.u, d.r);
     case 'savelauncher': return saveLauncher();
     case 'acc': return accDetail(d.u);
+    case 'acctab': ST.accTab = d.v; return showTab();
     case 'accreset': { if (!confirm(`Passwort-Reset-Mail an ${d.e} senden?`)) return; try { await Auth.reset(d.e); toast(`Reset-Mail an ${d.e} verschickt ✓`, 'ok'); } catch (er) { toast(er.message, 'error'); } return; }
     case 'copy': try { await navigator.clipboard.writeText(d.v); toast('Kopiert', 'ok'); } catch { toast(d.v); } return;
     case 'reinv': { if (b.textContent.includes('RE-') && !confirm('Rechnung erneut an den Spieler senden?')) return; b.disabled = true; await sendInvoice(d.u, d.g, true); b.disabled = false; return showTab(); }
