@@ -50,12 +50,14 @@
       "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-cover.png",
       "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-hero.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-shot1.png",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgtzli5-screenshot-2026-12-10-013752.png",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgtzsc4-screenshot-2026-12-10-013824.png",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgtzyc1-screenshot-2026-12-10-013847.png",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgu04n2-screenshot-2026-12-10-013932.png",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxgu0aoa-screenshot-2026-12-10-013950.png"
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiywhpg-rostwald-2-9-preview-1-fahrt.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiywj5b-rostwald-2-9-preview-2-see.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiywkx5-rostwald-2-9-preview-3-bus.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiywmca-rostwald-2-9-preview-4-zuhause.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiywogz-rostwald-2-9-preview-5-kreisel.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiywqk0-rostwald-2-9-preview-6-tanke.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiyws7a-rostwald-2-9-preview-7-wasch.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rostwald/mxiywtpc-rostwald-2-9-preview-8-kneipe.jpg"
       ],
       "videos": [],
       "requirements": {
@@ -81,7 +83,13 @@
         {
           "version": "2.8.0",
           "date": "2026-12-11T00:19:45.273Z",
-          "changelog": "Waschstraße: Halle mit Dach, Glaswänden, Markierung und Ampel. Man fährt auf die Markierung und zahlt bei Waschmeister Jens. Dann laufen Bürsten und Wasser mit Timer, danach wird die Ampel grün.\nPizzabote: Man fragt Luigi nach dem Job. Danach kommen Bestellungen aufs Handy, oder man fragt ihn direkt. Die Pizza holt man von der Theke und übergibt sie dem Kunden.\nHandy: Startbildschirm mit 12 Apps, darunter neu Wetter, Rechner, Notizen und Uhr. Unten gibt es Zurück, Home und eine Übersicht der geöffneten Apps. Alles wird mit der Maus bedient.\nStraßen: Gehwege an allen Straßen, mit Lücken an Einfahrten, Feldwegen und Kreiseln. Zuhause gibt es eine asphaltierte Einfahrt, das Loch in der Straße ist weg. Die Zufahrt vom Kreisel zur Tanke ist jetzt flach.\nKaltenbach:\nDie Kneipe ist neu eingerichtet, der Eingang bleibt frei.\nDie Warenannahme liegt hinter dem Laden und hat eine eigene Zufahrt.\nDer Pfandautomat steht etwas weiter rechts.\nBänke stehen nur noch am Rand.\nSägewerk: Die Warenannahme liegt nicht mehr auf der Holzannahme.\nNPCs und Gurt: Die NPCs bewegen sich natürlicher und brechen ab, wenn man sie anspricht. Beim Antworten gestikulieren sie. Der Gurt hängt nicht mehr frei in der Luft.\nHauptmenü: eigene Musik, die Spielgeräusche sind dort stumm. Die Lautstärke stellt man unter Einstellungen → Sound ein."
+          "changelog": "Waschstraße: Halle mit Dach, Glaswänden, Markierung und Ampel. Man fährt auf die Markierung und zahlt bei Waschmeister Jens. Dann laufen Bürsten und Wasser mit Timer, danach wird die Ampel grün.\nPizzabote: Man fragt Luigi nach dem Job. Danach kommen Bestellungen aufs Handy, oder man fragt ihn direkt. Die Pizza holt man von der Theke und übergibt sie dem Kunden.\nHandy: Startbildschirm mit 12 Apps, darunter neu Wetter, Rechner, Notizen und Uhr. Unten gibt es Zurück, Home und eine Übersicht der geöffneten Apps. Alles wird mit der Maus bedient.\nStraßen: Gehwege an allen Straßen, mit Lücken an Einfahrten, Feldwegen und Kreiseln. Zuhause gibt es eine asphaltierte Einfahrt, das Loch in der Straße ist weg. Die Zufahrt vom Kreisel zur Tanke ist jetzt flach.\nKaltenbach:\nDie Kneipe ist neu eingerichtet, der Eingang bleibt frei.\nDie Warenannahme liegt hinter dem Laden und hat eine eigene Zufahrt.\nDer Pfandautomat steht etwas weiter rechts.\nBänke stehen nur noch am Rand.\nSägewerk: Die Warenannahme liegt nicht mehr auf der Holzannahme.\nNPCs und Gurt: Die NPCs bewegen sich natürlicher und brechen ab, wenn man sie anspricht. Beim Antworten gestikulieren sie. Der Gurt hängt nicht mehr frei in der Luft.\nHauptmenü: eigene Musik, die Spielgeräusche sind dort stumm. Die Lautstärke stellt man unter Einstellungen → Sound ein.",
+          "_tr": {
+            "changelog_en": "573d99b85e8b",
+            "changelog_ru": "573d99b85e8b"
+          },
+          "changelog_en": "Car wash: Hall with roof, glass walls, markings and traffic light. You drive onto the marked area and pay Car Wash Attendant Jens. Then the brushes and water run with a timer, after which the traffic light turns green.\nPizza delivery person: You ask Luigi about the job. After that, orders come to your cell phone, or you ask him directly. You pick up the pizza from the counter and hand it to the customer.\nMobile phone: Home screen with 12 apps, including new Weather, Calculator, Notes, and Clock apps. At the bottom, there are Back, Home, and an overview of the open apps. Everything is operated with the mouse.\nStreets: Sidewalks on all streets, with gaps at driveways, dirt roads, and roundabouts. At home, there is a paved driveway, and the pothole in the street is gone. The access road from the roundabout to the gas station is now level.\nKaltenbach:\nThe pub has been newly furnished, and the entrance remains unobstructed.\nThe goods receiving area is located behind the store and has its own access road.\nThe deposit return machine is a little further to the right.\nBenches are only at the edge.\nSawmill: Goods are no longer received at the timber receiving area.\nNPCs and belt: The NPCs move more naturally and stop when you talk to them. They gesture when answering. The belt no longer hangs freely in the air.\nMain menu: Your own music; the game sounds are muted there. The volume can be adjusted under Settings → Sound.",
+          "changelog_ru": "Автомойка: помещение с крышей, стеклянными стенами, разметкой и светофором. Вы подъезжаете к разметке и платите мастеру автомойки Йенсу. Затем по таймеру включаются щетки и вода, после чего загорается зеленый сигнал светофора.\nКурьер по доставке пиццы: Сначала нужно спросить Луиджи о работе. После этого заказы приходят на мобильный телефон, или вы спрашиваете его напрямую. Пиццу забирают с прилавка и передают клиенту.\nМобильный телефон: стартовый экран с 12 приложениями, включая новые приложения «Погода», «Калькулятор», «Заметки» и «Часы». Внизу находятся кнопки «Назад», «Главная» и обзор открытых приложений. Все функции управляются с помощью мыши.\nДороги: тротуары на всех дорогах, с разрывами на подъездных путях, проселочных дорогах и кольцевых развязках. Дома есть асфальтированный подъезд, яма на дороге исчезла. Подъезд от кольцевой развязки к заправочной станции теперь ровный.\nКальтенбах:\nПаб недавно отремонтирован, вход остается свободным.\nЗона приема товаров находится за магазином и имеет собственный подъезд.\nАвтомат для приема тары находится немного правее.\nСкамейки остались только по краям.\nЛесопильный завод: зона приемки товаров больше не находится в зоне приемки древесины.\nNPC и ремень: NPC движутся более естественно и останавливаются, когда к ним обращаются. Отвечая, они жестикулируют. Ремень больше не висит свободно в воздухе.\nГлавное меню: собственная музыка, звуки игры здесь отключены. Громкость можно настроить в разделе «Настройки» → «Звук»."
         },
         {
           "version": "2.8.0",
@@ -123,12 +131,33 @@
       },
       "version": "2.8.0",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-11T00:35:42.369Z",
+      "updated": "2026-12-11T12:34:18.997Z",
       "maintenance": {
         "active": true,
         "message": "BETA RELEASE INCOMING :)",
         "until": "2027-02-15T13:00"
-      }
+      },
+      "markNew": false,
+      "hidden": false,
+      "priority": 0,
+      "modes": [],
+      "languages": [
+        "de"
+      ],
+      "_tr": {
+        "tagline_en": "59fc29c199f8",
+        "tagline_ru": "59fc29c199f8",
+        "description_en": "d3c1e2273008",
+        "description_ru": "d3c1e2273008",
+        "genre_en": "862e51d894ac",
+        "genre_ru": "862e51d894ac"
+      },
+      "tagline_en": "Screw. Survive. Build.",
+      "tagline_ru": "Крутить гайки. Выживать. Строить.",
+      "description_en": "In the middle of the deep forest, with nothing but a rusty car and your tools: In **Rostwald**, you repair and build cars piece by piece, gather supplies, survive hunger, cold and the night – and gradually build your own workshop.\n\n## What to expect\n- Disassemble cars screw by screw, repair them, tune them up and drive them\n- Actually pick up and carry items – no magic inventory\n- Backpack and trunk for supplies\n- Own workshop with vehicle lift, customer orders and sales listings\n- Fix up junkyard cars and sell them for a profit\n- A loyal dog accompanies you\n- Can be played completely offline",
+      "description_ru": "В чаще леса, имея в своем распоряжении лишь ржавый автомобиль и инструменты: в игре **Rostwald** ты будешь ремонтировать и собирать автомобили деталь за деталью, собирать припасы, бороться с голодом, холодом и ночной темнотой, а также постепенно строить собственную мастерскую.\n\n## Что вас ждет\n- Разбирайте автомобили до последнего винтика, ремонтируйте, тюнингуйте и катайтесь\n- Действительно брать предметы в руки и носить их с собой — никакого волшебного инвентаря\n- Рюкзак и багажник для запасов\n- Собственная мастерская с подъемником, заказы клиентов и объявления о продаже\n- Восстановление автомобилей с авторазборки и их продажа с прибылью\n- Тебя сопровождает верный пес\n- Полностью доступна для игры в автономном режиме",
+      "genre_en": "Survival · Simulation",
+      "genre_ru": "Выживание · Симулятор"
     },
     {
       "id": "orbit",
@@ -200,5 +229,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T12:30:14.855Z"
+  "updated": "2026-12-11T12:34:51.932Z"
 }
