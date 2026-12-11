@@ -66,6 +66,11 @@
       "history": [
         {
           "version": "2.8.0",
+          "date": "2026-12-11T00:19:45.273Z",
+          "changelog": "Waschstraße: Halle mit Dach, Glaswänden, Markierung und Ampel. Man fährt auf die Markierung und zahlt bei Waschmeister Jens. Dann laufen Bürsten und Wasser mit Timer, danach wird die Ampel grün.\nPizzabote: Man fragt Luigi nach dem Job. Danach kommen Bestellungen aufs Handy, oder man fragt ihn direkt. Die Pizza holt man von der Theke und übergibt sie dem Kunden.\nHandy: Startbildschirm mit 12 Apps, darunter neu Wetter, Rechner, Notizen und Uhr. Unten gibt es Zurück, Home und eine Übersicht der geöffneten Apps. Alles wird mit der Maus bedient.\nStraßen: Gehwege an allen Straßen, mit Lücken an Einfahrten, Feldwegen und Kreiseln. Zuhause gibt es eine asphaltierte Einfahrt, das Loch in der Straße ist weg. Die Zufahrt vom Kreisel zur Tanke ist jetzt flach.\nKaltenbach:\nDie Kneipe ist neu eingerichtet, der Eingang bleibt frei.\nDie Warenannahme liegt hinter dem Laden und hat eine eigene Zufahrt.\nDer Pfandautomat steht etwas weiter rechts.\nBänke stehen nur noch am Rand.\nSägewerk: Die Warenannahme liegt nicht mehr auf der Holzannahme.\nNPCs und Gurt: Die NPCs bewegen sich natürlicher und brechen ab, wenn man sie anspricht. Beim Antworten gestikulieren sie. Der Gurt hängt nicht mehr frei in der Luft.\nHauptmenü: eigene Musik, die Spielgeräusche sind dort stumm. Die Lautstärke stellt man unter Einstellungen → Sound ein."
+        },
+        {
+          "version": "2.8.0",
           "date": "2026-12-11T00:13:19.288Z",
           "changelog": "Waschstraße: Halle mit Dach, Glaswänden, Markierung und Ampel. Man fährt auf die Markierung und zahlt bei Waschmeister Jens. Dann laufen Bürsten und Wasser mit Timer, danach wird die Ampel grün.\nPizzabote: Man fragt Luigi nach dem Job. Danach kommen Bestellungen aufs Handy, oder man fragt ihn direkt. Die Pizza holt man von der Theke und übergibt sie dem Kunden.\nHandy: Startbildschirm mit 12 Apps, darunter neu Wetter, Rechner, Notizen und Uhr. Unten gibt es Zurück, Home und eine Übersicht der geöffneten Apps. Alles wird mit der Maus bedient.\nStraßen: Gehwege an allen Straßen, mit Lücken an Einfahrten, Feldwegen und Kreiseln. Zuhause gibt es eine asphaltierte Einfahrt, das Loch in der Straße ist weg. Die Zufahrt vom Kreisel zur Tanke ist jetzt flach.\nKaltenbach:\nDie Kneipe ist neu eingerichtet, der Eingang bleibt frei.\nDie Warenannahme liegt hinter dem Laden und hat eine eigene Zufahrt.\nDer Pfandautomat steht etwas weiter rechts.\nBänke stehen nur noch am Rand.\nSägewerk: Die Warenannahme liegt nicht mehr auf der Holzannahme.\nNPCs und Gurt: Die NPCs bewegen sich natürlicher und brechen ab, wenn man sie anspricht. Beim Antworten gestikulieren sie. Der Gurt hängt nicht mehr frei in der Luft.\nHauptmenü: eigene Musik, die Spielgeräusche sind dort stumm. Die Lautstärke stellt man unter Einstellungen → Sound ein."
         },
@@ -104,7 +109,7 @@
       },
       "version": "2.8.0",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-11T00:13:19.288Z",
+      "updated": "2026-12-11T00:19:45.273Z",
       "maintenance": {
         "active": false,
         "message": "",
@@ -160,5 +165,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T00:13:19.288Z"
+  "updated": "2026-12-11T00:19:45.273Z"
 }
