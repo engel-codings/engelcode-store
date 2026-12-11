@@ -82,8 +82,8 @@ async function launcherHistory() {
 function dlButtons(big = false) {
   const L = launcherInfo();
   if (!L) return `<div class="dlbtns"><button class="btn primary ${big ? 'xl' : ''}" disabled>${ICON.win} Download folgt in Kürze</button></div>`;
-  return `<div class="dlbtns"><a class="btn primary ${big ? 'xl' : ''}" href="${esc(L.downloads.x64 || L.downloads.ia32)}" data-dl>${ICON.win} EngelCode Hub herunterladen</a>
-    ${L.downloads.ia32 && L.downloads.x64 ? `<a class="btn ghost ${big ? 'lg' : 'sm'}" href="${esc(L.downloads.ia32)}" data-dl>32-Bit-Version</a>` : ''}</div>
+  return `<div class="dlbtns"><a class="btn primary ${big ? 'xl' : ''}" href="${esc(L.downloads.x64 || L.downloads.ia32)}" data-dl="${L.downloads.x64 ? '64' : '32'}">${ICON.win} EngelCode Hub herunterladen</a>
+    ${L.downloads.ia32 && L.downloads.x64 ? `<a class="btn ghost ${big ? 'lg' : 'sm'}" href="${esc(L.downloads.ia32)}" data-dl="32">32-Bit-Version</a>` : ''}</div>
     <small class="dlmeta">Version <span data-notr>${esc(L.version)}</span> · ${date(L.date)} · Windows 10/11</small>`;
 }
 
@@ -168,15 +168,16 @@ function pageGame(id) {
   const links = (g.links || []).map((l) => `<a class="btn ghost block" href="${esc(l.url)}" target="_blank" rel="noopener">${ICON[l.icon] || ICON.web} ${esc(loc(l, 'label'))}</a>`).join('');
   const req = g.requirements || {}; const rk = [['os', 'Betriebssystem'], ['cpu', 'Prozessor'], ['ram', 'Arbeitsspeicher'], ['gpu', 'Grafik'], ['storage', 'Speicherplatz']];
   const reqCol = (o, t) => o ? `<div><h4>${t}</h4>${rk.filter(([k]) => o[k]).map(([k, l]) => `<div class="kv"><span>${l}</span><b data-notr>${esc(o[k])}</b></div>`).join('')}</div>` : '';
+  S.gallery = media; S.mediaIdx = mi;
   const hist = uniqHist(g);
-  return `<div class="gp"><div class="gph"><h1 class="display" data-notr>${esc(g.title)}</h1><div class="gtags">${(g.tags || []).slice(0, 6).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div>
+  return `<div class="gp"><div class="gph"><h1 class="display" data-notr>${esc(g.title)}</h1><div class="gtags">${(g.tags || []).slice(0, 12).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div>
   <div class="gpgrid"><div class="gpmain">
-    <div class="gal">${cur ? (cur.v ? `<video src="${esc(cur.v)}" controls autoplay muted playsinline></video>` : `<img src="${esc(cur.i)}" alt="">`) : ''}</div>
-    ${media.length > 1 ? `<div class="thumbs">${media.map((x, i) => `<button class="${i === mi ? 'on' : ''}" data-media="${i}">${x.v ? `<span class="vt">${ICON.play}</span>` : `<img src="${esc(x.i)}" alt="" loading="lazy">`}</button>`).join('')}</div>` : ''}
+    ${galleryHtml(media, mi)}
     ${loc(g, 'tagline') ? `<p class="lead" data-notr>${esc(loc(g, 'tagline'))}</p>` : ''}
     <div class="desc" data-notr>${md(loc(g, 'description'))}</div>
     ${(g.dlcs || []).length ? `<h2 class="h2">Erweiterungen</h2><div class="dlcs">${g.dlcs.map((d) => { const paid = isPaid(d); const o = owns(g, d); return `<div class="dlc">${d.image ? `<img src="${esc(d.image)}" alt="" loading="lazy">` : ''}<div><b data-notr>${esc(loc(d, 'title'))}</b><p data-notr>${esc(plain(loc(d, 'description'), 140))}</p><div class="dlcf">${paid ? (o && Auth.user && !Auth.isOwner() ? '<span class="owned">Im Besitz</span>' : priceTag(quote(g, d))) : `<b>${esc(d.price || 'Kostenlos')}</b>`}${paid && !o && owns(g) ? `<button class="btn sm primary" data-buy="${esc(g.id)}" data-dlc="${esc(d.id)}">Kaufen</button>` : ''}</div></div></div>`; }).join('')}</div>` : ''}
     ${hist.length ? `<div class="h2row"><h2 class="h2">Updates</h2><a class="more" href="/updates/${encodeURIComponent(g.id)}" data-link>Alle Patch Notes →</a></div><div class="patches">${hist.slice(0, 3).map((h) => patchHtml(g, h)).join('')}</div>` : ''}
+    ${g.status !== 'comingsoon' ? reviewsBox(g.id, g.title) : ''}
     ${req.minimum || req.recommended ? `<h2 class="h2">Systemanforderungen</h2><div class="req">${reqCol(req.minimum, 'Mindestens')}${reqCol(req.recommended, 'Empfohlen')}</div>` : ''}
   </div>
   <aside class="gpside">
@@ -230,7 +231,7 @@ async function pageDownload() {
     <div class="steps3">${[['1', 'Herunterladen', 'Lade das Setup für Windows herunter. Es ist immer die neueste Version.'], ['2', 'Installieren', 'Setup starten und den Schritten folgen. Danach aktualisiert sich der Launcher von selbst.'], ['3', 'Anmelden & spielen', 'Mit deinem EngelCode-Konto anmelden – oder direkt eins erstellen.']].map(([n, t, d]) => `<div class="step"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <div class="dlgrid"><div><h2 class="h2">Neu im Launcher</h2>${hist.length ? `<div class="patches">${hist.map((x) => `<article class="patch open"><div class="ph2"><b>Version <span data-notr>${esc(x.version)}</span></b><small>${date(x.date)}</small></div><div class="pbody" data-notr>${md(loc(x, 'notes') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`).join('')}</div><a class="more" href="/updates/launcher" data-link>Alle Launcher-Updates →</a>` : '<p class="mut">Noch keine Versionshinweise.</p>'}</div>
       <div><h2 class="h2">Systemanforderungen</h2><div class="info">${[['Betriebssystem', 'Windows 10 oder 11'], ['Architektur', '64 Bit (32 Bit verfügbar)'], ['Speicherplatz', 'ca. 300 MB + Spiele'], ['Internet', 'für Anmeldung und Updates']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-      <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>`;
+      <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>${reviewsBox('launcher', 'EngelCode Hub')}`;
 }
 function pageNotFound() { return `<div class="empty big"><h1 class="display">404</h1><h3>Diese Seite gibt es nicht.</h3><a class="btn primary" href="/" data-link>Zum Store</a></div>`; }
 
@@ -321,6 +322,75 @@ async function doBuy(action) {
 function heroList() { const g = Catalog.games(); const f = g.filter((x) => x.featured !== false).slice(0, 6); return f.length ? f : g; }
 function swapHero() { const el = $('.hero'); const list = heroList(); if (!el || list.length < 2) return; const tmp = document.createElement('div'); tmp.innerHTML = heroHtml(list); const n = tmp.firstElementChild; n.classList.add('swap'); el.replaceWith(n); }
 
+// ---------- Galerie: Pfeile links/rechts, Wischen, Tastatur ----------
+function galleryHtml(media, mi) {
+  if (!media.length) return '';
+  const it = media[mi];
+  return `<div class="gal" data-n="${media.length}"><div class="gstage">${it.v ? `<video src="${esc(it.v)}" controls autoplay muted playsinline></video>` : `<img src="${esc(it.i)}" alt="">`}</div>
+    ${media.length > 1 ? `<button class="garr l" data-gal="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="garr r" data-gal="1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="gdots">${media.map((x, i) => `<button class="${i === mi ? 'on' : ''}" data-gdot="${i}" aria-label="Bild ${i + 1}"></button>`).join('')}</div><span class="gcount">${mi + 1} / ${media.length}</span>` : ''}</div>`;
+}
+function galleryGo(to, dir) {
+  const media = S.gallery || []; if (media.length < 2) return; const n = media.length;
+  const ni = ((to % n) + n) % n; if (ni === S.mediaIdx) return; dir = dir || (ni > S.mediaIdx ? 1 : -1); S.mediaIdx = ni;
+  const st = $('.gstage'); if (!st) return; const it = media[ni];
+  const el = document.createElement(it.v ? 'video' : 'img'); if (it.v) { el.src = it.v; el.controls = true; el.autoplay = true; el.muted = true; el.playsInline = true; } else { el.src = it.i; el.alt = ''; }
+  el.className = 'gin ' + (dir > 0 ? 'fromr' : 'froml'); const old = st.firstElementChild; if (old) { old.className = 'gout ' + (dir > 0 ? 'tol' : 'tor'); setTimeout(() => old.remove(), 450); }
+  st.appendChild(el);
+  $$('.gdots button').forEach((b, i) => b.classList.toggle('on', i === ni)); const c = $('.gcount'); if (c) c.textContent = `${ni + 1} / ${n}`;
+}
+document.addEventListener('keydown', (e) => { if (!$('.gal') || !$('#modal').classList.contains('hidden') || e.target.matches('input,textarea,select')) return; if (e.key === 'ArrowRight') galleryGo(S.mediaIdx + 1, 1); if (e.key === 'ArrowLeft') galleryGo(S.mediaIdx - 1, -1); });
+let touchX = null;
+document.addEventListener('touchstart', (e) => { if (e.target.closest('.gal')) touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', (e) => { if (touchX == null) return; const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(dx) > 40) galleryGo(S.mediaIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+
+// ---------- Bewertungen ----------
+const REV = {};
+async function loadReviews(target, force) {
+  if (REV[target] && !force && Date.now() - REV[target].t < 60000) return REV[target].list;
+  const d = await fetch(`${CFG.db}/reviews/${encodeURIComponent(target)}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const list = Object.entries(d || {}).map(([uid, r]) => ({ uid, ...r })).filter((r) => r.stars >= 1).sort((a, b) => (b.t || 0) - (a.t || 0));
+  REV[target] = { list, t: Date.now() }; return list;
+}
+const starsHtml = (n, cls = '') => `<span class="stars ${cls}" aria-label="${n} von 5">${[1, 2, 3, 4, 5].map((i) => `<i class="${n >= i ? 'on' : n >= i - 0.5 ? 'half' : ''}">★</i>`).join('')}</span>`;
+function reviewsBox(target, title) { return `<section class="reviews" data-rev="${esc(target)}" data-title="${esc(title)}"><h2 class="h2">Bewertungen</h2><div class="rvload mut">Lade Bewertungen …</div></section>`; }
+async function fillReviews() {
+  for (const box of $$('[data-rev]')) {
+    const target = box.dataset.rev; const list = await loadReviews(target); if (!box.isConnected) continue;
+    const n = list.length; const avg = n ? list.reduce((a, r) => a + r.stars, 0) / n : 0; const mine = Auth.user && list.find((r) => r.uid === Auth.user.id);
+    const dist = [5, 4, 3, 2, 1].map((s) => [s, list.filter((r) => r.stars === s).length]);
+    box.innerHTML = `<div class="h2row"><h2 class="h2">Bewertungen</h2><button class="btn sm ${mine ? 'ghost' : 'primary'}" data-review="${esc(target)}">${mine ? 'Meine Bewertung ändern' : 'Bewertung schreiben'}</button></div>
+      ${n ? `<div class="rvsum"><div class="rvavg"><b>${avg.toFixed(1).replace('.', i18n.lang === 'en' ? '.' : ',')}</b>${starsHtml(avg, 'lg')}<small>${n === 1 ? '1 Bewertung' : n + ' Bewertungen'}</small></div>
+        <div class="rvdist">${dist.map(([s, c]) => `<div><span>${s} ★</span><i><b style="width:${n ? (c / n) * 100 : 0}%"></b></i><small>${c}</small></div>`).join('')}</div></div>
+        <div class="rvlist">${list.slice(0, S.revMore ? 100 : 6).map((r) => `<article class="rv"><div class="rvh"><span class="av sm" style="--h:${[...(r.name || '?')].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc((r.name || '?').slice(0, 1).toUpperCase())}</b></span><b data-notr>${esc(r.name || 'Spieler')}</b>${starsHtml(r.stars)}<small>${dateShort(r.t)}</small>${Auth.isOwner() ? `<button class="rvdel" data-rvdel="${esc(target)}" data-u="${esc(r.uid)}" title="Löschen">✕</button>` : ''}</div>${r.text ? `<p data-notr>${esc(r.text)}</p>` : ''}</article>`).join('')}</div>
+        ${n > 6 && !S.revMore ? '<button class="btn ghost sm" data-revmore>Alle Bewertungen anzeigen</button>' : ''}` : '<p class="mut">Noch keine Bewertungen – sei der Erste!</p>'}`;
+  }
+}
+function reviewDialog(target, intro = '') {
+  const box = $(`[data-rev="${CSS.escape(target)}"]`); const title = box ? box.dataset.title : target === 'launcher' ? 'EngelCode Hub' : Catalog.game(target)?.title || target;
+  if (!Auth.user) { modal(`${intro}<h2>Bewerten</h2><p>Zum Bewerten bitte mit deinem EngelCode-Konto anmelden.</p><div class="btnrow"><button class="btn primary" data-auth-open>Anmelden</button><button class="btn ghost" data-close>Später</button></div>`); return; }
+  const mine = (REV[target]?.list || []).find((r) => r.uid === Auth.user.id) || {};
+  S.revStars = mine.stars || 0;
+  modal(`${intro}<h2>${esc(title)} bewerten</h2><div class="pick" data-pick>${[1, 2, 3, 4, 5].map((i) => `<button class="${S.revStars >= i ? 'on' : ''}" data-star="${i}" aria-label="${i} Sterne">★</button>`).join('')}</div><p class="picklbl" id="pickLbl">${['Wähle 1 bis 5 Sterne', 'Schlecht', 'Geht so', 'Okay', 'Gut', 'Super!'][S.revStars]}</p>
+    <textarea class="in" id="revText" maxlength="500" rows="4" placeholder="Was gefällt dir, was könnte besser sein? (optional)">${esc(mine.text || '')}</textarea>
+    <div class="btnrow"><button class="btn primary" data-revsend="${esc(target)}">Bewertung senden</button><button class="btn ghost" data-close>Abbrechen</button></div>`, 'review');
+}
+async function sendReview(target) {
+  if (!S.revStars) return toast('Bitte Sterne vergeben.', 'error');
+  let text = ($('#revText').value || '').trim().slice(0, 500); if (window.Filter) text = Filter.censor(text);
+  try { await DB.put(`reviews/${target}/${Auth.user.id}`, { stars: S.revStars, text, name: Auth.user.name.slice(0, 20), t: SV }); }
+  catch (e) { return toast(e.status === 401 ? 'Bewertungen sind gleich verfügbar – bitte später nochmal versuchen.' : e.message, 'error'); }
+  closeModal(); toast('Danke für deine Bewertung!', 'ok'); await loadReviews(target, true); fillReviews();
+}
+function thanksDialog(arch) {
+  modal(`<div class="thanks"><div class="tk"><img src="/assets/mark.svg" alt=""><span>✓</span></div><h2>Danke für den Download!</h2>
+    <p>Der EngelCode Hub (${arch} Bit) wird heruntergeladen. Starte danach die Setup-Datei aus deinem Download-Ordner.</p>
+    <ol class="tsteps"><li>Setup öffnen – falls Windows warnt: „Weitere Informationen“ → „Trotzdem ausführen“.</li><li>Installieren und mit deinem EngelCode-Konto anmelden.</li><li>Spiele laden und loslegen – Updates kommen automatisch.</li></ol>
+    <div class="tkrate"><b>Wie gefällt dir der EngelCode Hub?</b><div class="pick" data-pick>${[1, 2, 3, 4, 5].map((i) => `<button data-star="${i}" data-quick="launcher" aria-label="${i} Sterne">★</button>`).join('')}</div><small class="mut">Ein Klick auf die Sterne öffnet die Bewertung.</small></div>
+    <div class="btnrow" style="justify-content:center"><button class="btn primary" data-close>Alles klar</button></div></div>`, 'thanks');
+}
+
 // ---------- Router ----------
 const ROUTES = [
   [/^\/$/, () => pageHome()], [/^\/angebote$/, () => pageDeals()], [/^\/spiel\/([^/]+)$/, (m) => pageGame(decodeURIComponent(m[1]))],
@@ -336,8 +406,10 @@ async function render(keepScroll) {
   if (html == null) html = pageNotFound();
   if (!/^\/spiel\//.test(path)) document.title = 'EngelCode – Spiele & EngelCode Hub';
   const v = view(); const y = window.scrollY;
-  v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''}">${html}</div>`;
-  if (!keepScroll) window.scrollTo(0, 0); else window.scrollTo(0, y);
+  const swap = () => { v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''} ${keepScroll ? 'still' : ''}">${html}</div>`; if (!keepScroll) window.scrollTo(0, 0); else window.scrollTo(0, y); };
+  if (!keepScroll && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches && S.booted) await document.startViewTransition(swap).updateCallbackDone; else swap();
+  S.booted = true; if (path !== S.lastPath) S.revMore = false; S.lastPath = path;
+  fillReviews();
   $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
   if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
 }
@@ -358,7 +430,16 @@ document.addEventListener('click', async (e) => {
   const am = e.target.closest('[data-auth-mode]'); if (am) { S.authMode = am.dataset.authMode; if ($('#modal').classList.contains('hidden')) return render(); return loginModal(am.dataset.authMode); }
   if (e.target.closest('[data-auth="google"]')) { try { await Auth.google(); afterLogin(); } catch (er) { const el = $('#aerr'); if (el) el.textContent = er.message; else toast(er.message, 'error'); } return; }
   const h = e.target.closest('[data-hero]'); if (h) { S.heroIdx = +h.dataset.hero; S.heroPause = Date.now(); return swapHero(); }
-  const mi = e.target.closest('[data-media]'); if (mi) { S.mediaIdx = +mi.dataset.media; return render(true); }
+  const ga = e.target.closest('[data-gal]'); if (ga) return galleryGo(S.mediaIdx + +ga.dataset.gal, +ga.dataset.gal);
+  const gd = e.target.closest('[data-gdot]'); if (gd) return galleryGo(+gd.dataset.gdot);
+  const dl = e.target.closest('a[data-dl]');
+  if (dl) { e.preventDefault(); const f = document.createElement('iframe'); f.style.display = 'none'; f.src = dl.href; document.body.appendChild(f); setTimeout(() => f.remove(), 60000); return thanksDialog(dl.dataset.dl); }
+  const st = e.target.closest('[data-star]');
+  if (st) { const n = +st.dataset.star; if (st.dataset.quick) { await loadReviews(st.dataset.quick); reviewDialog(st.dataset.quick); S.revStars = n; } else S.revStars = n; $$('[data-pick] button').forEach((b) => b.classList.toggle('on', +b.dataset.star <= S.revStars)); const l = $('#pickLbl'); if (l) l.textContent = i18n.tr(['Wähle 1 bis 5 Sterne', 'Schlecht', 'Geht so', 'Okay', 'Gut', 'Super!'][S.revStars]); return; }
+  const rw = e.target.closest('[data-review]'); if (rw) return reviewDialog(rw.dataset.review);
+  const rs = e.target.closest('[data-revsend]'); if (rs) return sendReview(rs.dataset.revsend);
+  if (e.target.closest('[data-revmore]')) { S.revMore = true; return fillReviews(); }
+  const rd = e.target.closest('[data-rvdel]'); if (rd && Auth.isOwner()) { if (!confirm('Diese Bewertung löschen?')) return; try { await DB.del(`reviews/${rd.dataset.rvdel}/${rd.dataset.u}`); toast('Gelöscht', 'ok'); await loadReviews(rd.dataset.rvdel, true); fillReviews(); } catch (er) { toast(er.message, 'error'); } return; }
   const b = e.target.closest('[data-buy]'); if (b) return buyDialog(b.dataset.buy, b.dataset.dlc);
   const bx = e.target.closest('[data-buyx]'); if (bx) return doBuy(bx.dataset.buyx);
   if (e.target.closest('#burger')) return $('#nav').classList.toggle('open');
@@ -392,7 +473,7 @@ async function afterLogin() {
   render(true);
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-document.addEventListener('auth', headerHtml);
+document.addEventListener('auth', () => { headerHtml(); fillReviews(); });
 window.addEventListener('popstate', () => render());
 
 // ---------- Start ----------

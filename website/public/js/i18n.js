@@ -10,6 +10,15 @@
   const W = [
 
     // ---- Website ----
+    ['Bewertungen', 'Reviews', 'Отзывы'], ['Bewertung schreiben', 'Write a review', 'Написать отзыв'], ['Meine Bewertung ändern', 'Edit my review', 'Изменить мой отзыв'], ['Lade Bewertungen …', 'Loading reviews …', 'Загрузка отзывов …'],
+    ['Noch keine Bewertungen – sei der Erste!', 'No reviews yet – be the first!', 'Отзывов пока нет – будь первым!'], ['Alle Bewertungen anzeigen', 'Show all reviews', 'Показать все отзывы'], ['1 Bewertung', '1 review', '1 отзыв'],
+    ['Bewerten', 'Rate', 'Оценить'], ['Zum Bewerten bitte mit deinem EngelCode-Konto anmelden.', 'Please sign in with your EngelCode account to leave a review.', 'Чтобы оставить отзыв, войди в аккаунт EngelCode.'], ['Später', 'Later', 'Позже'],
+    ['Wähle 1 bis 5 Sterne', 'Choose 1 to 5 stars', 'Выбери от 1 до 5 звёзд'], ['Schlecht', 'Bad', 'Плохо'], ['Geht so', 'So-so', 'Так себе'], ['Okay', 'Okay', 'Нормально'], ['Gut', 'Good', 'Хорошо'], ['Super!', 'Great!', 'Отлично!'],
+    ['Was gefällt dir, was könnte besser sein? (optional)', 'What do you like, what could be better? (optional)', 'Что нравится, что можно улучшить? (необязательно)'], ['Bewertung senden', 'Send review', 'Отправить отзыв'],
+    ['Bitte Sterne vergeben.', 'Please choose stars.', 'Пожалуйста, выбери звёзды.'], ['Danke für deine Bewertung!', 'Thanks for your review!', 'Спасибо за отзыв!'], ['Danke für den Download!', 'Thanks for downloading!', 'Спасибо за загрузку!'],
+    ['Setup öffnen – falls Windows warnt: „Weitere Informationen“ → „Trotzdem ausführen“.', 'Open the setup – if Windows warns you: “More info” → “Run anyway”.', 'Открой установщик – если Windows предупредит: «Подробнее» → «Выполнить в любом случае».'],
+    ['Installieren und mit deinem EngelCode-Konto anmelden.', 'Install and sign in with your EngelCode account.', 'Установи и войди в аккаунт EngelCode.'], ['Spiele laden und loslegen – Updates kommen automatisch.', 'Get games and start playing – updates arrive automatically.', 'Скачивай игры и играй – обновления приходят сами.'],
+    ['Wie gefällt dir der EngelCode Hub?', 'How do you like EngelCode Hub?', 'Как тебе EngelCode Hub?'], ['Ein Klick auf die Sterne öffnet die Bewertung.', 'Click the stars to leave a review.', 'Нажми на звёзды, чтобы оставить отзыв.'], ['Alles klar', 'Got it', 'Понятно'],
     ['Neuigkeiten', 'News', 'Новости'], ['Patch Notes', 'Patch notes', 'Патчноуты'], ['Download', 'Download', 'Скачать'], ['Launcher laden', 'Get the launcher', 'Скачать лаунчер'],
     ['Anmelden', 'Sign in', 'Войти'], ['Spiele', 'Games', 'Игры'], ['Demnächst', 'Coming soon', 'Скоро'], ['Angebote', 'Deals', 'Скидки'], ['Alle anzeigen →', 'Show all →', 'Показать все →'],
     ['Jetzt kaufen', 'Buy now', 'Купить'], ['Jetzt spielen', 'Play now', 'Играть'], ['Mehr erfahren', 'Learn more', 'Подробнее'], ['Kostenlos', 'Free', 'Бесплатно'], ['Im Besitz', 'Owned', 'Куплено'],
@@ -450,6 +459,9 @@
 
   // Texte mit Zahlen / Namen: [Muster, Englisch, Russisch]
   const P = [
+    [/^(\d+) Bewertungen$/, '$1 reviews', 'Отзывов: $1'],
+    [/^(.+) bewerten$/, 'Rate $1', 'Оценить $1'],
+    [/^Der EngelCode Hub \((\d+) Bit\) wird heruntergeladen\. Starte danach die Setup-Datei aus deinem Download-Ordner\.$/, 'EngelCode Hub ($1-bit) is downloading. Then run the setup file from your downloads folder.', 'EngelCode Hub ($1 бит) загружается. Затем запусти установщик из папки загрузок.'],
     [/^Version (\S+) · (.+)$/, 'Version $1 · $2', 'Версия $1 · $2'],
     [/^Version (\S+) · (.+) · Windows 10\/11$/, 'Version $1 · $2 · Windows 10/11', 'Версия $1 · $2 · Windows 10/11'],
     [/^Willkommen, (.+)!$/, 'Welcome, $1!', 'Добро пожаловать, $1!'],
