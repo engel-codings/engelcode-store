@@ -78,7 +78,7 @@
         "Singleplayer",
         "Offline"
       ],
-      "status": "comingsoon",
+      "status": "released",
       "featured": true,
       "description": "Mitten im tiefen Wald, mit nichts als einem rostigen Auto und deinem Werkzeug: In **Rostwald** reparierst und baust du Autos Teil für Teil, sammelst Vorräte, überlebst Hunger, Kälte und die Nacht – und baust dir nach und nach deine eigene Werkstatt auf.\n\n## Was dich erwartet\n- Autos Schraube für Schraube zerlegen, reparieren, tunen und fahren\n- Gegenstände wirklich in die Hand nehmen und tragen – kein Zauber-Inventar\n- Rucksack und Kofferraum für Vorräte\n- Eigene Werkstatt mit Hebebühne, Kundenaufträgen und Verkaufsinseraten\n- Schrottplatz-Autos aufbauen und gewinnbringend verkaufen\n- Ein treuer Hund begleitet dich\n- Komplett offline spielbar",
       "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/rostwald-cover.png",
@@ -115,6 +115,17 @@
       "dlcs": [],
       "history": [
         {
+          "version": "3.1.0",
+          "date": "2026-12-11T15:38:29.872Z",
+          "changelog": "Mit allen: Hauptmenü → Multiplayer → „🌍 Öffentliche Sandbox – einfach mitspielen“. Bis zu 8 Spieler, ohne jede Einstellung.\nMit Freunden: Sandbox oder eigenen Spielstand hosten und Freunde über das Handy oder den Launcher einladen. Am Router muss niemand etwas einstellen.",
+          "_tr": {
+            "changelog_en": "73df9e14dc3c",
+            "changelog_ru": "73df9e14dc3c"
+          },
+          "changelog_en": "With everyone: Main menu → Multiplayer → \"🌍 Public Sandbox – just join in\". Up to 8 players, without any settings.\nWith friends: Host a sandbox or your own game and invite friends via your mobile phone or the launcher. No one needs to change any settings on the router.",
+          "changelog_ru": "Со всеми: Главное меню → Мультиплеер → «🌍 Общедоступная песочница — просто присоединяйтесь к игре». До 8 игроков, без каких-либо настроек.\nС друзьями: создайте «песочницу» или собственную игру и пригласите друзей с помощью мобильного телефона или лаунчера. Никому не нужно ничего настраивать на маршрутизаторе."
+        },
+        {
           "version": "2.8.0",
           "date": "2026-12-11T00:19:45.273Z",
           "changelog": "Waschstraße: Halle mit Dach, Glaswänden, Markierung und Ampel. Man fährt auf die Markierung und zahlt bei Waschmeister Jens. Dann laufen Bürsten und Wasser mit Timer, danach wird die Ampel grün.\nPizzabote: Man fragt Luigi nach dem Job. Danach kommen Bestellungen aufs Handy, oder man fragt ihn direkt. Die Pizza holt man von der Theke und übergibt sie dem Kunden.\nHandy: Startbildschirm mit 12 Apps, darunter neu Wetter, Rechner, Notizen und Uhr. Unten gibt es Zurück, Home und eine Übersicht der geöffneten Apps. Alles wird mit der Maus bedient.\nStraßen: Gehwege an allen Straßen, mit Lücken an Einfahrten, Feldwegen und Kreiseln. Zuhause gibt es eine asphaltierte Einfahrt, das Loch in der Straße ist weg. Die Zufahrt vom Kreisel zur Tanke ist jetzt flach.\nKaltenbach:\nDie Kneipe ist neu eingerichtet, der Eingang bleibt frei.\nDie Warenannahme liegt hinter dem Laden und hat eine eigene Zufahrt.\nDer Pfandautomat steht etwas weiter rechts.\nBänke stehen nur noch am Rand.\nSägewerk: Die Warenannahme liegt nicht mehr auf der Holzannahme.\nNPCs und Gurt: Die NPCs bewegen sich natürlicher und brechen ab, wenn man sie anspricht. Beim Antworten gestikulieren sie. Der Gurt hängt nicht mehr frei in der Luft.\nHauptmenü: eigene Musik, die Spielgeräusche sind dort stumm. Die Lautstärke stellt man unter Einstellungen → Sound ein.",
@@ -146,26 +157,26 @@
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.8.0/rostwald-2.8.0-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v3.1.0/rostwald-3.1.0-win-x64.zip"
           ],
-          "size": 75664385,
-          "installedSize": 152313200,
-          "sha256": "4bc6503e3dd6fbc064bd5dbd9be3c0c8056ac1f6ede74e42afd515ddc1d2552d",
+          "size": 75747156,
+          "installedSize": 152400144,
+          "sha256": "5c31e694529eca0e952f43ceaf903f00062b0cc960720957b5638ffa1104efee",
           "exe": "Rostwald.exe"
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v2.8.0/rostwald-2.8.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v3.1.0/rostwald-3.1.0-win-ia32.zip"
           ],
-          "size": 76935745,
-          "installedSize": 165084528,
-          "sha256": "b070e9bf542b6fa15bbe719e4286b83c9ca88de82deaefd6c03578435afaba3c",
+          "size": 77021744,
+          "installedSize": 165171472,
+          "sha256": "f64cb2abc320cac84ca658c6af4dbc313b71fd306e5ee35fa364113cd7cbfcb8",
           "exe": "Rostwald.exe"
         }
       },
-      "version": "2.8.0",
+      "version": "3.1.0",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-11T12:35:40.588Z",
+      "updated": "2026-12-11T15:38:29.873Z",
       "maintenance": {
         "active": true,
         "message": "BETA RELEASE INCOMING :)",
@@ -295,5 +306,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T12:37:45.664Z"
+  "updated": "2026-12-11T15:38:33.677Z"
 }
