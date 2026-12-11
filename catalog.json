@@ -13,6 +13,20 @@
       "badge": "Bald verfügbar · eigenes Konto",
       "image": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/promo-abowaechter.png",
       "buttons": []
+    },
+    {
+      "id": "promomxi9uogz",
+      "title": "HOLY - Starter Set Deluxe",
+      "text": "Finde deine neuen Lieblings-Softdrinks im Starter Set Deluxe – alle 4 Produktlinien in praktischen Probier-Boxen.\n\nWAS IST HOLY?\n\nHOLY ist die Alternative zu überzuckerten Energys & Softdrinks – und verbindet geilen Geschmack mit gutem Gewissen. Zero Zucker & Premium-Zutaten wie Vitamine, Elektrolyte & Ballaststoffe. Und das bei unter 20 Kalorien pro 500ml Drink.",
+      "badge": "Black Month Deal !",
+      "image": "C:\\Users\\TopL1nk\\OneDrive\\Desktop\\01-StartersetDeluxe-DE-1_800x.png",
+      "buttons": [
+        {
+          "primary": true,
+          "label": "Warenkorb €89,95",
+          "url": "https://de.holy.com/collections/neueinsteiger-packs/products/starter-set-deluxe?preselect=44591014740233%2C44591014773001%2C48282097516809%2C56029295673609%2C56800994328841"
+        }
+      ]
     }
   ],
   "games": [
@@ -165,5 +179,5 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T00:42:03.205Z"
+  "updated": "2026-12-11T00:57:27.383Z"
 }
