@@ -176,7 +176,7 @@
       },
       "version": "3.1.0",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-11T17:04:59.643Z",
+      "updated": "2026-12-11T17:52:03.417Z",
       "maintenance": {
         "active": false,
         "message": "",
@@ -221,7 +221,8 @@
         "saleUntil": "2027-02-15",
         "saleLabel": "Launch-Angebot",
         "methods": [
-          "pmmxj8hsp0"
+          "pmmxj8hsp0",
+          "pmmxj9qen7"
         ]
       }
     },
@@ -321,7 +322,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T17:42:41.880Z",
+  "updated": "2026-12-11T17:52:03.770Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
