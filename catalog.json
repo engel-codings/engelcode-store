@@ -175,9 +175,30 @@
       "history": []
     }
   ],
-  "announcements": [],
+  "announcements": [
+    {
+      "id": "nmxiyri8z",
+      "title": "BETA RELEASE INCOMING",
+      "text": "Weihnachten steht vor der tür, sowie das neujahr somit wünschen wir euch allen schonmal einen guten rutsch ins neue jahr, und auch wir beginnen das neue jahr mit einem guten start. rostwald kommt als beta raus und ihr könnt es kostenlos spielen ob alleine oder mit euren freunden. die server werden erstmal langsam und begrenzt laufen auf dauer werden wir uns eine neue lösung überlegen. somit bis zum release und wir hoffen ihr schaltet alle ein.\n\nEuer EngelCode - Staff",
+      "gameId": "rostwald",
+      "level": "important",
+      "showInGame": true,
+      "showInLauncher": true,
+      "date": "2026-12-11T12:30:08.675Z",
+      "_tr": {
+        "title_en": "f6d7b40c06f5",
+        "title_ru": "f6d7b40c06f5",
+        "text_en": "914895b4fcff",
+        "text_ru": "914895b4fcff"
+      },
+      "title_en": "BETA RELEASE COMING SOON",
+      "title_ru": "СКОРО ВЫХОДИТ БЕТА-ВЕРСИЯ",
+      "text_en": "Christmas is just around the corner, as is New Year's Eve, so we would like to wish you all a happy New Year in advance, and we, too, will be starting the new year off on the right foot. Rostwald is being released as a beta, and you can play it for free, either on your own or with your friends. To begin with, the servers will run slowly and with limited capacity. In the long term, we will come up with a new solution. So, see you at the release, and we hope you will all tune in.\n\nYour Angel Code – Staff",
+      "text_ru": "Рождество не за горами, как и Новый год, поэтому мы уже сейчас желаем всем вам счастливого Нового года, и мы тоже начнем новый год с хорошего старта. Rostwald выходит в версии бета, и вы можете играть в нее бесплатно, как в одиночку, так и с друзьями. Сначала серверы будут работать медленно и с ограничениями, но со временем мы придумаем новое решение. Итак, до выхода игры, и мы надеемся, что вы все будете с нами.\n\nВаш Код Ангела — Сотрудники"
+    }
+  ],
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T01:06:46.243Z"
+  "updated": "2026-12-11T12:30:14.855Z"
 }
