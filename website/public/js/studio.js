@@ -391,6 +391,10 @@ async function tLauncher() {
     <div class="kv"><span>Download-Knopf auf der Website</span><b>${L && L.downloads ? '<span class="pill ok">zeigt automatisch auf ' + esc(L.version) + '</span>' : '<span class="pill warn">Noch keine Version im Store</span>'}</b></div>
     <p class="note" style="margin-top:12px">Neue Launcher-Versionen lädst du im Launcher unter Studio → Launcher-Update hoch. Danach zeigt der Download-Knopf hier auf der Website automatisch auf die neue Setup-Datei – du musst nichts ändern.</p></div>
     ${L ? `<div class="box"><h3>Versionshinweise ${esc(L.version)}</h3><textarea class="in" id="lNotes" maxlength="4000" rows="8">${esc(L.notes || '')}</textarea><label class="check"><input type="checkbox" id="lMand" ${L.mandatory ? 'checked' : ''}> Pflicht-Update (Spieler müssen aktualisieren)</label><button class="btn primary" data-sx="savelauncher">Speichern</button></div>` : ''}
+    <div class="box"><h3>Neue Version direkt über GitHub veröffentlichen</h3><p class="note">Falls das Hochladen im Launcher hängt: Setup-Dateien im Browser bei GitHub hochladen und hier übernehmen.</p>
+      <ol class="steps2"><li>Versionsnummer eintragen und auf „GitHub öffnen“ klicken.</li><li>Auf GitHub die beiden Setup-Dateien (x64 und ia32) in das Feld „Attach binaries“ ziehen und „Publish release“ klicken.</li><li>Hier auf „Liste aktualisieren“ und dann bei der Version auf „Veröffentlichen“.</li></ol>
+      <div class="coupon"><input class="in" id="lVer" maxlength="20" placeholder="z. B. 1.4.2" data-notr><button class="btn ghost" data-sx="ghrel">GitHub öffnen ↗</button><button class="btn ghost" data-sx="relreload">Liste aktualisieren</button></div>
+      <div id="relList">${await releasesHtml()}</div></div>
     <div class="box"><h3>Alle Versionen</h3>${hist.map((x) => `<div class="kv"><span data-notr>${esc(x.version)}</span><b>${date(x.date)}</b></div>`).join('') || '<p class="mut">Noch keine.</p>'}</div>`;
 }
 async function saveLauncher() {
@@ -398,6 +402,27 @@ async function saveLauncher() {
   await run('Speichere Launcher-Hinweise', async () => { const t = { notes, _tr: clone(C().launcher?._tr) || {} }; await translateNote([[t, TRF.launcher]]);
     await GH.updateCatalog((c) => { if (!c.launcher) return; Object.assign(c.launcher, t, { mandatory }); c.launcherHistory = (c.launcherHistory || []).map((x) => (x.version === c.launcher.version ? { ...x, ...t, mandatory } : x)); }, 'Launcher-Hinweise (Website)'); });
   showTab();
+}
+
+async function releasesHtml() {
+  let list = []; try { list = await GH.api('GET', '/releases?per_page=30'); } catch (e) { return `<p class="mut">${esc(e.message)}</p>`; }
+  const cur = C().launcher?.version;
+  const rel = list.filter((r) => /^launcher-v/.test(r.tag_name) && !r.draft).map((r) => ({ id: r.id, version: r.tag_name.replace('launcher-v', ''), notes: r.body || '', date: r.published_at, assets: (r.assets || []).filter((a) => /\.exe$/i.test(a.name)) }));
+  ST.releases = rel;
+  return rel.map((r) => { const x64 = r.assets.find((a) => !/ia32|32-?bit|x86/i.test(a.name)); const ia32 = r.assets.find((a) => /ia32|32-?bit|x86/i.test(a.name));
+    return `<div class="kv"><span data-notr>${esc(r.version)} · ${dateShort(r.date)} · ${x64 ? '64 Bit ✓' : '64 Bit fehlt'} · ${ia32 ? '32 Bit ✓' : '32 Bit fehlt'}</span><b>${r.version === cur ? '<span class="pill ok">Aktuell</span>' : x64 ? `<button class="btn sm primary" data-sx="relpub" data-id="${r.id}">Veröffentlichen</button>` : '<span class="pill warn">Setup-Datei fehlt</span>'}</b></div>`; }).join('') || '<p class="mut">Noch keine Launcher-Versionen auf GitHub.</p>';
+}
+async function publishRelease(id) {
+  const r = (ST.releases || []).find((x) => String(x.id) === String(id)); if (!r) return;
+  const x64 = r.assets.find((a) => !/ia32|32-?bit|x86/i.test(a.name)); const ia32 = r.assets.find((a) => /ia32|32-?bit|x86/i.test(a.name));
+  const notes = prompt(`Was ist neu in ${r.version}? (erscheint auf der Website und im Launcher)`, r.notes || '') ; if (notes === null) return;
+  const mandatory = confirm('Pflicht-Update? (OK = Spieler müssen aktualisieren, Abbrechen = freiwillig)');
+  await run(`Veröffentliche Launcher ${r.version}`, async () => {
+    const L = { version: r.version, notes, mandatory, date: new Date().toISOString(), downloads: { x64: x64.browser_download_url, ...(ia32 ? { ia32: ia32.browser_download_url } : {}) } };
+    await translateNote([[L, TRF.launcher]]);
+    await GH.updateCatalog((c) => { c.launcher = L; c.launcherHistory = [{ version: L.version, date: L.date, notes: L.notes, notes_en: L.notes_en, notes_ru: L.notes_ru, mandatory }, ...(c.launcherHistory || []).filter((x) => x.version !== L.version)].slice(0, 40); }, `Launcher ${r.version} (Website)`);
+  });
+  RELEASES = null; store.set('relCache', null); showTab();
 }
 
 // ---------- Übersetzungen & Verbindung ----------
@@ -476,6 +501,9 @@ document.addEventListener('click', async (e) => {
     case 'ruser': case 'rfind': { const out = $('#ruOut'); try { const u = k === 'ruser' ? await findUserById(d.u) : await findUser($('#ruQ').value); out.innerHTML = userCardHtml(u, d.r); out.scrollIntoView({ behavior: 'smooth' }); } catch (er) { out.innerHTML = `<p class="mut">${esc(er.message)}</p>`; } return; }
     case 'mod': return modAct(d.a, d.u, d.r);
     case 'savelauncher': return saveLauncher();
+    case 'ghrel': { const v = $('#lVer').value.trim().replace(/^v/i, ''); if (!/^\d+(\.\d+){1,3}$/.test(v)) return toast('Bitte eine Versionsnummer wie 1.4.2 eintragen.', 'error'); window.open(`https://github.com/${CFG.store.owner}/${CFG.store.repo}/releases/new?tag=launcher-v${v}&title=${encodeURIComponent('EngelCode Hub ' + v)}`, '_blank', 'noopener'); return; }
+    case 'relreload': $('#relList').innerHTML = '<p class="mut">Lade …</p>'; $('#relList').innerHTML = await releasesHtml(); return;
+    case 'relpub': return publishRelease(d.id);
     case 'savemail': store.set('trEmail', $('#trMail').value.trim() || null); toast('Gespeichert', 'ok'); return;
     case 'trall': return translateAll();
   }

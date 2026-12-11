@@ -225,3 +225,5 @@ main { flex: 1; }
 
 @media (max-width: 760px) { .lang select { width: 44px; } .tin { gap: 10px; } [data-auth-open] .lbl { display: none; } [data-auth-open] { padding: 0 10px; } #acct .btn.ghost { padding: 0 10px; } .brand small { display: none; } .brand b { font-size: 15px; letter-spacing: .12em; } }
 @media (max-width: 380px) { .brand span { display: none; } }
+
+.steps2 { color: var(--mut); padding-left: 20px; margin: 6px 0 14px; } .steps2 li { margin: 4px 0; }
