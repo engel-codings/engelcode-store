@@ -10,6 +10,8 @@
   const W = [
 
     // ---- Website ----
+    ['Bewertung', 'Rating', 'Оценка'], ['Überragend', 'Overwhelmingly positive', 'Превосходно'], ['Sehr gut', 'Very positive', 'Очень хорошо'], ['Ausgeglichen', 'Mixed', 'Смешанные'],
+    ['Eher schlecht', 'Mostly negative', 'Скорее плохо'], ['Noch keine Bewertungen', 'No reviews yet', 'Отзывов пока нет'],
     ['Bewertungen', 'Reviews', 'Отзывы'], ['Bewertung schreiben', 'Write a review', 'Написать отзыв'], ['Meine Bewertung ändern', 'Edit my review', 'Изменить мой отзыв'], ['Lade Bewertungen …', 'Loading reviews …', 'Загрузка отзывов …'],
     ['Noch keine Bewertungen – sei der Erste!', 'No reviews yet – be the first!', 'Отзывов пока нет – будь первым!'], ['Alle Bewertungen anzeigen', 'Show all reviews', 'Показать все отзывы'], ['1 Bewertung', '1 review', '1 отзыв'],
     ['Bewerten', 'Rate', 'Оценить'], ['Zum Bewerten bitte mit deinem EngelCode-Konto anmelden.', 'Please sign in with your EngelCode account to leave a review.', 'Чтобы оставить отзыв, войди в аккаунт EngelCode.'], ['Später', 'Later', 'Позже'],

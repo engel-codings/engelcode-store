@@ -108,7 +108,7 @@ function feedCard(x, big = false) {
 function gameCard(g) {
   const q = isPaid(g) && g.status !== 'comingsoon' ? quote(g) : null;
   return `<a class="gcard" href="/spiel/${encodeURIComponent(g.id)}" data-link><div class="cov"><img src="${esc(g.cover)}" alt="" loading="lazy">${q && q.old ? `<span class="badge">−${q.pct} %</span>` : g.status === 'comingsoon' ? '<span class="badge light">Demnächst</span>' : ''}${g.maintenance?.active ? '<span class="badge warn">Wartung</span>' : ''}</div>
-    <small>${esc(loc(g, 'genre') || 'Spiel')}</small><b data-notr>${esc(g.title)}</b><div class="pr">${priceText(g)}</div></a>`;
+    <small>${esc(loc(g, 'genre') || 'Spiel')}</small><b data-notr>${esc(g.title)}</b>${g.status !== 'comingsoon' ? `<span class="rtag" data-rtag="${esc(g.id)}"></span>` : ''}<div class="pr">${priceText(g)}</div></a>`;
 }
 function heroHtml(list) {
   if (!list.length) return '';
@@ -116,7 +116,7 @@ function heroHtml(list) {
   return `<section class="hero"><div class="hmain"><img class="hbg" src="${esc(g.hero || g.cover)}" alt=""><div class="hshade"></div>
     <div class="hinfo">${g.logo ? `<img class="hlogo" src="${esc(g.logo)}" alt="${esc(g.title)}">` : `<h1 class="display" data-notr>${esc(g.title)}</h1>`}
       <p>${esc(loc(g, 'tagline') || plain(loc(g, 'description'), 140))}</p>
-      <div class="hprice">${priceText(g)}</div>
+      ${g.status !== 'comingsoon' ? `<span class="rtag big" data-rtag="${esc(g.id)}"></span>` : ''}<div class="hprice">${priceText(g)}</div>
       <div class="hbtns"><a class="btn primary lg" href="/spiel/${encodeURIComponent(g.id)}" data-link>${g.status === 'comingsoon' ? 'Mehr erfahren' : isPaid(g) && !owns(g) ? 'Jetzt kaufen' : 'Jetzt spielen'}</a>${g.status !== 'comingsoon' ? `<a class="btn ghost lg" href="/download" data-link>${ICON.dl} Launcher laden</a>` : ''}</div></div></div>
     ${list.length > 1 ? `<div class="hthumbs">${list.map((x, i) => `<button class="${i === S.heroIdx % list.length ? 'on' : ''}" data-hero="${i}"><img src="${esc(x.cover)}" alt=""><span data-notr>${esc(x.title)}</span><i></i></button>`).join('')}</div>` : ''}</section>`;
 }
@@ -170,7 +170,7 @@ function pageGame(id) {
   const reqCol = (o, t) => o ? `<div><h4>${t}</h4>${rk.filter(([k]) => o[k]).map(([k, l]) => `<div class="kv"><span>${l}</span><b data-notr>${esc(o[k])}</b></div>`).join('')}</div>` : '';
   S.gallery = media; S.mediaIdx = mi;
   const hist = uniqHist(g);
-  return `<div class="gp"><div class="gph"><h1 class="display" data-notr>${esc(g.title)}</h1><div class="gtags">${(g.tags || []).slice(0, 12).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div>
+  return `<div class="gp"><div class="gph"><h1 class="display" data-notr>${esc(g.title)}</h1>${g.status !== 'comingsoon' ? `<a class="rtag big link" data-rtag="${esc(g.id)}" data-torev></a>` : ''}<div class="gtags">${(g.tags || []).slice(0, 12).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div>
   <div class="gpgrid"><div class="gpmain">
     ${galleryHtml(media, mi)}
     ${loc(g, 'tagline') ? `<p class="lead" data-notr>${esc(loc(g, 'tagline'))}</p>` : ''}
@@ -187,7 +187,7 @@ function pageGame(id) {
     ${g.status !== 'comingsoon' ? `<a class="btn ghost block" href="/download" data-link>${ICON.dl} EngelCode Hub herunterladen</a>` : ''}
     ${links}
     <p class="note">Gespielt wird im EngelCode Hub – mit deinem EngelCode-Konto. Dasselbe Konto gilt für den Launcher, die Website und alle Spiele.</p>
-    <div class="info">${[['Entwickler', g.developer || 'EngelCode'], ['Genre', loc(g, 'genre')], ['Version', g.version], ['Download', g.builds?.x64?.size ? size(g.builds.x64.size) : ''], ['Erschienen', g.releaseDate ? date(g.releaseDate) : ''], ['Spielmodi', (g.modes || []).map((m) => i18n.tr(MODES[m] || m)).join(', ')], ['Sprachen', (g.languages || []).map((l) => i18n.tr(LANGNAMES[l] || l)).join(', ')], ['Plattform', g.builds?.x64 && g.builds?.ia32 ? 'Windows 32/64 Bit' : g.builds?.x64 ? 'Windows 64 Bit' : g.status === 'comingsoon' ? '' : 'Windows'], ['Altersfreigabe', g.age && g.age !== '0' ? 'USK ' + g.age : g.age === '0' ? 'USK 0' : '']].filter(([, v]) => v).map(([k, v]) => `<div class="kv"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>
+    <div class="info">${[['Bewertung', g.status !== 'comingsoon' ? `<span class="rtag" data-rtag="${esc(g.id)}"></span>` : ''], ['Entwickler', g.developer || 'EngelCode'], ['Genre', loc(g, 'genre')], ['Version', g.version], ['Download', g.builds?.x64?.size ? size(g.builds.x64.size) : ''], ['Erschienen', g.releaseDate ? date(g.releaseDate) : ''], ['Spielmodi', (g.modes || []).map((m) => i18n.tr(MODES[m] || m)).join(', ')], ['Sprachen', (g.languages || []).map((l) => i18n.tr(LANGNAMES[l] || l)).join(', ')], ['Plattform', g.builds?.x64 && g.builds?.ia32 ? 'Windows 32/64 Bit' : g.builds?.x64 ? 'Windows 64 Bit' : g.status === 'comingsoon' ? '' : 'Windows'], ['Altersfreigabe', g.age && g.age !== '0' ? 'USK ' + g.age : g.age === '0' ? 'USK 0' : '']].filter(([, v]) => v).map(([k, v]) => `<div class="kv"><span>${k}</span><b>${k === 'Bewertung' ? v : esc(v)}</b></div>`).join('')}</div>
   </aside></div></div>`;
 }
 function patchHtml(g, h, open = false) {
@@ -227,7 +227,7 @@ async function pageNewsItem(id) {
 }
 async function pageDownload() {
   const L = launcherInfo(); const hist = (await launcherHistory()).slice(0, 3);
-  return `<section class="dlhero"><img src="/assets/mark.svg" alt=""><h1 class="display">ENGELCODE HUB</h1><p>Alle Spiele von EngelCode an einem Ort – mit automatischen Updates, Freunden, Chat und Cloud-Spielständen.</p>${dlButtons(true)}</section>
+  return `<section class="dlhero"><img src="/assets/mark.svg" alt=""><h1 class="display">ENGELCODE HUB</h1><a class="rtag big link" data-rtag="launcher" data-torev></a><p>Alle Spiele von EngelCode an einem Ort – mit automatischen Updates, Freunden, Chat und Cloud-Spielständen.</p>${dlButtons(true)}</section>
     <div class="steps3">${[['1', 'Herunterladen', 'Lade das Setup für Windows herunter. Es ist immer die neueste Version.'], ['2', 'Installieren', 'Setup starten und den Schritten folgen. Danach aktualisiert sich der Launcher von selbst.'], ['3', 'Anmelden & spielen', 'Mit deinem EngelCode-Konto anmelden – oder direkt eins erstellen.']].map(([n, t, d]) => `<div class="step"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <div class="dlgrid"><div><h2 class="h2">Neu im Launcher</h2>${hist.length ? `<div class="patches">${hist.map((x) => `<article class="patch open"><div class="ph2"><b>Version <span data-notr>${esc(x.version)}</span></b><small>${date(x.date)}</small></div><div class="pbody" data-notr>${md(loc(x, 'notes') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`).join('')}</div><a class="more" href="/updates/launcher" data-link>Alle Launcher-Updates →</a>` : '<p class="mut">Noch keine Versionshinweise.</p>'}</div>
       <div><h2 class="h2">Systemanforderungen</h2><div class="info">${[['Betriebssystem', 'Windows 10 oder 11'], ['Architektur', '64 Bit (32 Bit verfügbar)'], ['Speicherplatz', 'ca. 300 MB + Spiele'], ['Internet', 'für Anmeldung und Updates']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
@@ -320,7 +320,7 @@ async function doBuy(action) {
 }
 
 function heroList() { const g = Catalog.games(); const f = g.filter((x) => x.featured !== false).slice(0, 6); return f.length ? f : g; }
-function swapHero() { const el = $('.hero'); const list = heroList(); if (!el || list.length < 2) return; const tmp = document.createElement('div'); tmp.innerHTML = heroHtml(list); const n = tmp.firstElementChild; n.classList.add('swap'); el.replaceWith(n); }
+function swapHero() { const el = $('.hero'); const list = heroList(); if (!el || list.length < 2) return; const tmp = document.createElement('div'); tmp.innerHTML = heroHtml(list); const n = tmp.firstElementChild; n.classList.add('swap'); el.replaceWith(n); fillRatings(); }
 
 // ---------- Galerie: Pfeile links/rechts, Wischen, Tastatur ----------
 function galleryHtml(media, mi) {
@@ -346,6 +346,20 @@ document.addEventListener('touchstart', (e) => { if (e.target.closest('.gal')) t
 document.addEventListener('touchend', (e) => { if (touchX == null) return; const dx = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(dx) > 40) galleryGo(S.mediaIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
 
 // ---------- Bewertungen ----------
+function ratingLabel(avg, n) {
+  if (!n) return ['Noch keine Bewertungen', 'none'];
+  if (avg >= 4.5) return ['Überragend', 'top']; if (avg >= 4) return ['Sehr gut', 'good']; if (avg >= 3.5) return ['Gut', 'good'];
+  if (avg >= 2.5) return ['Ausgeglichen', 'mid']; if (avg >= 1.5) return ['Eher schlecht', 'bad']; return ['Schlecht', 'bad'];
+}
+async function fillRatings() {
+  const ids = [...new Set($$('[data-rtag]').map((e) => e.dataset.rtag))];
+  await Promise.all(ids.map((id) => loadReviews(id)));
+  for (const el of $$('[data-rtag]')) {
+    const list = REV[el.dataset.rtag]?.list || []; const n = list.length; const avg = n ? list.reduce((a, r) => a + r.stars, 0) / n : 0; const [lbl, cls] = ratingLabel(avg, n);
+    el.className = el.className.replace(/\br-\w+/g, '').trim() + ' r-' + cls;
+    el.innerHTML = n ? `<i class="st">★</i><b>${avg.toFixed(1).replace('.', i18n.lang === 'en' ? '.' : ',')}</b><span class="lb">${i18n.tr(lbl)}</span><small>(${n})</small>` : `<span class="lb">${i18n.tr(lbl)}</span>`;
+  }
+}
 const REV = {};
 async function loadReviews(target, force) {
   if (REV[target] && !force && Date.now() - REV[target].t < 60000) return REV[target].list;
@@ -381,7 +395,7 @@ async function sendReview(target) {
   let text = ($('#revText').value || '').trim().slice(0, 500); if (window.Filter) text = Filter.censor(text);
   try { await DB.put(`reviews/${target}/${Auth.user.id}`, { stars: S.revStars, text, name: Auth.user.name.slice(0, 20), t: SV }); }
   catch (e) { return toast(e.status === 401 ? 'Bewertungen sind gleich verfügbar – bitte später nochmal versuchen.' : e.message, 'error'); }
-  closeModal(); toast('Danke für deine Bewertung!', 'ok'); await loadReviews(target, true); fillReviews();
+  closeModal(); toast('Danke für deine Bewertung!', 'ok'); await loadReviews(target, true); fillReviews(); fillRatings();
 }
 function thanksDialog(arch) {
   modal(`<div class="thanks"><div class="tk"><img src="/assets/mark.svg" alt=""><span>✓</span></div><h2>Danke für den Download!</h2>
@@ -409,7 +423,7 @@ async function render(keepScroll) {
   const swap = () => { v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''} ${keepScroll ? 'still' : ''}">${html}</div>`; if (!keepScroll) window.scrollTo(0, 0); else window.scrollTo(0, y); };
   if (!keepScroll && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches && S.booted) await document.startViewTransition(swap).updateCallbackDone; else swap();
   S.booted = true; if (path !== S.lastPath) S.revMore = false; S.lastPath = path;
-  fillReviews();
+  fillReviews(); fillRatings();
   $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
   if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
 }
@@ -438,8 +452,9 @@ document.addEventListener('click', async (e) => {
   if (st) { const n = +st.dataset.star; if (st.dataset.quick) { await loadReviews(st.dataset.quick); reviewDialog(st.dataset.quick); S.revStars = n; } else S.revStars = n; $$('[data-pick] button').forEach((b) => b.classList.toggle('on', +b.dataset.star <= S.revStars)); const l = $('#pickLbl'); if (l) l.textContent = i18n.tr(['Wähle 1 bis 5 Sterne', 'Schlecht', 'Geht so', 'Okay', 'Gut', 'Super!'][S.revStars]); return; }
   const rw = e.target.closest('[data-review]'); if (rw) return reviewDialog(rw.dataset.review);
   const rs = e.target.closest('[data-revsend]'); if (rs) return sendReview(rs.dataset.revsend);
+  if (e.target.closest('[data-torev]')) { $('[data-rev]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (e.target.closest('[data-revmore]')) { S.revMore = true; return fillReviews(); }
-  const rd = e.target.closest('[data-rvdel]'); if (rd && Auth.isOwner()) { if (!confirm('Diese Bewertung löschen?')) return; try { await DB.del(`reviews/${rd.dataset.rvdel}/${rd.dataset.u}`); toast('Gelöscht', 'ok'); await loadReviews(rd.dataset.rvdel, true); fillReviews(); } catch (er) { toast(er.message, 'error'); } return; }
+  const rd = e.target.closest('[data-rvdel]'); if (rd && Auth.isOwner()) { if (!confirm('Diese Bewertung löschen?')) return; try { await DB.del(`reviews/${rd.dataset.rvdel}/${rd.dataset.u}`); toast('Gelöscht', 'ok'); await loadReviews(rd.dataset.rvdel, true); fillReviews(); fillRatings(); } catch (er) { toast(er.message, 'error'); } return; }
   const b = e.target.closest('[data-buy]'); if (b) return buyDialog(b.dataset.buy, b.dataset.dlc);
   const bx = e.target.closest('[data-buyx]'); if (bx) return doBuy(bx.dataset.buyx);
   if (e.target.closest('#burger')) return $('#nav').classList.toggle('open');

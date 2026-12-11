@@ -281,3 +281,11 @@ main { flex: 1; }
 .page:not(.still) .dlhero > * { animation: up .7s cubic-bezier(.2,.8,.2,1) both; } .page:not(.still) .dlhero > *:nth-child(2) { animation-delay: .08s; } .page:not(.still) .dlhero > *:nth-child(3) { animation-delay: .16s; } .page:not(.still) .dlhero > *:nth-child(n+4) { animation-delay: .24s; }
 #nav a.on::after { animation: navLine .35s cubic-bezier(.2,.8,.2,1) both; } @keyframes navLine { from { transform: scaleX(0); } }
 .btn { position: relative; overflow: hidden; } .btn.primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s; } .btn.primary:hover::after { transform: translateX(120%); }
+
+/* Bewertung an jedem Spiel */
+.rtag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mut); min-height: 18px; margin-bottom: 4px; }
+.rtag:empty { display: none; } .rtag .st { font-style: normal; color: #fbbf24; } .rtag b { color: var(--text); }
+.rtag .lb { font-weight: 700; } .rtag small { color: var(--dim); }
+.rtag.r-top .lb, .rtag.r-good .lb { color: #34d399; } .rtag.r-mid .lb { color: #fbbf24; } .rtag.r-bad .lb { color: #f87171; } .rtag.r-none .lb { color: var(--dim); font-weight: 500; }
+.rtag.big { font-size: 15px; margin: 10px 0 4px; } .rtag.big .st { font-size: 18px; } .rtag.link { cursor: pointer; } .rtag.link:hover .lb { text-decoration: underline; }
+.dlhero .rtag { justify-content: center; display: flex; margin: 12px auto 0; } .hinfo .rtag { margin: 0 0 10px; } .gcard .rtag { display: flex; }
