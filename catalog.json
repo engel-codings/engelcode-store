@@ -381,13 +381,14 @@
       "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewc7t-boellerbude-banner.png",
       "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/wmxkf4hrxubx-boellerbude-logo.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewepp-screenshot-1-verkaufsraum.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewg6d-screenshot-2-regale-und-kunden.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewhj1-screenshot-3-kasse-bargeld.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewiz8-screenshot-4-kartenzahlung.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewkks-screenshot-5-buero-pc.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewmb2-screenshot-6-laden-bei-nacht.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkewnxx-screenshot-7-vorfuehrwiese.jpg"
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvtctg-screenshot-1.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvtee8-screenshot-2.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvtfwn-screenshot-3.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvthdk-screenshot-4.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvtj05-screenshot-5.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvtksy-screenshot-6.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvtm5k-screenshot-7.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxkvtnux-screenshot-8.jpg"
       ],
       "videos": [],
       "pricing": {
@@ -430,7 +431,7 @@
       "description_ru": "Дядя Хайнц завещал тебе свой старый магазин фейерверков — а через неделю Новый год! В **Böllerbude** ты управляешь собственным магазином фейерверков: заказываешь товары, расставляешь их на полках, устанавливаешь цены, принимаешь оплату — и в конце устраиваешь самое грандиозное новогоднее шоу в городе.\n\n## Что вас ждет\n- **Торговый зал, склад и офис:** Заказывай товары у оптового поставщика с офисного компьютера, выноси коробки со склада и раскладывай их по полкам.\n- **Настоящая касса:** сканирование товаров, получение наличных денег с выдачей сдачи из денежного ящика или оплата картой на терминале.\n- **Проверка удостоверения личности:** Новогодние фейерверки категории F2 продаются только с 29 по 31 декабря и только лицам, достигшим 18 лет. Остерегайтесь контрольных покупателей из службы общественного порядка!\n- **Более 20 наименований:** бенгальские огни, петарды, ракеты, батареи и даже батареи на 200 залпов — каждое изделие со своим эффектом.\n- **Демонстрационная площадка:** Запускайте фейерверки перед публикой — то, что хорошо выглядит, продается лучше.\n- **Конец рабочего дня:** Возьми с собой домой фейерверки из своего ассортимента, подожги их зажигалкой, брось петарды и ложись спать.\n- **Воры и чистота:** Защита от краж на входе, бейсбольная бита для магазинных воров, метла от мокрого снега.\n- **Расширение:** Новые стеллажи, витрины, реклама, неоновая вывеска, наружная стойка, расширение магазина, персонал.\n- **Новогодняя ночь:** обратный отсчет, полночь, фейерверки над всем городом — а затем следующий год.",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-12T20:35:41.419Z",
+      "updated": "2026-12-12T20:43:24.918Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
@@ -482,7 +483,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-12T20:35:41.806Z",
+  "updated": "2026-12-12T20:43:25.242Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
