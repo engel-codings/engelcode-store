@@ -35,7 +35,7 @@ h1, h2, h3, h4 { margin: 0; letter-spacing: -.015em; line-height: 1.15; }
 /* Knöpfe & Felder */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 42px; padding: 0 20px; border-radius: 10px; border: 1px solid transparent; background: var(--bg4); color: var(--text); font-weight: 700; cursor: pointer; transition: transform .12s, filter .15s, background .15s, border-color .15s; white-space: nowrap; }
 .btn svg { width: 18px; height: 18px; fill: currentColor; } .btn:hover { filter: brightness(1.15); } .btn:active { transform: scale(.98); }
-.btn.primary, .btn.white { background: #fff; color: #000; } .btn.primary:hover { filter: brightness(.9); }
+.btn.primary { background: var(--acc, #fff); color: var(--acc-ink, #000); } .btn.white { background: #fff; color: #000; } .btn.primary:hover { filter: brightness(.9); }
 .btn.ghost { background: transparent; border-color: #3a3a41; } .btn.ghost:hover { background: var(--bg3); filter: none; }
 .btn.danger { background: #3a1416; color: #fca5a5; border-color: #5b1f22; }
 .btn.sm { height: 34px; padding: 0 14px; font-size: 13.5px; border-radius: 8px; } .btn.lg { height: 50px; padding: 0 26px; font-size: 15.5px; } .btn.xl { height: 60px; padding: 0 34px; font-size: 17px; border-radius: 12px; }
@@ -294,3 +294,17 @@ main { flex: 1; }
 .accrow { display: grid; grid-template-columns: 30px 1.2fr 1.6fr 90px 110px; gap: 12px; align-items: center; padding: 8px 10px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; color: var(--text); }
 .accrow:hover { background: var(--bg3); } .accrow > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 900px) { .accrow { grid-template-columns: 30px 1fr; } .accrow > :nth-child(n+3) { display: none; } }
+
+/* Abzeichen & Studio „Startseite & Design“ */
+.bdgs { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+.hinfo .bdgs { position: static; justify-content: flex-start; margin: 4px 0 12px; }
+.bdg { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font: 800 10.5px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; background: #0c0c0e; color: #fff; border: 1px solid rgba(255,255,255,.22); }
+.bdg.b-new { background: #fff; color: #000; border-color: #fff; } .bdg.b-upd { background: var(--acc, #fff); color: var(--acc-ink, #000); border-color: transparent; }
+.bdg.b-free { background: #0f2a1f; color: #6ee7b7; border-color: #1f5c43; } .bdg.b-sale { background: #3a0f12; color: #fca5a5; border-color: #7a2328; }
+.hmrow { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line, #2a2a2e); } .hmrow:last-child { border-bottom: 0; }
+.hmrow img { width: 40px; height: 54px; object-fit: cover; border-radius: 6px; flex: none; background: #222; } .hmrow.sm img { width: 30px; height: 40px; }
+.hft { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.hmctl { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; } .hmord { display: flex; gap: 4px; }
+.bpick { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .bpick .bdg { cursor: pointer; height: 26px; } .bpick .bdg.off { opacity: .32; } .bpick .in.sm { width: 96px; height: 30px; padding: 0 8px; }
+.hxcolor { width: 54px; height: 40px; padding: 4px; cursor: pointer; }
+.hmprev { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding: 22px; border-radius: 14px; background: #101012; border: 1px solid var(--line, #2a2a2e); } .hmprev span:first-child { font-weight: 700; }

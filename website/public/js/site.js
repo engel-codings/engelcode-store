@@ -107,20 +107,20 @@ function feedCard(x, big = false) {
 // ---------- Seiten ----------
 function gameCard(g) {
   const q = isPaid(g) && g.status !== 'comingsoon' ? quote(g) : null;
-  return `<a class="gcard" href="/spiel/${encodeURIComponent(g.id)}" data-link><div class="cov"><img src="${esc(g.cover)}" alt="" loading="lazy">${q && q.old ? `<span class="badge">−${q.pct} %</span>` : g.status === 'comingsoon' ? '<span class="badge light">Demnächst</span>' : ''}${g.maintenance?.active ? '<span class="badge warn">Wartung</span>' : ''}</div>
+  return `<a class="gcard" href="/spiel/${encodeURIComponent(g.id)}" data-link><div class="cov"><img src="${esc(g.cover)}" alt="" loading="lazy">${q && q.old ? `<span class="badge">−${q.pct} %</span>` : g.status === 'comingsoon' ? '<span class="badge light">Demnächst</span>' : ''}${g.maintenance?.active ? '<span class="badge warn">Wartung</span>' : ''}${badgesHtml(g)}</div>
     <small>${esc(loc(g, 'genre') || 'Spiel')}</small><b data-notr>${esc(g.title)}</b>${g.status !== 'comingsoon' ? `<span class="rtag" data-rtag="${esc(g.id)}"></span>` : ''}<div class="pr">${priceText(g)}</div></a>`;
 }
 function heroHtml(list) {
   if (!list.length) return '';
   const g = list[S.heroIdx % list.length];
   return `<section class="hero"><div class="hmain"><img class="hbg" src="${esc(g.hero || g.cover)}" alt=""><div class="hshade"></div>
-    <div class="hinfo">${g.logo ? `<img class="hlogo" src="${esc(g.logo)}" alt="${esc(g.title)}">` : `<h1 class="display" data-notr>${esc(g.title)}</h1>`}
+    <div class="hinfo">${g.logo ? `<img class="hlogo" src="${esc(g.logo)}" alt="${esc(g.title)}">` : `<h1 class="display" data-notr>${esc(g.title)}</h1>`}${badgesHtml(g)}
       <p>${esc(loc(g, 'tagline') || plain(loc(g, 'description'), 140))}</p>
       ${g.status !== 'comingsoon' ? `<span class="rtag big" data-rtag="${esc(g.id)}"></span>` : ''}<div class="hprice">${priceText(g)}</div>
       <div class="hbtns"><a class="btn primary lg" href="/spiel/${encodeURIComponent(g.id)}" data-link>${g.status === 'comingsoon' ? 'Mehr erfahren' : isPaid(g) && !owns(g) ? 'Jetzt kaufen' : 'Jetzt spielen'}</a>${g.status !== 'comingsoon' ? `<a class="btn ghost lg" href="/download" data-link>${ICON.dl} Launcher laden</a>` : ''}</div></div></div>
     ${list.length > 1 ? `<div class="hthumbs">${list.map((x, i) => `<button class="${i === S.heroIdx % list.length ? 'on' : ''}" data-hero="${i}"><img src="${esc(x.cover)}" alt=""><span data-notr>${esc(x.title)}</span><i></i></button>`).join('')}</div>` : ''}</section>`;
 }
-function adsHtml() {
+function adsHtml(which) {
   const now = Date.now(); const ads = (Catalog.data?.promos || []).filter((p) => p.active !== false && (!p.until || Pricing.ts(p.until, true) > now) && p.web !== false);
   const card = (p) => {
     let price = '';
@@ -130,8 +130,9 @@ function adsHtml() {
     return `<div class="promo ${p.kind === 'sponsor' ? 'sponsor' : ''}">${/^https?:\/\//i.test(p.image || '') ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<div class="pb">${p.badge ? `<span class="pill">${esc(loc(p, 'badge'))}</span>` : ''}<b data-notr>${esc(loc(p, 'title'))}</b><p data-notr>${esc(loc(p, 'text'))}</p>${price}<div class="pact">${btn}</div>${p.kind === 'sponsor' && p.sponsor ? `<small class="spons">Gesponsert von <span data-notr>${esc(p.sponsor)}</span></small>` : ''}</div></div>`;
   };
   const own = ads.filter((p) => p.kind !== 'sponsor'), sp = ads.filter((p) => p.kind === 'sponsor');
-  return (own.length ? `<section class="sec"><div class="sech"><h2>Mehr von EngelCode</h2><span class="tagline">Werbung</span></div><div class="promos">${own.map(card).join('')}</div></section>` : '')
-    + (sp.length ? `<section class="sec"><div class="sech"><h2>Partner &amp; Sponsoren</h2><span class="tagline">Anzeige</span></div><div class="promos">${sp.map(card).join('')}</div></section>` : '');
+  const T = (id, d) => { const x = homeSections().find((s) => s.id === id); return x && x.title ? loc(x, 'title') : d; };
+  return ((which !== 'partners' && own.length) ? `<section class="sec"><div class="sech"><h2>${esc(T('apps', 'Mehr von EngelCode'))}</h2><span class="tagline">Werbung</span></div><div class="promos">${own.map(card).join('')}</div></section>` : '')
+    + ((which !== 'apps' && sp.length) ? `<section class="sec"><div class="sech"><h2>${esc(T('partners', 'Partner & Sponsoren'))}</h2><span class="tagline">Anzeige</span></div><div class="promos">${sp.map(card).join('')}</div></section>` : '');
 }
 async function pageHome() {
   const games = Catalog.games();
@@ -140,11 +141,22 @@ async function pageHome() {
   const news = (await feed()).slice(0, 4);
   return `${heroHtml(heroList())}
     ${activeSales().map((e) => `<a class="salebar" href="/angebote" data-link><span class="pct" data-notr>−${e.pct}%</span><span class="st"><b data-notr>${esc(loc(e, 'title'))}</b><small>${esc(loc(e, 'text') || 'Spiele im Angebot')}${e.until ? ' · endet ' + endsIn(e.until) : ''}</small></span><span class="btn sm primary">Zu den Angeboten</span></a>`).join('')}
-    ${deals.length ? `<section class="sec"><div class="sech"><h2>Angebote</h2><a href="/angebote" data-link class="more">Alle anzeigen →</a></div><div class="grid">${deals.map(gameCard).join('')}</div></section>` : ''}
-    <section class="sec"><div class="sech"><h2>Spiele</h2><span class="tagline">${released.length === 1 ? '1 Spiel' : released.length + ' Spiele'}</span></div><div class="grid">${released.map(gameCard).join('') || '<p class="mut">Bald gibt es hier die ersten Spiele.</p>'}</div></section>
-    ${soon.length ? `<section class="sec"><div class="sech"><h2>Demnächst</h2></div><div class="grid">${soon.map(gameCard).join('')}</div></section>` : ''}
-    ${news.length ? `<section class="sec"><div class="sech"><h2>Neuigkeiten &amp; Updates</h2><a href="/neuigkeiten" data-link class="more">Alle anzeigen →</a></div><div class="ngrid">${news.map((x, i) => feedCard(x, i === 0)).join('')}</div></section>` : ''}
-    ${adsHtml()}
+    ${homeSections().filter((x) => x.on).map((x) => {
+      const T = esc(x.title ? loc(x, 'title') : x.def); const sec = (list, right = '') => (list.length ? `<section class="sec"><div class="sech"><h2>${T}</h2>${right}</div><div class="grid">${list.map(gameCard).join('')}</div></section>` : '');
+      const score = (g) => { const l = REV[g.id]?.list || []; return l.length ? (l.reduce((a, r) => a + r.stars, 0) / l.length) * Math.log2(1 + l.length) : 0; };
+      switch (x.id) {
+        case 'news': return news.length ? `<section class="sec"><div class="sech"><h2>${T}</h2><a href="/neuigkeiten" data-link class="more">Alle anzeigen →</a></div><div class="ngrid">${news.map((n, i) => feedCard(n, i === 0)).join('')}</div></section>` : '';
+        case 'deals': return sec(deals, '<a href="/angebote" data-link class="more">Alle anzeigen →</a>');
+        case 'new': return sec(released.filter((g) => g.markNew || (g.badges || []).some((b) => b === 'NEU' || b === 'NEW') || (g.releaseDate && Date.now() - new Date(g.releaseDate) < 14 * 864e5)).slice(0, 6));
+        case 'popular': return sec([...released].sort((a, b) => score(b) - score(a)).slice(0, 6));
+        case 'free': return sec(released.filter((g) => !isPaid(g)));
+        case 'all': return `<section class="sec"><div class="sech"><h2>${T}</h2><span class="tagline">${released.length === 1 ? '1 Spiel' : released.length + ' Spiele'}</span></div><div class="grid">${released.map(gameCard).join('') || '<p class="mut">Bald gibt es hier die ersten Spiele.</p>'}</div></section>`;
+        case 'soon': return sec(soon);
+        case 'apps': return adsHtml('apps');
+        case 'partners': return adsHtml('partners');
+      }
+      return '';
+    }).join('')}
     <section class="band"><img src="/assets/mark.svg" alt=""><div><h2>Ein Launcher. Alle Spiele von EngelCode.</h2><p>Automatische Updates, Freunde, Chat, Cloud-Spielstände und ein Konto für alles.</p></div>${dlButtons()}</section>`;
 }
 function pageDeals() {
@@ -319,7 +331,25 @@ async function doBuy(action) {
   }
 }
 
-function heroList() { const g = Catalog.games(); const f = g.filter((x) => x.featured !== false).slice(0, 6); return f.length ? f : g; }
+function heroList() {
+  const g = Catalog.games(); const hg = (Catalog.data?.home || {}).heroGames || []; const pos = (x) => { const i = hg.indexOf(x.id); return i < 0 ? 999 : i; };
+  const f = g.filter((x) => x.featured).map((x, i) => [x, i]).sort((a, b) => pos(a[0]) - pos(b[0]) || a[1] - b[1]).map((x) => x[0]).slice(0, 8);
+  return f.length ? f : g;
+}
+const heroSecs = () => Math.max(3, Math.min(60, Number((Catalog.data?.home || {}).heroSeconds) || 8));
+// ---------- Startseite & Design vom Owner (Katalog-Felder home, look, games[].badges) ----------
+const SEC_DEF = [['news', 'Neuigkeiten & Updates', true], ['deals', 'Angebote', true], ['new', 'Neu', false], ['popular', 'Beliebt', false], ['free', 'Kostenlos', false], ['all', 'Spiele', true], ['soon', 'Demnächst', true], ['apps', 'Mehr von EngelCode', true], ['partners', 'Partner & Sponsoren', true]];
+function homeSections() {
+  const saved = (Catalog.data?.home || {}).sections || []; const out = saved.filter((x) => SEC_DEF.some((d) => d[0] === x.id)).map((x) => ({ ...x }));
+  for (const [id, , on] of SEC_DEF) if (!out.some((x) => x.id === id)) out.push({ id, on, title: '' });
+  return out.map((x) => ({ ...x, def: SEC_DEF.find((d) => d[0] === x.id)[1] }));
+}
+const BADGE_CLS = { NEU: 'new', NEW: 'new', UPDATE: 'upd', GRATIS: 'free', FREE: 'free', SALE: 'sale', BETA: 'upd', HOT: 'sale' };
+const badgesHtml = (g) => ((g.badges || []).length ? `<span class="bdgs">${g.badges.map((b) => `<span class="bdg b-${BADGE_CLS[b] || 'x'}">${esc(b)}</span>`).join('')}</span>` : '');
+function applyLookWeb() {
+  const a = (Catalog.data?.look || {}).accent; const r = document.documentElement;
+  if (/^#[0-9a-f]{6}$/i.test(a || '')) { r.style.setProperty('--acc', a); r.style.setProperty('--acc-ink', typeof hxInk === 'function' ? hxInk(a) : '#000'); } else { r.style.removeProperty('--acc'); r.style.removeProperty('--acc-ink'); }
+}
 function swapHero() { const el = $('.hero'); const list = heroList(); if (!el || list.length < 2) return; const tmp = document.createElement('div'); tmp.innerHTML = heroHtml(list); const n = tmp.firstElementChild; n.classList.add('swap'); el.replaceWith(n); fillRatings(); }
 
 // ---------- Galerie: Pfeile links/rechts, Wischen, Tastatur ----------
@@ -415,6 +445,7 @@ const ROUTES = [
 let renderSeq = 0;
 async function render(keepScroll) {
   const seq = ++renderSeq; const path = location.pathname.replace(/\/+$/, '') || '/';
+  applyLookWeb();
   let html = null; for (const [re, fn] of ROUTES) { const m = re.exec(path); if (m) { html = await fn(m); break; } }
   if (seq !== renderSeq) return;
   if (html == null) html = pageNotFound();
@@ -500,7 +531,8 @@ window.addEventListener('popstate', () => render());
   const cached = store.get('catalog'); if (cached) { Catalog.data = cached; render(); }
   await Catalog.load(); await Auth.restore(); await loadLicenses(); headerHtml(); render(!!cached);
   $('#year').textContent = new Date().getFullYear();
-  S.heroTimer = setInterval(() => { if (location.pathname === '/' && !document.hidden && $('.hero') && Date.now() - (S.heroPause || 0) > 20000) { S.heroIdx++; swapHero(); } }, 8000);
+  const heroTick = () => { if (location.pathname === '/' && !document.hidden && $('.hero') && Date.now() - (S.heroPause || 0) > 20000) { S.heroIdx++; swapHero(); } S.heroTimer = setTimeout(heroTick, heroSecs() * 1000); };
+  S.heroTimer = setTimeout(heroTick, heroSecs() * 1000);
   // Änderungen aus dem Studio erscheinen ohne Neuladen
   setInterval(async () => { if (document.hidden || location.pathname.startsWith('/studio')) return; const sha = await Catalog.latestSha().catch(() => null); if (sha && sha !== Catalog.sha) { await Catalog.load(sha); if (!$('#modal').classList.contains('hidden')) return; render(true); } }, 5 * 60 * 1000);
 })();

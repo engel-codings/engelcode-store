@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -43,7 +43,7 @@ async function countOpen() {
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, accounts: tAccounts }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, accounts: tAccounts, home: tHome }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -524,7 +524,7 @@ function tConnect() { return `<h1 class="sh">Verbindung</h1><div class="box"><di
 
 // ---------- Ereignisse ----------
 document.addEventListener('click', async (e) => {
-  const t = e.target.closest('[data-st]'); if (t && $('.studio')) { ST.tab = t.dataset.st; ST.edit = null; ST.form = null; ST.newsEdit = null; ST.adEdit = null; ST.pay = null; ST.deals = null; ST.newKeys = null; ST.log = []; return showTab(); }
+  const t = e.target.closest('[data-st]'); if (t && $('.studio')) { ST.tab = t.dataset.st; ST.edit = null; ST.form = null; ST.newsEdit = null; ST.adEdit = null; ST.pay = null; ST.deals = null; ST.newKeys = null; ST.home = null; ST.log = []; return showTab(); }
   const b = e.target.closest('[data-sx]'); if (!b) return; const d = b.dataset; const k = d.sx;
   if (k === 'connect') { const v = $('#ghTok').value.trim(); if (!v) return; GH.token = v; try { await GH.check(); ST.gh = true; toast('Studio verbunden', 'ok'); render(); } catch (er) { GH.token = null; ST.gh = null; $('#ghErr').textContent = er.message; } return; }
   if (!Auth.isOwner() || !GH.token) return;
