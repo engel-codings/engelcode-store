@@ -534,5 +534,8 @@ window.addEventListener('popstate', () => render());
   const heroTick = () => { if (location.pathname === '/' && !document.hidden && $('.hero') && Date.now() - (S.heroPause || 0) > 20000) { S.heroIdx++; swapHero(); } S.heroTimer = setTimeout(heroTick, heroSecs() * 1000); };
   S.heroTimer = setTimeout(heroTick, heroSecs() * 1000);
   // Änderungen aus dem Studio erscheinen ohne Neuladen
-  setInterval(async () => { if (document.hidden || location.pathname.startsWith('/studio')) return; const sha = await Catalog.latestSha().catch(() => null); if (sha && sha !== Catalog.sha) { await Catalog.load(sha); if (!$('#modal').classList.contains('hidden')) return; render(true); } }, 5 * 60 * 1000);
+  // Katalog aktuell halten: alle 2 Minuten und sofort, wenn man zur Seite zurückkehrt (GitHub-Abfrage ist 60 s zwischengespeichert)
+  const refreshCatalog = async () => { if (document.hidden || location.pathname.startsWith('/studio')) return; const sha = await Catalog.latestSha().catch(() => null); if (sha && sha !== Catalog.sha) { await Catalog.load(sha); if (!$('#modal').classList.contains('hidden')) return; render(true); } };
+  setInterval(refreshCatalog, 2 * 60 * 1000);
+  document.addEventListener('visibilitychange', refreshCatalog); window.addEventListener('focus', refreshCatalog);
 })();
