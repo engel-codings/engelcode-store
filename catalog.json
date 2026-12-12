@@ -324,6 +324,85 @@
       "description_ru": "Перепрыгивай с планеты на планету, уклоняйся от астероидов и лети все дальше вглубь Вселенной. **Orbit – Planet Jump** быстро осваивается, но трудно дается в совершенстве.\n\n## Играть везде\n- **ПК:** здесь, в хабе EngelCode — вы автоматически авторизованы в своей учетной записи EngelCode\n- **Android:** в виде приложения\n- **Apple (iPhone и iPad) и браузер:** на любом устройстве, без установки\n\nТвоя учетная запись и прогресс одинаковы везде.",
       "genre_en": "Arcade · Skill",
       "genre_ru": "Аркада · Ловкость"
+    },
+    {
+      "id": "boellerbude",
+      "history": [],
+      "dlcs": [],
+      "title": "Böllerbude",
+      "tagline": "Eine Woche bis Silvester – mach deine Böllerbude zur Nummer 1 der Stadt!",
+      "description": "Onkel Heinz hat dir seinen alten Feuerwerksladen vermacht – und in einer Woche ist Silvester! In **Böllerbude** führst du deinen eigenen Feuerwerksladen: Ware bestellen, Regale einräumen, Preise festlegen, kassieren – und am Ende die größte Silvester-Show der Stadt zünden.\n\n## Was dich erwartet\n- **Verkaufsraum, Lager und Büro:** Bestelle am Büro-PC beim Großhandel, trag die Kartons aus dem Lager und räum Fach für Fach ein.\n- **Echte Kasse:** Artikel scannen, Bargeld mit Rückgeld aus der Kassenschublade oder Kartenzahlung am Terminal.\n- **Ausweis prüfen:** Silvesterfeuerwerk der Kategorie F2 gibt es nur vom 29. bis 31.12. und nur ab 18. Vorsicht vor Testkäufern vom Ordnungsamt!\n- **Über 20 Produkte:** Wunderkerzen, Böller, Raketen, Batterien bis zum 200-Schuss-Verbund – jedes mit eigenem Effekt.\n- **Vorführwiese:** Zünde Feuerwerk vor Publikum – was gut aussieht, verkauft sich besser.\n- **Feierabend:** Nimm Feuerwerk aus deinem Sortiment mit nach Hause, zünde es mit dem Feuerzeug, wirf Böller und geh schlafen.\n- **Diebe & Sauberkeit:** Diebstahlsicherung am Eingang, Baseballschläger für Ladendiebe, Besen gegen Schneematsch.\n- **Ausbau:** Neue Regale, Vitrinen, Werbung, Leuchtreklame, Außenstand, Ladenerweiterung, Personal.\n- **Silvesternacht:** Countdown, Mitternacht, Feuerwerk über der ganzen Stadt – und danach das nächste Jahr.",
+      "genre": "Simulation · Shop-Simulator",
+      "developer": "EngelCode",
+      "releaseDate": "2026-12-15",
+      "status": "comingsoon",
+      "age": "0",
+      "tags": [
+        "Simulation",
+        "Shop",
+        "Feuerwerk",
+        "Silvester",
+        "Management",
+        "Singleplayer",
+        "Kostenlos"
+      ],
+      "featured": true,
+      "hidden": false,
+      "markNew": true,
+      "offlineMode": false,
+      "modes": [
+        "single"
+      ],
+      "languages": [
+        "de"
+      ],
+      "priority": 0,
+      "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/wmxke4x36ggz-boellerbude-cover.png",
+      "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/wmxke59lmswo-boellerbude-hero.png",
+      "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/wmxke5cpp2g5-boellerbude-logo.png",
+      "screenshots": [],
+      "videos": [],
+      "pricing": {
+        "paid": false
+      },
+      "maintenance": {
+        "active": false,
+        "message": "",
+        "until": null,
+        "_tr": {}
+      },
+      "links": [],
+      "requirements": {
+        "minimum": {
+          "os": "Windows 10 (32/64 Bit)",
+          "cpu": "Dual-Core 2,4 GHz",
+          "ram": "4 GB",
+          "gpu": "DirectX-11-/Vulkan-fähig, 1 GB",
+          "storage": "400 MB"
+        },
+        "recommended": {
+          "os": "Windows 11 64 Bit",
+          "cpu": "Quad-Core 3,0 GHz",
+          "ram": "8 GB",
+          "gpu": "GTX 1050 oder besser",
+          "storage": "400 MB"
+        }
+      },
+      "_tr": {
+        "tagline_en": "de4331ecf2e0",
+        "tagline_ru": "de4331ecf2e0",
+        "description_en": "524786288db0",
+        "description_ru": "524786288db0",
+        "genre_en": "595d966b6b3c",
+        "genre_ru": "595d966b6b3c"
+      },
+      "tagline_en": "One week until New Year's Eve – make your firecracker shop the number one in town!",
+      "tagline_ru": "Осталась неделя до Нового года — сделай свой магазин фейерверков номером 1 в городе!",
+      "description_en": "Uncle Heinz has left you his old fireworks shop – and New Year's Eve is in a week! In **Böllerbude**, you run your own fireworks store: order goods, stock shelves, set prices, take money – and, in the end, set off the biggest New Year's Eve show in town.\n\n## What to expect\n- **Sales area, warehouse and office:** Place orders with the wholesaler on the office PC, carry the boxes from the warehouse and stock shelf after shelf.\n- **Real cash register:** Scan items, take cash with change from the cash drawer, or process card payments at the terminal.\n- **ID check:** Category F2 New Year's Eve fireworks are only available from December 29 to 31 and only for those aged 18 and over. Beware of test purchasers from the public order office!\n- **Over 20 products:** Sparklers, firecrackers, rockets, batteries and even a 200-shot cake – each with its own effect.\n- **Demo area:** Set off fireworks in front of an audience – what looks good sells better.\n- **End of the workday:** Take fireworks from your range home, light them with the lighter, throw firecrackers, and go to sleep.\n- **Thieves & cleanliness:** Anti-theft device at the entrance, baseball bat for shoplifters, broom for slush.\n- **Expansion:** New shelves, display cases, advertising, illuminated signs, outdoor stand, store expansion, staff.\n- **New Year's Eve:** Countdown, midnight, fireworks all over the city – and then the next year.",
+      "description_ru": "Дядя Хайнц завещал тебе свой старый магазин фейерверков — а через неделю Новый год! В **Böllerbude** ты управляешь собственным магазином фейерверков: заказываешь товары, расставляешь их на полках, устанавливаешь цены, принимаешь оплату — и в конце устраиваешь самое грандиозное новогоднее шоу в городе.\n\n## Что вас ждет\n- **Торговый зал, склад и офис:** Заказывай товары у оптового поставщика с офисного компьютера, выноси коробки со склада и раскладывай их по полкам.\n- **Настоящая касса:** сканирование товаров, получение наличных денег с выдачей сдачи из денежного ящика или оплата картой на терминале.\n- **Проверка удостоверения личности:** Новогодние фейерверки категории F2 продаются только с 29 по 31 декабря и только лицам, достигшим 18 лет. Остерегайтесь контрольных покупателей из службы общественного порядка!\n- **Более 20 наименований:** бенгальские огни, петарды, ракеты, батареи и даже батареи на 200 залпов — каждое изделие со своим эффектом.\n- **Демонстрационная площадка:** Запускайте фейерверки перед публикой — то, что хорошо выглядит, продается лучше.\n- **Конец рабочего дня:** Возьми с собой домой фейерверки из своего ассортимента, подожги их зажигалкой, брось петарды и ложись спать.\n- **Воры и чистота:** Защита от краж на входе, бейсбольная бита для магазинных воров, метла от мокрого снега.\n- **Расширение:** Новые стеллажи, витрины, реклама, неоновая вывеска, наружная стойка, расширение магазина, персонал.\n- **Новогодняя ночь:** обратный отсчет, полночь, фейерверки над всем городом — а затем следующий год.",
+      "genre_en": "Simulation · Shop Simulator",
+      "genre_ru": "Симулятор · Симулятор магазина",
+      "updated": "2026-12-12T12:32:27.156Z"
     }
   ],
   "announcements": [
@@ -351,7 +430,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-11T23:33:35.772Z",
+  "updated": "2026-12-12T12:32:27.156Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
