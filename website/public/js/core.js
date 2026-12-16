@@ -208,4 +208,4 @@ const TR = {
     return [];
   },
 };
-const TRF = { game: ['tagline', 'description', 'genre'], dlc: ['title', 'description'], news: ['title', 'text'], promo: ['title', 'text', 'badge'], maint: ['message'], payment: ['name', 'info', 'note'], hist: ['changelog'], btn: ['label'], link: ['label'], sale: ['title', 'text'], launcher: ['notes'] };
+const TRF = { game: ['tagline', 'description', 'genre', 'richDefault'], dlc: ['title', 'description'], news: ['title', 'text'], promo: ['title', 'text', 'badge'], maint: ['message'], payment: ['name', 'info', 'note'], hist: ['changelog'], btn: ['label'], link: ['label'], sale: ['title', 'text'], launcher: ['notes'] };
