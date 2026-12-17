@@ -16,7 +16,7 @@ function hmState() {
   const L = c.look || {};
   return { games: games.map((g) => ({ id: g.id, title: g.title, cover: g.cover, hidden: !!g.hidden, featured: !!g.featured, badges: [...(g.badges || [])] })),
     hero: [...hg.filter((id) => feat.some((g) => g.id === id)), ...feat.filter((g) => !hg.includes(g.id)).map((g) => g.id)],
-    seconds: (c.home || {}).heroSeconds || 8, sections: hmSections(c).map(({ id, on, title, def }) => ({ id, on, title: title || '', def })),
+    discord: (c.discord || {}).appId || '', seconds: (c.home || {}).heroSeconds || 8, sections: hmSections(c).map(({ id, on, title, def }) => ({ id, on, title: title || '', def })),
     look: { accent: L.accent || '', bg: L.bg || 'none', from: L.from || '#1a1a20', to: L.to || '#000000', image: L.image || '', dim: L.dim ?? 55 } };
 }
 function tHome() {
@@ -38,6 +38,8 @@ function tHome() {
     ${H.look.bg === 'gradient' ? `<div class="f3"><label class="fl">Verlauf von<input type="color" class="in hxcolor" id="hxFrom" value="${esc(H.look.from)}"></label><label class="fl">nach<input type="color" class="in hxcolor" id="hxTo" value="${esc(H.look.to)}"></label><div></div></div>` : ''}
     ${H.look.bg === 'image' ? `<div class="f3"><label class="fl">Hintergrundbild (max. 10 MB)<input class="in" type="file" accept="image/png,image/jpeg,image/webp" id="hxImg"></label><label class="fl">Abdunkeln: <span id="hxDimV">${esc(H.look.dim)}</span> %<input type="range" min="0" max="95" id="hxDim" value="${esc(H.look.dim)}"></label><div></div></div>` : ''}
     <div class="hmprev" style="${prevBg}"><span>Vorschau</span><span class="btn sm" style="background:${esc(H.look.accent || '#ffffff')};color:${hxInk(H.look.accent || '#ffffff')}">Herunterladen</span></div></div>
+  <div class="box"><h3>Discord Rich Presence</h3><p class="mut" style="margin-top:0">Läuft bei Spielern Discord, zeigt es dort, was sie im EngelCode Hub spielen (mit Cover und Spielzeit). Einmalig auf <b>discord.com/developers/applications</b> eine Application „EngelCode Hub“ anlegen und die Application-ID hier eintragen. Jedes Spiel kann zusätzlich eine eigene ID bekommen.</p>
+    <div class="f3"><label class="fl">Application-ID des Launchers<input class="in" id="hxDisc" maxlength="20" value="${esc(H.discord)}" placeholder="z. B. 1234567890123456789"></label></div></div>
   <div class="btnrow"><button class="btn primary lg" data-hx="save">Speichern &amp; live schalten</button></div>`;
 }
 function hxInk(hex) { const n = parseInt(String(hex).slice(1), 16); const l = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] > 0.45 ? '#000' : '#fff'; }
@@ -48,13 +50,15 @@ function hxRead() {
   $$('[data-hxs]').forEach((el) => { H.sections[+el.dataset.hxs].on = el.checked; });
   $$('[data-hxt]').forEach((el) => { H.sections[+el.dataset.hxt].title = el.value.trim(); });
   H.seconds = Math.max(3, Math.min(60, parseInt($('#hxSec').value, 10) || 8));
+  if ($('#hxDisc')) H.discord = $('#hxDisc').value.trim();
   if ($('#hxAcc')) H.look.accent = $('#hxAcc').dataset.reset ? '' : $('#hxAcc').value;
   if ($('#hxBg')) H.look.bg = $('#hxBg').value; if ($('#hxFrom')) H.look.from = $('#hxFrom').value; if ($('#hxTo')) H.look.to = $('#hxTo').value; if ($('#hxDim')) H.look.dim = +$('#hxDim').value;
   const feat = H.games.filter((g) => g.featured).map((g) => g.id); H.hero = [...H.hero.filter((id) => feat.includes(id)), ...feat.filter((id) => !H.hero.includes(id))];
 }
 function hxShow() { const y = scrollY; showTab(); requestAnimationFrame(() => scrollTo(0, y)); }
 async function hxSave() {
-  const H = ST.home; if (H.look.bg === 'image' && !H.look.image) return toast('Bitte ein Hintergrundbild hochladen – oder „Schlicht“ wählen.', 'error');
+  const H = ST.home; if (H.discord && !/^\d{17,20}$/.test(H.discord)) return toast('Die Discord-Application-ID besteht nur aus 17–20 Ziffern.', 'error');
+  if (H.look.bg === 'image' && !H.look.image) return toast('Bitte ein Hintergrundbild hochladen – oder „Schlicht“ wählen.', 'error');
   const hex = (v) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v.toLowerCase() : '');
   const old = (C().home || {}).sections || [];
   const sections = H.sections.map(({ id, on, title }) => { const s = { id, on, title }; const o = old.find((y) => y.id === id && y.title === title); if (o) for (const k of Object.keys(o)) if (/^title_|^_tr$/.test(k)) s[k] = o[k]; return s; });
@@ -63,6 +67,7 @@ async function hxSave() {
     const n = H.games.length; const byId = new Map(H.games.map((g, i) => [g.id, { ...g, priority: (n - i) * 10 }]));
     await GH.updateCatalog((c) => {
       c.home = { heroGames: H.hero, heroSeconds: H.seconds, sections };
+      if (H.discord) c.discord = { appId: H.discord }; else delete c.discord;
       c.look = { accent: hex(H.look.accent), bg: H.look.bg, from: hex(H.look.from) || '#101012', to: hex(H.look.to) || '#000000', image: H.look.image || '', dim: Math.max(0, Math.min(95, H.look.dim | 0)) };
       for (const g of c.games || []) { const x = byId.get(g.id); if (!x) continue; g.priority = x.priority; g.featured = !!x.featured; if (x.badges.length) g.badges = x.badges.slice(0, 3); else delete g.badges; }
     }, 'Startseite & Design aktualisiert');

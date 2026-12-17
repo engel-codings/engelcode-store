@@ -105,6 +105,7 @@ function gameForm() {
       <div class="fl"><span>Sprachen</span><div class="checks">${Object.entries(LANGNAMES).map(([k, l]) => `<label class="check"><input type="checkbox" data-gl="${k}" ${(f.languages || []).includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>${inp('priority', 'Reihenfolge <em>höher = weiter vorne</em>', 4, '0', 'number')}</div></div>
   <div class="box"><h3>Rich Presence <em class="mut" style="font-weight:500">so sehen Freunde im Launcher, dass du spielst</em></h3>
     <div class="f2">${inp('playName', 'Name bei „Spielt …“ <em>leer = Titel</em>', 40, f.title || 'z. B. Böllerbude')}${inp('richDefault', 'Standard-Status <em>wenn das Spiel selbst keinen sendet</em>', 60, 'z. B. Im Hauptmenü')}</div>
+    <div class="f2">${inp('discordAppId', 'Discord: eigene Application-ID <em>optional – Discord zeigt dann „Spielt ' + esc(f.playName || f.title || 'Spielname') + '“</em>', 20, 'z. B. 1234567890123456789')}</div>
     <p class="mut" style="margin:6px 0 0">Vorschau: <b>Spielt ${esc(f.playName || f.title || '…')}</b>${f.richDefault ? ' · ' + esc(f.richDefault) : ''}. Ein eigener Status aus dem Spiel (SDK, z. B. „Level 14“) ersetzt den Standard-Status.</p></div>
   <div class="box"><h3>Bilder &amp; Videos</h3><div class="f3">${mediaBox('cover', 'Cover (hoch, 3:4)')}${mediaBox('hero', 'Banner (breit, 16:9)')}${mediaBox('logo', 'Logo (optional, durchsichtig)')}</div>${mediaBox('screenshots', 'Screenshots', true)}${mediaBox('videos', 'Videos (MP4, max. 25 MB)', true)}</div>
   <div class="box"><h3>Preis</h3><div class="seg">${[['0', 'Kostenlos'], ['1', 'Kostenpflichtig']].map(([v, l]) => `<button class="${(p.paid ? '1' : '0') === v ? 'on' : ''}" data-sx="paid" data-v="${v}">${l}</button>`).join('')}</div>
@@ -152,12 +153,14 @@ async function saveGame() {
     if (sale && p.saleFrom && p.saleUntil && p.saleFrom > p.saleUntil) return toast('Das Angebot endet vor seinem Start.', 'error');
     pricing = { paid: true, price, currency: p.currency || 'EUR', salePrice: sale || null, saleFrom: sale && p.saleFrom ? p.saleFrom : null, saleUntil: sale && p.saleUntil ? p.saleUntil : null, saleLabel: sale ? (p.saleLabel || '').trim() : '', methods: p.methods };
   }
+  if (f.discordAppId && !/^\d{17,20}$/.test(String(f.discordAppId).trim())) return toast('Die Discord-Application-ID besteht nur aus 17–20 Ziffern.', 'error');
   for (const l of f.links) if (l.url && !/^https?:\/\//i.test(l.url)) return toast(`Link „${l.label}“: Die Adresse muss mit https:// beginnen.`, 'error');
   const mt = f.maintenance || {}; const maint = { active: !!mt.active, message: String(mt.message || '').trim(), until: mt.until ? new Date(mt.until).toISOString() : null };
   const ok = await run('Speichere ' + f.title, async () => {
     const fields = { title: f.title.trim(), tagline: f.tagline || '', description: f.description || '', genre: f.genre || '', developer: f.developer || 'EngelCode', releaseDate: f.releaseDate || '', status: f.status, age: f.age || '', tags: f.tags, featured: !!f.featured, hidden: !!f.hidden, markNew: !!f.markNew, offlineMode: !!f.offlineMode,
       modes: f.modes, languages: f.languages, priority: parseInt(f.priority, 10) || 0, cover: f.cover || '', hero: f.hero || '', logo: f.logo || '', screenshots: f.screenshots || [], videos: f.videos || [], pricing, maintenance: maint,
-      links: f.links.filter((l) => l.url), requirements: f.requirements };
+      links: f.links.filter((l) => l.url), requirements: f.requirements,
+      playName: String(f.playName || '').trim(), richDefault: String(f.richDefault || '').trim(), discordAppId: String(f.discordAppId || '').trim() };
     const tmp = { ...fields, _tr: clone((C().games || []).find((x) => x.id === f.id)?._tr) || {} };
     for (const k of ['tagline', 'description', 'genre']) for (const l of ['en', 'ru']) { const old = (C().games || []).find((x) => x.id === f.id); if (old && old[`${k}_${l}`]) tmp[`${k}_${l}`] = old[`${k}_${l}`]; }
     await translateNote([[tmp, TRF.game], [tmp.maintenance, TRF.maint], ...tmp.links.map((l) => [l, TRF.link])]);
@@ -167,7 +170,7 @@ async function saveGame() {
     await GH.updateCatalog((c) => {
       c.games = c.games || []; let g = c.games.find((x) => x.id === f.id);
       if (!g) { g = { id: f.id, history: [], dlcs: [] }; c.games.push(g); }
-      Object.assign(g, tmp); if (hist.length) g.history = hist; if (dlcs.length) g.dlcs = dlcs.map((d) => ({ ...(g.dlcs || []).find((x) => x.id === d.id), ...d }));
+      Object.assign(g, tmp); for (const k of ['playName', 'richDefault', 'discordAppId']) if (!g[k]) { delete g[k]; delete g[k + '_en']; delete g[k + '_ru']; } if (hist.length) g.history = hist; if (dlcs.length) g.dlcs = dlcs.map((d) => ({ ...(g.dlcs || []).find((x) => x.id === d.id), ...d }));
       g.updated = new Date().toISOString(); delete g.tagsText;
     }, `Website-Studio: ${f.title}`);
   });
