@@ -446,7 +446,7 @@
       "dlcs": [],
       "title": "Böllerbude – Feuerwerksladen Simulator",
       "tagline": "Eine Woche bis Silvester – mach deine Böllerbude zur Nummer 1 der Stadt!",
-      "description": "Onkel Heinz hat dir seinen alten Feuerwerksladen vermacht – und in einer Woche ist Silvester! In **Böllerbude** führst du deinen eigenen Feuerwerksladen: Ware bestellen, Regale einräumen, Preise festlegen, kassieren – und am Ende die größte Silvester-Show der Stadt zünden.\n\n## Was dich erwartet\n- **Verkaufsraum, Lager und Büro:** Bestelle am Büro-PC beim Großhandel, trag die Kartons aus dem Lager und räum Fach für Fach ein.\n- **Echte Kasse:** Artikel scannen, Bargeld mit Rückgeld aus der Kassenschublade oder Kartenzahlung am Terminal.\n- **Ausweis prüfen:** Silvesterfeuerwerk der Kategorie F2 gibt es nur vom 29. bis 31.12. und nur ab 18. Vorsicht vor Testkäufern vom Ordnungsamt!\n- **Über 20 Produkte:** Wunderkerzen, Böller, Raketen, Batterien bis zum 200-Schuss-Verbund – jedes mit eigenem Effekt.\n- **Vorführwiese:** Zünde Feuerwerk vor Publikum – was gut aussieht, verkauft sich besser.\n- **Feierabend:** Nimm Feuerwerk aus deinem Sortiment mit nach Hause, zünde es mit dem Feuerzeug, wirf Böller und geh schlafen.\n- **Diebe & Sauberkeit:** Diebstahlsicherung am Eingang, Baseballschläger für Ladendiebe, Besen gegen Schneematsch.\n- **Ausbau:** Neue Regale, Vitrinen, Werbung, Leuchtreklame, Außenstand, Ladenerweiterung, Personal.\n- **Silvesternacht:** Countdown, Mitternacht, Feuerwerk über der ganzen Stadt – und danach das nächste Jahr.",
+      "description": "Der Wecker klingelt, es ist der 22. Dezember – und Onkel Heinz hat dir seinen alten Feuerwerksladen vermacht. Viel ist nicht da: ein staubiger Laden, ein leeres Lager und ein bisschen Startgeld. In einer Woche ist Silvester. Bis dahin muss aus der Bruchbude die **Nummer 1 der Stadt** werden.\n\n## So startest du\nDu wachst in deinem kleinen Bungalow auf, gehst rüber in den Laden und arbeitest die Aufgabenliste ab: fegen, die Gratis-Kasse und die ersten Regale bestellen, Pakete im Lieferhof **selbst auspacken und aufstellen**, Ware bestellen, einräumen, Preise auszeichnen – und dann das Schild auf GEÖFFNET drehen.\n\n## Was dich erwartet\n- **Dein eigener Laden** – Verkaufsraum, Lager, Büro und Lieferhof, alles frei einrichtbar. Möbel verschiebst du nach Ladenschluss, wohin du willst.\n- **Echte Feuerwerks-Modelle** – Batterien, Raketen, Fontänen und Böller in 3D im Regal, in der Hand und am Himmel.\n- **Kasse wie im Supermarkt** – Ware scannen, Rückgeld abzählen, Kartenzahlung eintippen, Ausweise prüfen (F2 nur ab 18!).\n- **Lieferungen per Lkw** – der Laster fährt in den Hof, du läufst die Rampe hoch und lädst die Kartons selbst aus.\n- **Lebendige Stadt** – Kunden mit Einkaufskörben, Passanten, die schimpfen, wenn du im Weg stehst, und Autos, die dich anhupen.\n- **Der Schwarzmarkt** – nach ein paar Tagen spricht dich ein Fremder an … Wer den Weg zum Rolltor mit Graffiti findet, kommt an richtig lautes Zeug. Aber Vorsicht vor dem Ordnungsamt!\n- **Personal & Ausbau** – Bewerbungen sichten, Lageristen und Putzkräfte einstellen, den Laden und das Lager vergrößern, Diebe mit dem Baseballschläger stoppen.\n- **Dein Zuhause** – Bungalow mit Garage, Fenster zum Lüften, Fernseher, Möbel und Deko zum Umstellen. Feierabend, ins Bett – und am nächsten Morgen weiter.\n- **Die Silvesternacht** – vom 29. bis 31.12. kommt der große Ansturm. Und um Mitternacht zündest du deine eigene Show über der Straße.\n\n## Mehr Inhalte\nÜber das Menü „DLCs & Erweiterungen“ lassen sich Erweiterungen aus dem EngelCode Hub aktivieren.\n\n**Kostenlos. Kein Online-Zwang. Komplett auf Deutsch.**",
       "genre": "Simulation · Shop-Simulator",
       "developer": "EngelCode",
       "releaseDate": "2026-12-15",
@@ -472,24 +472,26 @@
         "de"
       ],
       "priority": 10,
-      "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs52wky-boellerbude-cover.png",
+      "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtazspb-boellerbude-cover.png",
       "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs5emih-ef287b7b-eb50-4142-8345-dc31821ccc08.png",
-      "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs5345n-boellerbude-logo.png",
+      "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtazv5o-boellerbude-logo.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs535lw-screenshot-01.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs537ql-screenshot-02.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53ahe-screenshot-03.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53crc-screenshot-04.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53f5l-screenshot-05.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53gxm-screenshot-06.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53j05-screenshot-07.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53l3p-screenshot-08.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53n2z-screenshot-09.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53oqu-screenshot-10.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53qys-screenshot-11.jpg",
-        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxs53sy3-screenshot-12.jpg"
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtazwjp-screenshot-01.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtazyg1-screenshot-02.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb018j-screenshot-03.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb03wl-screenshot-04.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb05wr-screenshot-05.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb084q-screenshot-06.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb0and-screenshot-07.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb0dlo-screenshot-08.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb0hfq-screenshot-09.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb0k41-screenshot-10.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb0mhq-screenshot-11.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/mxtb0p4v-screenshot-12.jpg"
       ],
-      "videos": [],
+      "videos": [
+        "https://github.com/engel-codings/engelcode-store/releases/download/media-boellerbude/mxtb0rj9-boellerbude-trailer.mp4"
+      ],
       "pricing": {
         "paid": false
       },
@@ -518,18 +520,18 @@
       "_tr": {
         "tagline_en": "de4331ecf2e0",
         "tagline_ru": "de4331ecf2e0",
-        "description_en": "524786288db0",
-        "description_ru": "524786288db0",
+        "description_en": "f198cf83b299",
+        "description_ru": "f198cf83b299",
         "genre_en": "595d966b6b3c",
         "genre_ru": "595d966b6b3c"
       },
       "tagline_en": "One week until New Year's Eve – make your firecracker shop the number one in town!",
       "tagline_ru": "Осталась неделя до Нового года — сделай свой магазин фейерверков номером 1 в городе!",
-      "description_en": "Uncle Heinz has left you his old fireworks shop – and New Year's Eve is in a week! In **Böllerbude**, you run your own fireworks store: order goods, stock shelves, set prices, take money – and, in the end, set off the biggest New Year's Eve show in town.\n\n## What to expect\n- **Sales area, warehouse and office:** Place orders with the wholesaler on the office PC, carry the boxes from the warehouse and stock shelf after shelf.\n- **Real cash register:** Scan items, take cash with change from the cash drawer, or process card payments at the terminal.\n- **ID check:** Category F2 New Year's Eve fireworks are only available from December 29 to 31 and only for those aged 18 and over. Beware of test purchasers from the public order office!\n- **Over 20 products:** Sparklers, firecrackers, rockets, batteries and even a 200-shot cake – each with its own effect.\n- **Demo area:** Set off fireworks in front of an audience – what looks good sells better.\n- **End of the workday:** Take fireworks from your range home, light them with the lighter, throw firecrackers, and go to sleep.\n- **Thieves & cleanliness:** Anti-theft device at the entrance, baseball bat for shoplifters, broom for slush.\n- **Expansion:** New shelves, display cases, advertising, illuminated signs, outdoor stand, store expansion, staff.\n- **New Year's Eve:** Countdown, midnight, fireworks all over the city – and then the next year.",
-      "description_ru": "Дядя Хайнц завещал тебе свой старый магазин фейерверков — а через неделю Новый год! В **Böllerbude** ты управляешь собственным магазином фейерверков: заказываешь товары, расставляешь их на полках, устанавливаешь цены, принимаешь оплату — и в конце устраиваешь самое грандиозное новогоднее шоу в городе.\n\n## Что вас ждет\n- **Торговый зал, склад и офис:** Заказывай товары у оптового поставщика с офисного компьютера, выноси коробки со склада и раскладывай их по полкам.\n- **Настоящая касса:** сканирование товаров, получение наличных денег с выдачей сдачи из денежного ящика или оплата картой на терминале.\n- **Проверка удостоверения личности:** Новогодние фейерверки категории F2 продаются только с 29 по 31 декабря и только лицам, достигшим 18 лет. Остерегайтесь контрольных покупателей из службы общественного порядка!\n- **Более 20 наименований:** бенгальские огни, петарды, ракеты, батареи и даже батареи на 200 залпов — каждое изделие со своим эффектом.\n- **Демонстрационная площадка:** Запускайте фейерверки перед публикой — то, что хорошо выглядит, продается лучше.\n- **Конец рабочего дня:** Возьми с собой домой фейерверки из своего ассортимента, подожги их зажигалкой, брось петарды и ложись спать.\n- **Воры и чистота:** Защита от краж на входе, бейсбольная бита для магазинных воров, метла от мокрого снега.\n- **Расширение:** Новые стеллажи, витрины, реклама, неоновая вывеска, наружная стойка, расширение магазина, персонал.\n- **Новогодняя ночь:** обратный отсчет, полночь, фейерверки над всем городом — а затем следующий год.",
+      "description_en": "The alarm clock rings. It's December 22nd – and Uncle Heinz has left you his old fireworks shop. There's not much there: a dusty shop, an empty warehouse, and a little bit of start-up money. New Year's Eve is in a week. By then, the dump has to become the **number 1 store in town**.\n\n## How can you get started?\nYou wake up in your little bungalow, head over to the store, and work through the to-do list: sweep, order the free checkout and the first shelves, **unpack and set up** packages in the delivery bay yourself, order merchandise, stock shelves, mark prices – and then turn the sign to OPEN.\n\n## What to expect\n- **Your own store** – Sales area, warehouse, office and delivery bay, all freely configurable. After closing time, you can move the furniture wherever you want.\n- **Real fireworks models** – Batteries, rockets, fountains and firecrackers in 3D on the shelf, in your hand and in the sky.\n- **Checkout like at the supermarket** – Scan items, count out change, enter card payments, check IDs (F2 only for ages 18 and up!).\n- **Deliveries by truck** – The truck pulls into the yard, you walk up the ramp, and you unload the boxes yourself.\n- **Vibrant city** – Customers with shopping baskets, passersby who scold you when you're in their way, and cars that honk at you.\n- **The Black Market** – After a few days, a stranger approaches you … Anyone who finds the way to the roller shutter with graffiti can get their hands on some really loud stuff. But watch out for the public order office!\n- **Staff & Expansion** – Review applications, hire warehouse workers and cleaners, expand the store and the warehouse, stop thieves with a baseball bat.\n- **Your home** – Bungalow with garage, windows for ventilation, TV, furniture and decor that can be rearranged. End of the workday, off to bed – and on with the journey the next morning.\n- **New Year's Eve** – The big rush comes from December 29 to 31. And at midnight, you'll light up your own show over the street.\n\n## Get More Contents\nExpansions from the EngelCode Hub can be activated via the \"DLCs & Expansions\" menu.\n\n**Free. No obligation to be online. Completely in German.**",
+      "description_ru": "Звонит будильник, сегодня 22 декабря — и дядя Хайнц завещал тебе свой старый магазин фейерверков. Там почти ничего нет: пыльный магазин, пустой склад и небольшая сумма стартового капитала. Через неделю — Новый год. К этому времени эта развалюха должна стать **магазином № 1 в городе**.\n\n## Как начать\nТы просыпаешься в своем маленьком бунгало, идешь в магазин и выполняешь список дел: подмести, заказать бесплатную кассу и первые стеллажи, **самостоятельно распаковать и расставить** товары на складе, заказать товары, расставить их, промаркировать цены, а затем перевернуть табличку на «ОТКРЫТО».\n\n## Что вас ждет\n- **Твой собственный магазин** — торговый зал, склад, офис и зона отгрузки — все можно обустроить по своему усмотрению. После закрытия магазина ты можешь передвигать мебель, куда захочешь.\n- **Реалистичные модели фейерверков** — батареи, ракеты, фонтаны и петарды в 3D на полке, в руке и в небе.\n- **Касса, как в супермаркете** – сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Доставка грузовым автомобилем** — грузовик подъезжает к складу, вы поднимаетесь по рампе и самостоятельно разгружаете коробки.\n- **Оживленный город** — покупатели с корзинами, прохожие, которые ругаются, когда ты стоишь у них на пути, и автомобили, которые сигналят тебе.\n- **Черный рынок** – через несколько дней к тебе обращается незнакомец… Тот, кто найдет дорогу к подъемным воротам с граффити, доберется до действительно крутых вещей. Но остерегайся службы порядка!\n- **Персонал и расширение** – просмотр резюме, наем кладовщиков и уборщиков, расширение магазина и склада, остановка воров с помощью бейсбольной биты.\n- **Твой дом** — бунгало с гаражом, окнами для проветривания, телевизором, мебелью и предметами декора, которые можно переставлять. Конец рабочего дня, спать — и дальше в путь на следующее утро.\n- **Новогодняя ночь** – с 29 по 31 декабря наступает время большого наплыва покупателей. А в полночь ты устроишь свое собственное шоу над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно. Без принуждения к использованию Интернета. Полностью на немецком языке.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-18T16:44:26.354Z",
+      "updated": "2026-12-18T18:14:23.984Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
@@ -591,7 +593,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-18T16:44:28.945Z",
+  "updated": "2026-12-18T18:14:48.964Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
