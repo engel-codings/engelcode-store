@@ -335,6 +335,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.5.2",
+          "date": "2026-12-18T18:34:26.510Z",
+          "changelog": "Neu in 1.5.2\n\nElektro Kaiser: Ware im Regal antippen (nichts mehr in der Hand), dann beim Verkäufer bezahlen oder einzelne Artikel entfernen. Gehst du ohne zu zahlen raus, ist der Korb leer. Nach dem Zahlen liegt alles auf dem Tresen zum Mitnehmen.\nWunderkerze: echte Funkenstrahlen mit Knistern, fallender Glut und flackerndem Licht. Anzünden und Werfen geht jetzt auch mit Linksklick.\nFreischalten: Die Ware wird nach Preis über Level 1–10 verteilt, und man braucht mehr Erfahrung pro Level. So ist nicht mehr alles schon bei Level 3 offen.\nKunden: Die ersten beiden Tage kommen mehr Neugierige. Dazu gibt es Ereignisse wie Gruppen, einen Feierabend-Ansturm und Mundpropaganda. Bisher kamen am ersten Tag nur etwa 5 Kunden, jetzt sind es grob 15–20. Danach steigt die Zahl weiter mit Bewertungen, Ruf und Ausbau.\nNPCs:\nDu läufst nicht mehr durch sie durch.\nStehst du im Weg, bleiben sie erst stehen und versuchen ein paar Mal vorbeizukommen. Erst danach schimpfen sie.\nDu verlierst viel weniger Ruf.\nAutos:\nSie haben eine Kollision, man kann auch draufspringen.\nSie hupen zweimal, schimpfen dann dreimal, erst danach gibt es ein kleines Ruf-Minus.\nSteuerung:\nSprinten geht nur vorwärts und jetzt auch mit Paket in der Hand.\nMüll kannst du nur noch mit freien Händen aufheben.\nBesen und Preisauszeichner legst du mit E oder Linksklick an der Halterung ab, mit Q von überall.\nLaden und Lager:\nDie beiden Schilder hängen klein untereinander an der rechten Scheibe und lassen sich wie normale Schilder bearbeiten und verschieben.\nDie Öffnungszeiten sind jetzt ein Plakat.\n„Geöffnet“ leuchtet schwächer.\nDer Lichtschalter am Eingang sitzt jetzt am Türpfosten.\nDie Lager-Tafel ist so groß, dass der Text draufpasst.\nAufwachen: Esc beim Tagesbericht wirkt wie „Guten Morgen“ und lässt dich aufwachen, es bleibt nicht mehr schwarz.\nFernseher: Sender und Lautstärke werden gespeichert, auch nach einem Neustart.\nVerschieben:\nMöbel gehen dichter an Wände und andere Möbel.\nDas grüne bzw. rote Feld liegt jetzt auf dem richtigen Boden und ist deutlich sichtbar, auch im Haus.\nAufgabenliste: Während der Start-Aufgaben kommt der Lkw nach wenigen Minuten.\nPakete: Möbelpakete stehen im Lieferhof nebeneinander statt übereinander.",
+          "_tr": {
+            "changelog_en": "b6b2ceec25da",
+            "changelog_ru": "b6b2ceec25da"
+          },
+          "changelog_en": "New in 1.5.2\n\nElektro Kaiser: Tap the items on the shelf (no longer holding anything), then pay the salesperson or remove individual items. If you leave without paying, the basket will be empty. After paying, everything is on the counter for you to take with you.\nSparkler: Real showers of sparks with crackling, falling embers and flickering light. You can now also light and throw them with a left click.\nUnlock: The goods are distributed according to price across levels 1–10, and you need more experience for each level. This means that not everything is already unlocked at Level 3.\nCustomers: More curious people come on the first two days. In addition, there are events such as groups, an after-work rush, and word of mouth. So far, only about 5 customers came on the first day; now there are roughly 15–20. After that, the number continues to rise with reviews, reputation, and expansion.\n[NPC]\nYou're no longer walking through them.\nIf you're standing in the way, they'll first stop and try to get past a few times. Only then do they start yelling at you.\nYou lose much less reputation.\nCars\nThey collide, and you can also jump on them.\nThey honk twice, then swear three times, and only then do they get a small negative mark for their reputation.\nControl system:\nSprinting can only be done forwards, and now also with a package in hand.\nYou can only pick up trash with your bare hands.\nYou can put the broom and the price labeler down on the holder by pressing E or left-clicking, or from anywhere by pressing Q.\nStore and warehouse:\nThe two signs hang small one below the other on the right-hand pane and can be edited and moved like normal signs.\nThe opening hours are now a poster.\n\"Open\" lights up less brightly.\nThe light switch at the entrance is now located on the doorjamb.\nThe storage board is large enough for the text to fit on it.\nWaking up: Pressing Esc on the daily report is like saying \"Good morning\" and wakes you up; the screen no longer stays black.\nTelevision: The channel and volume are saved, even after a restart.\nDefer:\nFurniture is placed closer to walls and other pieces of furniture.\nThe green or red field is now on the right ground and is clearly visible, even inside the house.\nTask list: During the start-up tasks, the truck arrives after a few minutes.\nPackages: Furniture packages are placed next to each other in the delivery yard instead of on top of each other.",
+          "changelog_ru": "Новое в версии 1.5.2\n\nElektro Kaiser: нажмите на товар на полке (больше ничего не должно быть в руке), затем оплатите у продавца или уберите отдельные товары. Если ты выйдешь, не заплатив, корзина будет пустой. После оплаты все лежит на прилавке и готово к тому, чтобы его забрать.\nБенгальский огонь: настоящие искры с потрескиванием, падающими угольками и мерцающим светом. Теперь поджигать и бросать можно также щелчком левой кнопки мыши.\nРазблокировка: товары распределяются по цене по уровням 1–10, и для каждого уровня требуется больше опыта. Таким образом, не все будет доступно уже на уровне 3.\nКлиенты: В первые два дня приходит больше любопытствующих. Кроме того, есть такие факторы, как группы, наплыв посетителей после работы и «сарафанное радио». Раньше в первый день приходило всего около 5 клиентов, а теперь примерно 15–20. После этого число продолжает расти благодаря отзывам, репутации и расширению.\nNPC:\nТы больше не проходишь сквозь них.\nЕсли ты стоишь на пути, они сначала останавливаются и несколько раз пытаются проехать мимо. Только после этого они начинают ругаться.\nТы теряешь гораздо меньше репутации.\nАвто.\nУ них есть столкновение, на них также можно запрыгнуть.\nОни дважды сигналят, затем трижды ругаются, и только после этого появляется небольшой минус в репутации.\nСистема управления:\nСпринт возможен только вперед, а теперь еще и с посылкой в руках.\nМусор можно поднять только голыми руками.\nТы можешь положить метки цен и веники на держатель с помощью клавиши E или левой кнопки мыши, а с помощью клавиши Q — из любого места.\nМагазин и склад:\nОбе таблички висят рядом друг с другом на правом стекле и могут редактироваться и перемещаться, как обычные таблички.\nТеперь часы работы — это плакат.\nИндикатор «Открыто» горит тусклее.\nВыключатель света у входа теперь расположен на дверном косяке.\nТабличка для склада настолько велика, что на ней помещается текст.\nПробуждение: нажатие клавиши Esc в ежедневном отчете действует как «Доброе утро» и позволяет тебе проснуться, экран больше не остается черным.\nТелевизор: каналы и уровень громкости сохраняются даже после перезагрузки.\nСместить\nМебель располагается ближе к стенам и другой мебели.\nЗеленое или красное поле теперь находится на правильном полу и хорошо видно даже в доме.\nСписок задач: Во время выполнения начальных задач через несколько минут прибывает грузовой автомобиль.\nУпаковки: Упаковки с мебелью размещаются на складе доставки рядом друг с другом, а не друг на друге."
+        },
+        {
           "version": "1.5.1",
           "date": "2026-12-18T16:44:26.354Z",
           "changelog": "",
@@ -523,7 +534,9 @@
         "description_en": "f198cf83b299",
         "description_ru": "f198cf83b299",
         "genre_en": "595d966b6b3c",
-        "genre_ru": "595d966b6b3c"
+        "genre_ru": "595d966b6b3c",
+        "richDefault_en": "80a9f7d68a31",
+        "richDefault_ru": "80a9f7d68a31"
       },
       "tagline_en": "One week until New Year's Eve – make your firecracker shop the number one in town!",
       "tagline_ru": "Осталась неделя до Нового года — сделай свой магазин фейерверков номером 1 в городе!",
@@ -531,18 +544,18 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря — и дядя Хайнц завещал тебе свой старый магазин фейерверков. Там почти ничего нет: пыльный магазин, пустой склад и небольшая сумма стартового капитала. Через неделю — Новый год. К этому времени эта развалюха должна стать **магазином № 1 в городе**.\n\n## Как начать\nТы просыпаешься в своем маленьком бунгало, идешь в магазин и выполняешь список дел: подмести, заказать бесплатную кассу и первые стеллажи, **самостоятельно распаковать и расставить** товары на складе, заказать товары, расставить их, промаркировать цены, а затем перевернуть табличку на «ОТКРЫТО».\n\n## Что вас ждет\n- **Твой собственный магазин** — торговый зал, склад, офис и зона отгрузки — все можно обустроить по своему усмотрению. После закрытия магазина ты можешь передвигать мебель, куда захочешь.\n- **Реалистичные модели фейерверков** — батареи, ракеты, фонтаны и петарды в 3D на полке, в руке и в небе.\n- **Касса, как в супермаркете** – сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Доставка грузовым автомобилем** — грузовик подъезжает к складу, вы поднимаетесь по рампе и самостоятельно разгружаете коробки.\n- **Оживленный город** — покупатели с корзинами, прохожие, которые ругаются, когда ты стоишь у них на пути, и автомобили, которые сигналят тебе.\n- **Черный рынок** – через несколько дней к тебе обращается незнакомец… Тот, кто найдет дорогу к подъемным воротам с граффити, доберется до действительно крутых вещей. Но остерегайся службы порядка!\n- **Персонал и расширение** – просмотр резюме, наем кладовщиков и уборщиков, расширение магазина и склада, остановка воров с помощью бейсбольной биты.\n- **Твой дом** — бунгало с гаражом, окнами для проветривания, телевизором, мебелью и предметами декора, которые можно переставлять. Конец рабочего дня, спать — и дальше в путь на следующее утро.\n- **Новогодняя ночь** – с 29 по 31 декабря наступает время большого наплыва покупателей. А в полночь ты устроишь свое собственное шоу над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно. Без принуждения к использованию Интернета. Полностью на немецком языке.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-18T18:14:23.984Z",
+      "updated": "2026-12-18T18:34:26.510Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.5.1/boellerbude-1.5.1-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.5.2/boellerbude-1.5.2-win-x64.zip"
           ],
-          "size": 185783935,
-          "installedSize": 269330472,
-          "sha256": "a6349aaa9dc13c8e7d4f5316140eafba08bce7569a7518adf342d278c0698e74",
+          "size": 185792398,
+          "installedSize": 269339384,
+          "sha256": "46d633c374a052221e352230a68e10d1681d369043343881c9428f78ee75d508",
           "exe": "Boellerbude.exe"
         },
         "ia32": {
@@ -555,7 +568,7 @@
           "exe": "Boellerbude.exe"
         }
       },
-      "version": "1.5.1",
+      "version": "1.5.2",
       "beta": {
         "code": "HAPPYNEWYEAR",
         "note": "Code: H**PY**WY*AR",
@@ -565,7 +578,11 @@
         },
         "note_en": "Code: H**PY**WY*AR",
         "note_ru": "Код: H**PY**WY*AR"
-      }
+      },
+      "playName": "Böllerbude",
+      "richDefault": "Böllerbude",
+      "richDefault_en": "Firecracker stand",
+      "richDefault_ru": "Лавка с петардами"
     }
   ],
   "announcements": [
@@ -593,7 +610,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-18T18:14:48.964Z",
+  "updated": "2026-12-18T18:35:04.284Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
