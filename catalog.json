@@ -136,6 +136,12 @@
       "dlcs": [],
       "history": [
         {
+          "version": "3.2.3",
+          "date": "2026-12-18T01:11:38.558Z",
+          "changelog": "",
+          "_tr": {}
+        },
+        {
           "version": "3.1.0",
           "date": "2026-12-11T15:38:29.872Z",
           "changelog": "Mit allen: Hauptmenü → Multiplayer → „🌍 Öffentliche Sandbox – einfach mitspielen“. Bis zu 8 Spieler, ohne jede Einstellung.\nMit Freunden: Sandbox oder eigenen Spielstand hosten und Freunde über das Handy oder den Launcher einladen. Am Router muss niemand etwas einstellen.",
@@ -184,12 +190,12 @@
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v3.1.0/rostwald-3.1.0-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/rostwald-v3.2.3/rostwald-3.2.3-win-x64.zip"
           ],
-          "size": 75747156,
-          "installedSize": 152400144,
-          "sha256": "5c31e694529eca0e952f43ceaf903f00062b0cc960720957b5638ffa1104efee",
-          "exe": "Rostwald.exe"
+          "size": 75868468,
+          "installedSize": 152522544,
+          "sha256": "23566c503131e5af2defdec68955739415e447273d9e5239d3f461c9f66a28fc",
+          "exe": "rostwald.exe"
         },
         "ia32": {
           "parts": [
@@ -201,9 +207,9 @@
           "exe": "Rostwald.exe"
         }
       },
-      "version": "3.1.0",
+      "version": "3.2.3",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-16T18:27:35.103Z",
+      "updated": "2026-12-18T01:11:38.558Z",
       "maintenance": {
         "active": false,
         "message": "",
@@ -567,7 +573,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-18T00:45:22.430Z",
+  "updated": "2026-12-18T01:11:38.955Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
