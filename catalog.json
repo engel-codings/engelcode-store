@@ -335,6 +335,12 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.5.4",
+          "date": "2026-12-18T22:01:20.495Z",
+          "changelog": "",
+          "_tr": {}
+        },
+        {
           "version": "1.5.2",
           "date": "2026-12-18T18:34:26.510Z",
           "changelog": "Neu in 1.5.2\n\nElektro Kaiser: Ware im Regal antippen (nichts mehr in der Hand), dann beim Verkäufer bezahlen oder einzelne Artikel entfernen. Gehst du ohne zu zahlen raus, ist der Korb leer. Nach dem Zahlen liegt alles auf dem Tresen zum Mitnehmen.\nWunderkerze: echte Funkenstrahlen mit Knistern, fallender Glut und flackerndem Licht. Anzünden und Werfen geht jetzt auch mit Linksklick.\nFreischalten: Die Ware wird nach Preis über Level 1–10 verteilt, und man braucht mehr Erfahrung pro Level. So ist nicht mehr alles schon bei Level 3 offen.\nKunden: Die ersten beiden Tage kommen mehr Neugierige. Dazu gibt es Ereignisse wie Gruppen, einen Feierabend-Ansturm und Mundpropaganda. Bisher kamen am ersten Tag nur etwa 5 Kunden, jetzt sind es grob 15–20. Danach steigt die Zahl weiter mit Bewertungen, Ruf und Ausbau.\nNPCs:\nDu läufst nicht mehr durch sie durch.\nStehst du im Weg, bleiben sie erst stehen und versuchen ein paar Mal vorbeizukommen. Erst danach schimpfen sie.\nDu verlierst viel weniger Ruf.\nAutos:\nSie haben eine Kollision, man kann auch draufspringen.\nSie hupen zweimal, schimpfen dann dreimal, erst danach gibt es ein kleines Ruf-Minus.\nSteuerung:\nSprinten geht nur vorwärts und jetzt auch mit Paket in der Hand.\nMüll kannst du nur noch mit freien Händen aufheben.\nBesen und Preisauszeichner legst du mit E oder Linksklick an der Halterung ab, mit Q von überall.\nLaden und Lager:\nDie beiden Schilder hängen klein untereinander an der rechten Scheibe und lassen sich wie normale Schilder bearbeiten und verschieben.\nDie Öffnungszeiten sind jetzt ein Plakat.\n„Geöffnet“ leuchtet schwächer.\nDer Lichtschalter am Eingang sitzt jetzt am Türpfosten.\nDie Lager-Tafel ist so groß, dass der Text draufpasst.\nAufwachen: Esc beim Tagesbericht wirkt wie „Guten Morgen“ und lässt dich aufwachen, es bleibt nicht mehr schwarz.\nFernseher: Sender und Lautstärke werden gespeichert, auch nach einem Neustart.\nVerschieben:\nMöbel gehen dichter an Wände und andere Möbel.\nDas grüne bzw. rote Feld liegt jetzt auf dem richtigen Boden und ist deutlich sichtbar, auch im Haus.\nAufgabenliste: Während der Start-Aufgaben kommt der Lkw nach wenigen Minuten.\nPakete: Möbelpakete stehen im Lieferhof nebeneinander statt übereinander.",
@@ -544,18 +550,18 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря — и дядя Хайнц завещал тебе свой старый магазин фейерверков. Там почти ничего нет: пыльный магазин, пустой склад и небольшая сумма стартового капитала. Через неделю — Новый год. К этому времени эта развалюха должна стать **магазином № 1 в городе**.\n\n## Как начать\nТы просыпаешься в своем маленьком бунгало, идешь в магазин и выполняешь список дел: подмести, заказать бесплатную кассу и первые стеллажи, **самостоятельно распаковать и расставить** товары на складе, заказать товары, расставить их, промаркировать цены, а затем перевернуть табличку на «ОТКРЫТО».\n\n## Что вас ждет\n- **Твой собственный магазин** — торговый зал, склад, офис и зона отгрузки — все можно обустроить по своему усмотрению. После закрытия магазина ты можешь передвигать мебель, куда захочешь.\n- **Реалистичные модели фейерверков** — батареи, ракеты, фонтаны и петарды в 3D на полке, в руке и в небе.\n- **Касса, как в супермаркете** – сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Доставка грузовым автомобилем** — грузовик подъезжает к складу, вы поднимаетесь по рампе и самостоятельно разгружаете коробки.\n- **Оживленный город** — покупатели с корзинами, прохожие, которые ругаются, когда ты стоишь у них на пути, и автомобили, которые сигналят тебе.\n- **Черный рынок** – через несколько дней к тебе обращается незнакомец… Тот, кто найдет дорогу к подъемным воротам с граффити, доберется до действительно крутых вещей. Но остерегайся службы порядка!\n- **Персонал и расширение** – просмотр резюме, наем кладовщиков и уборщиков, расширение магазина и склада, остановка воров с помощью бейсбольной биты.\n- **Твой дом** — бунгало с гаражом, окнами для проветривания, телевизором, мебелью и предметами декора, которые можно переставлять. Конец рабочего дня, спать — и дальше в путь на следующее утро.\n- **Новогодняя ночь** – с 29 по 31 декабря наступает время большого наплыва покупателей. А в полночь ты устроишь свое собственное шоу над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно. Без принуждения к использованию Интернета. Полностью на немецком языке.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-18T18:34:26.510Z",
+      "updated": "2026-12-18T22:01:20.495Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.5.2/boellerbude-1.5.2-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.5.4/boellerbude-1.5.4-win-x64.zip"
           ],
-          "size": 185792398,
-          "installedSize": 269339384,
-          "sha256": "46d633c374a052221e352230a68e10d1681d369043343881c9428f78ee75d508",
+          "size": 234419783,
+          "installedSize": 437536647,
+          "sha256": "53e56472c9b9740ab0ba852d8a413accd171d0ba91c7da5664b4f0b8974a40cd",
           "exe": "Boellerbude.exe"
         },
         "ia32": {
@@ -568,7 +574,7 @@
           "exe": "Boellerbude.exe"
         }
       },
-      "version": "1.5.2",
+      "version": "1.5.4",
       "beta": {
         "code": "HAPPYNEWYEAR",
         "note": "Code: H**PY**WY*AR",
@@ -610,7 +616,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-18T18:35:04.284Z",
+  "updated": "2026-12-18T22:01:21.209Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
