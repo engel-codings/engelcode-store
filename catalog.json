@@ -732,10 +732,10 @@
     "dim": 55
   },
   "launcherUi": {
-    "version": "1.6.0",
-    "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/ui/launcher-ui-1.6.0.zip",
-    "sha256": "47adae790d64a4a6e9e3c9f549c48bcfea49d7af240a8a621246b67af93e1cc2",
+    "version": "1.6.3",
+    "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/ui/launcher-ui-1.6.3.zip",
+    "sha256": "0f6e4ec834ceb5da68478ff1a997efade51b60e21edd60dd76d901cbbc0c6560",
     "minApp": "1.5.0",
-    "date": "2026-12-16T18:41:57.477Z"
+    "date": "2026-12-18T10:30:30.079Z"
   }
 }
