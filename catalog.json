@@ -548,7 +548,7 @@
         "paid": false
       },
       "maintenance": {
-        "active": true,
+        "active": false,
         "message": "",
         "until": null
       },
@@ -651,7 +651,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-23T15:29:52.556Z",
+  "updated": "2026-12-23T15:34:28.678Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
