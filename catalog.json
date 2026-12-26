@@ -195,7 +195,12 @@
           "size": 75868468,
           "installedSize": 152522544,
           "sha256": "23566c503131e5af2defdec68955739415e447273d9e5239d3f461c9f66a28fc",
-          "exe": "rostwald.exe"
+          "exe": "rostwald.exe",
+          "files": {
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/b57da4423a155b6dde93e63269d87338f5fddd0b/shield/rostwald-3.2.3-win-x64.json",
+            "sha256": "98af68c4b417c1ed873e5d2354c5795e8d16f844648fe12f4ce37632fb1854d3",
+            "zip": "23566c503131e5af2defdec68955739415e447273d9e5239d3f461c9f66a28fc"
+          }
         },
         "ia32": {
           "parts": [
@@ -204,7 +209,12 @@
           "size": 77021744,
           "installedSize": 165171472,
           "sha256": "f64cb2abc320cac84ca658c6af4dbc313b71fd306e5ee35fa364113cd7cbfcb8",
-          "exe": "Rostwald.exe"
+          "exe": "Rostwald.exe",
+          "files": {
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/b57da4423a155b6dde93e63269d87338f5fddd0b/shield/rostwald-3.1.0-win-ia32.json",
+            "sha256": "7b1d2b8311e1b7aab483cbdcd41858e1c5ca881a7d499408a3f10bcc6e8cc422",
+            "zip": "f64cb2abc320cac84ca658c6af4dbc313b71fd306e5ee35fa364113cd7cbfcb8"
+          }
         }
       },
       "version": "3.2.3",
@@ -651,7 +661,12 @@
           "size": 308913257,
           "installedSize": 510028864,
           "sha256": "cc16e1d0e6115ec4da2fe6b2a8b49b715c6b11d36654a94d51168aff2a3cb172",
-          "exe": "Boellerbude.exe"
+          "exe": "Boellerbude.exe",
+          "files": {
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/b57da4423a155b6dde93e63269d87338f5fddd0b/shield/boellerbude-1.13.1-win-x64.json",
+            "sha256": "262d41ebd5a7f39c98581738e3d57ad5f78e78924cbc433b6eef2218652a81d7",
+            "zip": "cc16e1d0e6115ec4da2fe6b2a8b49b715c6b11d36654a94d51168aff2a3cb172"
+          }
         },
         "ia32": {
           "parts": [
@@ -660,7 +675,12 @@
           "size": 171986899,
           "installedSize": 266816582,
           "sha256": "ca1a1e1f693aae4e46401f3ddedef700fcf07e94403ed737be19418bc7dffb25",
-          "exe": "Boellerbude.exe"
+          "exe": "Boellerbude.exe",
+          "files": {
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/b57da4423a155b6dde93e63269d87338f5fddd0b/shield/boellerbude-1.2.0-win-ia32.json",
+            "sha256": "6c29d783c50d4cb46091d8d4e51572ae6a20e4ff0a3bc7d875fcd6a78196d099",
+            "zip": "ca1a1e1f693aae4e46401f3ddedef700fcf07e94403ed737be19418bc7dffb25"
+          }
         }
       },
       "version": "1.13.1",
