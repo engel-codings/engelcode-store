@@ -326,7 +326,16 @@
         "minimum": {
           "os": "Windows 10 (32/64 Bit)",
           "ram": "2 GB",
-          "storage": "300 MB"
+          "storage": "300 MB",
+          "cpu": "",
+          "gpu": ""
+        },
+        "recommended": {
+          "os": "",
+          "cpu": "",
+          "ram": "",
+          "gpu": "",
+          "storage": ""
         }
       },
       "options": [],
@@ -347,7 +356,19 @@
       "description_ru": "Перепрыгивай с планеты на планету, уклоняйся от астероидов и лети все дальше вглубь Вселенной. **Orbit – Planet Jump** быстро осваивается, но трудно дается в совершенстве.\n\n## Играть везде\n- **ПК:** здесь, в хабе EngelCode — вы автоматически авторизованы в своей учетной записи EngelCode\n- **Android:** в виде приложения\n- **Apple (iPhone и iPad) и браузер:** на любом устройстве, без установки\n\nТвоя учетная запись и прогресс одинаковы везде.",
       "genre_en": "Arcade · Skill",
       "genre_ru": "Аркада · Ловкость",
-      "priority": 20
+      "priority": 20,
+      "kickMinutes": 5,
+      "live": {},
+      "markNew": false,
+      "hidden": true,
+      "modes": [],
+      "languages": [
+        "de"
+      ],
+      "pricing": {
+        "paid": false
+      },
+      "updated": "2026-12-26T18:15:58.397Z"
     },
     {
       "id": "boellerbude",
@@ -838,7 +859,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-26T18:15:31.992Z",
+  "updated": "2026-12-26T18:15:58.848Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
