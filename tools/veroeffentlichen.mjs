@@ -80,7 +80,7 @@ function veroeffentliche(zweig) {
       parts: [datei.browser_download_url], size: a.size, installedSize: a.installedSize, sha256: a.sha256, exe: a.exe,
       files: { url: `https://raw.githubusercontent.com/${REPO}/${stand}/${pfad}`, sha256: createHash('sha256').update(liste).digest('hex'), zip: a.sha256 },
     };
-    g.version = a.version; if (a.status) g.status = a.status; else if (!g.status || g.status === 'comingsoon') g.status = 'released';
+    g.version = a.version; if (!g.status || g.status === 'comingsoon') g.status = a.status || 'released'; // sonst bleibt der Status aus dem Studio
     if (!g.releaseDate) g.releaseDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
     g.history = g.history || [];
     if (!g.history.some((h) => h.version === a.version)) {

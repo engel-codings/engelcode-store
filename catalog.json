@@ -757,7 +757,7 @@
       "genre": "Horror · Psycho-Horror",
       "developer": "EngelCode",
       "releaseDate": "2026-12-26",
-      "status": "released",
+      "status": "beta",
       "age": "18",
       "tags": [
         "Horror",
@@ -843,7 +843,7 @@
       "genre_ru": "Хоррор · Психологический хоррор",
       "description_en": "Christmas Eve 2013. Jonas and his little sister Mara play with Grandma's Ouija board. That same night, Mara disappears. Thirteen years later the phone rings, and it's her.\n\n**Rauhnacht – Die Dreizehnte** is realistic psychological horror: an old house in the Harz mountains, a board that answers, and something that counts the children in the nights between the years. It already has twelve.\n\n## The story\nYou are Jonas. You return to the house where it all began and follow Mara's voice through the twelve haunted nights after Christmas. 13 chapters with three acts each take you through Grandma's house, an abandoned hospital ward, the winter forest, a chapel, a mine tunnel and a sunken village.\n\n## What awaits you\n- **The Ouija board:** Ask questions and the pointer moves. Not every answer comes from Mara.\n- **She only moves when you look away:** Don't turn your back for too long. And breathe calmly, because she can hear your pulse.\n- **Hide and run:** under beds, under tables and in the dark. Or hold the door shut with both hands.\n- **Everything with your own hands:** digging, chopping, lighting candles, cranking up gates, diving under ice.\n- **Poltergeist:** Chairs shake, doors slam, plates fly. Some scares are random and change with every playthrough.\n- **It notices what you do:** The game knows what time it is and when you want to quit.\n- **German voices:** dialogues with answers to choose from, plus notes and diaries read aloud.\n- **Three difficulty levels:** from full guidance to no hints at all.\n- **Your view, your graphics:** first-person or over-the-shoulder, adjustable from medium to ultra.\n\n## Good to know\nThe game saves automatically, and your save is stored in the cloud with your EngelCode account. Put on headphones and turn off the lights.\n\n**Recommended for ages 18 and up (our own assessment).** Contains blood, demons, sudden scares and flickering lights. Not suitable for children or people with epilepsy.\n\n**Free. Single-player. The game is entirely in German.**",
       "description_ru": "Сочельник 2013 года. Йонас и его младшая сестра Мара играют с бабушкиной доской для спиритических сеансов. Той же ночью Мара исчезает. Тринадцать лет спустя звонит телефон, и это она.\n\n**Rauhnacht – Die Dreizehnte** — реалистичный психологический хоррор: старый дом в горах Гарц, доска, которая отвечает, и нечто, что в ночи между годами считает детей. Двенадцать у него уже есть.\n\n## История\nТы — Йонас. Ты возвращаешься в дом, где всё началось, и идёшь за голосом Мары сквозь святочные ночи. 13 глав по три акта проведут тебя через дом бабушки, заброшенное отделение больницы, зимний лес, часовню, штольню и затонувшую деревню.\n\n## Что тебя ждёт\n- **Спиритическая доска:** задавай вопросы, и указатель начнёт двигаться. Не каждый ответ приходит от Мары.\n- **Она движется, только когда ты отводишь взгляд:** не отворачивайся надолго. И дыши спокойно, ведь она слышит твой пульс.\n- **Прячься и беги:** под кроватями, под столами и в темноте. Или держи дверь обеими руками.\n- **Всё своими руками:** копать, рубить, зажигать свечи, поднимать решётки, нырять под лёд.\n- **Полтергейст:** стулья шатаются, двери хлопают, тарелки летают. Некоторые пугающие моменты случайны и меняются при каждом прохождении.\n- **Игра замечает, что ты делаешь:** она знает, который час и когда ты хочешь выйти.\n- **Немецкая озвучка:** диалоги с выбором ответов, а также записки и дневники, которые можно прослушать.\n- **Три уровня сложности:** от полной помощи до полного отсутствия подсказок.\n- **Твой вид, твоя графика:** от первого лица или из-за плеча, настройки от средних до ультра.\n\n## Полезно знать\nИгра сохраняется автоматически, а сохранение хранится в облаке в твоём аккаунте EngelCode. Надень наушники и выключи свет.\n\n**Рекомендуется с 18 лет (наша собственная оценка).** Кровь, демоны, внезапные испуги и мерцающий свет. Не подходит детям и людям с эпилепсией.\n\n**Бесплатно. Для одного игрока. Игра полностью на немецком языке.**",
-      "updated": "2026-12-26T18:29:26.021Z",
+      "updated": "2026-12-26T18:33:53.712Z",
       "beta": {
         "code": "",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -877,7 +877,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-26T18:29:26.021Z",
+  "updated": "2026-12-26T18:33:53.712Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
