@@ -712,6 +712,105 @@
       "richDefault": "Böllerbude",
       "richDefault_en": "Firecracker stand",
       "richDefault_ru": "Лавка с петардами"
+    },
+    {
+      "id": "rauhnacht",
+      "history": [],
+      "dlcs": [],
+      "created": "2026-12-26T18:08:29.740Z",
+      "title": "Rauhnacht – Die Dreizehnte",
+      "tagline": "Zwölf sind da. Eine fehlt noch.",
+      "description": "Heiligabend 2013. Jonas und seine kleine Schwester Mara spielen mit Omas Hexenbrett. In derselben Nacht verschwindet Mara. Dreizehn Jahre später klingelt das Telefon, und sie ist dran.\n\n**Rauhnacht – Die Dreizehnte** ist ein realistischer Psycho-Horror: ein altes Haus im Harz, ein Brett, das antwortet, und etwas, das in den Nächten zwischen den Jahren die Kinder zählt. Zwölf hat es schon.\n\n## Die Geschichte\nDu bist Jonas. Du kehrst in das Haus zurück, in dem alles angefangen hat, und folgst Maras Stimme durch die Rauhnächte. 13 Kapitel mit je drei Akten führen dich durch Omas Haus, eine verlassene Station, den Winterwald, eine Kapelle, einen Stollen und ein versunkenes Dorf.\n\n## Was dich erwartet\n- **Das Hexenbrett:** Stell Fragen, und der Zeiger bewegt sich. Nicht jede Antwort kommt von Mara.\n- **Sie bewegt sich nur, wenn du wegsiehst:** Dreh dich nicht zu lange um. Und atme ruhig, denn sie hört deinen Puls.\n- **Verstecken und fliehen:** unter Betten, unter Tischen und im Dunkeln. Oder du hältst die Tür mit beiden Händen zu.\n- **Alles mit den eigenen Händen:** graben, hacken, Kerzen anzünden, Gitter hochkurbeln, unter Eis tauchen.\n- **Poltergeist:** Stühle wackeln, Türen knallen, Teller fliegen. Manche Schreckmomente kommen zufällig und bei jedem Durchgang anders.\n- **Es merkt, was du tust:** Das Spiel kennt deine Uhrzeit und weiß, wann du es beenden willst.\n- **Deutsche Stimmen:** Dialoge mit Antworten zum Auswählen, dazu Zettel und Tagebücher zum Anhören.\n- **Drei Schwierigkeitsgrade:** von voller Hilfe bis gar keine Hinweise.\n- **Deine Ansicht, deine Grafik:** Ego- oder Schulterperspektive, einstellbar von Mittel bis Ultra.\n\n## Gut zu wissen\nDas Spiel speichert von allein, und dein Spielstand liegt in der Cloud bei deinem EngelCode-Konto. Setz Kopfhörer auf und mach das Licht aus.\n\n**Empfohlen ab 18 (eigene Einschätzung).** Mit Blut, Dämonen, plötzlichen Schreckmomenten und flackerndem Licht. Nicht geeignet für Kinder und für Menschen mit Epilepsie.\n\n**Kostenlos. Einzelspieler. Komplett auf Deutsch.**",
+      "genre": "Horror · Psycho-Horror",
+      "developer": "EngelCode",
+      "releaseDate": "",
+      "status": "comingsoon",
+      "age": "",
+      "tags": [
+        "Horror",
+        "Psycho-Horror",
+        "Ab 18",
+        "Story",
+        "Ego-Perspektive",
+        "Rätsel",
+        "Dämonen",
+        "Hexenbrett",
+        "Singleplayer",
+        "Kostenlos"
+      ],
+      "featured": true,
+      "hidden": false,
+      "markNew": true,
+      "offlineMode": false,
+      "modes": [
+        "single"
+      ],
+      "languages": [
+        "de"
+      ],
+      "priority": 25,
+      "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-rauhnacht-cover.png",
+      "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-rauhnacht-banner.png",
+      "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-rauhnacht-logo.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-01.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-02.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-03.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-04.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-05.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-06.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-07.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-08.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-09.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-10.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-11.jpg",
+        "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-screenshot-12.jpg"
+      ],
+      "videos": [],
+      "pricing": {
+        "paid": false
+      },
+      "maintenance": {
+        "active": false,
+        "message": "",
+        "until": null
+      },
+      "links": [],
+      "requirements": {
+        "minimum": {
+          "os": "Windows 10 (64 Bit)",
+          "cpu": "Quad-Core 2,8 GHz",
+          "ram": "8 GB",
+          "gpu": "Vulkan-fähig, 4 GB (etwa GTX 1650, RX 570)",
+          "storage": "1 GB"
+        },
+        "recommended": {
+          "os": "Windows 11 64 Bit",
+          "cpu": "6 Kerne, 3,5 GHz",
+          "ram": "16 GB",
+          "gpu": "8 GB (etwa RTX 3060, RX 6600 XT)",
+          "storage": "1 GB SSD"
+        }
+      },
+      "_tr": {
+        "tagline_ru": "cf5805ec323f",
+        "tagline_en": "cf5805ec323f",
+        "genre_ru": "c78e5689342c",
+        "genre_en": "c78e5689342c",
+        "description_ru": "84a3b0fff01b",
+        "description_en": "84a3b0fff01b"
+      },
+      "options": [],
+      "kickMinutes": 5,
+      "live": {},
+      "playName": "Rauhnacht",
+      "tagline_en": "Twelve are here. One is still missing.",
+      "tagline_ru": "Двенадцать уже здесь. Не хватает одной.",
+      "genre_en": "Horror · Psychological Horror",
+      "genre_ru": "Хоррор · Психологический хоррор",
+      "description_en": "Christmas Eve 2013. Jonas and his little sister Mara play with Grandma's Ouija board. That same night, Mara disappears. Thirteen years later the phone rings, and it's her.\n\n**Rauhnacht – Die Dreizehnte** is realistic psychological horror: an old house in the Harz mountains, a board that answers, and something that counts the children in the nights between the years. It already has twelve.\n\n## The story\nYou are Jonas. You return to the house where it all began and follow Mara's voice through the twelve haunted nights after Christmas. 13 chapters with three acts each take you through Grandma's house, an abandoned hospital ward, the winter forest, a chapel, a mine tunnel and a sunken village.\n\n## What awaits you\n- **The Ouija board:** Ask questions and the pointer moves. Not every answer comes from Mara.\n- **She only moves when you look away:** Don't turn your back for too long. And breathe calmly, because she can hear your pulse.\n- **Hide and run:** under beds, under tables and in the dark. Or hold the door shut with both hands.\n- **Everything with your own hands:** digging, chopping, lighting candles, cranking up gates, diving under ice.\n- **Poltergeist:** Chairs shake, doors slam, plates fly. Some scares are random and change with every playthrough.\n- **It notices what you do:** The game knows what time it is and when you want to quit.\n- **German voices:** dialogues with answers to choose from, plus notes and diaries read aloud.\n- **Three difficulty levels:** from full guidance to no hints at all.\n- **Your view, your graphics:** first-person or over-the-shoulder, adjustable from medium to ultra.\n\n## Good to know\nThe game saves automatically, and your save is stored in the cloud with your EngelCode account. Put on headphones and turn off the lights.\n\n**Recommended for ages 18 and up (our own assessment).** Contains blood, demons, sudden scares and flickering lights. Not suitable for children or people with epilepsy.\n\n**Free. Single-player. The game is entirely in German.**",
+      "description_ru": "Сочельник 2013 года. Йонас и его младшая сестра Мара играют с бабушкиной доской для спиритических сеансов. Той же ночью Мара исчезает. Тринадцать лет спустя звонит телефон, и это она.\n\n**Rauhnacht – Die Dreizehnte** — реалистичный психологический хоррор: старый дом в горах Гарц, доска, которая отвечает, и нечто, что в ночи между годами считает детей. Двенадцать у него уже есть.\n\n## История\nТы — Йонас. Ты возвращаешься в дом, где всё началось, и идёшь за голосом Мары сквозь святочные ночи. 13 глав по три акта проведут тебя через дом бабушки, заброшенное отделение больницы, зимний лес, часовню, штольню и затонувшую деревню.\n\n## Что тебя ждёт\n- **Спиритическая доска:** задавай вопросы, и указатель начнёт двигаться. Не каждый ответ приходит от Мары.\n- **Она движется, только когда ты отводишь взгляд:** не отворачивайся надолго. И дыши спокойно, ведь она слышит твой пульс.\n- **Прячься и беги:** под кроватями, под столами и в темноте. Или держи дверь обеими руками.\n- **Всё своими руками:** копать, рубить, зажигать свечи, поднимать решётки, нырять под лёд.\n- **Полтергейст:** стулья шатаются, двери хлопают, тарелки летают. Некоторые пугающие моменты случайны и меняются при каждом прохождении.\n- **Игра замечает, что ты делаешь:** она знает, который час и когда ты хочешь выйти.\n- **Немецкая озвучка:** диалоги с выбором ответов, а также записки и дневники, которые можно прослушать.\n- **Три уровня сложности:** от полной помощи до полного отсутствия подсказок.\n- **Твой вид, твоя графика:** от первого лица или из-за плеча, настройки от средних до ультра.\n\n## Полезно знать\nИгра сохраняется автоматически, а сохранение хранится в облаке в твоём аккаунте EngelCode. Надень наушники и выключи свет.\n\n**Рекомендуется с 18 лет (наша собственная оценка).** Кровь, демоны, внезапные испуги и мерцающий свет. Не подходит детям и людям с эпилепсией.\n\n**Бесплатно. Для одного игрока. Игра полностью на немецком языке.**",
+      "updated": "2026-12-26T18:08:29.740Z"
     }
   ],
   "announcements": [
@@ -739,7 +838,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-26T13:43:55.378Z",
+  "updated": "2026-12-26T18:08:29.740Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
