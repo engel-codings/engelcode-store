@@ -45,51 +45,15 @@
       "text_en": "Keep track of all your subscriptions, contracts and installments and never miss a cancellation deadline again. Note: SubscriptionGuardian uses its own, separate account – not your EngelCode account.",
       "text_ru": "Следите за всеми подписками, договорами и платежами и никогда больше не пропускайте сроки расторжения. Примечание: AboWächter использует свой собственный отдельный аккаунт, а не ваш аккаунт EngelCode.",
       "badge_en": "Coming soon · Your own account",
-      "badge_ru": "Скоро доступно · Собственный аккаунт"
-    },
-    {
-      "id": "promomxi9uogz",
-      "title": "HOLY - Starter Set Deluxe",
-      "text": "HOLY ist die Alternative zu überzuckerten Energys & Softdrinks – und verbindet geilen Geschmack mit gutem Gewissen. Zero Zucker & Premium-Zutaten wie Vitamine, Elektrolyte & Ballaststoffe. Und das bei unter 20 Kalorien pro 500ml Drink.",
-      "badge": "Black Month Deal",
-      "image": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/start/wmxjelmbc5ol-01-startersetdeluxe-de-1_800x.png",
-      "buttons": [
-        {
-          "primary": true,
-          "label": "Zum Angebot",
-          "url": "https://de.holy.com/collections/neueinsteiger-packs/products/starter-set-deluxe?preselect=44591014740233%2C44591014773001%2C48282097516809%2C56029295673609%2C56800994328841",
-          "_tr": {
-            "label_en": "fec91db16686",
-            "label_ru": "fec91db16686"
-          },
-          "label_en": "To the Offer",
-          "label_ru": "К предложению"
-        }
-      ],
-      "_tr": {
-        "title_en": "09b4b916f089",
-        "title_ru": "09b4b916f089",
-        "text_en": "98880693aa73",
-        "text_ru": "98880693aa73",
-        "badge_en": "68aa2cfa2107",
-        "badge_ru": "68aa2cfa2107"
-      },
-      "title_en": "HOLY – Deluxe Starter Set",
-      "title_ru": "HOLY — стартовый набор Deluxe",
-      "text_en": "HOLY is the alternative to sugary energy drinks & soft drinks – and combines great taste with a clear conscience. Zero sugar & premium ingredients such as vitamins, electrolytes & fiber. And all with fewer than 20 calories per 500 ml drink.",
-      "text_ru": "HOLY — это альтернатива чрезмерно сладким энергетическим и безалкогольным напиткам, сочетающая в себе отличный вкус и отсутствие чувства вины. Без сахара и с первоклассными ингредиентами, такими как витамины, электролиты и клетчатка. И все это при содержании менее 20 калорий на 500 мл напитка.",
-      "badge_en": "Black Month Deal",
-      "badge_ru": "Акция «Черный месяц»",
+      "badge_ru": "Скоро доступно · Собственный аккаунт",
+      "kind": "own",
+      "sponsor": "",
+      "place": "bottom",
+      "until": "",
       "product": "",
-      "priceText": "89.95",
+      "priceText": "",
       "oldPrice": "",
-      "discount": "",
-      "place": "",
-      "until": null,
-      "active": true,
-      "web": true,
-      "kind": "sponsor",
-      "sponsor": ""
+      "discount": ""
     }
   ],
   "games": [
@@ -877,7 +841,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-26T21:42:30.555Z",
+  "updated": "2026-12-26T21:59:14.634Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
