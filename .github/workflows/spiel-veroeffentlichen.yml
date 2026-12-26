@@ -1,0 +1,20 @@
+# Der "Veroeffentlichen"-Knopf: Actions -> Spiel veroeffentlichen -> Run workflow
+# Nimmt die fertigen Spieldateien aus den Zweigen "upload/<spiel>-<version>-<x64|ia32>", legt das GitHub-Release an
+# und traegt die Version im Store ein. Startet nie von allein, nur wenn der Owner auf den Knopf drueckt.
+name: Spiel veröffentlichen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: veroeffentlichen
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node tools/veroeffentlichen.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
