@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -38,12 +38,12 @@ async function afterStudioRender() {
 }
 async function countOpen() {
   try { const p = (await DB.get('purchases')) || {}; let n = 0; for (const g of Object.values(p)) for (const x of Object.values(g || {})) if (x && x.status === 'pending' && !x.canceled) n++; ST.data.openSales = n; } catch {}
-  try { const r = (await DB.get('reports', '&orderBy=%22t%22&limitToLast=300')) || {}; ST.data.openReports = Object.values(r).filter((x) => !x.status || x.status === 'open').length; } catch {}
-  $$('.snav button').forEach((b) => { const k = b.dataset.st; const n = k === 'sales' ? ST.data.openSales : k === 'reports' ? ST.data.openReports : 0; b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i>${n}</i>`); });
+  try { const r = (await DB.get('reports', '&orderBy=%22t%22&limitToLast=300')) || {}; const op = Object.values(r).filter((x) => !x.status || x.status === 'open'); ST.data.openShield = op.filter((x) => x.kind === 'shield').length; ST.data.openReports = op.length - ST.data.openShield; } catch {}
+  $$('.snav button').forEach((b) => { const k = b.dataset.st; const n = k === 'sales' ? ST.data.openSales : k === 'reports' ? ST.data.openReports : k === 'shield' ? ST.data.openShield : 0; b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i>${n}</i>`); });
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, accounts: tAccounts, home: tHome }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, accounts: tAccounts, home: tHome, shield: tShield }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -367,7 +367,7 @@ async function makeKeys() {
 // ---------- Meldungen & Strafen ----------
 async function tReports() {
   let d; try { d = (await DB.get('reports', '&orderBy=%22t%22&limitToLast=300')) || {}; } catch (e) { return `<h1 class="sh">Meldungen</h1><div class="callout">${e.status === 401 ? 'Die Firebase-Regeln für Meldungen fehlen noch.' : esc(e.message)}</div>`; }
-  const list = Object.entries(d).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.t || 0) - (a.t || 0)); const f = ST.repFilter || 'open';
+  const list = Object.entries(d).map(([id, r]) => ({ id, ...r })).filter((r) => r.kind !== 'shield').sort((a, b) => (b.t || 0) - (a.t || 0)); const f = ST.repFilter || 'open';
   const shown = list.filter((r) => (f === 'open' ? !r.status || r.status === 'open' : f === 'done' ? r.status && r.status !== 'open' : true));
   const ids = [...new Set(shown.flatMap((r) => [r.from, r.target]))]; const names = {}; await Promise.all(ids.map(async (u) => { const p = await DB.get(`players/${u}/name`).catch(() => null); const pr = await DB.get(`private/${u}`).catch(() => null); names[u] = { name: p || pr?.name || '?', email: pr?.email || '' }; }));
   return `<h1 class="sh">Meldungen</h1><div class="seg" style="margin-bottom:16px">${[['open', 'Offen'], ['done', 'Erledigt'], ['all', 'Alle']].map(([v, l]) => `<button class="${f === v ? 'on' : ''}" data-sx="rfilter" data-v="${v}">${l}</button>`).join('')}</div>
@@ -475,6 +475,7 @@ async function publishRelease(id) {
   const mandatory = confirm('Pflicht-Update? (OK = Spieler müssen aktualisieren, Abbrechen = freiwillig)');
   await run(`Veröffentliche Launcher ${r.version}`, async () => {
     const L = { version: r.version, notes, mandatory, date: new Date().toISOString(), downloads: { x64: x64.browser_download_url, ...(ia32 ? { ia32: ia32.browser_download_url } : {}) } };
+    const dg = (a) => (a && /^sha256:[0-9a-f]{64}$/.test(a.digest || '') ? a.digest.slice(7) : ''); const sums = { ...(dg(x64) ? { x64: dg(x64) } : {}), ...(dg(ia32) ? { ia32: dg(ia32) } : {}) }; if (Object.keys(sums).length) L.sha256 = sums; // Prüfsummen von GitHub: der Launcher installiert nur genau diese Dateien
     await translateNote([[L, TRF.launcher]]);
     await GH.updateCatalog((c) => { c.launcher = L; c.launcherHistory = [{ version: L.version, date: L.date, notes: L.notes, notes_en: L.notes_en, notes_ru: L.notes_ru, mandatory }, ...(c.launcherHistory || []).filter((x) => x.version !== L.version)].slice(0, 40); }, `Launcher ${r.version} (Website)`);
   });

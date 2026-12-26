@@ -151,12 +151,61 @@ async function sendNotice(env, token, { uid, kind, reason = '', days = 0, item =
   return { ok: true, email };
 }
 
+// ---------- EngelCode Shield: unterschriebener Ausweis ----------
+// Bestätigt: Konto echt, nicht gesperrt, Spiel gekauft (falls kostenpflichtig). Unterschrift RSA-SHA256, privater Schlüssel = Geheimnis SHIELD_KEY.
+// Aufbau: EC1.<base64url(JSON)>.<base64url(Unterschrift über "EC1.<base64url(JSON)>")>
+const b64e = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const RSA = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
+let PRIV = null, PUB = null;
+async function shieldKeys(env) {
+  if (!env.SHIELD_KEY) throw new Error('Shield-Schlüssel fehlt');
+  if (!PRIV) {
+    const der = Uint8Array.from(atob(env.SHIELD_KEY.trim()), (c) => c.charCodeAt(0));
+    const k = await crypto.subtle.importKey('pkcs8', der, RSA, true, ['sign']); const j = await crypto.subtle.exportKey('jwk', k);
+    PUB = await crypto.subtle.importKey('jwk', { kty: 'RSA', n: j.n, e: j.e, alg: 'RS256', ext: true }, RSA, true, ['verify']); PRIV = k;
+  }
+  return { PRIV, PUB };
+}
+async function shieldPublic(env) { const { PUB } = await shieldKeys(env); const b = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('spki', PUB)))); return `-----BEGIN PUBLIC KEY-----\n${b.match(/.{1,64}/g).join('\n')}\n-----END PUBLIC KEY-----\n`; }
+async function catalogNow() { const r = await fetch(STORE_RAW, { cf: { cacheTtl: 60, cacheEverything: true } }); if (!r.ok) throw new Error('Katalog nicht erreichbar'); return r.json(); }
+async function shieldPass(env, token, uid, body) {
+  const game = String(body.game || '').replace(/[^\w-]/g, '').slice(0, 60); const nonce = String(body.nonce || '').replace(/[^\w-]/g, '').slice(0, 64);
+  const [cat, ban, name] = await Promise.all([catalogNow(), fb(token, 'GET', `moderation/${uid}/ban`).then((r) => r.data).catch((e) => { if (e.status === 401) return null; throw e; }), fb(token, 'GET', `players/${uid}/name`).then((r) => r.data).catch(() => null)]);
+  const now = Date.now();
+  if (ban && (ban.type === 'perma' || (Number(ban.until) || 0) > now)) return json({ error: 'Konto gesperrt', reason: 'banned' }, 403);
+  const g = (cat.games || []).find((x) => x.id === game); if (!g) return json({ error: 'Unbekanntes Spiel', reason: 'unknown_game' }, 404);
+  const paid = !!(g.pricing && g.pricing.paid);
+  if (paid && uid !== OWNER) { const lic = (await fb(token, 'GET', `licenses/${uid}/${game}`)).data; if (!lic) return json({ error: 'Nicht gekauft', reason: 'not_owned' }, 402); }
+  const { PRIV: key } = await shieldKeys(env); const iat = Math.floor(now / 1000);
+  const p = { v: 1, uid, name: String(name || '').slice(0, 20), game, ver: String(body.version || '').slice(0, 20), latest: g.version || '', paid, nonce, iat, exp: iat + 7 * 86400 };
+  const head = `EC1.${b64e(new TextEncoder().encode(JSON.stringify(p)))}`;
+  return json({ pass: `${head}.${b64e(await crypto.subtle.sign(RSA.name, key, new TextEncoder().encode(head)))}`, exp: p.exp });
+}
+// Für Spielserver, die nicht selbst rechnen wollen: Ausweis hinschicken, Antwort sagt ob echt
+async function shieldVerify(env, body) {
+  const [v, p, sig] = String(body.pass || '').split('.'); if (v !== 'EC1' || !sig) return json({ ok: false, reason: 'format' });
+  const { PUB: key } = await shieldKeys(env); let ok = false, d = null;
+  try { ok = await crypto.subtle.verify(RSA.name, key, b64u(sig), new TextEncoder().encode(`${v}.${p}`)); d = JSON.parse(new TextDecoder().decode(b64u(p))); } catch {}
+  const now = Date.now() / 1000; if (!ok || !d) return json({ ok: false, reason: 'signature' }); if (d.exp < now) return json({ ok: false, reason: 'expired' });
+  if (body.game && d.game !== body.game) return json({ ok: false, reason: 'wrong_game' }); if (body.nonce && d.nonce !== body.nonce) return json({ ok: false, reason: 'nonce' });
+  if (body.maxAge && now - d.iat > Number(body.maxAge)) return json({ ok: false, reason: 'too_old' });
+  return json({ ok: true, uid: d.uid, name: d.name, game: d.game, ver: d.ver, iat: d.iat, exp: d.exp });
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (url.pathname === '/api/mail/status') return json({ configured: !!(env.SMTP_USER && env.SMTP_PASS), from: env.SMTP_USER || null });
+    if (url.pathname === '/api/shield/key') { try { return new Response(await shieldPublic(env), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }); } catch (e) { return json({ error: e.message }, 500); } }
     if (req.method !== 'POST') return json({ error: 'Nur POST' }, 405);
+    if (Number(req.headers.get('content-length') || 0) > 64 * 1024) return json({ error: 'Zu groß' }, 413);
+    if (url.pathname === '/api/shield/verify') return shieldVerify(env, await req.json().catch(() => ({}))).catch(() => json({ ok: false, reason: 'error' }, 500));
+    if (url.pathname === '/api/shield/pass') {
+      const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''); let uid;
+      try { uid = await verify(token); } catch (e) { return json({ error: e.message, reason: 'login' }, 401); }
+      try { return await shieldPass(env, token, uid, await req.json().catch(() => ({}))); } catch (e) { return json({ error: e.message }, 502); }
+    }
     try {
       const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       const uid = await verify(token); if (uid !== OWNER) return json({ error: 'Nur für den Owner.' }, 403);
