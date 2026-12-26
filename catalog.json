@@ -228,14 +228,14 @@
       },
       "version": "3.2.3",
       "releaseDate": "2026-12-10",
-      "updated": "2026-12-18T01:11:38.558Z",
+      "updated": "2026-12-26T18:15:30.968Z",
       "maintenance": {
         "active": false,
         "message": "",
         "until": null
       },
       "markNew": true,
-      "hidden": false,
+      "hidden": true,
       "priority": 30,
       "modes": [
         "single",
@@ -838,7 +838,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-26T18:11:52.833Z",
+  "updated": "2026-12-26T18:15:31.992Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
