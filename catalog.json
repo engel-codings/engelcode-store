@@ -7,7 +7,7 @@
   "launcher": {
     "version": "2.0.0",
     "notes": "Neu im Launcher\n\nLook: Das Spielbild geht jetzt über die ganze Breite. Beim Anklicken wächst das Cover zur Spielseite, dazu kommen ein Start-Intro und sich neigende Karten. Beim Scrollen lief er im Test mit 60 Bildern pro Sekunde.\nEngelCode Shield: Es prüft vor jedem Start Konto, Spieldateien und laufende Cheat-Programme. Veränderte Spiele repariert es, fremde Dateien im Spielordner kommen in Quarantäne.",
-    "mandatory": true,
+    "mandatory": false,
     "date": "2026-12-26T12:35:50.009Z",
     "downloads": {
       "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.0.0/EngelCode-Hub-Setup-2.0.0-x64.exe",
@@ -21,8 +21,8 @@
       "notes_en": "d0e12836fc84",
       "notes_ru": "d0e12836fc84"
     },
-    "notes_en": "New in the Launcher\n\nLook: The game screen now extends across the entire width. When clicked, the cover expands to the game page, accompanied by a start intro and tilting cards. When scrolling, it ran at 60 frames per second in the test.\nEngelCode Shield: It checks the account, game files, and any cheat programs that are running before each launch. It repairs modified games, and external files in the game folder are quarantined.",
-    "notes_ru": "Новинка в лаунчере\n\nВнешний вид: Игровое изображение теперь занимает всю ширину. При нажатии обложка увеличивается до размера игровой страницы, а также появляются вступительный ролик и наклоняющиеся карты. При прокрутке в тестовом режиме он работал со скоростью 60 кадров в секунду.\nEngelCode Shield: перед каждым запуском проверяет учетную запись, игровые файлы и запущенные программы для читов. Он восстанавливает измененные игры, а посторонние файлы в папке игры помещаются в карантин."
+    "notes_en": "New in the Launcher\n\nLook: The game screen now extends across the entire width. When clicked, the cover expands to the game page, accompanied by a start intro and tilting cards. When scrolling, it ran at 60 frames per second in the test.\nEngelCode Shield: It checks the account, game files, and any cheat programs that are running before each launch. It repairs modified games and quarantines external files in the game folder.",
+    "notes_ru": "Новое в лаунчере\n\nВнешний вид: Игровое изображение теперь занимает всю ширину. При нажатии обложка увеличивается до размера игровой страницы, а также появляются вступительный ролик и наклоняющиеся карты. При прокрутке в ходе тестирования он работал со скоростью 60 кадров в секунду.\nEngelCode Shield: перед каждым запуском проверяет учетную запись, игровые файлы и запущенные программы для читов. Он восстанавливает измененные игры, а посторонние файлы в папке игры помещаются в карантин."
   },
   "promos": [
     {
@@ -877,7 +877,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-26T18:43:48.292Z",
+  "updated": "2026-12-26T18:45:19.043Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -927,9 +927,13 @@
       "version": "2.0.0",
       "date": "2026-12-26T12:35:50.009Z",
       "notes": "Neu im Launcher\n\nLook: Das Spielbild geht jetzt über die ganze Breite. Beim Anklicken wächst das Cover zur Spielseite, dazu kommen ein Start-Intro und sich neigende Karten. Beim Scrollen lief er im Test mit 60 Bildern pro Sekunde.\nEngelCode Shield: Es prüft vor jedem Start Konto, Spieldateien und laufende Cheat-Programme. Veränderte Spiele repariert es, fremde Dateien im Spielordner kommen in Quarantäne.",
-      "notes_en": "New in the Launcher\n\nLook: The game screen now extends across the entire width. When clicked, the cover expands to the game page, accompanied by a start intro and tilting cards. When scrolling, it ran at 60 frames per second in the test.\nEngelCode Shield: It checks the account, game files, and any cheat programs that are running before each launch. It repairs modified games, and external files in the game folder are quarantined.",
-      "notes_ru": "Новинка в лаунчере\n\nВнешний вид: Игровое изображение теперь занимает всю ширину. При нажатии обложка увеличивается до размера игровой страницы, а также появляются вступительный ролик и наклоняющиеся карты. При прокрутке в тестовом режиме он работал со скоростью 60 кадров в секунду.\nEngelCode Shield: перед каждым запуском проверяет учетную запись, игровые файлы и запущенные программы для читов. Он восстанавливает измененные игры, а посторонние файлы в папке игры помещаются в карантин.",
-      "mandatory": true
+      "notes_en": "New in the Launcher\n\nLook: The game screen now extends across the entire width. When clicked, the cover expands to the game page, accompanied by a start intro and tilting cards. When scrolling, it ran at 60 frames per second in the test.\nEngelCode Shield: It checks the account, game files, and any cheat programs that are running before each launch. It repairs modified games and quarantines external files in the game folder.",
+      "notes_ru": "Новое в лаунчере\n\nВнешний вид: Игровое изображение теперь занимает всю ширину. При нажатии обложка увеличивается до размера игровой страницы, а также появляются вступительный ролик и наклоняющиеся карты. При прокрутке в ходе тестирования он работал со скоростью 60 кадров в секунду.\nEngelCode Shield: перед каждым запуском проверяет учетную запись, игровые файлы и запущенные программы для читов. Он восстанавливает измененные игры, а посторонние файлы в папке игры помещаются в карантин.",
+      "mandatory": false,
+      "_tr": {
+        "notes_en": "d0e12836fc84",
+        "notes_ru": "d0e12836fc84"
+      }
     },
     {
       "version": "1.6.3",
