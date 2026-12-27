@@ -841,7 +841,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-26T21:59:23.853Z",
+  "updated": "2026-12-27T18:16:18.229Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1023,5 +1023,13 @@
     "sha256": "041c04f89aac9e9ea10305a6901e6d3020005bc0d9fdbcd143a7ad931ba1b4e2",
     "minApp": "2.0.0",
     "date": "2026-12-26T18:48:26.000Z"
+  },
+  "shield": {
+    "on": true,
+    "level": "standard",
+    "tools": [
+      "Cheat Engine"
+    ],
+    "ignore": []
   }
 }
