@@ -188,7 +188,7 @@ function pageGame(id) {
   const links = (g.links || []).map((l) => `<a class="btn ghost block" href="${esc(l.url)}" target="_blank" rel="noopener">${ICON[l.icon] || ICON.web} ${esc(loc(l, 'label'))}</a>`).join('');
   const req = g.requirements || {}; const rk = [['os', 'Betriebssystem'], ['cpu', 'Prozessor'], ['ram', 'Arbeitsspeicher'], ['gpu', 'Grafik'], ['storage', 'Speicherplatz']];
   const reqCol = (o, t) => o ? `<div><h4>${t}</h4>${rk.filter(([k]) => o[k]).map(([k, l]) => `<div class="kv"><span>${l}</span><b data-notr>${esc(o[k])}</b></div>`).join('')}</div>` : '';
-  S.gallery = media; S.mediaIdx = mi;
+  S.gallery = media; S.mediaIdx = mi; S.poster = g.hero || g.cover;
   const hist = uniqHist(g);
   return `<div class="gp"><div class="gp-bg"><img src="${esc(g.hero || g.cover)}" alt=""></div><div class="gph">${g.logo ? `<img class="glogo" src="${esc(g.logo)}" alt="${esc(g.title)}">` : `<h1 class="display" data-notr>${esc(g.title)}</h1>`}${g.status !== 'comingsoon' ? `<a class="rtag big link" data-rtag="${esc(g.id)}" data-torev></a>` : ''}<div class="gtags">${(g.tags || []).slice(0, 12).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div>
   <div class="gpgrid"><div class="gpmain">
@@ -277,13 +277,13 @@ async function voteRoadmap(id, b) {
 let hoverV = null;
 document.addEventListener('pointerover', (e) => {
   const c = e.pointerType === 'mouse' && e.target.closest?.('.gcard'); if (!c) { if (hoverV && !e.target.closest?.('.gcard')) { const v = hoverV.v; clearTimeout(hoverV.t); v?.remove(); hoverV = null; } return; }
-  if (hoverV?.c === c) return; if (hoverV) { clearTimeout(hoverV.t); hoverV.v?.remove(); } const g = Catalog.game(decodeURIComponent(c.getAttribute('href').split('/').pop())); const src = g && !(+g.age >= 18 && !store.get('age18')) && (g.videos || [])[0]; hoverV = { c }; if (!src || MO.calm.matches) return;
+  if (hoverV?.c === c) return; if (hoverV) { clearTimeout(hoverV.t); hoverV.v?.remove(); } const g = Catalog.game(decodeURIComponent(c.getAttribute('href').split('/').pop())); const src = g && !(+g.age >= 18 && !store.get('age18')) && (g.videos || [])[0]; hoverV = { c }; if (!src || MO.calm.matches || !CK.ok('media')) return;
   hoverV.t = setTimeout(() => { const v = document.createElement('video'); v.className = 'hovervid'; v.muted = v.loop = v.playsInline = true; v.src = src; v.oncanplay = () => v.classList.add('on'); c.querySelector('.cov').append(v); v.play().catch(() => {}); if (hoverV) hoverV.v = v; }, 350);
 });
 /** Browser erlauben Ton erst nach einem Klick. Klappt es nicht, läuft der Trailer stumm. */
 function softPlay(v) {
-  if (!v || v._soft) return; v._soft = 1; const keep = store.get('vol'); v.volume = typeof keep === 'number' ? keep : 0.18; const mute = store.get('mute');
-  v.muted = !!mute || !navigator.userActivation?.hasBeenActive; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); setTimeout(() => { v.onvolumechange = () => { store.set('vol', v.volume); store.set('mute', v.muted ? 1 : 0); }; }, 600);
+  if (!v || v._soft || !CK.ok('media')) return; v._soft = 1; const keep = store.get('vol2'); v.volume = typeof keep === 'number' ? keep : 0.05; const mute = store.get('mute');
+  v.muted = !!mute || !navigator.userActivation?.hasBeenActive; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); setTimeout(() => { v.onvolumechange = () => { if (!CK.ok('comfort')) return; store.set('vol2', v.volume); store.set('mute', v.muted ? 1 : 0); }; }, 600);
 }
 const ROW = [['plan', 'Geplant'], ['work', 'In Arbeit'], ['done', 'Fertig']];
 function pageNotFound() { return `<div class="empty big"><h1 class="display">404</h1><h3>Diese Seite gibt es nicht.</h3><a class="btn primary" href="/" data-link>Zum Store</a></div>`; }
@@ -398,7 +398,7 @@ function swapHero() { const el = $('.hero'); const list = heroList(); if (!el ||
 function galleryHtml(media, mi) {
   if (!media.length) return '';
   const it = media[mi];
-  return `<div class="gal" data-n="${media.length}"><span class="wm" data-notr aria-hidden="true"><img src="/assets/mark.svg" alt="">ENGELCODE</span><div class="gstage">${it.v ? `<video src="${esc(it.v)}" controls loop playsinline></video>` : `<img src="${esc(it.i)}" alt="">`}</div>
+  return `<div class="gal" data-n="${media.length}"><span class="wm" data-notr aria-hidden="true"><img src="/assets/mark.svg" alt="">ENGELCODE</span><div class="gstage">${it.v ? `<video src="${esc(it.v)}" poster="${esc(S.poster || '')}" preload="none" controls loop playsinline></video>` : `<img src="${esc(it.i)}" alt="">`}</div>
     ${media.length > 1 ? `<button class="garr l" data-gal="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="garr r" data-gal="1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="gdots">${media.map((x, i) => `<button class="${i === mi ? 'on' : ''}" data-gdot="${i}" aria-label="Bild ${i + 1}"></button>`).join('')}</div><span class="gcount">${mi + 1} / ${media.length}</span>` : ''}</div>`;
@@ -499,6 +499,7 @@ async function render(keepScroll, back = 0) {
   if (!keepScroll && S.booted) await pageTransition(S.lastPath, path, swap); else swap();
   S.booted = true; if (path !== S.lastPath) S.revMore = false; S.lastPath = path;
   fillReviews(); fillRatings(); softPlay($('.gstage video'));
+  $('.more-nav > button')?.classList.toggle('on', ['/shield', '/angebote', '/download', '/support', '/ueber'].includes(path));
   $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
   if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
 }
@@ -601,12 +602,23 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 document.addEventListener('auth', () => { headerHtml(); fillReviews(); });
 window.addEventListener('popstate', () => { MO.scroll[S.lastPath] = scrollY; render(false, MO.scroll[location.pathname.replace(/\/+$/, '') || '/'] || 0); });
 
-// ---------- Hinweis auf den Browser-Speicher (nur Nötiges, kein Tracking – deshalb ein Hinweis und keine Abfrage) ----------
-function cookieNote() {
-  if (store.get('cookieOk')) return; const n = document.createElement('div'); n.id = 'cknote'; n.setAttribute('role', 'region'); n.setAttribute('aria-label', 'Cookies');
-  n.innerHTML = '<p><b>Cookies und Speicher</b><span>Wir speichern nur, was die Website zum Funktionieren braucht, zum Beispiel deine Anmeldung. Keine Werbung, kein Tracking.</span></p><div class="btnrow"><a class="btn ghost sm" href="/datenschutz" data-link>Datenschutz</a><button class="btn primary sm">Verstanden</button></div>';
-  n.querySelector('button').onclick = () => { store.set('cookieOk', 1); n.remove(); }; document.body.append(n);
+// ---------- Cookie-Fenster: echte Auswahl, wirkt sofort und ist über den Footer jederzeit änderbar ----------
+const CK = { get: () => store.get('consent'), ok: (k) => !!(store.get('consent') || {})[k] };
+const CKS = [['need', 'Notwendig', 'Anmeldung, Sprache, Altersbestätigung und diese Auswahl. Ohne sie funktioniert die Website nicht.'], ['media', 'Videos', 'Trailer starten automatisch. Sie kommen von GitHub, dabei wird deine IP-Adresse übertragen.'], ['comfort', 'Komfort', 'Merkt sich die Lautstärke der Trailer in deinem Browser.']];
+function cookieWindow(detail = false) {
+  $('#cknote')?.remove(); const c = CK.get() || {}; const n = document.createElement('div'); n.id = 'cknote'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-label', 'Cookies');
+  n.innerHTML = `<div class="ckhead"><img src="/assets/mark.svg" alt=""><div><h3>Deine Privatsphäre</h3><p>Wir nutzen Cookies und ähnlichen Speicher. Notwendiges ist immer an, den Rest entscheidest du. Keine Werbung, kein Tracking. <a href="/datenschutz" data-link>Datenschutz</a></p></div></div>
+    ${detail ? `<div class="ckopts">${CKS.map(([k, t, d]) => `<label><span><b>${t}</b><small>${d}</small></span><input type="checkbox" class="cksw" data-ck="${k}" ${k === 'need' || c[k] ? 'checked' : ''} ${k === 'need' ? 'disabled' : ''}></label>`).join('')}</div>` : ''}
+    <div class="ckbtns">${detail ? '<button class="btn ghost" data-ckb="save">Auswahl speichern</button>' : '<button class="btn ghost" data-ckb="more">Einstellungen</button>'}<button class="btn primary" data-ckb="none">Nur notwendige</button><button class="btn primary" data-ckb="all">Alle akzeptieren</button></div>`;
+  document.body.append(n);
 }
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-cookies]')) { e.preventDefault(); return cookieWindow(true); }
+  const mb = e.target.closest('.more-nav > button'); const mo = $('.more-nav'); if (mb) { const on = mo.classList.toggle('open'); return mb.setAttribute('aria-expanded', on); } if (mo && mo.classList.contains('open')) { mo.classList.remove('open'); mo.querySelector('button').setAttribute('aria-expanded', 'false'); }
+  const b = e.target.closest('[data-ckb]'); if (!b) return; const k = b.dataset.ckb; if (k === 'more') return cookieWindow(true);
+  const v = { need: true, t: Date.now() }; for (const [id] of CKS.slice(1)) v[id] = k === 'all' || (k === 'save' && $(`[data-ck=${id}]`).checked);
+  store.set('consent', v); if (!v.comfort) for (const x of ['vol2', 'mute', 'vol']) store.set(x, null); $('#cknote').classList.add('out'); setTimeout(() => $('#cknote')?.remove(), 280); if (v.media) softPlay($('.gstage video')); else $$('.gstage video').forEach((x) => { x.pause(); x._soft = 0; });
+});
 
 // ---------- Start ----------
 (async () => {
@@ -616,7 +628,7 @@ function cookieNote() {
   headerHtml();
   const cached = store.get('catalog'); if (cached) { Catalog.data = cached; render(); }
   await Catalog.load(); await Auth.restore(); await loadLicenses(); headerHtml(); render(!!cached);
-  cookieNote();
+  if (!CK.get()) cookieWindow();
   $('#year').textContent = new Date().getFullYear();
   const heroTick = () => { if (location.pathname === '/' && !document.hidden && $('.hero') && Date.now() - (S.heroPause || 0) > 20000) { S.heroIdx++; swapHero(); } S.heroTimer = setTimeout(heroTick, heroSecs() * 1000); };
   S.heroTimer = setTimeout(heroTick, heroSecs() * 1000);
