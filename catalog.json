@@ -867,7 +867,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T12:59:53.802Z",
+  "updated": "2026-12-30T13:34:07.000Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1060,11 +1060,11 @@
     "dim": 55
   },
   "launcherUi": {
-    "version": "2.0.2",
-    "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/f3d115a5cd2d36638279e510598c64a28682ba94/ui/launcher-ui-2.0.2.zip",
-    "sha256": "041c04f89aac9e9ea10305a6901e6d3020005bc0d9fdbcd143a7ad931ba1b4e2",
-    "minApp": "2.0.0",
-    "date": "2026-12-26T18:48:26.000Z"
+    "version": "2.1.2",
+    "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/f545e93a00eaa8ee056e9e9e6648927779ec023b/ui/launcher-ui-2.1.2.zip",
+    "sha256": "0abb742d6cf2f5d4ada9e55185cd430ba2aa12e236269ebada9ec41459e37ce0",
+    "minApp": "2.1.1",
+    "date": "2026-12-30T13:34:07.000Z"
   },
   "shield": {
     "on": true,
