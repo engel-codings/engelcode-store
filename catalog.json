@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.16.0",
+          "date": "2026-12-30T23:53:45.827Z",
+          "changelog": "Fuchs-Körbchen im Laden und zu Hause: schick ihn mit [E] hinein, verschiebe es mit [R]. Manchmal legt er sich auch von allein hin\nRehe und Hirsche ziehen über die Wiesen, ganz selten sogar durch den Ort. Wer rennt oder böllert, verscheucht sie\nTierspuren im Schnee, dazu Krähenschwärme, Wildgänse, Hubschrauber und Flugzeuge am Himmel\nTiere füttern mit eigener Bewegung: Du hältst das Futter hin und der Fuchs beißt ab\nSchnee schieben geht jetzt überall: vor dem Haus, bei den Nachbarn und auf der Wiese\nStimmen brechen nicht mehr ab, sprechen ruhiger und klingen leiser, wenn jemand weiter weg oder hinter dir steht\nKassieren: Erst wenn der Kunde ausgeredet und sein Geld in der Hand hat, geht es weiter\nLizenzen kosten mehr und gibt es erst ab einem bestimmten Level. Marktpreise ändern sich nur noch alle 7 Tage\n[Q] kurz antippen steckt alles weg, [Q] halten öffnet das Werkzeug-Rad\nMehr Ausdauer, neuer Klang beim Levelaufstieg, Preisfenster schließt nach dem Übernehmen\nBehoben: Kinder stecken nicht mehr in Büschen, kein Schnee mehr in der Ladentür, Radio hängt nicht mehr in der Wand, Ständer an Roller und Rad klappen ein",
+          "_tr": {
+            "changelog_en": "939caf4d70ef",
+            "changelog_ru": "939caf4d70ef"
+          },
+          "changelog_en": "Fox basket in the shop and at home: send him in with [E], move it with [R]. Sometimes he lies down on his own\nDeer and stags cross the meadows, very rarely even the town. Running or firecrackers scare them away\nAnimal tracks in the snow, plus flocks of crows, wild geese, helicopters and aeroplanes in the sky\nFeeding animals has its own movement: you hold out the food and the fox takes bites\nYou can now shovel snow everywhere: in front of your house, at the neighbours' and on the meadow\nVoices no longer cut off, speak more calmly and sound quieter when someone is further away or behind you\nCheckout: things only continue once the customer has finished talking and has their money out\nLicences cost more and are only available from a certain level. Market prices now change only every 7 days\nTap [Q] to put everything away, hold [Q] to open the tool wheel\nMore stamina, new level-up sound, the price window closes after applying\nFixed: children no longer stuck in bushes, no more snow in the shop doorway, radio no longer inside the wall, scooter and bike stands fold up",
+          "changelog_ru": "Лежанка для лиса в магазине и дома: отправь его туда на [E], передвинь на [R]. Иногда он ложится сам\nКосули и олени проходят по лугам, совсем редко – даже через посёлок. Бег и петарды их пугают\nСледы зверей на снегу, а в небе – стаи ворон, дикие гуси, вертолёты и самолёты\nКормление с собственным движением: ты протягиваешь еду, а лис откусывает\nСнег теперь можно убирать везде: у дома, у соседей и на лугу\nГолоса больше не обрываются, звучат спокойнее и тише, если человек дальше или позади тебя\nКасса: дальше можно только тогда, когда покупатель договорил и достал деньги\nЛицензии стоят дороже и доступны только с определённого уровня. Рыночные цены меняются лишь раз в 7 дней\nКороткое нажатие [Q] убирает всё, удержание [Q] открывает колесо инструментов\nБольше выносливости, новый звук повышения уровня, окно цены закрывается после применения\nИсправлено: дети больше не застревают в кустах, нет снега в дверях магазина, радио не в стене, подножки самоката и велосипеда складываются"
+        },
+        {
           "version": "1.15.0",
           "date": "2026-12-30T20:49:40.588Z",
           "changelog": "Werkzeug-Rad auf [Q]: Besen und Preisgerät hast du von Anfang an, Wischer, Schneeschieber, Schläger und Streusalz kommen dazu. Alle Werkzeuge lassen sich verbessern\nRichtige Gespräche an der Kasse: Begrüßung, Nachfragen, „Bar oder mit Karte?“, Abschied. Stimmen lauter und deutlicher\nDer Kassierer scannt auch weiter, wenn du daneben stehst, und schon während die Kunden aufs Band legen\nFünf neue Häuser, dazu gepflasterte Einfahrten, Wege und Höfe mit vielen Steinarten\nBei Schneewetter bleibt der Schnee überall draußen liegen: Dächer, Autos, Bänke, Wege\nStreusalz liegt sichtbar auf dem Weg, wird im Tutorial gekauft und lässt sich nachbestellen\nPC und Tablet aufgeräumt: weniger Symbole, zusammengehörige Apps in einem Fenster\nTiere streicheln mit echten Handbewegungen, eigene Füße, Besen geht nicht mehr durch den Boden\nPreise und Ausbau passen zusammen: Erweiterungen brauchen genug Regale. Rabatte schaltest du im Ausbau frei\nDiebe laufen bis hinter die Kurve und du kannst sie bis zur Grenze verfolgen\nSchneebälle von jeder Wiese, Inventar per Ziehen sortieren, Dauerrauschen weg, Bürotür repariert",
@@ -681,7 +692,7 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-30T21:03:42.749Z",
+      "updated": "2026-12-30T23:53:45.827Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
@@ -702,20 +713,20 @@
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.15.0/boellerbude-1.15.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.16.0/boellerbude-1.16.0-win-ia32.zip"
           ],
-          "size": 432404310,
-          "installedSize": 621045581,
-          "sha256": "023b6a30bc3a69254afe5bb2085a066287be25910f1a14e75df59bcbd0e7ebea",
+          "size": 456453732,
+          "installedSize": 626679013,
+          "sha256": "b0ad6fa12a06fc70d97d47079b8ed38c463f12df815f97b399c91f66409fdb2b",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/8071ee18f4cb2644ffa6ad9a6a22533662131155/shield/boellerbude-1.15.0-win-ia32.json",
-            "sha256": "dbb7a54d0a1bb38dbbe8f11139ab54bae5e74a26dd28d14fd2ad7b675ae63ec8",
-            "zip": "023b6a30bc3a69254afe5bb2085a066287be25910f1a14e75df59bcbd0e7ebea"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/57ba50a6f58ee8bd138f16d3a0b6a607670a7926/shield/boellerbude-1.16.0-win-ia32.json",
+            "sha256": "753a7a5d2d5bfffaac1773884fc44dcf2d9e6b5dbde55ee64ae12a10453bab60",
+            "zip": "b0ad6fa12a06fc70d97d47079b8ed38c463f12df815f97b399c91f66409fdb2b"
           }
         }
       },
-      "version": "1.15.0",
+      "version": "1.16.0",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -877,7 +888,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T23:49:33.000Z",
+  "updated": "2026-12-30T23:53:45.827Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
