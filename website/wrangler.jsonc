@@ -1,6 +1,7 @@
 {
   // EngelCode-Website auf Cloudflare: statische Seiten + kleiner Server für E-Mails (Rechnungen über Gmail)
   "name": "engelcode",
+  "workers_dev": true, // alte Launcher nutzen die alte Adresse weiter; Seitenaufrufe dort leiten auf engelcodehub.de um. Die Domain ist im Cloudflare-Dashboard verbunden
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -8,7 +9,10 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/js/*", "!/css/*"]
   },
+  // Sperrliste (PC-Kennungen und Anschlüsse als Prüfwerte)
+  "durable_objects": { "bindings": [{ "name": "BANS", "class_name": "BanStore" }] },
+  "migrations": [{ "tag": "bans-v1", "new_sqlite_classes": ["BanStore"] }],
   "vars": { "SMTP_USER": "engelcode.support@gmail.com" }
 }
