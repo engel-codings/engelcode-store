@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   let kind = '', cv = null, cx = null, raf = 0, parts = [], last = 0, next = 0, W = 0, H = 0;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)'); // Eigene Wahl (Knopf unten rechts) geht vor. Ohne Wahl gilt die Einstellung von Windows bzw. des Launchers.
+  // Eigene Wahl (Knopf unten rechts) geht vor. Ohne Wahl läuft der Effekt, außer der Launcher ist auf wenig Animation gestellt.
   const pick = () => { try { return localStorage.getItem('ec_schnee'); } catch { return null; } };
-  const quiet = () => { const p = pick(); return p ? p === 'aus' : calm.matches || /\b(reduce|noanim)\b/.test(document.body.className); };
+  const quiet = () => { const p = pick(); return p ? p === 'aus' : /\b(reduce|noanim)\b/.test(document.body.className); };
   let btn = null; function button() {
     if (!kind) { btn && btn.remove(); btn = null; return; }
     if (!btn) { btn = document.createElement('button'); btn.id = 'festbtn'; btn.type = 'button'; btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.2 10.6l3.4-.9-.9-3.4M20.8 13.4l-3.4.9.9 3.4M5.7 17.7l.9-3.4-3.4-.9M18.3 6.3l-.9 3.4 3.4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; btn.onclick = () => { try { localStorage.setItem('ec_schnee', quiet() ? 'an' : 'aus'); } catch {} const k = kind; kind = '-'; window.setSeason(k); }; document.body.append(btn); }
@@ -23,7 +23,7 @@
   window.setSeason = (k) => {
     k = ['winter', 'silvester'].includes(k) ? k : ''; const run = k && !quiet(); if (k === kind && !!raf === !!run) return; kind = k; button(); cancelAnimationFrame(raf); raf = 0; parts = [];
     document.body.classList.toggle('s-winter', k === 'winter'); document.body.classList.toggle('s-silvester', k === 'silvester'); if (!run) { if (cv) cv.remove(); cv = null; return; }
-    if (!cv) { cv = document.createElement('canvas'); cv.id = 'fest'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); cx = cv.getContext('2d'); size(); } if (k === 'winter') parts = Array.from({ length: Math.min(170, W / 9 | 0) }, () => flake(false)); last = performance.now(); next = 0; raf = requestAnimationFrame(draw);
+    if (!cv) { cv = document.createElement('canvas'); cv.id = 'fest'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv); cx = cv.getContext('2d'); size(); } if (k === 'winter') parts = Array.from({ length: Math.min(70, W / 24 | 0) }, () => flake(false)); last = performance.now(); next = 0; raf = requestAnimationFrame(draw);
   };
   addEventListener('resize', size);
 })();
