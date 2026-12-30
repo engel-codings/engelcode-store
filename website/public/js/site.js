@@ -249,12 +249,43 @@ async function pageNewsItem(id) {
 async function pageDownload() {
   const L = launcherInfo(); const hist = (await launcherHistory()).slice(0, 3);
   return `<section class="dlhero">${BRAND}<h1 class="display">ENGELCODE HUB</h1><a class="rtag big link" data-rtag="launcher" data-torev></a><p>Alle Spiele von EngelCode an einem Ort – mit automatischen Updates, Freunden, Chat und Cloud-Spielständen.</p>${dlButtons(true)}</section>
-    ${shieldLive() ? `<div class="shot"><img src="/assets/launcher-store.webp" width="1320" height="820" alt="Der EngelCode Hub mit dem Store"></div>` : ''}
+    ${launcherPreview()}
     <div class="steps3">${[['1', 'Herunterladen', 'Lade das Setup für Windows herunter. Es ist immer die neueste Version.'], ['2', 'Installieren', 'Setup starten und den Schritten folgen. Danach aktualisiert sich der Launcher von selbst.'], ['3', 'Anmelden & spielen', 'Mit deinem EngelCode-Konto anmelden – oder direkt eins erstellen.']].map(([n, t, d]) => `<div class="step"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <div class="dlgrid"><div><h2 class="h2">Neu im Launcher</h2>${hist.length ? `<div class="patches">${hist.map((x) => `<article class="patch open"><div class="ph2"><b>Version <span data-notr>${esc(x.version)}</span></b><small>${date(x.date)}</small></div><div class="pbody" data-notr>${md(loc(x, 'notes') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`).join('')}</div><a class="more" href="/updates/launcher" data-link>Alle Launcher-Updates →</a>` : '<p class="mut">Noch keine Versionshinweise.</p>'}</div>
       <div><h2 class="h2">Systemanforderungen</h2><div class="info">${[['Betriebssystem', 'Windows 10 oder 11'], ['Architektur', '64 Bit (32 Bit verfügbar)'], ['Speicherplatz', 'ca. 300 MB + Spiele'], ['Internet', 'für Anmeldung und Updates']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
       <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>${reviewsBox('launcher', 'EngelCode Hub')}`;
 }
+/** Vorschau des Launchers aus den echten Store-Daten: ändert sich von selbst mit jedem Spiel und Bild */
+function launcherPreview() {
+  const h = heroList()[0], list = Catalog.games().slice(0, 5); if (!h) return '';
+  return `<div class="lpv" aria-label="Vorschau des EngelCode Hub"><aside><div class="br"><img src="/assets/mark.svg" alt="">ENGELCODE</div>${['Store', 'Bibliothek', 'Community', 'Downloads', 'Shield'].map((x, i) => `<span class="${i ? '' : 'on'}">${x}</span>`).join('')}</aside>
+    <div><div class="lpvh"><img src="${esc(h.hero || h.cover)}" alt=""><div>${h.logo ? `<img class="lg" src="${esc(h.logo)}" alt="${esc(h.title)}">` : `<h3 data-notr>${esc(h.title)}</h3>`}<p data-notr>${esc(loc(h, 'tagline'))}</p></div></div>
+    <div class="lpvg">${list.filter((g) => g !== h).map((g) => `<a href="/spiel/${encodeURIComponent(g.id)}" data-link><img src="${esc(g.cover)}" alt=""><span data-notr>${esc(g.title)}</span></a>`).join('')}</div></div></div>`;
+}
+// ---------- Roadmap mit Abstimmung ----------
+async function pageRoadmap() {
+  const l = Catalog.data?.roadmap || []; await Promise.all(l.map((x) => loadReviews('rm-' + x.id)));
+  const card = (x) => { const v = REV['rm-' + x.id]?.list || [], mine = Auth.user && v.some((r) => r.uid === Auth.user.id); return `<div class="rmcard"><b data-notr>${esc(loc(x, 'title'))}</b><p data-notr>${esc(loc(x, 'text'))}</p>${x.status === 'done' ? '' : `<button class="rmvote ${mine ? 'on' : ''}" data-rmvote="${esc(x.id)}">♥ <span data-notr>${v.length}</span> <span>${mine ? 'Gefällt dir' : 'Will ich haben'}</span></button>`}</div>`; };
+  return `<div class="ph"><h1>Roadmap</h1><p class="mut">Das planen wir, daran arbeiten wir, und das ist fertig. Stimm ab, was dir am wichtigsten ist.</p></div>
+    <div class="rmcols">${ROW.map(([k, t]) => `<section class="rmcol ${k}"><h2><i></i>${t}</h2>${l.filter((x) => (x.status || 'plan') === k).map(card).join('') || '<p class="mut">Gerade nichts.</p>'}</section>`).join('')}</div>`;
+}
+async function voteRoadmap(id, b) {
+  if (!Auth.user) return loginModal(); const t = 'rm-' + id, on = b.classList.contains('on'); b.disabled = true;
+  try { const p = `reviews/${t}/${Auth.user.id}`; if (on) await DB.del(p); else await DB.put(p, { stars: 5, text: '', name: Auth.user.name.slice(0, 20), t: SV }); await loadReviews(t, true); await render(true); $(`[data-rmvote="${CSS.escape(id)}"]`)?.classList.add('pop'); } catch (e) { b.disabled = false; toast(e.message, 'error'); }
+}
+// ---------- Trailer: beim Überfahren einer Spielkarte stumm, auf der Spielseite leise mit Ton ----------
+let hoverV = null;
+document.addEventListener('pointerover', (e) => {
+  const c = e.pointerType === 'mouse' && e.target.closest?.('.gcard'); if (!c) { if (hoverV && !e.target.closest?.('.gcard')) { const v = hoverV.v; clearTimeout(hoverV.t); v?.remove(); hoverV = null; } return; }
+  if (hoverV?.c === c) return; if (hoverV) { clearTimeout(hoverV.t); hoverV.v?.remove(); } const g = Catalog.game(decodeURIComponent(c.getAttribute('href').split('/').pop())); const src = g && !(+g.age >= 18 && !store.get('age18')) && (g.videos || [])[0]; hoverV = { c }; if (!src || MO.calm.matches) return;
+  hoverV.t = setTimeout(() => { const v = document.createElement('video'); v.className = 'hovervid'; v.muted = v.loop = v.playsInline = true; v.src = src; v.oncanplay = () => v.classList.add('on'); c.querySelector('.cov').append(v); v.play().catch(() => {}); if (hoverV) hoverV.v = v; }, 350);
+});
+/** Browser erlauben Ton erst nach einem Klick. Klappt es nicht, läuft der Trailer stumm. */
+function softPlay(v) {
+  if (!v || v._soft) return; v._soft = 1; const keep = store.get('vol'); v.volume = typeof keep === 'number' ? keep : 0.18; const mute = store.get('mute');
+  v.muted = !!mute || !navigator.userActivation?.hasBeenActive; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); setTimeout(() => { v.onvolumechange = () => { store.set('vol', v.volume); store.set('mute', v.muted ? 1 : 0); }; }, 600);
+}
+const ROW = [['plan', 'Geplant'], ['work', 'In Arbeit'], ['done', 'Fertig']];
 function pageNotFound() { return `<div class="empty big"><h1 class="display">404</h1><h3>Diese Seite gibt es nicht.</h3><a class="btn primary" href="/" data-link>Zum Store</a></div>`; }
 
 // ---------- Konto ----------
@@ -357,6 +388,7 @@ function homeSections() {
 const BADGE_CLS = { NEU: 'new', NEW: 'new', UPDATE: 'upd', GRATIS: 'free', FREE: 'free', SALE: 'sale', BETA: 'upd', HOT: 'sale' };
 const badgesHtml = (g) => ((g.badges || []).length ? `<span class="bdgs">${g.badges.map((b) => `<span class="bdg b-${BADGE_CLS[b] || 'x'}">${esc(b)}</span>`).join('')}</span>` : '');
 function applyLookWeb() {
+  setSeason(Catalog.data?.season);
   const a = (Catalog.data?.look || {}).accent; const r = document.documentElement;
   if (/^#[0-9a-f]{6}$/i.test(a || '')) { r.style.setProperty('--acc', a); r.style.setProperty('--acc-ink', typeof hxInk === 'function' ? hxInk(a) : '#000'); } else { r.style.removeProperty('--acc'); r.style.removeProperty('--acc-ink'); }
 }
@@ -366,7 +398,7 @@ function swapHero() { const el = $('.hero'); const list = heroList(); if (!el ||
 function galleryHtml(media, mi) {
   if (!media.length) return '';
   const it = media[mi];
-  return `<div class="gal" data-n="${media.length}"><div class="gstage">${it.v ? `<video src="${esc(it.v)}" controls autoplay muted playsinline></video>` : `<img src="${esc(it.i)}" alt="">`}</div>
+  return `<div class="gal" data-n="${media.length}"><span class="wm" data-notr aria-hidden="true"><img src="/assets/mark.svg" alt="">ENGELCODE</span><div class="gstage">${it.v ? `<video src="${esc(it.v)}" controls loop playsinline></video>` : `<img src="${esc(it.i)}" alt="">`}</div>
     ${media.length > 1 ? `<button class="garr l" data-gal="-1" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="garr r" data-gal="1" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="gdots">${media.map((x, i) => `<button class="${i === mi ? 'on' : ''}" data-gdot="${i}" aria-label="Bild ${i + 1}"></button>`).join('')}</div><span class="gcount">${mi + 1} / ${media.length}</span>` : ''}</div>`;
@@ -375,7 +407,7 @@ function galleryGo(to, dir) {
   const media = S.gallery || []; if (media.length < 2) return; const n = media.length;
   const ni = ((to % n) + n) % n; if (ni === S.mediaIdx) return; dir = dir || (ni > S.mediaIdx ? 1 : -1); S.mediaIdx = ni;
   const st = $('.gstage'); if (!st) return; const it = media[ni];
-  const el = document.createElement(it.v ? 'video' : 'img'); if (it.v) { el.src = it.v; el.controls = true; el.autoplay = true; el.muted = true; el.playsInline = true; } else { el.src = it.i; el.alt = ''; }
+  const el = document.createElement(it.v ? 'video' : 'img'); if (it.v) { el.src = it.v; el.controls = true; el.loop = true; el.playsInline = true; setTimeout(() => softPlay(el), 0); } else { el.src = it.i; el.alt = ''; }
   el.className = 'gin ' + (dir > 0 ? 'fromr' : 'froml'); const old = st.firstElementChild; if (old) { old.className = 'gout ' + (dir > 0 ? 'tol' : 'tor'); setTimeout(() => old.remove(), 450); }
   st.appendChild(el);
   $$('.gdots button').forEach((b, i) => b.classList.toggle('on', i === ni)); const c = $('.gcount'); if (c) c.textContent = `${ni + 1} / ${n}`;
@@ -450,7 +482,8 @@ const ROUTES = [
   [/^\/$/, () => pageHome()], [/^\/angebote$/, () => pageDeals()], [/^\/spiel\/([^/]+)$/, (m) => pageGame(decodeURIComponent(m[1]))],
   [/^\/neuigkeiten$/, () => pageNews(new URLSearchParams(location.search).get('f'))], [/^\/neuigkeiten\/(.+)$/, (m) => pageNewsItem(decodeURIComponent(m[1]))],
   [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccount()], [/^\/shield$/, () => pageShieldWeb()],
-  [/^\/(ueber|support|regeln|jugendschutz|impressum|datenschutz|agb|widerruf)$/, (m) => ECPages.page('/' + m[1], Catalog.data)],
+  [/^\/roadmap$/, () => pageRoadmap()],
+  [/^\/(ueber|support|regeln|jugendschutz|impressum|datenschutz|agb|widerruf)$/, (m) => { const h = ECPages.page('/' + m[1], Catalog.data), t = new URLSearchParams(location.search).get('thema'); return t && m[1] === 'support' ? h.replace(`<option value="${esc(t)}"`, '$& selected') : h; }],
   [/^\/studio(\/.*)?$/, () => (typeof pageStudio === 'function' ? pageStudio() : pageNotFound())],
 ];
 let renderSeq = 0;
@@ -465,7 +498,7 @@ async function render(keepScroll, back = 0) {
   const swap = () => { v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''} ${keepScroll ? 'still' : ''}">${html}</div>`; jump(keepScroll ? y : back || 0); afterPage(); };
   if (!keepScroll && S.booted) await pageTransition(S.lastPath, path, swap); else swap();
   S.booted = true; if (path !== S.lastPath) S.revMore = false; S.lastPath = path;
-  fillReviews(); fillRatings();
+  fillReviews(); fillRatings(); softPlay($('.gstage video'));
   $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
   if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
 }
@@ -493,6 +526,7 @@ document.addEventListener('click', async (e) => {
   if (dl) { e.preventDefault(); const f = document.createElement('iframe'); f.style.display = 'none'; f.src = dl.href; document.body.appendChild(f); setTimeout(() => f.remove(), 60000); return thanksDialog(dl.dataset.dl); }
   const st = e.target.closest('[data-star]');
   if (st) { const n = +st.dataset.star; if (st.dataset.quick) { await loadReviews(st.dataset.quick); reviewDialog(st.dataset.quick); S.revStars = n; } else S.revStars = n; $$('[data-pick] button').forEach((b) => b.classList.toggle('on', +b.dataset.star <= S.revStars)); const l = $('#pickLbl'); if (l) l.textContent = i18n.tr(['Wähle 1 bis 5 Sterne', 'Schlecht', 'Geht so', 'Okay', 'Gut', 'Super!'][S.revStars]); return; }
+  const rmv = e.target.closest('[data-rmvote]'); if (rmv) return voteRoadmap(rmv.dataset.rmvote, rmv);
   const rw = e.target.closest('[data-review]'); if (rw) return reviewDialog(rw.dataset.review);
   const rs = e.target.closest('[data-revsend]'); if (rs) return sendReview(rs.dataset.revsend);
   if (e.target.closest('[data-torev]')) { $('[data-rev]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -523,7 +557,7 @@ async function deleteAccount(pw) {
   const u = Auth.user; if (u.google) await Auth.google(); else await Auth.login(u.email, pw);
   if (!Auth.user || Auth.user.id !== u.id) throw new Error('Das war ein anderes Konto. Bitte melde dich mit dem Konto an, das du löschen möchtest.');
   const drop = (p) => DB.del(p).catch(() => {}); const friends = Object.keys((await DB.get(`friends/${u.id}`).catch(() => null)) || {});
-  await Promise.all(friends.map((f) => drop(`friends/${f}/${u.id}`))); await Promise.all(['launcher', ...(Catalog.data.games || []).map((g) => g.id)].map((t) => drop(`reviews/${t}/${u.id}`)));
+  await Promise.all(friends.map((f) => drop(`friends/${f}/${u.id}`))); await Promise.all(['launcher', ...(Catalog.data.games || []).map((g) => g.id), ...(Catalog.data.roadmap || []).map((x) => 'rm-' + x.id)].map((t) => drop(`reviews/${t}/${u.id}`)));
   const nk = keyOf(u.name); if ((await DB.get(`names/${encodeURIComponent(nk)}`).catch(() => null)) === u.id) await drop(`names/${encodeURIComponent(nk)}`);
   await Promise.all(['saves', 'avatars', 'friends', 'invites', 'queue', 'codes/' + u.code].map((p) => drop(p.startsWith('codes/') ? p : `${p}/${u.id}`)));
   const token = await Auth.token(); await fetch('/api/account/forget', { method: 'POST', headers: { authorization: 'Bearer ' + token } }).catch(() => {});
@@ -567,6 +601,13 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 document.addEventListener('auth', () => { headerHtml(); fillReviews(); });
 window.addEventListener('popstate', () => { MO.scroll[S.lastPath] = scrollY; render(false, MO.scroll[location.pathname.replace(/\/+$/, '') || '/'] || 0); });
 
+// ---------- Hinweis auf den Browser-Speicher (nur Nötiges, kein Tracking – deshalb ein Hinweis und keine Abfrage) ----------
+function cookieNote() {
+  if (store.get('cookieOk')) return; const n = document.createElement('div'); n.id = 'cknote'; n.setAttribute('role', 'region'); n.setAttribute('aria-label', 'Cookies');
+  n.innerHTML = '<p><b>Cookies und Speicher</b><span>Wir speichern nur, was die Website zum Funktionieren braucht, zum Beispiel deine Anmeldung. Keine Werbung, kein Tracking.</span></p><div class="btnrow"><a class="btn ghost sm" href="/datenschutz" data-link>Datenschutz</a><button class="btn primary sm">Verstanden</button></div>';
+  n.querySelector('button').onclick = () => { store.set('cookieOk', 1); n.remove(); }; document.body.append(n);
+}
+
 // ---------- Start ----------
 (async () => {
   const lang = store.get('lang') || i18n.guess(); i18n.set(lang); i18n.apply();
@@ -575,6 +616,7 @@ window.addEventListener('popstate', () => { MO.scroll[S.lastPath] = scrollY; ren
   headerHtml();
   const cached = store.get('catalog'); if (cached) { Catalog.data = cached; render(); }
   await Catalog.load(); await Auth.restore(); await loadLicenses(); headerHtml(); render(!!cached);
+  cookieNote();
   $('#year').textContent = new Date().getFullYear();
   const heroTick = () => { if (location.pathname === '/' && !document.hidden && $('.hero') && Date.now() - (S.heroPause || 0) > 20000) { S.heroIdx++; swapHero(); } S.heroTimer = setTimeout(heroTick, heroSecs() * 1000); };
   S.heroTimer = setTimeout(heroTick, heroSecs() * 1000);

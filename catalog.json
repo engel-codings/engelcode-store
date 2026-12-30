@@ -844,7 +844,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T02:11:24.000Z",
+  "updated": "2026-12-30T02:42:56.000Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1042,5 +1042,38 @@
     "city": "31691 Seggebruch",
     "country": "Deutschland",
     "email": "support@engelcodehub.de"
-  }
+  },
+  "season": "winter",
+  "roadmap": [
+    {
+      "id": "hub21",
+      "status": "work",
+      "title": "EngelCode Hub 2.1",
+      "title_en": "EngelCode Hub 2.1",
+      "title_ru": "EngelCode Hub 2.1",
+      "text": "Stärkerer Schutz vor Cheats, neuer Hilfe-Bereich und eine ruhigere Startseite.",
+      "text_en": "Stronger protection against cheats, a new help area and a calmer home page.",
+      "text_ru": "Более сильная защита от читов, новый раздел помощи и более спокойная главная страница."
+    },
+    {
+      "id": "abo",
+      "status": "plan",
+      "title": "AboWächter",
+      "title_en": "AboWächter",
+      "title_ru": "AboWächter",
+      "text": "Die App, die an Abos, Verträge und Kündigungsfristen erinnert.",
+      "text_en": "The app that reminds you of subscriptions, contracts and cancellation deadlines.",
+      "text_ru": "Приложение, которое напоминает о подписках, договорах и сроках отмены."
+    },
+    {
+      "id": "web",
+      "status": "done",
+      "title": "Neue Website engelcodehub.de",
+      "title_en": "New website engelcodehub.de",
+      "title_ru": "Новый сайт engelcodehub.de",
+      "text": "Alle Spiele, Neuigkeiten, Hilfe und der Launcher an einem Ort.",
+      "text_en": "All games, news, help and the launcher in one place.",
+      "text_ru": "Все игры, новости, помощь и лаунчер в одном месте."
+    }
+  ]
 }

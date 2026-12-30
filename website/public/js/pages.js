@@ -77,7 +77,7 @@
       + S('1. Verantwortlicher', P(`${addr(l)}<br>E-Mail: ${mail(l)}`))
       + S('2. Das Wichtigste in Kürze', U(['Wir nutzen keine Werbe- oder Analyse-Dienste und setzen keine Tracking-Cookies.', 'Wir verkaufen keine Daten.', 'Du kannst dein Konto unter „Mein Konto“ selbst löschen.']))
       + S('3. Besuch der Website', P('Beim Aufruf verarbeitet unser Hoster Cloudflare technisch nötige Daten: IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser und Betriebssystem. Das ist nötig, um die Seite auszuliefern und Angriffe abzuwehren (Art. 6 Abs. 1 Buchst. f DSGVO).') + P('Bilder, Spieldaten, der Store-Katalog und Downloads kommen von GitHub. Dabei erhält GitHub deine IP-Adresse. Grundlage ist unser Interesse an einer zuverlässigen Auslieferung (Art. 6 Abs. 1 Buchst. f DSGVO).'))
-      + S('4. Speicher in deinem Browser', P('Die Website speichert im lokalen Speicher deines Browsers nur, was für ihre Funktion nötig ist: deine Anmeldung, die gewählte Sprache, eine Altersbestätigung und eine Kopie des Store-Katalogs. Dafür ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst diese Daten jederzeit im Browser löschen.'))
+      + S('4. Speicher in deinem Browser', P('Die Website speichert im lokalen Speicher deines Browsers nur, was für ihre Funktion nötig ist: deine Anmeldung, die gewählte Sprache, eine Altersbestätigung, ob du den Speicher-Hinweis geschlossen hast, und eine Kopie des Store-Katalogs. Dafür ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Dienste von Google werden im Browser erst geladen, wenn du „Mit Google anmelden“ anklickst. Du kannst diese Daten jederzeit im Browser löschen.'))
       + S('5. EngelCode-Konto', P('Für ein Konto verarbeiten wir E-Mail-Adresse, Spielername, Passwort (nur verschlüsselt bei Google Firebase, für uns nicht lesbar), Konto-Kennung und Zeitpunkt der Erstellung. Meldest du dich mit Google an, erhalten wir von Google deine E-Mail-Adresse und deinen Namen. Grundlage ist der Nutzungsvertrag (Art. 6 Abs. 1 Buchst. b DSGVO).') + P('Dein Spielername, dein Profil und deine Bewertungen sind für andere sichtbar.'))
       + S('6. EngelCode Hub und Spiele', U(['Spielstände und Fortschritt, wenn Cloud-Speichern genutzt wird', 'Freunde, Einladungen, Chatnachrichten und Clans', 'Online-Status und gerade gespieltes Spiel', 'Spielzeit, Käufe, Freischaltungen und eingelöste Schlüssel', 'Absturzberichte ohne Dokumente oder private Dateien']) + P('Wir brauchen diese Daten für die Funktionen, die du nutzt (Art. 6 Abs. 1 Buchst. b DSGVO). Ist Discord geöffnet, kann der Hub dort dein aktuelles Spiel anzeigen. Das lässt sich in den Einstellungen abschalten.'))
       + S('7. Schutz vor Cheats (EngelCode Shield)', P('Während du spielst, prüft Shield auf deinem PC die Spieldateien und ob bekannte Cheat-Programme laufen. Die Prüfung passiert auf deinem Gerät. Nur bei einem Fund senden wir Konto, Spiel, Version, Zeitpunkt und die Art des Fundes, zum Beispiel den Namen des Cheat-Programms. Eine Liste deiner Programme oder Dateien wird nicht verschickt. Grundlage ist unser Interesse an fairem Spiel (Art. 6 Abs. 1 Buchst. f DSGVO).'))
@@ -131,9 +131,9 @@
   // ---------- Jugendschutz ----------
   const youth = (c) => { const l = legal(c); return `<div class="ph"><h1>Jugendschutz</h1></div><div class="prose">
     <p>Bei jedem Spiel steht, ab welchem Alter wir es empfehlen und warum. Die Angaben sind unsere eigene Einschätzung und keine Freigabe der USK.</p>
-    <h2>Alter unserer Spiele</h2><ul>${visible(c).filter((g) => g.age !== '' && g.age != null).map((g) => `<li><a href="/spiel/${encodeURIComponent(g.id)}" data-link data-notr>${esc(g.title)}</a>: <b>${ageText(g)}</b>${g.ageWhy ? ` · <span data-notr>${esc(g.ageWhy)}</span>` : ''}</li>`).join('')}</ul>
+    <h2>Alter unserer Spiele</h2><ul>${visible(c).map((g) => `<li><a href="/spiel/${encodeURIComponent(g.id)}" data-link data-notr>${esc(g.title)}</a>: <b>${g.age === '' || g.age == null ? 'Altersangabe folgt' : ageText(g)}</b>${g.ageWhy ? ` · <span data-notr>${esc(g.ageWhy)}</span>` : ''}</li>`).join('')}</ul>
     <h2>Tipps für Eltern</h2><ul><li>Richte für dein Kind ein eigenes Windows-Konto mit Familieneinstellungen ein.</li><li>Sprich darüber, dass im Chat keine privaten Daten geteilt werden.</li><li>Unangenehme Nachrichten lassen sich im EngelCode Hub direkt melden, und Freunde kannst du jederzeit entfernen.</li></ul>
-    <h2>Kontakt</h2><p>Fragen zum Jugendschutz beantworten wir unter ${mail(l)}.</p></div>`; };
+    <h2>Kontakt</h2><p>Fragen zum Jugendschutz beantworten wir unter ${mail(l)}.</p><p><a class="btn primary" href="/support?thema=jugend" data-link>Nachricht schreiben</a></p></div>`; };
   const ageText = (g) => (+g.age > 0 ? `Ab ${+g.age} Jahren` : 'Ohne Altersbeschränkung');
 
   const PAGES = {
@@ -147,6 +147,7 @@
     '/widerruf': ['Vertrag widerrufen', 'Kauf bei EngelCode online widerrufen, mit Widerrufsbelehrung und Muster-Formular.', withdrawal],
   };
   const FIXED = {
+    '/roadmap': ['Roadmap: Daran arbeitet EngelCode', 'Was EngelCode plant, woran gerade gearbeitet wird und was fertig ist. Stimm ab, was dir am wichtigsten ist.'],
     '/angebote': ['Angebote', 'Aktuelle Angebote und Rabatte auf PC-Spiele von EngelCode.'], '/neuigkeiten': ['Neuigkeiten & Updates', 'Ankündigungen, Spiel-Updates und Neuigkeiten zum EngelCode Hub.'],
     '/updates': ['Patch Notes', 'Alle Änderungen in den Spielen von EngelCode und im EngelCode Hub.'], '/updates/launcher': ['EngelCode Hub: Patch Notes', 'Alle Versionen des EngelCode Hub und was sich geändert hat.'],
     '/shield': ['EngelCode Shield: Schutz vor Cheats', 'So schützt EngelCode Shield die Spiele im EngelCode Hub vor Cheats und was es auf deinem PC prüft.'],

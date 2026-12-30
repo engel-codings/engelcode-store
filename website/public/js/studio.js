@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['roadmap', 'Roadmap'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -43,7 +43,7 @@ async function countOpen() {
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, accounts: tAccounts, home: tHome, shield: tShield }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, roadmap: tRoadmap, accounts: tAccounts, home: tHome, shield: tShield }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -144,6 +144,7 @@ function openGame(id) {
 async function saveGame() {
   readGameForm(); const f = ST.form; const isNew = !ST.edit.id;
   if (!f.title.trim()) return toast('Bitte einen Titel eintragen.', 'error');
+  if (!f.hidden && String(f.age ?? '') === '') return toast('Bitte das Alter angeben. Es erscheint beim Spiel und auf der Jugendschutz-Seite.', 'error');
   if (isNew) { f.id = String(f.id || f.title).toLowerCase().normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 30); if (!f.id) return toast('Bitte eine Kennung eintragen.', 'error'); if ((C().games || []).some((g) => g.id === f.id)) return toast('Diese Kennung gibt es schon.', 'error'); }
   // Preis prüfen
   const p = f.pricing; let pricing = { paid: false };
@@ -498,6 +499,10 @@ async function publishRelease(id) {
 }
 
 // ---------- Rechnungen & E-Mail ----------
+function tRoadmap() {
+  const l = C().roadmap || [];
+  return `<h1 class="sh">Roadmap</h1><p class="mut">Erscheint als eigener Bereich auf der Website und im Launcher. Spieler stimmen mit einem Herz ab.</p><div id="rmList">${[...l, {}].map((x) => `<div class="box rmrow" data-id="${esc(x.id || '')}"><div class="f2"><label class="fl">${x.id ? 'Titel' : 'Neuer Punkt'}<input class="in" data-k="title" maxlength="70" value="${esc(x.title || '')}"></label><label class="fl">Stand<select class="in" data-k="status">${ROW.map(([k, t]) => `<option value="${k}" ${x.status === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div><label class="fl">Beschreibung<textarea class="in" data-k="text" rows="2" maxlength="300">${esc(x.text || '')}</textarea></label></div>`).join('')}</div><p class="note">Zum Löschen den Titel leeren und speichern.</p><button class="btn primary" data-sx="saveroadmap">Speichern</button>`;
+}
 function tLegal() {
   const l = ECPages.legal(C()); const inp = (k, t, max, ph = '') => `<label class="fl">${t}<input class="in" data-lg="${k}" maxlength="${max}" value="${esc(l[k] || '')}" placeholder="${ph}" data-notr></label>`;
   return `<h1 class="sh">Rechtliches</h1><p class="mut">Diese Angaben stehen für alle sichtbar im Impressum, in der Datenschutzerklärung, in den AGB und beim Widerruf.</p>
@@ -611,6 +616,7 @@ document.addEventListener('click', async (e) => {
     case 'reinv': { if (b.textContent.includes('RE-') && !confirm('Rechnung erneut an den Spieler senden?')) return; b.disabled = true; await sendInvoice(d.u, d.g, true); b.disabled = false; return showTab(); }
     case 'mailtest': try { const r = await mailApi('test'); toast(`Test-E-Mail an ${r.to} verschickt ✓`, 'ok'); } catch (er) { toast(er.message, 'error'); } return;
     case 'invprev': try { const r = await mailApi('preview'); const bin = atob(r.pdf); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); window.open(URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })), '_blank'); } catch (er) { toast(er.message, 'error'); } return;
+    case 'saveroadmap': { const old = C().roadmap || []; const l = $$('.rmrow').map((r) => { const g = (k) => r.querySelector(`[data-k=${k}]`).value.trim(); const o = old.find((x) => x.id === r.dataset.id) || {}; return { ...o, id: r.dataset.id || uid('r'), title: g('title'), text: g('text'), status: g('status') }; }).filter((x) => x.title); return run('Roadmap speichern', async () => { for (const x of l) await translateNote([[x, ['title', 'text']]]); await GH.updateCatalog((c) => { c.roadmap = l; }, 'Roadmap'); setTimeout(showTab, 50); }); }
     case 'savelegal': { const v = {}; $$('[data-lg]').forEach((i) => { const x = i.value.trim(); if (x) v[i.dataset.lg] = x; }); if (!v.name || !v.street || !v.city || !v.email) return toast('Name, Straße, Ort und E-Mail sind Pflicht.', 'error'); return run('Rechtliches speichern', () => GH.updateCatalog((c) => { c.legal = v; }, 'Rechtliche Angaben')); }
     case 'savebilling': { const v = { name: $('#bName').value.trim(), address: $('#bAddr').value.trim(), contactEmail: $('#bMail').value.trim(), taxMode: $('#bTax').value, vatRate: parseInt($('#bRate').value, 10) || 19, taxId: $('#bTaxId').value.trim(), footer: $('#bFoot').value.trim() };
       if (!v.name || !v.address) return toast('Bitte Name und Anschrift eintragen.', 'error'); if (v.taxMode === 'ust' && !v.taxId) return toast('Mit Umsatzsteuer brauchst du eine Steuernummer oder USt-IdNr.', 'error');
