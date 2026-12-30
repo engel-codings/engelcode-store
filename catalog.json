@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.1.1",
-    "notes": "Updates laufen jetzt von selbst\nUpdates: Der Hub lädt und installiert neue Versionen ohne Klicks und startet danach neu. Dabei siehst du die ganze Zeit den Fortschritt. Bricht die Verbindung ab, geht es an derselben Stelle weiter.\nProfil: Du kannst jetzt ein eigenes Bild hochladen oder weiter einen Avatar nutzen.\nBehoben: Ein leerer Community-Chat lädt nicht mehr endlos.\nBehoben: Mit öffentlichem Profil stehst du jetzt auch selbst in der Spielerliste.\nBehoben: In der Listenansicht der Bibliothek wird kein Knopf mehr abgeschnitten.",
+    "version": "2.2.0",
+    "notes": "Mehr Schutz für dein Konto\n2FA: Du kannst die Anmeldung in zwei Schritten einschalten. Dann brauchst du zusätzlich einen Code aus einer Authenticator-App, zum Beispiel Google Authenticator. Einschalten geht auf engelcodehub.de unter „Mein Konto“, „Anmeldung und Daten“.\nE-Mails: Du bekommst jetzt eine E-Mail, wenn sich jemand auf einem neuen Gerät bei deinem Konto anmeldet oder dein Passwort geändert wird. Auch Bestellungen werden per E-Mail bestätigt.\nUpdates per E-Mail: Wer mag, schaltet auf der Website E-Mails zu neuen Versionen ein.",
     "mandatory": true,
-    "date": "2026-12-30T12:36:01.760Z",
+    "date": "2026-12-30T23:57:26.748Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.1.1/EngelCode-Hub-Setup-2.1.1-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.1.1/EngelCode-Hub-Setup-2.1.1-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.2.0/EngelCode-Hub-Setup-2.2.0-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.2.0/EngelCode-Hub-Setup-2.2.0-ia32.exe"
     },
     "sha256": {
-      "x64": "3e80927e6cf745d890865ad19a094095b4158ab38355141819083b33e4b9ee6c",
-      "ia32": "c20548f911945df25c8939aae81d4c4adee6ae736e504c1483a05ee250491c96"
+      "x64": "15421f3bff4309ec3bb4968d5fd7d114f45757442fb7655b8b397da6c6315935",
+      "ia32": "724ea0d3121a5a8f2dcd764219a3a7e755a63bb7dcccfc756dc26dfa520159bf"
     },
     "size": {
-      "x64": 112397000,
-      "ia32": 91232813
+      "x64": 112433645,
+      "ia32": 91241087
     },
     "_tr": {
-      "notes_en": "89f34cc559b4",
-      "notes_ru": "89f34cc559b4"
+      "notes_en": "9f1509c7e097",
+      "notes_ru": "9f1509c7e097"
     },
-    "notes_en": "Updates now run by themselves\nUpdates: The Hub downloads and installs new versions without any clicks and then restarts. You see the progress the whole time. If the connection drops, it continues where it left off.\nProfile: You can now upload your own picture or keep using an avatar.\nFixed: An empty community chat no longer loads forever.\nFixed: With a public profile you now also appear in the player list yourself.\nFixed: Buttons in the library list view are no longer cut off.",
-    "notes_ru": "Обновления теперь устанавливаются сами\nОбновления: Hub сам загружает и устанавливает новые версии без нажатий и затем перезапускается. Ты всё время видишь прогресс. Если связь прервётся, загрузка продолжится с того же места.\nПрофиль: теперь можно загрузить своё изображение или оставить аватар.\nИсправлено: пустой общий чат больше не загружается бесконечно.\nИсправлено: с открытым профилем ты теперь и сам виден в списке игроков.\nИсправлено: кнопки в списке библиотеки больше не обрезаются."
+    "notes_en": "More protection for your account\n2FA: You can switch on two-step sign-in. You then also need a code from an authenticator app, for example Google Authenticator. Switch it on at engelcodehub.de under “My account”, “Sign-in and data”.\nEmails: You now receive an email when someone signs in to your account on a new device or your password is changed. Orders are confirmed by email too.\nUpdates by email: If you like, switch on emails about new versions on the website.",
+    "notes_ru": "Больше защиты для аккаунта\n2FA: можно включить двухэтапный вход. Тогда понадобится ещё код из приложения-аутентификатора, например Google Authenticator. Включить можно на engelcodehub.de в разделе «Мой аккаунт», «Вход и данные».\nПисьма: теперь ты получишь письмо, если кто-то войдёт в твой аккаунт с нового устройства или изменится пароль. Заказы тоже подтверждаются по почте.\nОбновления по почте: при желании включи на сайте письма о новых версиях."
   },
   "promos": [
     {
@@ -888,7 +888,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T23:54:39.013Z",
+  "updated": "2026-12-30T23:57:26.748Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -934,6 +934,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-30T23:57:26.748Z",
+      "notes": "Mehr Schutz für dein Konto\n2FA: Du kannst die Anmeldung in zwei Schritten einschalten. Dann brauchst du zusätzlich einen Code aus einer Authenticator-App, zum Beispiel Google Authenticator. Einschalten geht auf engelcodehub.de unter „Mein Konto“, „Anmeldung und Daten“.\nE-Mails: Du bekommst jetzt eine E-Mail, wenn sich jemand auf einem neuen Gerät bei deinem Konto anmeldet oder dein Passwort geändert wird. Auch Bestellungen werden per E-Mail bestätigt.\nUpdates per E-Mail: Wer mag, schaltet auf der Website E-Mails zu neuen Versionen ein.",
+      "notes_en": "More protection for your account\n2FA: You can switch on two-step sign-in. You then also need a code from an authenticator app, for example Google Authenticator. Switch it on at engelcodehub.de under “My account”, “Sign-in and data”.\nEmails: You now receive an email when someone signs in to your account on a new device or your password is changed. Orders are confirmed by email too.\nUpdates by email: If you like, switch on emails about new versions on the website.",
+      "notes_ru": "Больше защиты для аккаунта\n2FA: можно включить двухэтапный вход. Тогда понадобится ещё код из приложения-аутентификатора, например Google Authenticator. Включить можно на engelcodehub.de в разделе «Мой аккаунт», «Вход и данные».\nПисьма: теперь ты получишь письмо, если кто-то войдёт в твой аккаунт с нового устройства или изменится пароль. Заказы тоже подтверждаются по почте.\nОбновления по почте: при желании включи на сайте письма о новых версиях.",
+      "mandatory": true
+    },
     {
       "version": "2.1.1",
       "date": "2026-12-30T12:36:01.760Z",
