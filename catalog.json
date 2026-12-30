@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.14.2",
+          "date": "2026-12-30T12:58:58.803Z",
+          "changelog": "Fegen wie in echt: Der Besen nimmt den Dreck Zug um Zug mit. Im Winter schippst du Schnee, streust Salz und putzt die Schaufenster\nDein Weg vom kleinen Laden nach oben: Jede Lizenz bringt neue Ware, passende Regale und den Ausbau dazu\nNeue App „Sortiment“: Du legst fest, was es bei dir gibt. Kunden meckern viel seltener\nLeute greifen wirklich ins Regal, packen aus, bezahlen, scannen, fegen und schippen\nMehr und echtere Stimmen: bis zu zehn je Sprache\nNebengeschichte „Opas Goldregen“\nInventar mit festen Plätzen, Heizgeräte zum Aufstellen, Gas für den Laden\nEigene Figur mit Verfolger-Ansicht und Gesten\nVier neue Automodelle in vielen Farben, neue Verpackungen\nFehler melden direkt aus dem Spiel, Mitwirkende, Lizenzen und Schutz bei hellen Blitzen\nEngelCode Shield 1.1: braucht den EngelCode Hub 2.1. Schließt du den Hub, speichert das Spiel und beendet sich\nMehr Käufer, niemand läuft mehr durch Wände, viele weitere Fehler behoben",
+          "_tr": {
+            "changelog_en": "cf0b84dd14ed",
+            "changelog_ru": "cf0b84dd14ed"
+          },
+          "changelog_en": "Sweeping like in real life: the broom takes the dirt away stroke by stroke. In winter you shovel snow, spread salt and clean the shop windows\nYour way up from a small shop: every licence brings new goods, matching shelves and the expansion for them\nNew app “Assortment”: you decide what you sell. Customers complain far less\nPeople really reach into the shelf, unpack, pay, scan, sweep and shovel\nMore and more lifelike voices: up to ten per language\nSide story “Grandpa's Golden Rain”\nInventory with fixed slots, heaters to place, gas for the shop\nYour own character with third-person view and gestures\nFour new car models in many colours, new packaging\nReport bugs right from the game, credits, licences and protection against bright flashes\nEngelCode Shield 1.1: requires EngelCode Hub 2.1. If you close the Hub, the game saves and closes\nMore buyers, nobody walks through walls any more, many other bugs fixed",
+          "changelog_ru": "Подметание как в жизни: метла убирает грязь взмах за взмахом. Зимой ты чистишь снег, сыплешь соль и моешь витрины\nПуть от маленькой лавки наверх: каждая лицензия приносит новые товары, подходящие полки и расширение\nНовое приложение «Ассортимент»: ты решаешь, что продаёшь. Покупатели жалуются гораздо реже\nЛюди действительно берут товар с полки, выкладывают, платят, сканируют, метут и чистят снег\nБольше живых голосов: до десяти на каждый язык\nПобочная история «Дедушкин золотой дождь»\nИнвентарь с постоянными ячейками, обогреватели, газ для магазина\nСвой персонаж с видом от третьего лица и жестами\nЧетыре новые модели машин разных цветов, новые упаковки\nСообщения об ошибках прямо из игры, авторы, лицензии и защита от ярких вспышек\nEngelCode Shield 1.1: нужен EngelCode Hub 2.1. Если закрыть Hub, игра сохранится и закроется\nБольше покупателей, никто больше не ходит сквозь стены, исправлено много ошибок"
+        },
+        {
           "version": "1.14.1",
           "date": "2026-12-26T13:33:49.845Z",
           "changelog": "",
@@ -660,7 +671,7 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-30T11:24:38.000Z",
+      "updated": "2026-12-30T12:58:58.803Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
@@ -681,20 +692,20 @@
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.2.0/boellerbude-1.2.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.14.2/boellerbude-1.14.2-win-ia32.zip"
           ],
-          "size": 171986899,
-          "installedSize": 266816582,
-          "sha256": "ca1a1e1f693aae4e46401f3ddedef700fcf07e94403ed737be19418bc7dffb25",
+          "size": 396603049,
+          "installedSize": 578780608,
+          "sha256": "8ddd9a3ff8e055f4eb07f10b1ddb0d216a50c80eb3e362aeaee06aeeedccf984",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/b57da4423a155b6dde93e63269d87338f5fddd0b/shield/boellerbude-1.2.0-win-ia32.json",
-            "sha256": "6c29d783c50d4cb46091d8d4e51572ae6a20e4ff0a3bc7d875fcd6a78196d099",
-            "zip": "ca1a1e1f693aae4e46401f3ddedef700fcf07e94403ed737be19418bc7dffb25"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/7cacc6166541d269edfc16068e1554cee05d5303/shield/boellerbude-1.14.2-win-ia32.json",
+            "sha256": "c69a028e91f04c215ebae6944d89d5a28477793a6066480eaa2082aa24169a92",
+            "zip": "8ddd9a3ff8e055f4eb07f10b1ddb0d216a50c80eb3e362aeaee06aeeedccf984"
           }
         }
       },
-      "version": "1.14.1",
+      "version": "1.14.2",
       "beta": {
         "code": "",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -856,7 +867,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T12:36:01.760Z",
+  "updated": "2026-12-30T12:58:58.803Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
