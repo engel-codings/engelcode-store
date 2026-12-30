@@ -5,6 +5,7 @@
 //   Konto gesperrt  -> nirgends mehr spielen
 //   PC gesperrt     -> kein Konto kann auf diesem PC spielen (auch kein neues)
 //   Netz gesperrt   -> nur NEUE Konten werden abgelehnt. Alte Konten im selben Haushalt spielen weiter, denn eine IP gehört oft mehreren Leuten.
+import { ACCT, SCHEMA } from './account.js';
 const DAY = 864e5, KEEP = 180 * DAY, IP_DAYS = 30;
 
 export class BanStore {
@@ -15,9 +16,10 @@ export class BanStore {
     this.sql.exec('CREATE TABLE IF NOT EXISTS bans (uid TEXT PRIMARY KEY, until INTEGER, reason TEXT, t INTEGER, dev INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS forms (h TEXT, t INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS blocks (kind TEXT, h TEXT, uid TEXT, until INTEGER, t INTEGER, PRIMARY KEY (kind, h, uid))');
+    for (const q of SCHEMA) this.sql.exec(q);
   }
   all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
-  async fetch(req) { const { op, ...a } = await req.json(); if (!['check', 'ban', 'unban', 'info', 'forget', 'limit'].includes(op)) return Response.json({ error: 'op' }, { status: 400 }); return Response.json(this[op]({ now: Date.now(), ...a })); }
+  async fetch(req) { const { op, ...a } = await req.json(); if (!['check', 'ban', 'unban', 'info', 'forget', 'limit', 'acct', 'claim', 'newsSet', 'newsScan', 'newsNext', 'newsStats'].includes(op)) return Response.json({ error: 'op' }, { status: 400 }); return Response.json(this[op]({ now: Date.now(), ...a })); }
 
   ban({ uid, until = null, reason = '', device = true, ip = true, now }) {
     this.sql.exec('INSERT OR REPLACE INTO bans VALUES (?, ?, ?, ?, ?)', uid, until, String(reason).slice(0, 300), now, device ? 1 : 0); this.sql.exec('DELETE FROM blocks WHERE uid = ?', uid);
@@ -49,7 +51,7 @@ export class BanStore {
   see(uid, kind, h, now) { const r = this.all('SELECT last FROM seen WHERE uid = ? AND kind = ? AND h = ?', uid, kind, h)[0]; if (!r) this.sql.exec('INSERT INTO seen VALUES (?, ?, ?, ?, ?)', uid, kind, h, now, now); else if (now - r.last > DAY) this.sql.exec('UPDATE seen SET last = ? WHERE uid = ? AND kind = ? AND h = ?', now, uid, kind, h); }
   clean(now) { this.sql.exec('DELETE FROM seen WHERE last < ?', now - KEEP); this.sql.exec('DELETE FROM blocks WHERE until IS NOT NULL AND until < ?', now); }
   /** Konto gelöscht: Prüfwerte entfernen, außer das Konto ist gesperrt */
-  forget({ uid, now }) { if (!this.all('SELECT uid FROM bans WHERE uid = ? AND (until IS NULL OR until > ?)', uid, now)[0]) this.sql.exec('DELETE FROM seen WHERE uid = ?', uid); return { ok: true }; }
+  forget({ uid, now }) { if (!this.all('SELECT uid FROM bans WHERE uid = ? AND (until IS NULL OR until > ?)', uid, now)[0]) this.sql.exec('DELETE FROM seen WHERE uid = ?', uid); return { ok: true, acct: this.acctForget(uid) }; }
   /** Formulare: höchstens 5 pro Stunde und Anschluss, 150 am Tag insgesamt */
   limit({ ip = '', now }) {
     this.sql.exec('DELETE FROM forms WHERE t < ?', now - DAY); const mine = this.all('SELECT COUNT(*) AS n FROM forms WHERE h = ? AND t > ?', ip, now - 36e5)[0].n, all = this.all('SELECT COUNT(*) AS n FROM forms')[0].n;
@@ -62,9 +64,11 @@ export class BanStore {
   }
 }
 
+Object.assign(BanStore.prototype, ACCT);
+
 // ---------- Hilfen für den Server ----------
 let HK = null;
-async function mac(env, text) {
+export async function mac(env, text) {
   if (!HK) { const k = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('EC-DEVICE|' + env.SHIELD_KEY.trim())); HK = await crypto.subtle.importKey('raw', k, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); }
   return [...new Uint8Array(await crypto.subtle.sign('HMAC', HK, new TextEncoder().encode(text)))].slice(0, 20).map((b) => b.toString(16).padStart(2, '0')).join('');
 }

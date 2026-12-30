@@ -50,6 +50,8 @@ const AUTH_MSG = {
   EMAIL_NOT_FOUND: 'E-Mail oder Passwort ist falsch.', INVALID_PASSWORD: 'E-Mail oder Passwort ist falsch.', INVALID_LOGIN_CREDENTIALS: 'E-Mail oder Passwort ist falsch.',
   INVALID_EMAIL: 'Bitte eine gültige E-Mail-Adresse eingeben.', MISSING_PASSWORD: 'Bitte ein Passwort eingeben.', USER_DISABLED: 'Dieses Konto wurde gesperrt.',
   TOO_MANY_ATTEMPTS_TRY_LATER: 'Zu viele Versuche. Bitte warte kurz.', TOKEN_EXPIRED: 'Bitte melde dich neu an.', INVALID_REFRESH_TOKEN: 'Bitte melde dich neu an.',
+  INVALID_CODE: 'Der Code stimmt nicht. Nimm den aktuellen Code aus der App.', INVALID_MFA_CODE: 'Der Code stimmt nicht. Nimm den aktuellen Code aus der App.', MISSING_CODE: 'Der Code hat 6 Ziffern.', TOTP_CHALLENGE_TIMEOUT: 'Das hat zu lange gedauert. Fang bitte noch einmal von vorn an.',
+  INVALID_MFA_PENDING_CREDENTIAL: 'Das hat zu lange gedauert. Bitte melde dich neu an.', CREDENTIAL_TOO_OLD_LOGIN_AGAIN: 'Bitte melde dich neu an.', UNVERIFIED_EMAIL: 'Bestätige zuerst deine E-Mail-Adresse.', SECOND_FACTOR_EXISTS: '2FA ist schon eingeschaltet.', OPERATION_NOT_ALLOWED: 'Das ist gerade noch nicht freigeschaltet.',
 };
 function authErr(code) { const k = String(code || '').split(' ')[0].split(':')[0]; if (k.startsWith('WEAK_PASSWORD')) return 'Das Passwort muss mindestens 6 Zeichen haben.'; return AUTH_MSG[k] || 'Anmeldung fehlgeschlagen (' + code + ').'; }
 async function post(url, body, form) {
@@ -79,8 +81,8 @@ const Auth = {
     if (u.email) DB.patch(`private/${u.localId}`, { email: u.email, name: this.user.name, provider: this.user.google ? 'google' : 'password', web: true }).catch(() => {});
     document.dispatchEvent(new CustomEvent('auth')); return this.user;
   },
-  async restore() { const rt = store.get('rt'); if (!rt) return null; try { return await this.session(rt); } catch (e) { if (/neu an/.test(e.message)) store.set('rt', null); return null; } },
-  async login(email, pw) { const d = await post(`${IDT}signInWithPassword?key=${CFG.apiKey}`, { email, password: pw, returnSecureToken: true }); return this.session(d.refreshToken); },
+  async restore() { if (window.ECHub) { const h = await window.ECHub.session().catch(() => null); if (h?.rt) store.set('rt', h.rt); if (h?.gh) store.set('ghToken', h.gh); } const rt = store.get('rt'); if (!rt) return null; try { return await this.session(rt); } catch (e) { if (/neu an/.test(e.message)) store.set('rt', null); return null; } },
+  async login(email, pw) { const d = await mfaFinish(await post(`${IDT}signInWithPassword?key=${CFG.apiKey}`, { email, password: pw, returnSecureToken: true })); return this.session(d.refreshToken); },
   async register(name, email, pw) {
     name = String(name || '').trim(); const bad = checkName(name); if (bad) throw new Error(bad);
     const taken = await fetch(`${CFG.db}/names/${encodeURIComponent(keyOf(name))}.json`).then((r) => r.json()).catch(() => null);
@@ -106,6 +108,7 @@ const Auth = {
     const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
     try { const r = await firebase.auth().signInWithPopup(p); const u = await this.session(r.user.refreshToken); firebase.auth().signOut().catch(() => {}); return u; }
     catch (e) {
+      if (e && e.code === 'auth/multi-factor-auth-required' && e.customData?._serverResponse?.mfaPendingCredential) return this.session((await mfaFinish(e.customData._serverResponse)).refreshToken);
       if (e && e.code === 'auth/unauthorized-domain') throw new Error('Die Anmeldung mit Google geht auf dieser Adresse gerade nicht. Bitte nutze engelcodehub.de.');
       if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) throw new Error('Abgebrochen.');
       throw new Error('Google-Anmeldung hat nicht geklappt: ' + (e.code || e.message));

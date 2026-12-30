@@ -297,7 +297,7 @@ function authBox(mode = 'login') {
       <label class="fl">E-Mail<input class="in" name="email" type="email" autocomplete="email" required></label>
       ${mode !== 'reset' ? `<label class="fl">Passwort${mode === 'login' ? '<a class="fr" data-auth-mode="reset">Vergessen?</a>' : ''}<input class="in" name="pw" type="password" autocomplete="${mode === 'register' ? 'new-password' : 'current-password'}" required minlength="6"></label>` : ''}
       ${mode === 'register' ? '<label class="fl">Passwort wiederholen<input class="in" name="pw2" type="password" autocomplete="new-password" required></label>' : ''}
-      ${mode === 'register' ? '<label class="check"><input type="checkbox" name="ok" required> <span>Ich akzeptiere die <a href="/agb" target="_blank">AGB</a> und die <a href="/regeln" target="_blank">Community-Regeln</a>. Bin ich unter 16, sind meine Eltern einverstanden.</span></label><p class="note">Wie wir deine Daten verarbeiten, steht in der <a href="/datenschutz" target="_blank">Datenschutzerklärung</a>.</p>' : ''}<div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
+      ${mode === 'register' ? '<label class="check"><input type="checkbox" name="ok" required> <span>Ich akzeptiere die <a href="/agb" target="_blank">AGB</a> und die <a href="/regeln" target="_blank">Community-Regeln</a>. Bin ich unter 16, sind meine Eltern einverstanden.</span></label><p class="note">Wie wir deine Daten verarbeiten, steht in der <a href="/datenschutz" target="_blank">Datenschutzerklärung</a>.</p><label class="check"><input type="checkbox" name="news"> <span>Schickt mir E-Mails zu neuen Spielen und Updates. Das kann ich jederzeit abbestellen.</span></label>' : ''}<div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
     <p class="aswitch">${mode === 'login' ? 'Noch kein Konto? <a data-auth-mode="register">Jetzt registrieren</a>' : 'Schon ein Konto? <a data-auth-mode="login">Anmelden</a>'}</p></div>`;
 }
 function loginModal(mode = 'login') { modal(authBox(mode), 'auth'); }
@@ -350,7 +350,7 @@ async function doBuy(action) {
     const title = d ? `${g.title} – ${d.title}` : g.title;
     const fill = (s) => String(s || '').replace(/\{preis\}|\{price\}/gi, q.now.toFixed(2)).replace(/\{ref\}|\{zweck\}/gi, encodeURIComponent(ref)).replace(/\{spiel\}|\{game\}/gi, encodeURIComponent(title));
     let url = ''; if (pm.type === 'paypal' && pm.url) url = /\{(preis|price)\}/i.test(pm.url) ? fill(pm.url) : pm.url.replace(/\/+$/, '') + '/' + q.now.toFixed(2) + cur; else if (pm.type === 'link' && pm.url) url = fill(pm.url);
-    if (!/^https:\/\//i.test(url)) url = ''; if (url) window.open(url, '_blank', 'noopener');
+    if (!/^https:\/\//i.test(url)) url = ''; if (url) window.open(url, '_blank', 'noopener'); accPing(); // schickt die Bestellbestätigung
     await loadLicenses(); render();
     modal(`<h2>Fast geschafft!</h2><p>Bitte schließe die Zahlung über <b>${esc(loc(pm, 'name'))}</b> ab.${url ? ' Die Bezahlseite wurde in einem neuen Tab geöffnet.' : ''}</p>
       <div class="box"><div class="kv"><span>Betrag</span><b data-notr>${money(q.now, cur)}</b></div><div class="kv"><span>Verwendungszweck</span><b data-notr class="sel">${esc(ref)}</b></div>${pm.type === 'bank' && pm.info ? `<pre class="bank" data-notr>${esc(loc(pm, 'info'))}</pre>` : ''}</div>
@@ -490,7 +490,7 @@ async function render(keepScroll, back = 0) {
   $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
   if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
 }
-function go(url) { if (url === location.pathname + location.search) return render(); MO.scroll[S.lastPath] = scrollY; history.pushState(null, '', url); render(); }
+function go(url) { if (window.ECHub && !/^\/studio/.test(url)) return window.open('https://engelcodehub.de' + url, '_blank'); /* im Launcher bleibt hier nur das Studio */ if (url === location.pathname + location.search) return render(); MO.scroll[S.lastPath] = scrollY; history.pushState(null, '', url); render(); }
 function headerHtml() {
   const u = Auth.user;
   $('#acct').innerHTML = u ? `<a class="me" href="/konto" data-link>${EAV.html(u.name, u.av, 'sm')}<span data-notr>${esc(u.name)}</span></a>${Auth.isOwner() ? '<a class="btn sm ghost" href="/studio" data-link>Studio</a>' : ''}`
@@ -571,7 +571,7 @@ document.addEventListener('submit', async (e) => {
     try {
       btn.disabled = true;
       if (mode === 'reset') { await Auth.reset(f.get('email')); err.className = 'aerr ok'; err.textContent = 'E-Mail verschickt – schau in dein Postfach.'; return; }
-      if (mode === 'register') { if (f.get('pw') !== f.get('pw2')) throw new Error('Die Passwörter stimmen nicht überein.'); await Auth.register(f.get('name'), f.get('email'), f.get('pw')); }
+      if (mode === 'register') { if (f.get('pw') !== f.get('pw2')) throw new Error('Die Passwörter stimmen nicht überein.'); if (f.get('news')) store.set('wantNews', true); await Auth.register(f.get('name'), f.get('email'), f.get('pw')); }
       else await Auth.login(f.get('email'), f.get('pw'));
       afterLogin();
     } catch (er) { err.className = 'aerr'; err.textContent = er.message; } finally { btn.disabled = false; }
@@ -627,7 +627,7 @@ document.addEventListener('click', (e) => {
   headerHtml();
   const cached = store.get('catalog'); if (cached) { Catalog.data = cached; render(); }
   await Catalog.load(); await Auth.restore(); await loadLicenses(); headerHtml(); render(!!cached);
-  if (!CK.get()) cookieWindow();
+  if (!CK.get() && !window.ECHub) cookieWindow();
   $('#year').textContent = new Date().getFullYear();
   const heroTick = () => { if (location.pathname === '/' && !document.hidden && $('.hero') && Date.now() - (S.heroPause || 0) > 20000) { S.heroIdx++; swapHero(); } S.heroTimer = setTimeout(heroTick, heroSecs() * 1000); };
   S.heroTimer = setTimeout(heroTick, heroSecs() * 1000);

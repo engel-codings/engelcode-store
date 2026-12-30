@@ -1,3 +1,4 @@
+if (window.ECHub) document.documentElement.classList.add('inhub'); // Studio im Launcher
 // Bilder, Logos und Videos nicht einfach speichern, kopieren oder herausziehen lassen (Launcher und Website, gleiche Datei; der Launcher hat ein eigenes Rechtsklick-Menü ohne Speichern)
 (() => {
   const MEDIA = 'img, video, picture, canvas, svg'; const typing = (t) => t && t.closest && t.closest('input, textarea, [contenteditable]');
