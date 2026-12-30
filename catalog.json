@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.15.0",
+          "date": "2026-12-30T20:49:40.588Z",
+          "changelog": "Werkzeug-Rad auf [Q]: Besen und Preisgerät hast du von Anfang an, Wischer, Schneeschieber, Schläger und Streusalz kommen dazu. Alle Werkzeuge lassen sich verbessern\nRichtige Gespräche an der Kasse: Begrüßung, Nachfragen, „Bar oder mit Karte?“, Abschied. Stimmen lauter und deutlicher\nDer Kassierer scannt auch weiter, wenn du daneben stehst, und schon während die Kunden aufs Band legen\nFünf neue Häuser, dazu gepflasterte Einfahrten, Wege und Höfe mit vielen Steinarten\nBei Schneewetter bleibt der Schnee überall draußen liegen: Dächer, Autos, Bänke, Wege\nStreusalz liegt sichtbar auf dem Weg, wird im Tutorial gekauft und lässt sich nachbestellen\nPC und Tablet aufgeräumt: weniger Symbole, zusammengehörige Apps in einem Fenster\nTiere streicheln mit echten Handbewegungen, eigene Füße, Besen geht nicht mehr durch den Boden\nPreise und Ausbau passen zusammen: Erweiterungen brauchen genug Regale. Rabatte schaltest du im Ausbau frei\nDiebe laufen bis hinter die Kurve und du kannst sie bis zur Grenze verfolgen\nSchneebälle von jeder Wiese, Inventar per Ziehen sortieren, Dauerrauschen weg, Bürotür repariert",
+          "_tr": {
+            "changelog_en": "9149666a67e4",
+            "changelog_ru": "9149666a67e4"
+          },
+          "changelog_en": "Tool wheel on [Q]: broom and price gun from the start, squeegee, snow shovel, bat and road salt come later. All tools can be upgraded\nReal conversations at the checkout: greeting, questions, “Cash or card?”, goodbye. Voices louder and clearer\nThe cashier keeps scanning when you stand next to them, even while customers are still loading the belt\nFive new houses, plus paved driveways, paths and yards in many kinds of stone\nIn snowy weather the snow settles everywhere outdoors: roofs, cars, benches, paths\nRoad salt stays visible on the ground, is bought in the tutorial and can be reordered\nTidier PC and tablet: fewer icons, related apps in one window\nPet animals with real hand movements, your own feet, the broom no longer clips through the floor\nPrices and expansions fit together: expansions need enough shelves. Discounts are unlocked under Expansion\nThieves run all the way round the bend and you can chase them to the edge of the map\nSnowballs from every meadow, drag to sort the inventory, constant hiss removed, office door fixed",
+          "changelog_ru": "Колесо инструментов на [Q]: метла и ценник есть сразу, скребок, лопата, бита и соль появляются позже. Все инструменты можно улучшать\nНастоящие разговоры на кассе: приветствие, вопросы, «Наличными или картой?», прощание. Голоса громче и чётче\nКассир продолжает сканировать, когда ты стоишь рядом, и уже пока покупатели выкладывают товар\nПять новых домов, а также мощёные въезды, дорожки и дворы из разных камней\nВ снегопад снег ложится повсюду на улице: крыши, машины, скамейки, дорожки\nСоль видна на земле, покупается в обучении и её можно дозаказать\nПорядок на ПК и планшете: меньше значков, связанные приложения в одном окне\nГладь животных настоящими движениями рук, видны свои ноги, метла больше не проходит сквозь пол\nЦены и расширения согласованы: для расширений нужно достаточно полок. Скидки открываются в разделе расширений\nВоры убегают за поворот, и ты можешь гнаться за ними до края карты\nСнежки с любого луга, сортировка инвентаря перетаскиванием, постоянный шум убран, дверь офиса исправлена"
+        },
+        {
           "version": "1.14.2",
           "date": "2026-12-30T12:58:58.803Z",
           "changelog": "Fegen wie in echt: Der Besen nimmt den Dreck Zug um Zug mit. Im Winter schippst du Schnee, streust Salz und putzt die Schaufenster\nDein Weg vom kleinen Laden nach oben: Jede Lizenz bringt neue Ware, passende Regale und den Ausbau dazu\nNeue App „Sortiment“: Du legst fest, was es bei dir gibt. Kunden meckern viel seltener\nLeute greifen wirklich ins Regal, packen aus, bezahlen, scannen, fegen und schippen\nMehr und echtere Stimmen: bis zu zehn je Sprache\nNebengeschichte „Opas Goldregen“\nInventar mit festen Plätzen, Heizgeräte zum Aufstellen, Gas für den Laden\nEigene Figur mit Verfolger-Ansicht und Gesten\nVier neue Automodelle in vielen Farben, neue Verpackungen\nFehler melden direkt aus dem Spiel, Mitwirkende, Lizenzen und Schutz bei hellen Blitzen\nEngelCode Shield 1.1: braucht den EngelCode Hub 2.1. Schließt du den Hub, speichert das Spiel und beendet sich\nMehr Käufer, niemand läuft mehr durch Wände, viele weitere Fehler behoben",
@@ -670,7 +681,7 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-30T12:59:53.802Z",
+      "updated": "2026-12-30T20:49:40.588Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
@@ -691,20 +702,20 @@
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.14.2/boellerbude-1.14.2-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.15.0/boellerbude-1.15.0-win-ia32.zip"
           ],
-          "size": 396603049,
-          "installedSize": 578780608,
-          "sha256": "8ddd9a3ff8e055f4eb07f10b1ddb0d216a50c80eb3e362aeaee06aeeedccf984",
+          "size": 432404310,
+          "installedSize": 621045581,
+          "sha256": "023b6a30bc3a69254afe5bb2085a066287be25910f1a14e75df59bcbd0e7ebea",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/7cacc6166541d269edfc16068e1554cee05d5303/shield/boellerbude-1.14.2-win-ia32.json",
-            "sha256": "c69a028e91f04c215ebae6944d89d5a28477793a6066480eaa2082aa24169a92",
-            "zip": "8ddd9a3ff8e055f4eb07f10b1ddb0d216a50c80eb3e362aeaee06aeeedccf984"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/8071ee18f4cb2644ffa6ad9a6a22533662131155/shield/boellerbude-1.15.0-win-ia32.json",
+            "sha256": "dbb7a54d0a1bb38dbbe8f11139ab54bae5e74a26dd28d14fd2ad7b675ae63ec8",
+            "zip": "023b6a30bc3a69254afe5bb2085a066287be25910f1a14e75df59bcbd0e7ebea"
           }
         }
       },
-      "version": "1.14.2",
+      "version": "1.15.0",
       "beta": {
         "code": "",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -866,7 +877,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T19:12:03.000Z",
+  "updated": "2026-12-30T20:49:40.588Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
