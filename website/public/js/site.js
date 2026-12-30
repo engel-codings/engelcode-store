@@ -140,7 +140,7 @@ async function pageHome() {
   const deals = released.filter((g) => isPaid(g) && quote(g).old);
   const kinds = new Set(); const news = (await feed()).filter((n) => { const k = n.kind === 'news' ? n.id : n.kind + (n.game ? n.game.id : ''); return !kinds.has(k) && kinds.add(k); }).slice(0, 3); // je Spiel nur die neueste Meldung
   const hero = heroList(), seen = new Set(hero.map((g) => g.id)), small = released.length <= 8; // jedes Spiel steht auf der Startseite nur einmal
-  return `${heroHtml(hero)}
+  return `${heroHtml(hero)}${tpBand()}
     ${activeSales().map((e) => `<a class="salebar" href="/angebote" data-link><span class="pct" data-notr>−${e.pct}%</span><span class="st"><b data-notr>${esc(loc(e, 'title'))}</b><small>${esc(loc(e, 'text') || 'Spiele im Angebot')}${e.until ? ' · endet ' + endsIn(e.until) : ''}</small></span><span class="btn sm primary">Zu den Angeboten</span></a>`).join('')}
     ${homeSections().filter((x) => x.on).map((x) => {
       const T = esc(x.title ? loc(x, 'title') : x.id === 'all' && released.some((g) => seen.has(g.id)) ? 'Weitere Spiele' : x.def); if (small && ['deals', 'new', 'popular', 'free'].includes(x.id)) return '';
@@ -249,11 +249,11 @@ async function pageNewsItem(id) {
 async function pageDownload() {
   const L = launcherInfo(); const hist = (await launcherHistory()).slice(0, 3);
   return `<section class="dlhero">${BRAND}<h1 class="display">ENGELCODE HUB</h1><a class="rtag big link" data-rtag="launcher" data-torev></a><p>Alle Spiele von EngelCode an einem Ort – mit automatischen Updates, Freunden, Chat und Cloud-Spielständen.</p>${dlButtons(true)}</section>
-    ${launcherPreview()}
+    ${tpBand()}${launcherPreview()}
     <div class="steps3">${[['1', 'Herunterladen', 'Lade das Setup für Windows herunter. Es ist immer die neueste Version.'], ['2', 'Installieren', 'Setup starten und den Schritten folgen. Danach aktualisiert sich der Launcher von selbst.'], ['3', 'Anmelden & spielen', 'Mit deinem EngelCode-Konto anmelden – oder direkt eins erstellen.']].map(([n, t, d]) => `<div class="step"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <div class="dlgrid"><div><h2 class="h2">Neu im Launcher</h2>${hist.length ? `<div class="patches">${hist.map((x) => `<article class="patch open"><div class="ph2"><b>Version <span data-notr>${esc(x.version)}</span></b><small>${date(x.date)}</small></div><div class="pbody" data-notr>${md(loc(x, 'notes') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`).join('')}</div><a class="more" href="/updates/launcher" data-link>Alle Launcher-Updates →</a>` : '<p class="mut">Noch keine Versionshinweise.</p>'}</div>
       <div><h2 class="h2">Systemanforderungen</h2><div class="info">${[['Betriebssystem', 'Windows 10 oder 11'], ['Architektur', '64 Bit (32 Bit verfügbar)'], ['Speicherplatz', 'ca. 300 MB + Spiele'], ['Internet', 'für Anmeldung und Updates']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-      <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>${reviewsBox('launcher', 'EngelCode Hub')}<div id="tpbox"></div>`;
+      <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>${reviewsBox('launcher', 'EngelCode Hub')}`;
 }
 /** Vorschau des Launchers aus den echten Store-Daten: ändert sich von selbst mit jedem Spiel und Bild */
 function launcherPreview() {
@@ -460,7 +460,7 @@ function thanksDialog(arch) {
   modal(`<div class="thanks"><div class="tk"><img src="/assets/mark.svg" alt=""><span>✓</span></div><h2>Danke für den Download!</h2>
     <p>Der EngelCode Hub (${arch} Bit) wird heruntergeladen. Starte danach die Setup-Datei aus deinem Download-Ordner.</p>
     <ol class="tsteps"><li>Setup öffnen – falls Windows warnt: „Weitere Informationen“ → „Trotzdem ausführen“.</li><li>Installieren und mit deinem EngelCode-Konto anmelden.</li><li>Spiele laden und loslegen – Updates kommen automatisch.</li></ol>
-    <div class="tkrate"><b>Wie gefällt dir der EngelCode Hub?</b><div class="pick" data-pick>${[1, 2, 3, 4, 5].map((i) => `<button data-star="${i}" data-quick="launcher" aria-label="${i} Sterne">★</button>`).join('')}</div><small class="mut">Ein Klick auf die Sterne öffnet die Bewertung.</small></div>
+    <div class="tkrate"><b>Wie gefällt dir der EngelCode Hub?</b><div class="pick" data-pick>${[1, 2, 3, 4, 5].map((i) => `<button data-star="${i}" data-quick="launcher" aria-label="${i} Sterne">★</button>`).join('')}</div><small class="mut">Ein Klick auf die Sterne öffnet die Bewertung.</small><a class="btn ghost" style="margin-top:14px" href="${TP.url}" target="_blank" rel="noopener">Bewerte uns auf Trustpilot</a></div>
     <div class="btnrow" style="justify-content:center"><button class="btn primary" data-close>Alles klar</button></div></div>`, 'thanks');
 }
 
@@ -591,8 +591,10 @@ window.addEventListener('popstate', () => { MO.scroll[S.lastPath] = scrollY; ren
 
 // ---------- Trustpilot: ohne Erlaubnis nur ein einfacher Link, das Widget lädt erst nach Zustimmung ----------
 const TP = { url: 'https://de.trustpilot.com/review/engelcodehub.de', js: 'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js', load: null };
+const tpBand = () => `<section class="tpband"><div><h2>Wie gefällt dir EngelCode?</h2><p>Sag uns ehrlich deine Meinung. Lob und Kritik helfen uns gleich viel.</p></div><div id="tpbox"></div></section>`;
 function fillTrust() {
-  const box = $('#tpbox'); if (!box) return; const link = () => { box.innerHTML = `<a class="btn ghost" href="${TP.url}" target="_blank" rel="noopener">Bewerte uns auf Trustpilot</a>`; }; if (!CK.ok('tp')) return link();
+  const here = location.pathname; if (!$('#tpbox') && /^\/(spiel|neuigkeiten|updates|community|support|ueber|roadmap|angebote|shield)(\/|$)/.test(here)) $('#view > .page')?.insertAdjacentHTML('beforeend', tpBand());
+  const box = $('#tpbox'); if (!box) return; const link = () => { box.innerHTML = `<a class="btn primary lg" href="${TP.url}" target="_blank" rel="noopener">Bewerte uns auf Trustpilot</a>`; }; if (!CK.ok('tp')) return link();
   const loc3 = { de: 'de-DE', en: 'en-GB', ru: 'ru-RU' }[i18n.lang] || 'de-DE';
   box.innerHTML = `<div class="trustpilot-widget" data-locale="${loc3}" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6b3503a43c97e107cd1acfa9" data-style-height="52px" data-style-width="100%"><a href="${TP.url}" target="_blank" rel="noopener">Trustpilot</a></div>`;
   TP.load ||= new Promise((ok, no) => { if (window.Trustpilot) return ok(); const x = document.createElement('script'); x.src = TP.js; x.async = true; x.onload = ok; x.onerror = no; document.head.append(x); });

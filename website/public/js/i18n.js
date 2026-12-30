@@ -771,6 +771,8 @@
     ['Deine Privatsphäre', 'Your privacy', 'Твоя конфиденциальность'],
     ['Wir nutzen Cookies und ähnlichen Speicher. Notwendiges ist immer an, den Rest entscheidest du. Von uns keine Werbung, kein Tracking.', 'We use cookies and similar storage. Necessary ones are always on, the rest is up to you. No ads and no tracking from us.', 'Мы используем cookie и похожее хранилище. Необходимое включено всегда, остальное решаешь ты. С нашей стороны без рекламы и слежки.'],
     ['Zeigt den Bewertungsknopf direkt von Trustpilot. Dabei bekommt Trustpilot deine IP-Adresse und kann Cookies setzen.', 'Shows the review button directly from Trustpilot. Trustpilot then receives your IP address and may set cookies.', 'Показывает кнопку отзыва прямо от Trustpilot. При этом Trustpilot получает твой IP-адрес и может сохранять cookie.'],
+    ['Wie gefällt dir EngelCode?', 'How do you like EngelCode?', 'Как тебе EngelCode?'],
+    ['Sag uns ehrlich deine Meinung. Lob und Kritik helfen uns gleich viel.', 'Tell us honestly what you think. Praise and criticism help us equally.', 'Скажи честно, что думаешь. Похвала и критика помогают нам одинаково.'],
     ['Bewerte uns auf Trustpilot', 'Review us on Trustpilot', 'Оцени нас на Trustpilot'],
     ['Notwendig', 'Necessary', 'Необходимые'],
     ['Videos', 'Videos', 'Видео'],
