@@ -608,6 +608,8 @@
     ['Nur notwendige', 'Necessary only', 'Только необходимые'],
     ['Alle akzeptieren', 'Accept all', 'Принять все'],
     ['Cookie-Einstellungen', 'Cookie settings', 'Настройки cookie'],
+    ['Effekt ausschalten', 'Turn effect off', 'Выключить эффект'],
+    ['Effekt einschalten', 'Turn effect on', 'Включить эффект'],
     ['Geschützt durch EngelCode Shield', 'Protected by EngelCode Shield', 'Защищено EngelCode Shield'],
     ['Schutzstufe: Streng', 'Protection level: Strict', 'Уровень защиты: строгий'],
     ['Schutzstufe: Standard', 'Protection level: Standard', 'Уровень защиты: стандартный'],
