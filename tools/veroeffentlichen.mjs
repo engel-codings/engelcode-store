@@ -117,7 +117,7 @@ function launcherVeroeffentlichen(zweig) {
   for (const [arch, d] of Object.entries(dateien)) { const x = assets.find((y) => y.name === d.name); muss(x && x.size === d.size, `${d.name} ist nicht vollständig im Release angekommen`); downloads[arch] = x.browser_download_url; sha256[arch] = d.sha256; }
   speichern(`Launcher-Update ${a.version}`, () => {
     const c = JSON.parse(fs.readFileSync('catalog.json', 'utf8')); const jetzt = new Date().toISOString(); const tr = {}; for (const l of ['en', 'ru']) if (a[`notes_${l}`]) tr[`notes_${l}`] = sha1(a.notes);
-    c.launcher = { version: a.version, notes: a.notes, mandatory: !!a.mandatory, date: jetzt, downloads, sha256, _tr: tr, notes_en: a.notes_en, notes_ru: a.notes_ru };
+    c.launcher = { version: a.version, notes: a.notes, mandatory: !!a.mandatory, date: jetzt, downloads, sha256, size: { x64: a.dateien.x64.size, ia32: a.dateien.ia32.size }, _tr: tr, notes_en: a.notes_en, notes_ru: a.notes_ru };
     c.launcherHistory = [{ version: a.version, date: jetzt, notes: a.notes, notes_en: a.notes_en, notes_ru: a.notes_ru, mandatory: !!a.mandatory }, ...(c.launcherHistory || []).filter((h) => h.version !== a.version)].slice(0, 30);
     for (const r of c.roadmap || []) if (r.id === a.roadmap) r.status = 'done';
     c.updated = jetzt; fs.writeFileSync('catalog.json', JSON.stringify(c, null, 2) + '\n');
