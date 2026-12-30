@@ -12,20 +12,25 @@ const SUPT = [
   ['data', 'Datenschutz-Anfrage', 'Deine Datenschutz-Anfrage', 'danke für deine Anfrage. Wir bearbeiten sie innerhalb eines Monats, so wie es die DSGVO vorsieht.\n\nDamit wir deine Daten nicht an Fremde herausgeben, schreib uns bitte von der E-Mail-Adresse, mit der dein Konto angemeldet ist. Dein Konto löschen kannst du auch jederzeit selbst auf der Website unter „Konto“.', 'Your privacy request', 'thanks for your request. We will handle it within one month, as required by the GDPR.\n\nSo that we do not give your data to someone else, please write to us from the email address your account is registered with. You can also delete your account yourself at any time on the website under “Account”.'],
 ];
 const SUP_FOR = { technik: 'start', kauf: 'buy', konto: 'login', sperre: 'ban', daten: 'data' };
-const supBlank = () => ({ to: '', name: '', subject: '', text: '', quote: '', ticket: '', lang: 'de', sign: store.get('supSign') || 'EngelCode Support', copy: true, btnText: '', btnUrl: '', own: false, head: '', img: '' });
+const supBlank = () => ({ to: '', name: '', subject: '', text: '', quote: '', ticket: '', lang: 'de', sign: store.get('supSign') || 'EngelCode Support', copy: true, btnText: '', btnUrl: '', own: false, head: '', img: '', ref: '', uid: 0, folder: '', files: [] });
+/** Angaben vom Kontaktformular, stehen im Link „Schnell antworten“ */
+function supDecode(x) {
+  try { const b = atob(x.replace(/-/g, '+').replace(/_/g, '/')); const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, (c) => c.charCodeAt(0)))); const s = (y, n) => String(y || '').slice(0, n);
+    const r = { ...supBlank(), to: s(d.to, 120), name: s(d.name, 80), quote: s(d.text, 4000), ticket: /^EC-[A-Z0-9]{6}$/.test(d.ticket) ? d.ticket : '', subject: 'Re: ' + s(d.topicName, 80) }; const t = SUPT.find((y) => y[0] === SUP_FOR[d.topic]); if (t) Object.assign(r, { subject: t[2], text: t[3] }); return r;
+  } catch { return null; }
+}
 function supFromLink() { // „Schnell antworten“ aus der E-Mail: Angaben stehen hinter dem #
-  const m = /^#antwort=([\w-]+)$/.exec(location.hash); if (!m) return false;
-  try { const b = atob(m[1].replace(/-/g, '+').replace(/_/g, '/')); const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, (c) => c.charCodeAt(0)))); const s = (x, n) => String(x || '').slice(0, n);
-    ST.sup = { ...supBlank(), to: s(d.to, 120), name: s(d.name, 80), quote: s(d.text, 4000), ticket: /^EC-[A-Z0-9]{6}$/.test(d.ticket) ? d.ticket : '', subject: 'Re: ' + s(d.topicName, 80) }; const t = SUPT.find((x) => x[0] === SUP_FOR[d.topic]); if (t) Object.assign(ST.sup, { subject: t[2], text: t[3] });
-  } catch { return false; }
-  history.replaceState(history.state, '', '/studio'); ST.tab = 'support'; return true;
+  const m = /^#antwort=([\w-]+)$/.exec(location.hash); const r = m && supDecode(m[1]); if (!r) return false;
+  ST.sup = r; ST.supView = 'write'; history.replaceState(history.state, '', '/studio'); ST.tab = 'support'; return true;
 }
 async function supOwn() { if (ST.supOwn) return ST.supOwn; let v = null; try { v = await DB.get('billing/mailTemplates'); } catch {} ST.supOwn = Array.isArray(v) ? v.filter(Boolean) : store.get('supTpl') || []; return ST.supOwn; }
 async function tSupport() {
   const s = ST.sup || (ST.sup = supBlank()); const own = await supOwn(); let st = {}; try { st = await (await fetch('/api/mail/status')).json(); } catch {}
+  ST.mail = st; const view = ST.supView || (st.own ? 'box' : 'write'); const nav = `<h1 class="sh">E-Mails &amp; Support</h1><div class="pbview"><button type="button" class="${view === 'box' ? 'on' : ''}" data-pb="view" data-v="box">Postfach</button><button type="button" class="${view === 'write' ? 'on' : ''}" data-pb="view" data-v="write">E-Mail schreiben</button><span class="mut">Absender: <b data-notr>${esc(st.from || 'nicht eingerichtet')}</b></span></div>`;
+  if (view === 'box') return nav + (await pbView(st));
   setTimeout(supPreview, 50);
-  return `<h1 class="sh">Support</h1><p class="note">Kommt eine Anfrage über das Kontaktformular, klick in der E-Mail auf „Schnell antworten“. Dann ist hier schon alles ausgefüllt.</p>
-  ${st.configured && !/engelcodehub\.de/.test(st.from || '') ? '<div class="callout">Deine E-Mails gehen gerade noch über Gmail raus. Antworten landen trotzdem bei support@engelcodehub.de. Hinterlegst du bei Cloudflare das Geheimnis <b>MAIL_PASS</b> mit dem Passwort deines STRATO-Postfachs, kommen sie direkt von support@engelcodehub.de.</div>' : ''}
+  return `${nav}
+  ${st.own ? '' : '<div class="callout">Deine E-Mails gehen gerade noch über Gmail raus. Antworten landen trotzdem bei support@engelcodehub.de. <button type="button" class="btn sm ghost" data-pb="view" data-v="box">Postfach verbinden</button></div>'}
   <div class="supgrid"><div>
     <div class="box"><h3>Was möchtest du schicken?</h3><div class="visrow" style="margin-bottom:16px"><button type="button" class="vis ${s.own ? 'on' : ''}" data-sup="free"><b>Eigene Nachricht</b><small>Du schreibst alles selbst. Banner, Impressum und Datenschutz kommen dazu.</small></button><button type="button" class="vis ${s.own ? '' : 'on'}" data-sup="reply"><b>Support-Antwort</b><small>Mit Vorlagen, Anrede und Gruß.</small></button></div><div class="suptpl" ${s.own ? 'hidden' : ''}>${SUPT.map((t) => `<button type="button" class="btn ghost sm" data-sup="tpl" data-k="${t[0]}">${esc(t[1])}</button>`).join('')}${own.map((t, i) => `<span class="supown"><button type="button" class="btn ghost sm" data-sup="own" data-i="${i}">★ ${esc(t.name)}</button><button type="button" class="x" data-sup="delown" data-i="${i}" title="Vorlage löschen" aria-label="Vorlage löschen">×</button></span>`).join('')}</div></div>
     <form class="box" id="supForm" autocomplete="off"><div class="two"><label class="fl">An (E-Mail)<input class="in" name="to" type="email" value="${esc(s.to)}" placeholder="kunde@beispiel.de"></label><label class="fl">Name<input class="in" name="name" value="${esc(s.name)}" placeholder="z. B. Lena"></label></div>
@@ -35,17 +40,18 @@ async function tSupport() {
       <details class="howto" ${s.quote || s.btnText || s.own ? 'open' : ''}><summary>Mehr Optionen</summary><div class="two"><label class="fl">Unterschrift<input class="in" name="sign" value="${esc(s.sign)}"></label><label class="fl">Sprache<select class="in" name="lang"><option value="de" ${s.lang === 'de' ? 'selected' : ''}>Deutsch</option><option value="en" ${s.lang === 'en' ? 'selected' : ''}>Englisch</option></select></label></div>
         <div class="two"><label class="fl">Knopf: Text<input class="in" name="btnText" value="${esc(s.btnText)}" placeholder="z. B. Launcher laden"></label><label class="fl">Knopf: Link<input class="in" name="btnUrl" value="${esc(s.btnUrl)}" placeholder="https://engelcodehub.de/download"></label></div>
         <label class="fl">Nachricht des Kunden <em>wird unter deiner Antwort zitiert</em><textarea class="in" name="quote" style="min-height:100px">${esc(s.quote)}</textarea></label>
-        <label class="check"><input type="checkbox" name="copy" ${s.copy ? 'checked' : ''}> Kopie an support@engelcodehub.de</label></details>
+        ${st.own ? '<input type="checkbox" name="copy" checked hidden><p class="note">Jede E-Mail wird im Postfach unter „Gesendet“ abgelegt.</p>' : `<label class="check"><input type="checkbox" name="copy" ${s.copy ? 'checked' : ''}> Kopie an support@engelcodehub.de</label>`}</details>
+      <div class="supfiles"><label class="btn sm ghost">Datei anhängen<input type="file" id="supFile" multiple hidden></label>${(s.files || []).map((f, i) => `<span class="pill"><span data-notr>${esc(f.name)} (${pbSize(f.size)})</span> <button type="button" class="x" data-sup="delfile" data-i="${i}" aria-label="Anhang entfernen">×</button></span>`).join('')}</div>
       <div class="btnrow"><button class="btn primary" type="submit" ${st.configured === false ? 'disabled' : ''}>${s.own ? 'E-Mail senden' : 'Antwort senden'}</button><button class="btn ghost" type="button" data-sup="saveown">Als Vorlage speichern</button><button class="btn ghost" type="button" data-sup="clear">Leeren</button></div></form></div>
     <div class="supprev"><h3>So sieht die E-Mail aus${s.ticket ? ` <span class="pill" data-notr>${esc(s.ticket)}</span>` : ''}</h3><iframe id="supFrame" title="Vorschau der E-Mail" sandbox></iframe></div></div>`;
 }
 function supRead() { const f = $('#supForm'); if (!f || !ST.sup) return; for (const k of ['to', 'name', 'subject', 'text', 'sign', 'lang', 'btnText', 'btnUrl', 'quote', 'head', 'img']) ST.sup[k] = f.elements[k].value; ST.sup.copy = f.elements.copy.checked; store.set('supSign', ST.sup.sign); }
-let supT = 0; async function supPreview() { const s = ST.sup; const fr = $('#supFrame'); if (!fr || !s) return; const n = ++supT; try { const r = await mailApi('support', { ...s, preview: true }); if (n === supT && $('#supFrame')) $('#supFrame').srcdoc = r.html; } catch (e) { if (n === supT && $('#supFrame')) $('#supFrame').srcdoc = `<p style="font:14px sans-serif;color:#888;padding:20px">${esc(e.message)}</p>`; } }
+let supT = 0; async function supPreview() { const s = ST.sup; const fr = $('#supFrame'); if (!fr || !s) return; const n = ++supT; try { const r = await mailApi('support', { ...s, files: [], preview: true }); if (n === supT && $('#supFrame')) $('#supFrame').srcdoc = r.html; } catch (e) { if (n === supT && $('#supFrame')) $('#supFrame').srcdoc = `<p style="font:14px sans-serif;color:#888;padding:20px">${esc(e.message)}</p>`; } }
 let supD = 0; const supSoon = () => { clearTimeout(supD); supD = setTimeout(supPreview, 500); };
 document.addEventListener('input', (e) => { if (e.target.closest('#supForm')) { supRead(); supSoon(); } });
 document.addEventListener('submit', async (e) => {
   if (e.target.id !== 'supForm') return; e.preventDefault(); if (!Auth.isOwner()) return; supRead(); const b = e.target.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Wird gesendet …';
-  try { const r = await mailApi('support', ST.sup); toast(`E-Mail an ${r.email} verschickt ✓`, 'ok'); ST.sup = supBlank(); return showTab(); } catch (er) { toast(er.message, 'error'); } b.disabled = false; b.textContent = ST.sup.own ? 'E-Mail senden' : 'Antwort senden';
+  try { const r = await mailApi('support', ST.sup); toast(`E-Mail an ${r.email} verschickt ✓`, 'ok'); if (r.from && ST.mail?.own && !/engelcodehub/.test(r.from)) toast('STRATO war nicht erreichbar, die E-Mail ging über Gmail raus.'); const it = ST.sup.uid && PB.items.find((x) => x.uid === ST.sup.uid); if (it && PB.folder === ST.sup.folder) it.answered = true; if (ST.sup.uid) ST.supView = 'box'; ST.sup = supBlank(); return showTab(); } catch (er) { toast(er.message, 'error'); } b.disabled = false; b.textContent = ST.sup.own ? 'E-Mail senden' : 'Antwort senden';
 });
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-sup]'); if (!b || !Auth.isOwner()) return; const k = b.dataset.sup; supRead(); const s = ST.sup;
@@ -55,6 +61,11 @@ document.addEventListener('click', async (e) => {
   if (k === 'own') { const t = ST.supOwn[+b.dataset.i]; s.subject = t.subject; s.text = t.text; return showTab(); }
   if (k === 'delown') { if (!confirm('Vorlage löschen?')) return; ST.supOwn.splice(+b.dataset.i, 1); return save(); }
   if (k === 'saveown') { if (s.text.trim().length < 5) return toast('Schreib zuerst einen Text.', 'error'); const name = prompt('Name der Vorlage', s.subject.slice(0, 40)); if (!name) return; ST.supOwn = [...(ST.supOwn || []), { name: name.slice(0, 40), subject: s.subject, text: s.text }].slice(-30); return save(); }
+  if (k === 'delfile') { s.files.splice(+b.dataset.i, 1); return showTab(); }
   if (k === 'clear') { ST.sup = supBlank(); return showTab(); }
 });
 document.addEventListener('change', (e) => { if (e.target.name !== 'lang' || !e.target.closest('#supForm')) return; const s = ST.sup, en = e.target.value === 'en'; const t = SUPT.find((x) => x[3] === s.text || x[5] === s.text); s.lang = en ? 'en' : 'de'; if (t) { s.subject = t[en ? 4 : 2]; s.text = t[en ? 5 : 3]; } showTab(); });
+document.addEventListener('change', async (e) => { // Anhänge: höchstens 5, zusammen 6 MB
+  if (e.target.id !== 'supFile') return; supRead(); const s = ST.sup; s.files ||= []; for (const f of e.target.files) { if (s.files.length >= 5) { toast('Höchstens 5 Anhänge.', 'error'); break; } if (s.files.reduce((n, x) => n + x.size, f.size) > 6 * 1048576) { toast('Die Anhänge sind zusammen größer als 6 MB.', 'error'); break; }
+    const u = new Uint8Array(await f.arrayBuffer()); let t = ''; for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); if (f.size) s.files.push({ name: f.name, type: f.type, size: f.size, data: btoa(t) }); } showTab();
+});

@@ -36,9 +36,10 @@ async function afterStudioRender() {
   showTab();
 }
 async function countOpen() {
+  pbCount();
   try { const p = (await DB.get('purchases')) || {}; let n = 0; for (const g of Object.values(p)) for (const x of Object.values(g || {})) if (x && x.status === 'pending' && !x.canceled) n++; ST.data.openSales = n; } catch {}
   try { const r = (await DB.get('reports', '&orderBy=%22t%22&limitToLast=300')) || {}; const op = Object.values(r).filter((x) => !x.status || x.status === 'open'); ST.data.openShield = op.filter((x) => x.kind === 'shield').length; ST.data.openReports = op.length - ST.data.openShield; } catch {}
-  $$('.snav button').forEach((b) => { const k = b.dataset.st; const n = k === 'sales' ? ST.data.openSales : k === 'reports' ? ST.data.openReports : k === 'shield' ? ST.data.openShield : 0; b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i>${n}</i>`); });
+  $$('.snav button').forEach((b) => { const k = b.dataset.st; const n = k === 'sales' ? ST.data.openSales : k === 'reports' ? ST.data.openReports : k === 'shield' ? ST.data.openShield : k === 'support' ? ST.data.mail : 0; b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i>${n}</i>`); });
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));

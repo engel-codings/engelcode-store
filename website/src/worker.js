@@ -6,6 +6,7 @@ import { WorkerMailer } from 'worker-mailer';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { BanStore, hashes, store } from './devices.js';
 import { site } from './seo.js';
+import { mailbox, filed, checkBox } from './imap.js';
 export { BanStore };
 
 const PROJECT = 'orbit-game-8f095';
@@ -42,11 +43,13 @@ const SUPPORT = 'support@engelcodehub.de';
 // Sobald bei Cloudflare das Geheimnis MAIL_PASS (Passwort des STRATO-Postfachs) liegt, kommen alle E-Mails direkt von support@engelcodehub.de.
 // Bis dahin verschickt Gmail, Antworten landen trotzdem bei support@engelcodehub.de.
 const mailBox = (env) => (env.MAIL_PASS ? { host: 'smtp.strato.de', user: SUPPORT, pass: env.MAIL_PASS } : env.SMTP_USER && env.SMTP_PASS ? { host: 'smtp.gmail.com', user: env.SMTP_USER, pass: env.SMTP_PASS } : null);
-async function sendMail(env, { to, name, subject, html, text, attachments, reply }) {
-  const m = mailBox(env); if (!m) throw new Error('E-Mail ist noch nicht eingerichtet.'); html = await legalLine(html); text = toText(html);
-  const mailer = await WorkerMailer.connect({ host: m.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: m.user, password: m.pass } });
-  try { await mailer.send({ from: { name: 'EngelCode', email: m.user }, to: { name: name || to, email: to }, reply: reply || { name: 'EngelCode Support', email: SUPPORT }, subject, html, text, attachments }); }
+async function sendMail(env, { to, name, subject, html, text, attachments, reply, headers }) {
+  let m = mailBox(env); if (!m) throw new Error('E-Mail ist noch nicht eingerichtet.'); html = await legalLine(html); text = toText(html);
+  const dial = (x) => WorkerMailer.connect({ host: x.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: x.user, password: x.pass } }); let mailer;
+  try { mailer = await dial(m); } catch (e) { const g = env.MAIL_PASS && mailBox({ ...env, MAIL_PASS: '' }); if (!g) throw e; m = g; mailer = await dial(m); } // STRATO nicht erreichbar oder Passwort falsch: Rechnungen und Antworten gehen trotzdem raus
+  try { await mailer.send({ from: { name: 'EngelCode', email: m.user }, to: { name: name || to, email: to }, reply: reply || { name: 'EngelCode Support', email: SUPPORT }, subject, html, text, attachments, ...(headers ? { headers } : {}) }); }
   finally { try { await mailer.close(); } catch {} }
+  return m.user;
 }
 // Gemeinsame Vorlage aller E-Mails: Banner, Inhalt, Impressum und Datenschutz. Tabellen und Stile direkt im Element, weil Outlook sonst nichts anzeigt.
 const WEB = 'https://engelcodehub.de'; const MF = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
@@ -71,6 +74,19 @@ async function legalLine(html) { // Anbieterangaben kommen aus dem Studio (Recht
 const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" style="color:#15803d">${u}</a>`);
 const paras = (t) => String(t).trim().split(/\n{2,}/).map((x) => (/^(\d+\.|[-•]) /.test(x.trim()) ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px">${x.trim().split('\n').map((l) => { const m = /^(\d+\.|[-•]) (.*)$/.exec(l.trim()) || [0, '', l]; return `<tr><td valign="top" style="padding:3px 10px 3px 0;font-size:15px;line-height:1.6;color:#15803d;font-weight:700">${m[1] === '-' ? '•' : esc(m[1])}</td><td style="padding:3px 0;font-size:15px;line-height:1.6">${linkify(m[2])}</td></tr>`; }).join('')}</table>` : `<p style="margin:0 0 14px;line-height:1.65">${linkify(x).replace(/\n/g, '<br>')}</p>`)).join('');
 const MAILRE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
+// Verschickte Antwort als vollständige E-Mail für den Ordner „Gesendet“
+const b64t = (t) => { const u = new TextEncoder().encode(t); let x = ''; for (let i = 0; i < u.length; i += 32768) x += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(x); };
+const wrap76 = (t) => t.replace(/.{76}/g, '$&\r\n'); const encW = (t) => (/^[\x20-\x7e]*$/.test(t) ? t : (t.match(/[\s\S]{1,14}/gu) || []).map((x) => `=?UTF-8?B?${b64t(x)}?=`).join('\r\n '));
+function rawMail({ to, name, subject, html, text, attachments = [], headers = {} }) {
+  const A = 'ec-a-' + crypto.randomUUID(), M = 'ec-m-' + crypto.randomUUID(); const part = (type, body) => `Content-Type: ${type}\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap76(body)}\r\n`;
+  const alt = `Content-Type: multipart/alternative; boundary="${A}"\r\n\r\n--${A}\r\n${part('text/plain; charset=utf-8', b64t(text))}--${A}\r\n${part('text/html; charset=utf-8', b64t(html))}--${A}--\r\n`;
+  const head = [`From: EngelCode <${SUPPORT}>`, `To: ${name && name !== to ? `${encW(name.replace(/["<>\\]/g, ''))} ` : ''}<${to}>`, `Subject: ${encW(subject)}`, `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`, ...Object.entries(headers).map(([k, v]) => `${k}: ${v}`), 'MIME-Version: 1.0'].join('\r\n');
+  return `${head}\r\n${attachments.length ? `Content-Type: multipart/mixed; boundary="${M}"\r\n\r\n--${M}\r\n${alt}${attachments.map((a) => `--${M}\r\nContent-Disposition: attachment; filename="${a.filename}"\r\n${part(a.mimeType, a.content)}`).join('')}--${M}--\r\n` : alt}`;
+}
+function files(l) { // Anhänge aus dem Studio: höchstens 5 Stück, zusammen 6 MB
+  const out = (Array.isArray(l) ? l : []).slice(0, 5).map((a) => ({ filename: String(a?.name || 'Datei').normalize('NFC').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/[^\w. ()-]/g, '_').slice(-80) || 'Datei', mimeType: /^[\w.+-]+\/[\w.+-]+$/.test(a?.type || '') ? a.type : 'application/octet-stream', content: String(a?.data || '') }));
+  if (out.some((a) => !a.content || !/^[A-Za-z0-9+/]+={0,2}$/.test(a.content))) throw new Error('Ein Anhang konnte nicht gelesen werden.'); if (out.reduce((n, a) => n + a.content.length, 0) > 8.1e6) throw new Error('Die Anhänge sind zusammen größer als 6 MB.'); return out;
+}
 /** b.own = eigene Nachricht: nur der Text, genau wie geschrieben */
 async function supportMail(env, b, send) {
   const to = line(b.to, 120), name = line(b.name, 80), subject = line(b.subject, 160), text = String(b.text || '').trim().slice(0, 8000), quote = String(b.quote || '').trim().slice(0, 4000), ticket = /^EC-[A-Z0-9]{6}$/.test(b.ticket || '') ? b.ticket : '', en = b.lang === 'en';
@@ -79,8 +95,11 @@ async function supportMail(env, b, send) {
   const html = await legalLine(shell(head || subject || (en ? 'Your request' : 'Deine Anfrage'), `${pic}${own ? '' : `<p style="margin:0 0 14px">${en ? 'Hello' : 'Hallo'}${name ? ' ' + esc(name) : ''},</p>`}${paras(text)}${btn}${own ? '' : `<p style="margin:22px 0 0">${en ? 'Kind regards' : 'Viele Grüße'}<br><b>${esc(sign)}</b></p>
     <p style="margin:18px 0 0;font-size:13px;color:#71717a">${en ? 'Any more questions? Just reply to this email.' : 'Noch Fragen? Antworte einfach auf diese E-Mail.'}</p>`}${quote ? `<div style="margin-top:24px;padding:14px 18px;border-left:3px solid #d4d4d8;background:#fafafa;font-size:13px;line-height:1.6;color:#71717a"><b>${en ? 'Your message' : 'Deine Nachricht'}</b><br>${esc(quote).replace(/\n/g, '<br>')}</div>` : ''}`, '', { ticket, lang: b.lang, pre: text.replace(/\s+/g, ' ').slice(0, 110) }));
   if (!send) return { html }; const subj = subject + (ticket && !subject.includes(ticket) ? ` [${ticket}]` : '');
-  await sendMail(env, { to, name, subject: subj, html, text: toText(html) }); let copy = false; if (b.copy !== false) try { await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', subject: `[Gesendet an ${to}] ${subj}`.slice(0, 200), html, text: toText(html) }); copy = true; } catch {}
-  return { ok: true, email: to, copy };
+  const attachments = files(b.files), ref = /^<[^<>\s]{3,300}>$/.test(b.ref || '') ? b.ref : ''; const headers = { 'Message-ID': `<${crypto.randomUUID()}@engelcodehub.de>`, ...(ref ? { 'In-Reply-To': ref, References: ref } : {}) }; const mail = { to, name, subject: subj, html, text: toText(html), attachments, headers };
+  const from = await sendMail(env, mail); let copy = false;
+  if (env.MAIL_PASS) try { copy = await filed(env, rawMail(mail), b.uid ? { uid: b.uid, folder: b.folder } : null); } catch {}
+  else if (b.copy !== false) try { await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', subject: `[Gesendet an ${to}] ${subj}`.slice(0, 200), html, text: toText(html), attachments }); copy = true; } catch {}
+  return { ok: true, email: to, copy, from };
 }
 const newTicket = () => 'EC-' + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
 const linkData = (o) => { const u = new TextEncoder().encode(JSON.stringify(o)); let t = ''; for (const x of u) t += String.fromCharCode(x); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -292,7 +311,7 @@ export default {
     if (url.pathname === '/api/mail/status') return json({ configured: !!mailBox(env), from: mailBox(env)?.user || null, own: !!env.MAIL_PASS });
     if (url.pathname === '/api/shield/key') { try { return new Response(await shieldPublic(env), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }); } catch (e) { return json({ error: e.message }, 500); } }
     if (req.method !== 'POST') return json({ error: 'Nur POST' }, 405);
-    if (Number(req.headers.get('content-length') || 0) > 64 * 1024) return json({ error: 'Zu groß' }, 413);
+    if (Number(req.headers.get('content-length') || 0) > (url.pathname === '/api/mail/support' ? 9e6 : 64 * 1024)) return json({ error: 'Zu groß' }, 413);
     if (url.pathname === '/api/shield/verify') return shieldVerify(env, await req.json().catch(() => ({}))).catch(() => json({ ok: false, reason: 'error' }, 500));
     const fm = /^\/api\/(contact|widerruf)$/.exec(url.pathname); if (fm) { try { return json(await form(env, req, fm[1], await req.json().catch(() => ({})))); } catch (e) { return json({ error: e.message }, 400); } }
     if (url.pathname === '/api/account/forget') { try { const uid = await verify((req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '')); return json(await store(env, 'forget', { uid })); } catch (e) { return json({ error: e.message }, 401); } }
@@ -312,6 +331,9 @@ export default {
       const dv = /^\/api\/device\/(ban|unban|info)$/.exec(url.pathname); if (dv) return json(await deviceAdmin(env, dv[1], body));
       if (url.pathname === '/api/mail/invoice') return json(await sendInvoice(env, token, body));
       if (url.pathname === '/api/mail/notice') return json(await sendNotice(env, token, body));
+      if (url.pathname === '/api/mail/box') { // Postfach: nur Rohdaten, zerlegt wird im Browser
+        try { const x = await mailbox(env, body); return x.raw ? new Response(x.raw, { headers: { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' } }) : json(x); } catch (e) { return json({ error: e.message, code: e.code }, 400); } }
+      if (url.pathname === '/api/mail/check') { const out = { box: '', send: '' }; try { await checkBox(env); out.box = 'ok'; } catch (e) { out.box = e.message; } try { const m = mailBox(env); const x = await WorkerMailer.connect({ host: m.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: m.user, password: m.pass } }); await x.close(); out.send = 'ok'; out.from = m.user; } catch (e) { out.send = 'Versand: ' + e.message; } return json(out); }
       if (url.pathname === '/api/mail/support') return json(await supportMail(env, body, !body.preview));
       if (url.pathname === '/api/mail/test') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const html = shell('Test-E-Mail', '<p style="line-height:1.6">Wenn du das liest, funktioniert der E-Mail-Versand. 🎉</p>'); await sendMail(env, { to: s.contactEmail || SUPPORT, subject: 'EngelCode – Test-E-Mail', html, text: toText(html) }); return json({ ok: true, to: s.contactEmail || env.SMTP_USER }); }
       if (url.pathname === '/api/mail/preview') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const inv = { nr: 'RE-VORSCHAU', title: 'Rostwald', name: 'Max Mustermann', email: 'kunde@beispiel.de', code: 'ABC123', price: 9.99, currency: 'EUR', method: 'PayPal', ref: 'EC-ABC123-ROSTWALD', date: Date.now(), amounts: amounts(9.99, s) }; return json({ pdf: await invoicePdf(inv, { name: s.name || 'Dein Name', address: s.address || 'Deine Anschrift', ...s }) }); }
