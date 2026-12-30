@@ -43,7 +43,15 @@ const SUPPORT = 'support@engelcodehub.de';
 // Sobald bei Cloudflare das Geheimnis MAIL_PASS (Passwort des STRATO-Postfachs) liegt, kommen alle E-Mails direkt von support@engelcodehub.de.
 // Bis dahin verschickt Gmail, Antworten landen trotzdem bei support@engelcodehub.de.
 const mailBox = (env) => (env.MAIL_PASS ? { host: 'smtp.strato.de', user: SUPPORT, pass: env.MAIL_PASS.trim() } : env.SMTP_USER && env.SMTP_PASS ? { host: 'smtp.gmail.com', user: env.SMTP_USER, pass: env.SMTP_PASS } : null);
-async function sendMail(env, { to, name, subject, html, text, attachments, reply, headers }) {
+// Datenschutzhinweis (Art. 13 DSGVO): hängt an jeder E-Mail an Kunden, nicht an Meldungen an das eigene Postfach.
+const PRIVACY_PDF = 'Datenschutzhinweis EngelCodeHub.pdf'; let privPdf = null;
+async function withPrivacy(env, list = []) {
+  if (list.some((a) => a.filename === PRIVACY_PDF)) return list;
+  try { if (!privPdf) { const r = await env.ASSETS.fetch('https://engelcodehub.de/assets/dokumente/datenschutzhinweis-engelcodehub.pdf'); const b = Buffer.from(await r.arrayBuffer()); if (!r.ok || b.subarray(0, 5).toString() !== '%PDF-') throw new Error('PDF fehlt'); privPdf = b.toString('base64'); }
+    return [...list, { filename: PRIVACY_PDF, mimeType: 'application/pdf', content: privPdf }]; } catch (e) { console.log('Datenschutzhinweis', e.message); return list; } // lieber ohne Anhang als gar nicht senden
+}
+async function sendMail(env, { to, name, subject, html, text, attachments, reply, headers, privacy = true }) {
+  if (privacy && to !== SUPPORT) attachments = await withPrivacy(env, attachments);
   let m = mailBox(env); if (!m) throw new Error('E-Mail ist noch nicht eingerichtet.'); html = await legalLine(html); text = toText(html);
   const dial = (x) => WorkerMailer.connect({ host: x.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: x.user, password: x.pass } }); let mailer;
   try { mailer = await dial(m); } catch (e) { const g = env.MAIL_PASS && mailBox({ ...env, MAIL_PASS: '' }); if (!g) throw e; m = g; mailer = await dial(m); } // STRATO nicht erreichbar oder Passwort falsch: Rechnungen und Antworten gehen trotzdem raus
@@ -95,7 +103,7 @@ async function supportMail(env, b, send) {
   const html = await legalLine(shell(head || subject || (en ? 'Your request' : 'Deine Anfrage'), `${pic}${own ? '' : `<p style="margin:0 0 14px">${en ? 'Hello' : 'Hallo'}${name ? ' ' + esc(name) : ''},</p>`}${paras(text)}${btn}${own ? '' : `<p style="margin:22px 0 0">${en ? 'Kind regards' : 'Viele Grüße'}<br><b>${esc(sign)}</b></p>
     <p style="margin:18px 0 0;font-size:13px;color:#71717a">${en ? 'Any more questions? Just reply to this email.' : 'Noch Fragen? Antworte einfach auf diese E-Mail.'}</p>`}${quote ? `<div style="margin-top:24px;padding:14px 18px;border-left:3px solid #d4d4d8;background:#fafafa;font-size:13px;line-height:1.6;color:#71717a"><b>${en ? 'Your message' : 'Deine Nachricht'}</b><br>${esc(quote).replace(/\n/g, '<br>')}</div>` : ''}`, '', { ticket, lang: b.lang, pre: text.replace(/\s+/g, ' ').slice(0, 110) }));
   if (!send) return { html }; const subj = subject + (ticket && !subject.includes(ticket) ? ` [${ticket}]` : '');
-  const attachments = files(b.files), ref = /^<[^<>\s]{3,300}>$/.test(b.ref || '') ? b.ref : ''; const headers = { 'Message-ID': `<${crypto.randomUUID()}@engelcodehub.de>`, ...(ref ? { 'In-Reply-To': ref, References: ref } : {}) }; const mail = { to, name, subject: subj, html, text: toText(html), attachments, headers };
+  const privacy = b.privacy !== false, attachments = privacy ? await withPrivacy(env, files(b.files)) : files(b.files), ref = /^<[^<>\s]{3,300}>$/.test(b.ref || '') ? b.ref : ''; const headers = { 'Message-ID': `<${crypto.randomUUID()}@engelcodehub.de>`, ...(ref ? { 'In-Reply-To': ref, References: ref } : {}) }; const mail = { to, name, subject: subj, html, text: toText(html), attachments, headers, privacy };
   const from = await sendMail(env, mail); let copy = false;
   if (env.MAIL_PASS) try { copy = await filed(env, rawMail(mail), b.uid ? { uid: b.uid, folder: b.folder } : null); } catch {}
   else if (b.copy !== false) try { await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', subject: `[Gesendet an ${to}] ${subj}`.slice(0, 200), html, text: toText(html), attachments }); copy = true; } catch {}
