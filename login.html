@@ -30,7 +30,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 // Gleiches Konto-System wie Orbit – ein EngelCode-Konto für alles.
-firebase.initializeApp({ apiKey: "AIzaSyDehLuW3rirZSso_FjJzf6P1vxOjFIoGRs", authDomain: "orbit-game-8f095.firebaseapp.com", projectId: "orbit-game-8f095" });
+var dom = 'orbit-game-8f095.firebaseapp.com';
+try { var x = new XMLHttpRequest(); x.open('GET', 'https://engelcodehub.de/api/auth/domain', false); x.send(); var y = JSON.parse(x.responseText).domain; if (y === 'engelcodehub.de') dom = y; } catch (e) {}
+firebase.initializeApp({ apiKey: "AIzaSyDehLuW3rirZSso_FjJzf6P1vxOjFIoGRs", authDomain: dom, projectId: "orbit-game-8f095" });
 var q = new URLSearchParams(location.search);
 var port = q.get('port') || sessionStorage.getItem('ecPort');
 var state = q.get('state') || sessionStorage.getItem('ecState');

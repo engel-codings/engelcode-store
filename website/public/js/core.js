@@ -99,13 +99,14 @@ const Auth = {
     return this.session(d.refreshToken);
   },
   async reset(email) { await post(`${IDT}sendOobCode?key=${CFG.apiKey}`, { requestType: 'PASSWORD_RESET', email }); },
+  domain() { return (this._dom ||= fetch('/api/auth/domain').then((r) => r.json()).then((d) => d.domain || `${CFG.projectId}.firebaseapp.com`).catch(() => `${CFG.projectId}.firebaseapp.com`)); }, // Adresse, die Google bei der Anmeldung zeigt
   async google() {
     await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'); await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
-    if (!firebase.apps.length) firebase.initializeApp({ apiKey: CFG.apiKey, authDomain: `${CFG.projectId}.firebaseapp.com`, projectId: CFG.projectId });
+    if (!firebase.apps.length) firebase.initializeApp({ apiKey: CFG.apiKey, authDomain: await this.domain(), projectId: CFG.projectId });
     const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
     try { const r = await firebase.auth().signInWithPopup(p); const u = await this.session(r.user.refreshToken); firebase.auth().signOut().catch(() => {}); return u; }
     catch (e) {
-      if (e && e.code === 'auth/unauthorized-domain') throw new Error('Google-Anmeldung ist für diese Adresse noch nicht freigegeben (Firebase → Authentication → Einstellungen → Autorisierte Domains).');
+      if (e && e.code === 'auth/unauthorized-domain') throw new Error('Die Anmeldung mit Google geht auf dieser Adresse gerade nicht. Bitte nutze engelcodehub.de.');
       if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) throw new Error('Abgebrochen.');
       throw new Error('Google-Anmeldung hat nicht geklappt: ' + (e.code || e.message));
     }

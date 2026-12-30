@@ -468,7 +468,7 @@ const ROUTES = [
   [/^\/$/, () => pageHome()], [/^\/angebote$/, () => pageDeals()], [/^\/spiel\/([^/]+)$/, (m) => pageGame(decodeURIComponent(m[1]))],
   [/^\/neuigkeiten$/, () => pageNews(new URLSearchParams(location.search).get('f'))], [/^\/neuigkeiten\/(.+)$/, (m) => pageNewsItem(decodeURIComponent(m[1]))],
   [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccountNew()], [/^\/community$/, () => pageSocial()], [/^\/freunde$/, () => pageFriendsWeb()], [/^\/profil\/([^/]+)$/, (m) => pageProfileWeb(decodeURIComponent(m[1]))], [/^\/shield$/, () => pageShieldWeb()],
-  [/^\/roadmap$/, () => pageRoadmap()],
+  [/^\/roadmap$/, () => pageRoadmap()], [/^\/aktion$/, () => pageAction()],
   [/^\/(ueber|support|regeln|jugendschutz|impressum|datenschutz|agb|widerruf)$/, (m) => { const h = ECPages.page('/' + m[1], Catalog.data), t = new URLSearchParams(location.search).get('thema'); return t && m[1] === 'support' ? h.replace(`<option value="${esc(t)}"`, '$& selected') : h; }],
   [/^\/studio(\/.*)?$/, () => (typeof pageStudio === 'function' ? pageStudio() : pageNotFound())],
 ];

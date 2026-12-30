@@ -8,6 +8,18 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    ['Link ungültig', 'Invalid link', 'Недействительная ссылка'],
+    ['Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einfach einen neuen an.', 'This link has expired or was already used. Just request a new one.', 'Ссылка устарела или уже использована. Просто запроси новую.'],
+    ['Zur Anmeldung', 'To sign-in', 'Ко входу'],
+    ['Neues Passwort', 'New password', 'Новый пароль'],
+    ['Passwort speichern', 'Save password', 'Сохранить пароль'],
+    ['E-Mail bestätigt', 'Email confirmed', 'Почта подтверждена'],
+    ['E-Mail wiederhergestellt', 'Email restored', 'Почта восстановлена'],
+    ['Deine alte E-Mail-Adresse gilt wieder. Ändere zur Sicherheit auch dein Passwort.', 'Your old email address is active again. Change your password too, to be safe.', 'Старый адрес снова действует. Для безопасности смени и пароль.'],
+    ['Danke, deine E-Mail-Adresse ist bestätigt.', 'Thanks, your email address is confirmed.', 'Спасибо, твоя почта подтверждена.'],
+    ['Zu meinem Konto', 'To my account', 'К моему аккаунту'],
+    ['Dein neues Passwort ist gespeichert.', 'Your new password has been saved.', 'Новый пароль сохранён.'],
+    ['Die Anmeldung mit Google geht auf dieser Adresse gerade nicht. Bitte nutze engelcodehub.de.', 'Google sign-in does not work on this address right now. Please use engelcodehub.de.', 'Вход через Google сейчас не работает на этом адресе. Используй engelcodehub.de.'],
     // Community, Freunde, Profil, Privatsphäre
     ['Chat', 'Chat', 'Чат'],
     ['Spieler', 'Players', 'Игроки'],

@@ -217,6 +217,25 @@ async function deviceAdmin(env, op, body) {
   return store(env, op, { uid, until: Number(body.until) || null, reason: String(body.reason || ''), device: body.device !== false, ip: body.ip !== false });
 }
 
+// ---------- Google-Anmeldung unter eigener Adresse ----------
+// Google zeigt „Weiter zu <Adresse>“. Damit dort engelcodehub.de steht, reicht diese Website die Anmeldeseiten von Firebase durch.
+// Google muss die Adresse aber erst erlauben (Google Cloud → Anmeldedaten → Weiterleitungs-URI). Bis dahin bleibt automatisch die alte Adresse aktiv, damit die Anmeldung nie ausfällt.
+const OLD_LOGIN = `${PROJECT}.firebaseapp.com`, NEW_LOGIN = 'engelcodehub.de'; let loginAt = 0, loginOk = false;
+async function authProxy(req, url) {
+  if (!/^\/__\/(auth|firebase)\//.test(url.pathname) || !['GET', 'HEAD', 'POST'].includes(req.method)) return new Response('Nicht gefunden', { status: 404 });
+  const h = new Headers(); for (const k of ['accept', 'accept-language', 'content-type', 'user-agent']) if (req.headers.get(k)) h.set(k, req.headers.get(k));
+  const r = await fetch(`https://${OLD_LOGIN}${url.pathname}${url.search}`, { method: req.method, headers: h, body: req.method === 'POST' ? await req.arrayBuffer() : undefined, redirect: 'manual' });
+  const out = new Headers(); for (const k of ['content-type', 'cache-control', 'location']) if (r.headers.get(k)) out.set(k, r.headers.get(k).replace(OLD_LOGIN, NEW_LOGIN)); out.set('x-robots-tag', 'noindex'); return new Response(r.body, { status: r.status, headers: out });
+}
+async function loginDomain() {
+  if (Date.now() - loginAt > (loginOk ? 6 : 1) * 60e4 / 5) { // geprüft wird höchstens alle 2 bzw. 12 Minuten
+    try {
+      const d = await (await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=${API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ providerId: 'google.com', continueUri: `https://${NEW_LOGIN}/__/auth/handler` }) })).json();
+      if (d.authUri) { const r = await fetch(d.authUri, { redirect: 'manual' }); const l = r.headers.get('location') || ''; loginOk = r.status === 302 && /^https:\/\/accounts\.google\.com\//.test(l) && !/\/error|authError/.test(l); loginAt = Date.now(); }
+    } catch {}
+  }
+  return loginOk ? NEW_LOGIN : OLD_LOGIN;
+}
 // ---------- Formulare: Support und Widerruf (ohne Anmeldung) ----------
 const line = (s, n) => String(s || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
 async function form(env, req, kind, b) {
@@ -267,6 +286,8 @@ async function shieldVerify(env, body) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/__/')) return authProxy(req, url);
+    if (url.pathname === '/api/auth/domain') return Response.json({ domain: await loginDomain() }, { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=60' } });
     if (!url.pathname.startsWith('/api/')) return site(req, env);
     if (url.pathname === '/api/mail/status') return json({ configured: !!mailBox(env), from: mailBox(env)?.user || null, own: !!env.MAIL_PASS });
     if (url.pathname === '/api/shield/key') { try { return new Response(await shieldPublic(env), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }); } catch (e) { return json({ error: e.message }, 500); } }

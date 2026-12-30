@@ -440,7 +440,7 @@ async function accDetail(id) {
       <button class="btn" data-sx="accreset" data-e="${esc(u.email)}" ${u.email ? '' : 'disabled'}>🔑 Passwort-Reset-Mail senden</button>
       ${u.email ? `<a class="btn ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(u.email)}" target="_blank" rel="noopener">✉️ E-Mail schreiben</a>` : ''}
       <button class="btn ghost" data-sx="copy" data-v="${esc(u.id)}">Konto-ID kopieren</button></div>
-      <p class="note">Die Reset-Mail kommt von Firebase (Absender „noreply@orbit-game-8f095.firebaseapp.com“). Der Spieler setzt damit selbst ein neues Passwort. Bei Google-Konten gibt es kein Passwort.</p></div>
+      <p class="note">Die E-Mail zum Zurücksetzen wird automatisch verschickt. Der Spieler setzt damit selbst ein neues Passwort. Bei Google-Konten gibt es kein Passwort.</p></div>
     <div class="box"><h3>Spiele &amp; Käufe</h3>${prods.map(([pid, l]) => { const p = (pur || {})[pid]; return `<div class="kv"><span data-notr>${esc(l)}${p && !p.canceled ? ` <small class="mut">· ${{ pending: 'Anfrage offen', done: 'gekauft', revoked: 'entzogen', rejected: 'abgelehnt' }[p.status] || esc(p.status)}${p.invoice ? ' · ' + esc(p.invoice) : ''}</small>` : ''}</span><b>${L[pid] ? `<span class="pill ok">Besitzt es</span> <button class="btn sm ghost" data-sx="revoke" data-u="${esc(id)}" data-g="${esc(pid)}">Entziehen</button>` : `<button class="btn sm" data-sx="grant" data-u="${esc(id)}" data-g="${esc(pid)}">Freischalten / schenken</button>`}</b></div>`; }).join('') || '<p class="mut">Keine kostenpflichtigen Produkte.</p>'}</div>`;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

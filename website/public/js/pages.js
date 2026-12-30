@@ -163,6 +163,7 @@
     let m = /^\/(spiel|updates)\/([^/]+)$/.exec(path);
     if (m) { let id = m[2]; try { id = decodeURIComponent(id); } catch {} const g = ((c && c.games) || []).find((x) => x.id === id); if (g && !g.hidden) return m[1] === 'spiel' ? { title: `${g.title} – PC-Spiel von EngelCode`, desc: strip(`${g.tagline || ''} ${g.description || ''}`, 158), img: g.hero || g.cover, game: g } : { title: `${g.title}: Patch Notes – EngelCode`, desc: `Alle Updates und Änderungen in ${g.title}.`, img: g.hero || g.cover, hist: g }; return { title: 'Seite nicht gefunden – EngelCode', desc: '', status: 404 }; }
     if (path === '/konto' || /^\/studio(\/|$)/.test(path)) return { title: path === '/konto' ? 'Mein Konto – EngelCode' : 'Studio – EngelCode', desc: '', index: false };
+    if (path === '/aktion') return { title: 'Dein Konto – EngelCode', desc: '', index: false };
     if (path === '/freunde' || /^\/profil\/[A-Za-z2-9]{6}$/.test(path)) return { title: path === '/freunde' ? 'Freunde – EngelCode' : 'Spielerprofil – EngelCode', desc: '', index: false }; // Profile kommen nie in die Suche
     if (/^\/neuigkeiten\/./.test(path)) return { title: 'Neuigkeiten – EngelCode', desc: FIXED['/neuigkeiten'][1], index: false };
     return { title: 'Seite nicht gefunden – EngelCode', desc: '', status: 404 };
