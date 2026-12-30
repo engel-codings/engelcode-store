@@ -5,24 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.1.0",
-    "notes": "Freunde und Community haben jetzt eigene Bereiche\nCommunity: Chat mit allen, Spieler finden und sehen, wer gerade online ist.\nProfil: Avatar, Profiltext und Lieblingsspiel. Du entscheidest, ob dein Profil privat oder öffentlich ist. Am Anfang ist es privat.\nFreunde: Favoriten, Spitznamen, Notizen, Stummschalten und Blockieren.\nEngelCode Shield: Erkennt auch unbekannte Cheats an ihrem Verhalten und prüft beim Spielen laufend weiter, auch ohne Internet.\nWichtig: Spiele laufen nur zusammen mit dem Hub. Wenn du ihn schließt, endet auch das Spiel. Offline spielen geht bis zu 7 Tage am Stück.\nAußerdem: neue Roadmap mit Abstimmung, Bereich „Hilfe & Rechtliches“ und eine aufgeräumte Startseite.",
+    "version": "2.1.1",
+    "notes": "Updates laufen jetzt von selbst\nUpdates: Der Hub lädt und installiert neue Versionen ohne Klicks und startet danach neu. Dabei siehst du die ganze Zeit den Fortschritt. Bricht die Verbindung ab, geht es an derselben Stelle weiter.\nProfil: Du kannst jetzt ein eigenes Bild hochladen oder weiter einen Avatar nutzen.\nBehoben: Ein leerer Community-Chat lädt nicht mehr endlos.\nBehoben: Mit öffentlichem Profil stehst du jetzt auch selbst in der Spielerliste.\nBehoben: In der Listenansicht der Bibliothek wird kein Knopf mehr abgeschnitten.",
     "mandatory": true,
-    "date": "2026-12-30T11:28:42.161Z",
+    "date": "2026-12-30T12:36:01.760Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.1.0/EngelCode-Hub-Setup-2.1.0-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.1.0/EngelCode-Hub-Setup-2.1.0-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.1.1/EngelCode-Hub-Setup-2.1.1-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.1.1/EngelCode-Hub-Setup-2.1.1-ia32.exe"
     },
     "sha256": {
-      "x64": "e04853accf38c27a958e23cce14fb7d4fe6f83785e12d9fa537f64091ff0380e",
-      "ia32": "937a6212336878a5be25753a289fa051f4c349ce455acff6689d0b1c1a2b095a"
+      "x64": "3e80927e6cf745d890865ad19a094095b4158ab38355141819083b33e4b9ee6c",
+      "ia32": "c20548f911945df25c8939aae81d4c4adee6ae736e504c1483a05ee250491c96"
+    },
+    "size": {
+      "x64": 112397000,
+      "ia32": 91232813
     },
     "_tr": {
-      "notes_en": "731106583422",
-      "notes_ru": "731106583422"
+      "notes_en": "89f34cc559b4",
+      "notes_ru": "89f34cc559b4"
     },
-    "notes_en": "Friends and Community now have their own areas\nCommunity: Chat with everyone, find players and see who is online right now.\nProfile: Avatar, profile text and favourite game. You decide whether your profile is private or public. It starts out private.\nFriends: Favourites, nicknames, notes, mute and block.\nEngelCode Shield: Also spots unknown cheats by their behaviour and keeps checking while you play, even without internet.\nImportant: Games only run together with the Hub. If you close it, the game ends too. You can play offline for up to 7 days in a row.\nAlso: a new roadmap with voting, a “Help & legal” area and a tidier home page.",
-    "notes_ru": "У друзей и сообщества теперь отдельные разделы\nСообщество: общий чат, поиск игроков и список тех, кто сейчас в сети.\nПрофиль: аватар, текст профиля и любимая игра. Ты сам решаешь, закрытый профиль или открытый. Сначала он закрыт.\nДрузья: избранное, прозвища, заметки, отключение уведомлений и блокировка.\nEngelCode Shield: распознаёт и неизвестные читы по их поведению и продолжает проверку во время игры, даже без интернета.\nВажно: игры работают только вместе с Hub. Если его закрыть, игра тоже завершится. Без интернета можно играть до 7 дней подряд.\nТакже: новый план развития с голосованием, раздел «Помощь и правовая информация» и более аккуратная главная страница."
+    "notes_en": "Updates now run by themselves\nUpdates: The Hub downloads and installs new versions without any clicks and then restarts. You see the progress the whole time. If the connection drops, it continues where it left off.\nProfile: You can now upload your own picture or keep using an avatar.\nFixed: An empty community chat no longer loads forever.\nFixed: With a public profile you now also appear in the player list yourself.\nFixed: Buttons in the library list view are no longer cut off.",
+    "notes_ru": "Обновления теперь устанавливаются сами\nОбновления: Hub сам загружает и устанавливает новые версии без нажатий и затем перезапускается. Ты всё время видишь прогресс. Если связь прервётся, загрузка продолжится с того же места.\nПрофиль: теперь можно загрузить своё изображение или оставить аватар.\nИсправлено: пустой общий чат больше не загружается бесконечно.\nИсправлено: с открытым профилем ты теперь и сам виден в списке игроков.\nИсправлено: кнопки в списке библиотеки больше не обрезаются."
   },
   "promos": [
     {
@@ -852,7 +856,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T11:33:07.000Z",
+  "updated": "2026-12-30T12:36:01.760Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -898,6 +902,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.1.1",
+      "date": "2026-12-30T12:36:01.760Z",
+      "notes": "Updates laufen jetzt von selbst\nUpdates: Der Hub lädt und installiert neue Versionen ohne Klicks und startet danach neu. Dabei siehst du die ganze Zeit den Fortschritt. Bricht die Verbindung ab, geht es an derselben Stelle weiter.\nProfil: Du kannst jetzt ein eigenes Bild hochladen oder weiter einen Avatar nutzen.\nBehoben: Ein leerer Community-Chat lädt nicht mehr endlos.\nBehoben: Mit öffentlichem Profil stehst du jetzt auch selbst in der Spielerliste.\nBehoben: In der Listenansicht der Bibliothek wird kein Knopf mehr abgeschnitten.",
+      "notes_en": "Updates now run by themselves\nUpdates: The Hub downloads and installs new versions without any clicks and then restarts. You see the progress the whole time. If the connection drops, it continues where it left off.\nProfile: You can now upload your own picture or keep using an avatar.\nFixed: An empty community chat no longer loads forever.\nFixed: With a public profile you now also appear in the player list yourself.\nFixed: Buttons in the library list view are no longer cut off.",
+      "notes_ru": "Обновления теперь устанавливаются сами\nОбновления: Hub сам загружает и устанавливает новые версии без нажатий и затем перезапускается. Ты всё время видишь прогресс. Если связь прервётся, загрузка продолжится с того же места.\nПрофиль: теперь можно загрузить своё изображение или оставить аватар.\nИсправлено: пустой общий чат больше не загружается бесконечно.\nИсправлено: с открытым профилем ты теперь и сам виден в списке игроков.\nИсправлено: кнопки в списке библиотеки больше не обрезаются.",
+      "mandatory": true
+    },
     {
       "version": "2.1.0",
       "date": "2026-12-30T11:28:42.161Z",
