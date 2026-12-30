@@ -138,27 +138,28 @@ async function pageHome() {
   const games = Catalog.games();
   const released = games.filter((g) => g.status !== 'comingsoon'), soon = games.filter((g) => g.status === 'comingsoon');
   const deals = released.filter((g) => isPaid(g) && quote(g).old);
-  const news = (await feed()).slice(0, 4);
-  return `${heroHtml(heroList())}
+  const kinds = new Set(); const news = (await feed()).filter((n) => { const k = n.kind === 'news' ? n.id : n.kind + (n.game ? n.game.id : ''); return !kinds.has(k) && kinds.add(k); }).slice(0, 3); // je Spiel nur die neueste Meldung
+  const hero = heroList(), seen = new Set(hero.map((g) => g.id)), small = released.length <= 8; // jedes Spiel steht auf der Startseite nur einmal
+  return `${heroHtml(hero)}
     ${activeSales().map((e) => `<a class="salebar" href="/angebote" data-link><span class="pct" data-notr>−${e.pct}%</span><span class="st"><b data-notr>${esc(loc(e, 'title'))}</b><small>${esc(loc(e, 'text') || 'Spiele im Angebot')}${e.until ? ' · endet ' + endsIn(e.until) : ''}</small></span><span class="btn sm primary">Zu den Angeboten</span></a>`).join('')}
     ${homeSections().filter((x) => x.on).map((x) => {
-      const T = esc(x.title ? loc(x, 'title') : x.def); const sec = (list, right = '') => (list.length ? `<section class="sec"><div class="sech"><h2>${T}</h2>${right}</div><div class="grid">${list.map(gameCard).join('')}</div></section>` : '');
+      const T = esc(x.title ? loc(x, 'title') : x.id === 'all' && released.some((g) => seen.has(g.id)) ? 'Weitere Spiele' : x.def); if (small && ['deals', 'new', 'popular', 'free'].includes(x.id)) return '';
+      const sec = (all, right = '') => { const list = all.filter((g) => !seen.has(g.id)); list.forEach((g) => seen.add(g.id)); return list.length ? `<section class="sec"><div class="sech"><h2>${T}</h2>${right}</div><div class="grid">${list.map(gameCard).join('')}</div></section>` : ''; };
       const score = (g) => { const l = REV[g.id]?.list || []; return l.length ? (l.reduce((a, r) => a + r.stars, 0) / l.length) * Math.log2(1 + l.length) : 0; };
       switch (x.id) {
-        case 'news': return news.length ? `<section class="sec"><div class="sech"><h2>${T}</h2><a href="/neuigkeiten" data-link class="more">Alle anzeigen →</a></div><div class="ngrid">${news.map((n, i) => feedCard(n, i === 0)).join('')}</div></section>` : '';
+        case 'news': return news.length ? `<section class="sec"><div class="sech"><h2>${T}</h2><a href="/neuigkeiten" data-link class="more">Alle anzeigen →</a></div><div class="newsrows">${news.map((n) => `<a href="/neuigkeiten/${encodeURIComponent(n.id)}" data-link><small>${dateShort(n.date)}</small><b data-notr>${esc(n.title)}</b><span class="kind">${KIND[n.kind]}</span></a>`).join('')}</div></section>` : '';
         case 'deals': return sec(deals, '<a href="/angebote" data-link class="more">Alle anzeigen →</a>');
         case 'new': return sec(released.filter((g) => g.markNew || (g.badges || []).some((b) => b === 'NEU' || b === 'NEW') || (g.releaseDate && Date.now() - new Date(g.releaseDate) < 14 * 864e5)).slice(0, 6));
         case 'popular': return sec([...released].sort((a, b) => score(b) - score(a)).slice(0, 6));
         case 'free': return sec(released.filter((g) => !isPaid(g)));
-        case 'all': return `<section class="sec"><div class="sech"><h2>${T}</h2><span class="tagline">${released.length === 1 ? '1 Spiel' : released.length + ' Spiele'}</span></div><div class="grid">${released.map(gameCard).join('') || '<p class="mut">Bald gibt es hier die ersten Spiele.</p>'}</div></section>`;
+        case 'all': return sec(released);
         case 'soon': return sec(soon);
         case 'apps': return adsHtml('apps');
         case 'partners': return adsHtml('partners');
       }
       return '';
     }).join('')}
-    ${ECPages.homeText(Catalog.data)}
-    <section class="band"><img src="/assets/mark.svg" alt=""><div><h2>Ein Launcher. Alle Spiele von EngelCode.</h2><p>Automatische Updates, Freunde, Chat, Cloud-Spielstände und ein Konto für alles.</p></div>${dlButtons()}</section>`;
+    ${ECPages.homeText(Catalog.data)}`;
 }
 function pageDeals() {
   const games = Catalog.games().filter((g) => g.status !== 'comingsoon' && isPaid(g) && quote(g).old);

@@ -106,3 +106,6 @@ html[data-vt="in"]::view-transition-old(root) { animation: vZo .34s ease both; }
 #foot .fcols { flex-wrap: wrap; gap: 32px 56px; } #foot .revoke { color: var(--text); font-weight: 700; } .pre img { max-width: 300px; border-radius: 14px; }
 @media (max-width: 860px) { .aboutgrid { grid-template-columns: 1fr; gap: 22px; } #foot .fcols { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .doc h1 { font-size: 28px; } }
 .agegate h1 { font-size: clamp(26px, 4vw, 40px) !important; margin-bottom: 12px; }
+
+.newsrows { border-top: 1px solid var(--line); } .newsrows a { display: grid; grid-template-columns: 120px 1fr auto; gap: 18px; align-items: center; padding: 15px 4px; border-bottom: 1px solid var(--line); transition: background .2s; } .newsrows a:hover { background: var(--bg2); } .newsrows small, .newsrows .kind { color: var(--mut); font-size: 13px; } .newsrows .kind { position: static; background: none; padding: 0; }
+@media (max-width: 760px) { .newsrows a { grid-template-columns: 1fr; gap: 3px; } }

@@ -15,11 +15,10 @@
   const a = (href, t) => `<a href="${href}" data-link>${t}</a>`;
 
   // ---------- Startseite: Text für Besucher und Suchmaschinen ----------
-  function homeText(c) {
-    const list = visible(c).filter((g) => g.status !== 'comingsoon');
+  function homeText() {
     return `<section class="sec about"><div class="sech"><h2>Was ist EngelCode?</h2></div>
       <div class="aboutgrid"><div><p>EngelCode ist ein kleiner Spieleentwickler aus Deutschland. Hier findest du alle Spiele von EngelCode für Windows-PCs, vom Laden-Simulator bis zum Horrorspiel, dazu Neuigkeiten, Patch Notes und Bewertungen von Spielern.</p>
-      ${list.length ? `<p>Diese Spiele kannst du gerade entdecken:</p><ul>${list.map((g) => `<li><a href="/spiel/${encodeURIComponent(g.id)}" data-link data-notr>${esc(g.title)}</a> · <span>${paid(g) ? 'Kaufspiel' : 'Kostenlos'}</span></li>`).join('')}</ul>` : ''}</div>
+</div>
       <div><h3>Der EngelCode Hub</h3><p>Der EngelCode Hub ist der kostenlose Launcher für alle Spiele von EngelCode. Er installiert die Spiele, hält sie automatisch aktuell, speichert Spielstände in der Cloud und bringt dich mit Freunden und Chat zusammen. Ein Konto reicht für alles.</p><a class="more" href="/download" data-link>Launcher laden →</a></div>
       <div><h3>EngelCode Shield</h3><p>EngelCode Shield ist der eingebaute Schutz vor Cheats. Er prüft vor dem Start und beim Spielen, ob Spieldateien verändert wurden oder Cheat-Programme laufen. Private Dateien liest er nicht.</p><a class="more" href="/shield" data-link>Mehr über Shield →</a></div></div></section>`;
   }

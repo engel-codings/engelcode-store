@@ -585,6 +585,7 @@
     ['Es gelten unsere', 'Our', 'Действуют наши'],
     ['. Hier findest du die', 'apply. Here is the', '. Здесь можно найти'],
     ['Widerrufsbelehrung', 'information on withdrawal', 'информацию об отказе'],
+    ['Weitere Spiele', 'More games', 'Другие игры'],
     ['Geschützt durch EngelCode Shield', 'Protected by EngelCode Shield', 'Защищено EngelCode Shield'],
     ['Schutzstufe: Streng', 'Protection level: Strict', 'Уровень защиты: строгий'],
     ['Schutzstufe: Standard', 'Protection level: Standard', 'Уровень защиты: стандартный'],
