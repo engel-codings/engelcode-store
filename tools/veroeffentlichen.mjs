@@ -1,5 +1,6 @@
 // Veröffentlicht alle bereitliegenden Spieldateien. Läuft nur in GitHub Actions (Knopf "Spiel veröffentlichen").
 // Jeder Zweig upload/<spiel>-<version>-<x64|ia32> enthält auftrag.json und die ZIP in Teilen (teil-01, teil-02 …).
+// Der Launcher liegt als upload/launcher-<version> bereit, mit beiden Installern (Ordner x64 und ia32) in einem Zweig.
 // Ablauf je Zweig: zusammensetzen → Prüfsumme prüfen → Release + ZIP → Shield-Dateiliste → Katalog → Zweig löschen.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -96,4 +97,31 @@ function veroeffentliche(zweig) {
   git('push', '-q', 'origin', '--delete', zweig);
   console.log(`✓ ${spiel.title} ${a.version} ist im Store.`);
 }
-for (const z of zweige) veroeffentliche(z);
+// Launcher: beide Installer prüfen → Release → erst dann der Store-Eintrag. Danach bieten alle Launcher und die Website das Update an.
+function launcherVeroeffentlichen(zweig) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ec-')); git('fetch', '-q', '--depth', '1', 'origin', `refs/heads/${zweig}`);
+  const ordner = path.join(tmp, 'zweig'); git('worktree', 'add', '-q', '--detach', ordner, 'FETCH_HEAD');
+  const a = JSON.parse(fs.readFileSync(path.join(ordner, 'auftrag.json'), 'utf8')); muss(/^\d+\.\d+\.\d+$/.test(a.version) && zweig === `upload/launcher-${a.version}`, 'Zweig und Auftrag passen nicht zusammen');
+  const teil = (v) => v.split('.').map(Number); const neuer = (x, y) => { const [p, q] = [teil(x), teil(y)]; for (let i = 0; i < 3; i++) if ((p[i] || 0) !== (q[i] || 0)) return (p[i] || 0) > (q[i] || 0); return false; };
+  const alt = JSON.parse(fs.readFileSync('catalog.json', 'utf8')).launcher?.version || '0.0.0'; muss(!neuer(alt, a.version), `Im Store steht schon ${alt}`); console.log(`\n== EngelCode Hub ${a.version} (bisher ${alt})`);
+  const dateien = {};
+  for (const arch of ['x64', 'ia32']) {
+    const name = `EngelCode-Hub-Setup-${a.version}-${arch}.exe`, f = path.join(tmp, name), d = path.join(ordner, arch), soll = a.dateien[arch]; fs.writeFileSync(f, '');
+    for (const t of fs.readdirSync(d).filter((x) => /^teil-\d+$/.test(x)).sort()) fs.appendFileSync(f, fs.readFileSync(path.join(d, t)));
+    muss(fs.statSync(f).size === soll.size, `${name}: falsche Größe`); muss(shaDatei(f) === soll.sha256, `${name}: Prüfsumme stimmt nicht`); dateien[arch] = { name, f, ...soll }; console.log(`${name} geprüft`);
+  }
+  const tag = `launcher-v${a.version}`; let da = true; try { gh('api', `repos/${REPO}/releases/tags/${tag}`, '--silent'); } catch { da = false; }
+  if (!da) gh('release', 'create', tag, '-R', REPO, '--target', 'main', '--title', `EngelCode Hub ${a.version}`, '--notes', a.notes);
+  gh('release', 'upload', tag, dateien.x64.f, dateien.ia32.f, '-R', REPO, '--clobber');
+  const assets = JSON.parse(gh('api', `repos/${REPO}/releases/tags/${tag}`)).assets; const downloads = {}, sha256 = {};
+  for (const [arch, d] of Object.entries(dateien)) { const x = assets.find((y) => y.name === d.name); muss(x && x.size === d.size, `${d.name} ist nicht vollständig im Release angekommen`); downloads[arch] = x.browser_download_url; sha256[arch] = d.sha256; }
+  speichern(`Launcher-Update ${a.version}`, () => {
+    const c = JSON.parse(fs.readFileSync('catalog.json', 'utf8')); const jetzt = new Date().toISOString(); const tr = {}; for (const l of ['en', 'ru']) if (a[`notes_${l}`]) tr[`notes_${l}`] = sha1(a.notes);
+    c.launcher = { version: a.version, notes: a.notes, mandatory: !!a.mandatory, date: jetzt, downloads, sha256, _tr: tr, notes_en: a.notes_en, notes_ru: a.notes_ru };
+    c.launcherHistory = [{ version: a.version, date: jetzt, notes: a.notes, notes_en: a.notes_en, notes_ru: a.notes_ru, mandatory: !!a.mandatory }, ...(c.launcherHistory || []).filter((h) => h.version !== a.version)].slice(0, 30);
+    for (const r of c.roadmap || []) if (r.id === a.roadmap) r.status = 'done';
+    c.updated = jetzt; fs.writeFileSync('catalog.json', JSON.stringify(c, null, 2) + '\n');
+  });
+  git('worktree', 'remove', '--force', ordner); fs.rmSync(tmp, { recursive: true, force: true }); git('push', '-q', 'origin', '--delete', zweig); console.log(`✓ EngelCode Hub ${a.version} ist veröffentlicht.`);
+}
+for (const z of zweige) (z.startsWith('upload/launcher-') ? launcherVeroeffentlichen : veroeffentliche)(z);
