@@ -591,7 +591,7 @@
       ],
       "priority": 10,
       "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/my4gwous-boellerbude-cover.png",
-      "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/my4gwrg3-boellerbude-banner.png",
+      "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/banner-ohne-schrift.jpg",
       "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/my4gwv7n-boellerbude-logo.png",
       "screenshots": [
         "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/my4gwwwz-screenshot-01.jpg",
@@ -844,7 +844,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T02:42:56.000Z",
+  "updated": "2026-12-30T03:20:27.000Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
