@@ -949,7 +949,7 @@
   function start() { obs.observe(document.body, { childList: true, subtree: true, characterData: true }); run(document.body); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 
-  function guess() { const n = (navigator.language || 'de').slice(0, 2).toLowerCase(); return LANGS[n] ? n : 'en'; }
+  function guess() { if (/bot\b|crawl|spider|slurp|Google-InspectionTool|Chrome-Lighthouse/i.test(navigator.userAgent)) return 'de'; /* Suchmaschinen melden Englisch, die Seiten sind aber auf Deutsch */ const n = (navigator.language || 'de').slice(0, 2).toLowerCase(); return LANGS[n] ? n : 'en'; }
   window.i18n = {
     LANGS, get lang() { return lang }, locale: () => LOCALE[lang],
     set(l) { const was = lang; lang = LANGS[l] ? l : 'de'; document.documentElement.lang = lang; return was !== lang; },
