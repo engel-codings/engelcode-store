@@ -8,6 +8,17 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    ['Dein Bild sehen alle, die auch deinen Namen sehen, auch bei privatem Profil. Nimm nur Bilder, die dir gehören, und nichts Beleidigendes oder Nacktes.', 'Everyone who can see your name sees your picture, even with a private profile. Only use pictures you own, and nothing offensive or nude.', 'Твоё изображение видят все, кто видит имя, даже при закрытом профиле. Используй только свои изображения, без оскорблений и наготы.'],
+    ['Bild oder Avatar', 'Picture or avatar', 'Изображение или аватар'],
+    ['Eigenes Bild hochladen', 'Upload your own picture', 'Загрузить своё изображение'],
+    ['Anderes Bild wählen', 'Choose another picture', 'Выбрать другое изображение'],
+    ['Bild entfernen, Avatar nutzen', 'Remove picture, use avatar', 'Удалить изображение, взять аватар'],
+    ['Dein Bild ist gespeichert', 'Your picture is saved', 'Изображение сохранено'],
+    ['Bild entfernt', 'Picture removed', 'Изображение удалено'],
+    ['Dieses Bild geht leider nicht. Nimm bitte ein JPG oder PNG.', 'This picture does not work. Please use a JPG or PNG.', 'Это изображение не подходит. Используй JPG или PNG.'],
+    ['Chat gerade nicht erreichbar', 'Chat not available right now', 'Чат сейчас недоступен'],
+    ['Wir versuchen es gleich noch einmal.', 'We will try again shortly.', 'Скоро попробуем ещё раз.'],
+    ['Der Chat ist gerade nicht erreichbar. Wir versuchen es gleich noch einmal.', 'The chat is not available right now. We will try again shortly.', 'Чат сейчас недоступен. Скоро попробуем ещё раз.'],
     ['Link ungültig', 'Invalid link', 'Недействительная ссылка'],
     ['Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einfach einen neuen an.', 'This link has expired or was already used. Just request a new one.', 'Ссылка устарела или уже использована. Просто запроси новую.'],
     ['Zur Anmeldung', 'To sign-in', 'Ко входу'],

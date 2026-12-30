@@ -374,6 +374,7 @@ function homeSections() {
 const BADGE_CLS = { NEU: 'new', NEW: 'new', UPDATE: 'upd', GRATIS: 'free', FREE: 'free', SALE: 'sale', BETA: 'upd', HOT: 'sale' };
 const badgesHtml = (g) => ((g.badges || []).length ? `<span class="bdgs">${g.badges.map((b) => `<span class="bdg b-${BADGE_CLS[b] || 'x'}">${esc(b)}</span>`).join('')}</span>` : '');
 function applyLookWeb() {
+  EAV.blocked = new Set(Catalog.data?.noPics || []);
   setSeason(location.pathname.startsWith('/studio') ? '' : Catalog.data?.season); // im Studio lenkt Schnee nur ab
   const a = (Catalog.data?.look || {}).accent; const r = document.documentElement;
   if (/^#[0-9a-f]{6}$/i.test(a || '')) { r.style.setProperty('--acc', a); r.style.setProperty('--acc-ink', typeof hxInk === 'function' ? hxInk(a) : '#000'); } else { r.style.removeProperty('--acc'); r.style.removeProperty('--acc-ink'); }

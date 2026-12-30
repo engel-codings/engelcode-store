@@ -13,6 +13,26 @@
   const icon = (n) => { const p = P[(Number(n) | 0) - 1]; return p ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${p[1]}"/></svg>` : ''; };
   const hue = (name) => { let h = 0; for (const c of String(name)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
   window.EAV = { names: P.map((x) => x[0]), hues: [0, 24, 45, 95, 145, 175, 205, 230, 262, 292, 325], hue, icon,
-    /** av = { s: Zeichen 0–16, h: Farbe 0–359 oder null } */
-    html: (name, av, cls = '', extra = '') => { const s = av && Number(av.s), h = av && av.h !== null && av.h !== undefined && Number.isFinite(Number(av.h)) ? Number(av.h) % 360 : hue(name); return `<span class="av ${cls}" style="--h:${h}">${icon(s) || `<b>${e(String(name || '?').slice(0, 1).toUpperCase())}</b>`}${extra}</span>`; } };
+    blocked: new Set(), // Kontokennungen, deren Bild der Owner entfernt hat
+    load: null, // (uid, stand) => Promise<Data-URL|null>, setzt Launcher bzw. Website
+    /** av = { s: Zeichen 0–16, h: Farbe 0–359 oder null, p: Stand des eigenen Bildes, u: Kontokennung } */
+    html: (name, av, cls = '', extra = '') => {
+      const s = av && Number(av.s), h = av && av.h !== null && av.h !== undefined && Number.isFinite(Number(av.h)) ? Number(av.h) % 360 : hue(name); const key = av && av.p && av.u && !window.EAV.blocked.has(av.u) ? `${av.u}:${av.p}` : '';
+      if (key && !pics.has(key)) want(key, av.u, av.p); const d = key && pics.get(key);
+      return `<span class="av ${cls}" style="--h:${h}"${key ? ` data-pic="${e(key)}"` : ''}>${d ? `<img class="avpic" src="${d}" alt="">` : icon(s) || `<b>${e(String(name || '?').slice(0, 1).toUpperCase())}</b>`}${extra}</span>`;
+    },
+    /** Datei auswählen, quadratisch zuschneiden und klein rechnen (entfernt dabei auch Ort und Kameradaten) */
+    pick: () => new Promise((ok, no) => {
+      const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/png,image/jpeg,image/webp'; f.oncancel = () => ok(null);
+      f.onchange = async () => { try { const x = f.files[0]; if (!x) return ok(null); if (!/^image\/(png|jpeg|webp)$/.test(x.type) || x.size > 20e6) throw 0; ok(await shrink(x)); } catch { no(new Error('Dieses Bild geht leider nicht. Nimm bitte ein JPG oder PNG.')); } }; f.click();
+    }), shrink };
+  const pics = new Map();
+  function want(key, u, p) {
+    pics.set(key, ''); if (!window.EAV.load) { pics.delete(key); return; }
+    Promise.resolve(window.EAV.load(u, p)).then((d) => { if (typeof d !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d)) return; pics.set(key, d); for (const el of document.querySelectorAll(`[data-pic="${CSS.escape(key)}"]`)) { if (el.querySelector('.avpic')) continue; el.querySelector('svg, b')?.remove(); const im = new Image(); im.className = 'avpic'; im.alt = ''; im.src = d; el.prepend(im); } }).catch(() => pics.delete(key));
+  }
+  async function shrink(file) {
+    const b = await createImageBitmap(file); const m = Math.min(b.width, b.height); if (!m) throw 0; const c = document.createElement('canvas'); const g = c.getContext('2d');
+    for (const [n, q] of [[256, 0.86], [224, 0.8], [192, 0.75], [160, 0.7], [128, 0.6]]) { c.width = c.height = n; g.fillStyle = '#17171b'; g.fillRect(0, 0, n, n); g.imageSmoothingQuality = 'high'; g.drawImage(b, (b.width - m) / 2, (b.height - m) / 2, m, m, 0, 0, n, n); const d = c.toDataURL('image/jpeg', q); if (d.length < 45000) return d; } throw 0;
+  }
 })();

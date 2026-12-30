@@ -434,13 +434,14 @@ function accRows(q) {
 async function accDetail(id) {
   const out = $('#accOut'); out.innerHTML = '<div class="box"><p class="mut">Lade …</p></div>';
   const [u, lic, pur] = await Promise.all([findUserById(id), DB.get(`licenses/${id}`).catch(() => null), DB.get(`purchases/${id}`).catch(() => null)]);
-  const prods = products(); const L = lic || {};
+  const prods = products(); const L = lic || {}; const pd = await DB.get(`avatars/${id}/d`).catch(() => null); ST.pic = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(pd || '') ? pd : '';
   out.innerHTML = `${userCardHtml(u, '')}
     <div class="box"><h3>Konto-Aktionen</h3><div class="btnrow" style="margin-top:0">
       <button class="btn" data-sx="accreset" data-e="${esc(u.email)}" ${u.email ? '' : 'disabled'}>🔑 Passwort-Reset-Mail senden</button>
       ${u.email ? `<a class="btn ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(u.email)}" target="_blank" rel="noopener">✉️ E-Mail schreiben</a>` : ''}
       <button class="btn ghost" data-sx="copy" data-v="${esc(u.id)}">Konto-ID kopieren</button></div>
       <p class="note">Die E-Mail zum Zurücksetzen wird automatisch verschickt. Der Spieler setzt damit selbst ein neues Passwort. Bei Google-Konten gibt es kein Passwort.</p></div>
+    ${ST.pic ? `<div class="box"><h3>Profilbild</h3><div class="mepub"><span class="av xl"><img class="avpic" src="${ST.pic}" alt=""></span><div style="flex:1"><p class="mut">${(C().noPics || []).includes(id) ? 'Du hast dieses Bild ausgeblendet. Andere sehen den Avatar.' : 'Verstößt das Bild gegen die Regeln, blende es für alle aus.'}</p></div><button class="btn ${(C().noPics || []).includes(id) ? 'ghost' : 'danger'}" data-sx="nopic" data-u="${esc(id)}">${(C().noPics || []).includes(id) ? 'Wieder erlauben' : 'Bild ausblenden'}</button></div></div>` : ''}
     <div class="box"><h3>Spiele &amp; Käufe</h3>${prods.map(([pid, l]) => { const p = (pur || {})[pid]; return `<div class="kv"><span data-notr>${esc(l)}${p && !p.canceled ? ` <small class="mut">· ${{ pending: 'Anfrage offen', done: 'gekauft', revoked: 'entzogen', rejected: 'abgelehnt' }[p.status] || esc(p.status)}${p.invoice ? ' · ' + esc(p.invoice) : ''}</small>` : ''}</span><b>${L[pid] ? `<span class="pill ok">Besitzt es</span> <button class="btn sm ghost" data-sx="revoke" data-u="${esc(id)}" data-g="${esc(pid)}">Entziehen</button>` : `<button class="btn sm" data-sx="grant" data-u="${esc(id)}" data-g="${esc(pid)}">Freischalten / schenken</button>`}</b></div>`; }).join('') || '<p class="mut">Keine kostenpflichtigen Produkte.</p>'}</div>`;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -601,6 +602,7 @@ document.addEventListener('click', async (e) => {
     case 'savelauncher': return saveLauncher();
     case 'acc': return accDetail(d.u);
     case 'acctab': ST.accTab = d.v; return showTab();
+    case 'nopic': { const u = b.dataset.u; await run('Profilbild geändert', () => GH.updateCatalog((c) => { const x = new Set(c.noPics || []); if (x.has(u)) x.delete(u); else x.add(u); c.noPics = [...x].slice(-500); }, 'Profilbild ausgeblendet oder erlaubt')); return accDetail(u); }
     case 'accreset': { if (!confirm(`Passwort-Reset-Mail an ${d.e} senden?`)) return; try { await Auth.reset(d.e); toast(`Reset-Mail an ${d.e} verschickt ✓`, 'ok'); } catch (er) { toast(er.message, 'error'); } return; }
     case 'copy': try { await navigator.clipboard.writeText(d.v); toast('Kopiert', 'ok'); } catch { toast(d.v); } return;
     case 'reinv': { if (b.textContent.includes('RE-') && !confirm('Rechnung erneut an den Spieler senden?')) return; b.disabled = true; await sendInvoice(d.u, d.g, true); b.disabled = false; return showTab(); }

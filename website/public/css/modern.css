@@ -170,3 +170,5 @@ html[data-vt="in"]::view-transition-old(root) { animation: vZo .34s ease both; }
 @media (max-width: 900px) { .snav { max-height: none; padding: 0 0 8px; } .sgt { display: none; } .sfind { min-width: 200px; } .snav button { flex: none; } #sFindR { position: fixed; left: 16px; right: 16px; top: 130px; } .ovg { flex-wrap: wrap; } }
 
 @media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } .todo { flex-wrap: wrap; } .todo span { flex: 1 1 70%; } }
+
+.av .avpic { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; } .picrow { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
