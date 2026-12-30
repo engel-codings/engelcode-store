@@ -7,7 +7,7 @@
   "launcher": {
     "version": "2.1.0",
     "notes": "Freunde und Community haben jetzt eigene Bereiche\nCommunity: Chat mit allen, Spieler finden und sehen, wer gerade online ist.\nProfil: Avatar, Profiltext und Lieblingsspiel. Du entscheidest, ob dein Profil privat oder öffentlich ist. Am Anfang ist es privat.\nFreunde: Favoriten, Spitznamen, Notizen, Stummschalten und Blockieren.\nEngelCode Shield: Erkennt auch unbekannte Cheats an ihrem Verhalten und prüft beim Spielen laufend weiter, auch ohne Internet.\nWichtig: Spiele laufen nur zusammen mit dem Hub. Wenn du ihn schließt, endet auch das Spiel. Offline spielen geht bis zu 7 Tage am Stück.\nAußerdem: neue Roadmap mit Abstimmung, Bereich „Hilfe & Rechtliches“ und eine aufgeräumte Startseite.",
-    "mandatory": false,
+    "mandatory": true,
     "date": "2026-12-30T11:28:42.161Z",
     "downloads": {
       "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.1.0/EngelCode-Hub-Setup-2.1.0-x64.exe",
@@ -852,7 +852,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-30T11:28:42.161Z",
+  "updated": "2026-12-30T11:33:07.000Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -904,7 +904,7 @@
       "notes": "Freunde und Community haben jetzt eigene Bereiche\nCommunity: Chat mit allen, Spieler finden und sehen, wer gerade online ist.\nProfil: Avatar, Profiltext und Lieblingsspiel. Du entscheidest, ob dein Profil privat oder öffentlich ist. Am Anfang ist es privat.\nFreunde: Favoriten, Spitznamen, Notizen, Stummschalten und Blockieren.\nEngelCode Shield: Erkennt auch unbekannte Cheats an ihrem Verhalten und prüft beim Spielen laufend weiter, auch ohne Internet.\nWichtig: Spiele laufen nur zusammen mit dem Hub. Wenn du ihn schließt, endet auch das Spiel. Offline spielen geht bis zu 7 Tage am Stück.\nAußerdem: neue Roadmap mit Abstimmung, Bereich „Hilfe & Rechtliches“ und eine aufgeräumte Startseite.",
       "notes_en": "Friends and Community now have their own areas\nCommunity: Chat with everyone, find players and see who is online right now.\nProfile: Avatar, profile text and favourite game. You decide whether your profile is private or public. It starts out private.\nFriends: Favourites, nicknames, notes, mute and block.\nEngelCode Shield: Also spots unknown cheats by their behaviour and keeps checking while you play, even without internet.\nImportant: Games only run together with the Hub. If you close it, the game ends too. You can play offline for up to 7 days in a row.\nAlso: a new roadmap with voting, a “Help & legal” area and a tidier home page.",
       "notes_ru": "У друзей и сообщества теперь отдельные разделы\nСообщество: общий чат, поиск игроков и список тех, кто сейчас в сети.\nПрофиль: аватар, текст профиля и любимая игра. Ты сам решаешь, закрытый профиль или открытый. Сначала он закрыт.\nДрузья: избранное, прозвища, заметки, отключение уведомлений и блокировка.\nEngelCode Shield: распознаёт и неизвестные читы по их поведению и продолжает проверку во время игры, даже без интернета.\nВажно: игры работают только вместе с Hub. Если его закрыть, игра тоже завершится. Без интернета можно играть до 7 дней подряд.\nТакже: новый план развития с голосованием, раздел «Помощь и правовая информация» и более аккуратная главная страница.",
-      "mandatory": false
+      "mandatory": true
     },
     {
       "version": "2.0.0",
