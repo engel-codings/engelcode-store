@@ -28,7 +28,7 @@ class Imap {
 async function open(env, host = HOST) {
   if (!env.MAIL_PASS) { const e = new Error('Das Postfach ist noch nicht verbunden.'); e.code = 'off'; throw e; }
   const sock = connect({ hostname: env.IMAP_HOST || host, port: Number(env.IMAP_PORT) || 993 }, { secureTransport: env.IMAP_PLAIN ? 'off' : 'on', allowHalfOpen: false }); const c = new Imap(sock);
-  await c.line(); try { await c.cmd('LOGIN ', enc.encode(env.MAIL_USER), ' ', enc.encode(env.MAIL_PASS)); } catch (e) { sock.close().catch(() => {}); if (e.auth || /Postfach:/.test(e.message)) { const x = new Error('STRATO nimmt das Passwort nicht an. Prüfe das Geheimnis MAIL_PASS bei Cloudflare.'); x.code = 'auth'; throw x; } throw e; }
+  await c.line(); try { await c.cmd('LOGIN ', enc.encode(env.MAIL_USER), ' ', enc.encode(env.MAIL_PASS.trim())); } catch (e) { sock.close().catch(() => {}); if (e.auth || /Postfach:/.test(e.message)) { const x = new Error('STRATO nimmt das Passwort nicht an. Es muss das Passwort des Postfachs support@engelcodehub.de sein, nicht das vom STRATO-Kundenlogin. Antwort von STRATO: ' + e.message.replace('Postfach: ', '')); x.code = 'auth'; throw x; } throw e; }
   c.caps = (await c.cmd('CAPABILITY')).map((x) => x.t).join(' ').toUpperCase(); return c;
 }
 async function folders(c) {

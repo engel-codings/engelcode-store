@@ -42,7 +42,7 @@ async function fb(token, method, path, body, headers = {}) {
 const SUPPORT = 'support@engelcodehub.de';
 // Sobald bei Cloudflare das Geheimnis MAIL_PASS (Passwort des STRATO-Postfachs) liegt, kommen alle E-Mails direkt von support@engelcodehub.de.
 // Bis dahin verschickt Gmail, Antworten landen trotzdem bei support@engelcodehub.de.
-const mailBox = (env) => (env.MAIL_PASS ? { host: 'smtp.strato.de', user: SUPPORT, pass: env.MAIL_PASS } : env.SMTP_USER && env.SMTP_PASS ? { host: 'smtp.gmail.com', user: env.SMTP_USER, pass: env.SMTP_PASS } : null);
+const mailBox = (env) => (env.MAIL_PASS ? { host: 'smtp.strato.de', user: SUPPORT, pass: env.MAIL_PASS.trim() } : env.SMTP_USER && env.SMTP_PASS ? { host: 'smtp.gmail.com', user: env.SMTP_USER, pass: env.SMTP_PASS } : null);
 async function sendMail(env, { to, name, subject, html, text, attachments, reply, headers }) {
   let m = mailBox(env); if (!m) throw new Error('E-Mail ist noch nicht eingerichtet.'); html = await legalLine(html); text = toText(html);
   const dial = (x) => WorkerMailer.connect({ host: x.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: x.user, password: x.pass } }); let mailer;
@@ -305,6 +305,7 @@ async function shieldVerify(env, body) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === '/googled58380a4f7009987.html') return new Response('google-site-verification: googled58380a4f7009987.html', { headers: { 'content-type': 'text/html' } }); // Inhabernachweis für Google, nicht löschen
     if (url.pathname.startsWith('/__/')) return authProxy(req, url);
     if (url.pathname === '/api/auth/domain') return Response.json({ domain: await loginDomain() }, { headers: { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=60' } });
     if (!url.pathname.startsWith('/api/')) return site(req, env);

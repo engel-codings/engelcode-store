@@ -184,3 +184,4 @@ html[data-vt="in"]::view-transition-old(root) { animation: vZo .34s ease both; }
 .pbsteps { line-height: 1.9; padding-left: 22px; } .pbset code { background: #000; padding: 3px 9px; border-radius: 7px; } .supfiles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; } .supfiles .x { border: 0; background: none; color: inherit; font-size: 17px; cursor: pointer; }
 @media (max-width: 900px) { .pb { grid-template-columns: 1fr; } .pblist { border-right: 0; max-height: none; } .pb:not(.reading) .pbread, .pb.reading .pblist { display: none; } .pbback { display: inline-flex; } .pbview .mut { margin-left: 0; } }
 .pb { padding: 0 !important; }
+.snav { scrollbar-color: #2f2f35 transparent; } .pbl, .pblist { scrollbar-color: #2f2f35 transparent; }
