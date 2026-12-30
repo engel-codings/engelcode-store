@@ -253,7 +253,7 @@ async function pageDownload() {
     <div class="steps3">${[['1', 'Herunterladen', 'Lade das Setup für Windows herunter. Es ist immer die neueste Version.'], ['2', 'Installieren', 'Setup starten und den Schritten folgen. Danach aktualisiert sich der Launcher von selbst.'], ['3', 'Anmelden & spielen', 'Mit deinem EngelCode-Konto anmelden – oder direkt eins erstellen.']].map(([n, t, d]) => `<div class="step"><span>${n}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>
     <div class="dlgrid"><div><h2 class="h2">Neu im Launcher</h2>${hist.length ? `<div class="patches">${hist.map((x) => `<article class="patch open"><div class="ph2"><b>Version <span data-notr>${esc(x.version)}</span></b><small>${date(x.date)}</small></div><div class="pbody" data-notr>${md(loc(x, 'notes') || i18n.tr('Fehlerbehebungen und Verbesserungen.'))}</div></article>`).join('')}</div><a class="more" href="/updates/launcher" data-link>Alle Launcher-Updates →</a>` : '<p class="mut">Noch keine Versionshinweise.</p>'}</div>
       <div><h2 class="h2">Systemanforderungen</h2><div class="info">${[['Betriebssystem', 'Windows 10 oder 11'], ['Architektur', '64 Bit (32 Bit verfügbar)'], ['Speicherplatz', 'ca. 300 MB + Spiele'], ['Internet', 'für Anmeldung und Updates']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-      <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>${reviewsBox('launcher', 'EngelCode Hub')}`;
+      <p class="note">Windows zeigt beim ersten Start eventuell „Der Computer wurde durch Windows geschützt“. Dann auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken – der Launcher ist noch nicht digital signiert.</p></div></div>${reviewsBox('launcher', 'EngelCode Hub')}<div id="tpbox"></div>`;
 }
 /** Vorschau des Launchers aus den echten Store-Daten: ändert sich von selbst mit jedem Spiel und Bild */
 function launcherPreview() {
@@ -485,7 +485,7 @@ async function render(keepScroll, back = 0) {
   const swap = () => { v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''} ${keepScroll ? 'still' : ''}">${html}</div>`; jump(keepScroll ? y : back || 0); afterPage(); };
   if (!keepScroll && S.booted) await pageTransition(S.lastPath, path, swap); else swap();
   S.booted = true; if (path !== S.lastPath) S.revMore = false; S.lastPath = path;
-  fillReviews(); fillRatings(); softPlay($('.gstage video'));
+  fillReviews(); fillRatings(); fillTrust(); softPlay($('.gstage video'));
   $('.more-nav > button')?.classList.toggle('on', ['/shield', '/angebote', '/download', '/support', '/ueber', '/freunde', '/roadmap'].includes(path));
   $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
   if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
@@ -589,12 +589,22 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 document.addEventListener('auth', () => { headerHtml(); fillReviews(); });
 window.addEventListener('popstate', () => { MO.scroll[S.lastPath] = scrollY; render(false, MO.scroll[location.pathname.replace(/\/+$/, '') || '/'] || 0); });
 
+// ---------- Trustpilot: ohne Erlaubnis nur ein einfacher Link, das Widget lädt erst nach Zustimmung ----------
+const TP = { url: 'https://de.trustpilot.com/review/engelcodehub.de', js: 'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js', load: null };
+function fillTrust() {
+  const box = $('#tpbox'); if (!box) return; const link = () => { box.innerHTML = `<a class="btn ghost" href="${TP.url}" target="_blank" rel="noopener">Bewerte uns auf Trustpilot</a>`; }; if (!CK.ok('tp')) return link();
+  const loc3 = { de: 'de-DE', en: 'en-GB', ru: 'ru-RU' }[i18n.lang] || 'de-DE';
+  box.innerHTML = `<div class="trustpilot-widget" data-locale="${loc3}" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6b3503a43c97e107cd1acfa9" data-style-height="52px" data-style-width="100%"><a href="${TP.url}" target="_blank" rel="noopener">Trustpilot</a></div>`;
+  TP.load ||= new Promise((ok, no) => { if (window.Trustpilot) return ok(); const x = document.createElement('script'); x.src = TP.js; x.async = true; x.onload = ok; x.onerror = no; document.head.append(x); });
+  TP.load.then(() => { const w = box.querySelector('.trustpilot-widget'); if (w && w.isConnected && !w.querySelector('iframe')) window.Trustpilot.loadFromElement(w, true); }).catch(() => { TP.load = null; link(); });
+}
+
 // ---------- Cookie-Fenster: echte Auswahl, wirkt sofort und ist über den Footer jederzeit änderbar ----------
 const CK = { get: () => store.get('consent'), ok: (k) => !!(store.get('consent') || {})[k] };
-const CKS = [['need', 'Notwendig', 'Anmeldung, Sprache, Altersbestätigung und diese Auswahl. Ohne sie funktioniert die Website nicht.'], ['media', 'Videos', 'Trailer starten automatisch. Sie kommen von GitHub, dabei wird deine IP-Adresse übertragen.'], ['comfort', 'Komfort', 'Merkt sich die Lautstärke der Trailer in deinem Browser.']];
+const CKS = [['need', 'Notwendig', 'Anmeldung, Sprache, Altersbestätigung und diese Auswahl. Ohne sie funktioniert die Website nicht.'], ['media', 'Videos', 'Trailer starten automatisch. Sie kommen von GitHub, dabei wird deine IP-Adresse übertragen.'], ['comfort', 'Komfort', 'Merkt sich die Lautstärke der Trailer in deinem Browser.'], ['tp', 'Trustpilot', 'Zeigt den Bewertungsknopf direkt von Trustpilot. Dabei bekommt Trustpilot deine IP-Adresse und kann Cookies setzen.']];
 function cookieWindow(detail = false) {
   $('#cknote')?.remove(); const c = CK.get() || {}; const n = document.createElement('div'); n.id = 'cknote'; n.setAttribute('role', 'dialog'); n.setAttribute('aria-label', 'Cookies');
-  n.innerHTML = `<div class="ckhead"><img src="/assets/mark.svg" alt=""><div><h3>Deine Privatsphäre</h3><p>Wir nutzen Cookies und ähnlichen Speicher. Notwendiges ist immer an, den Rest entscheidest du. Keine Werbung, kein Tracking. <a href="/datenschutz" data-link>Datenschutz</a></p></div></div>
+  n.innerHTML = `<div class="ckhead"><img src="/assets/mark.svg" alt=""><div><h3>Deine Privatsphäre</h3><p>Wir nutzen Cookies und ähnlichen Speicher. Notwendiges ist immer an, den Rest entscheidest du. Von uns keine Werbung, kein Tracking. <a href="/datenschutz" data-link>Datenschutz</a></p></div></div>
     ${detail ? `<div class="ckopts">${CKS.map(([k, t, d]) => `<label><span><b>${t}</b><small>${d}</small></span><input type="checkbox" class="cksw" data-ck="${k}" ${k === 'need' || c[k] ? 'checked' : ''} ${k === 'need' ? 'disabled' : ''}></label>`).join('')}</div>` : ''}
     <div class="ckbtns">${detail ? '<button class="btn ghost" data-ckb="save">Auswahl speichern</button>' : '<button class="btn ghost" data-ckb="more">Einstellungen</button>'}<button class="btn primary" data-ckb="none">Nur notwendige</button><button class="btn primary" data-ckb="all">Alle akzeptieren</button></div>`;
   document.body.append(n);
@@ -604,7 +614,7 @@ document.addEventListener('click', (e) => {
   const mb = e.target.closest('.more-nav > button'); const mo = $('.more-nav'); if (mb) { const on = mo.classList.toggle('open'); return mb.setAttribute('aria-expanded', on); } if (mo && mo.classList.contains('open')) { mo.classList.remove('open'); mo.querySelector('button').setAttribute('aria-expanded', 'false'); }
   const b = e.target.closest('[data-ckb]'); if (!b) return; const k = b.dataset.ckb; if (k === 'more') return cookieWindow(true);
   const v = { need: true, t: Date.now() }; for (const [id] of CKS.slice(1)) v[id] = k === 'all' || (k === 'save' && $(`[data-ck=${id}]`).checked);
-  store.set('consent', v); if (!v.comfort) for (const x of ['vol2', 'mute', 'vol']) store.set(x, null); $('#cknote').classList.add('out'); setTimeout(() => $('#cknote')?.remove(), 280); if (v.media) softPlay($('.gstage video')); else $$('.gstage video').forEach((x) => { x.pause(); x._soft = 0; });
+  store.set('consent', v); if (!v.comfort) for (const x of ['vol2', 'mute', 'vol']) store.set(x, null); $('#cknote').classList.add('out'); setTimeout(() => $('#cknote')?.remove(), 280); fillTrust(); if (v.media) softPlay($('.gstage video')); else $$('.gstage video').forEach((x) => { x.pause(); x._soft = 0; });
 });
 
 // ---------- Start ----------
