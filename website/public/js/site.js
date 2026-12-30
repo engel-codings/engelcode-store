@@ -19,7 +19,7 @@ function md(t) {
   return out + (list ? '</ul>' : '');
 }
 const plain = (t, n = 160) => { const s = String(t || '').replace(/[#*_>\[\]()`-]/g, ' ').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + ' …' : s; };
-function toast(text, type = '') { const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = text; $('#toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 4200); }
+function toast(text, type = '') { [...$('#toasts').children].find((x) => x.textContent === text)?.remove(); const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = text; $('#toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 4200); }
 function modal(html, cls = '') { const m = $('#modal'); m.innerHTML = `<div class="dialog ${cls}"><button class="x" data-close aria-label="Schließen">✕</button>${html}</div>`; m.classList.remove('hidden'); document.body.classList.add('noscroll'); }
 function closeModal() { const m = $('#modal'); m.classList.add('hidden'); m.innerHTML = ''; document.body.classList.remove('noscroll'); }
 const money = (n, cur = 'EUR') => { try { return new Intl.NumberFormat(i18n.locale(), { style: 'currency', currency: cur }).format(n || 0); } catch { return (n || 0).toFixed(2) + ' ' + cur; } };
@@ -301,20 +301,6 @@ function authBox(mode = 'login') {
     <p class="aswitch">${mode === 'login' ? 'Noch kein Konto? <a data-auth-mode="register">Jetzt registrieren</a>' : 'Schon ein Konto? <a data-auth-mode="login">Anmelden</a>'}</p></div>`;
 }
 function loginModal(mode = 'login') { modal(authBox(mode), 'auth'); }
-function pageAccount() {
-  if (!Auth.user) return `<div class="center">${authBox(S.authMode || 'login')}</div>`;
-  const u = Auth.user; const lic = Object.entries(S.licenses); const pend = Object.entries(S.purchases).filter(([, p]) => p && p.status === 'pending' && !p.canceled);
-  const title = (id) => { const [g, d] = id.split('--'); const G = Catalog.game(g); if (!G) return id; const D = d && (G.dlcs || []).find((x) => x.id === d); return D ? `${G.title} – ${D.title}` : G.title; };
-  return `<div class="ph"><h1>Mein Konto</h1></div><div class="acc">
-    <div class="box"><div class="prof"><span class="av" style="--h:${[...u.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc(u.name.slice(0, 1).toUpperCase())}</b></span><div><b data-notr>${esc(u.name)}</b><small data-notr>${esc(u.email || '')}</small></div></div>
-      <div class="kv"><span>Freundescode</span><b data-notr>${esc(u.code)}</b></div><div class="kv"><span>Anmeldung</span><b>${u.google ? 'Google-Konto' : 'E-Mail & Passwort'}</b></div>
-      <div class="btnrow"><button class="btn ghost" data-acc="rename">Spielernamen ändern</button>${!u.google ? '<button class="btn ghost" data-acc="pw">Passwort ändern</button>' : ''}<button class="btn ghost" data-acc="logout">Abmelden</button>${Auth.isOwner() ? '' : '<button class="btn ghost danger" data-acc="delete">Konto löschen</button>'}</div></div>
-    <div class="box"><h3>Meine Käufe</h3>${pend.map(([id, p]) => `<div class="kv"><span data-notr>${esc(title(id))}</span><b><span class="pill warn">Zahlung wird geprüft</span> <small data-notr>${esc(p.ref || '')}</small></b></div>`).join('')}${lic.map(([id, l]) => `<div class="kv"><span data-notr>${esc(title(id))}</span><b><span class="pill ok">${l.by === 'key' ? 'Schlüssel eingelöst' : 'Gekauft'}</span></b></div>`).join('') || (pend.length ? '' : '<p class="mut">Noch keine Käufe. Kostenlose Spiele kannst du direkt im Launcher spielen.</p>')}
-      <div class="btnrow"><button class="btn ghost" data-acc="redeem">Spielschlüssel einlösen</button></div></div>
-    <div class="box"><h3>EngelCode Hub</h3><p class="mut">Mit diesem Konto meldest du dich im Launcher und in allen Spielen von EngelCode an.</p>${dlButtons()}</div>
-    ${Auth.isOwner() ? `<div class="box owner"><h3>Owner</h3><p class="mut">Du bist als Owner angemeldet. Im Studio verwaltest du den Store – genau wie im Launcher.</p><a class="btn primary" href="/studio" data-link>Studio öffnen</a></div>` : ''}</div>`;
-}
-
 // ---------- Kaufen (wie im Launcher) ----------
 const BUY = { g: null, d: null, code: '', coupon: null };
 async function sha256hex(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
@@ -388,7 +374,7 @@ function homeSections() {
 const BADGE_CLS = { NEU: 'new', NEW: 'new', UPDATE: 'upd', GRATIS: 'free', FREE: 'free', SALE: 'sale', BETA: 'upd', HOT: 'sale' };
 const badgesHtml = (g) => ((g.badges || []).length ? `<span class="bdgs">${g.badges.map((b) => `<span class="bdg b-${BADGE_CLS[b] || 'x'}">${esc(b)}</span>`).join('')}</span>` : '');
 function applyLookWeb() {
-  setSeason(Catalog.data?.season);
+  setSeason(location.pathname.startsWith('/studio') ? '' : Catalog.data?.season); // im Studio lenkt Schnee nur ab
   const a = (Catalog.data?.look || {}).accent; const r = document.documentElement;
   if (/^#[0-9a-f]{6}$/i.test(a || '')) { r.style.setProperty('--acc', a); r.style.setProperty('--acc-ink', typeof hxInk === 'function' ? hxInk(a) : '#000'); } else { r.style.removeProperty('--acc'); r.style.removeProperty('--acc-ink'); }
 }
@@ -481,7 +467,7 @@ function thanksDialog(arch) {
 const ROUTES = [
   [/^\/$/, () => pageHome()], [/^\/angebote$/, () => pageDeals()], [/^\/spiel\/([^/]+)$/, (m) => pageGame(decodeURIComponent(m[1]))],
   [/^\/neuigkeiten$/, () => pageNews(new URLSearchParams(location.search).get('f'))], [/^\/neuigkeiten\/(.+)$/, (m) => pageNewsItem(decodeURIComponent(m[1]))],
-  [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccount()], [/^\/shield$/, () => pageShieldWeb()],
+  [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccountNew()], [/^\/community$/, () => pageSocial()], [/^\/freunde$/, () => pageFriendsWeb()], [/^\/profil\/([^/]+)$/, (m) => pageProfileWeb(decodeURIComponent(m[1]))], [/^\/shield$/, () => pageShieldWeb()],
   [/^\/roadmap$/, () => pageRoadmap()],
   [/^\/(ueber|support|regeln|jugendschutz|impressum|datenschutz|agb|widerruf)$/, (m) => { const h = ECPages.page('/' + m[1], Catalog.data), t = new URLSearchParams(location.search).get('thema'); return t && m[1] === 'support' ? h.replace(`<option value="${esc(t)}"`, '$& selected') : h; }],
   [/^\/studio(\/.*)?$/, () => (typeof pageStudio === 'function' ? pageStudio() : pageNotFound())],
@@ -499,14 +485,14 @@ async function render(keepScroll, back = 0) {
   if (!keepScroll && S.booted) await pageTransition(S.lastPath, path, swap); else swap();
   S.booted = true; if (path !== S.lastPath) S.revMore = false; S.lastPath = path;
   fillReviews(); fillRatings(); softPlay($('.gstage video'));
-  $('.more-nav > button')?.classList.toggle('on', ['/shield', '/angebote', '/download', '/support', '/ueber'].includes(path));
+  $('.more-nav > button')?.classList.toggle('on', ['/shield', '/angebote', '/download', '/support', '/ueber', '/freunde', '/roadmap'].includes(path));
   $$('#nav a[data-link]').forEach((a) => { const h = a.getAttribute('href'); a.classList.toggle('on', h === '/' ? path === '/' || path.startsWith('/spiel') || path === '/angebote' : path.startsWith(h)); });
   if (typeof afterStudioRender === 'function' && path.startsWith('/studio')) afterStudioRender();
 }
 function go(url) { if (url === location.pathname + location.search) return render(); MO.scroll[S.lastPath] = scrollY; history.pushState(null, '', url); render(); }
 function headerHtml() {
   const u = Auth.user;
-  $('#acct').innerHTML = u ? `<a class="me" href="/konto" data-link><span class="av sm" style="--h:${[...u.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc(u.name.slice(0, 1).toUpperCase())}</b></span><span data-notr>${esc(u.name)}</span></a>${Auth.isOwner() ? '<a class="btn sm ghost" href="/studio" data-link>Studio</a>' : ''}`
+  $('#acct').innerHTML = u ? `<a class="me" href="/konto" data-link>${EAV.html(u.name, u.av, 'sm')}<span data-notr>${esc(u.name)}</span></a>${Auth.isOwner() ? '<a class="btn sm ghost" href="/studio" data-link>Studio</a>' : ''}`
     : `<a class="btn sm ghost" data-auth-open>${ICON.user}<span class="lbl">Anmelden</span></a>`;
   $('#langSel').value = i18n.lang;
 }

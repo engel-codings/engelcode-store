@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['roadmap', 'Roadmap'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['roadmap', 'Roadmap'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['support', 'Support'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -17,9 +17,7 @@ function pageStudio() {
   if (!Auth.user) return `<div class="center">${authBox('login')}</div>`;
   if (!Auth.isOwner()) return `<div class="empty big"><h1 class="display">🔒</h1><h3>Nur für den Owner</h3><p>Das Studio ist nur für EngelCode freigeschaltet.</p><a class="btn primary" href="/" data-link>Zum Store</a></div>`;
   if (!GH.token || ST.gh === false) return connectHtml();
-  return `<div class="studio"><aside class="snav"><div class="shead"><b>Studio</b><small>Angemeldet als <span data-notr>${esc(Auth.user.name)}</span></small></div>
-    ${STABS.map(([k, l]) => `<button class="${ST.tab === k ? 'on' : ''}" data-st="${k}">${l}${k === 'sales' && ST.data.openSales ? `<i>${ST.data.openSales}</i>` : ''}${k === 'reports' && ST.data.openReports ? `<i>${ST.data.openReports}</i>` : ''}</button>`).join('')}
-    <a class="btn ghost sm block" href="/" data-link style="margin-top:14px">← Zum Store</a></aside>
+  return `<div class="studio">${studioNav()}
     <section class="smain" id="smain"><div class="loading"><img src="/assets/mark.svg" alt=""></div></section></div>`;
 }
 function connectHtml() {
@@ -33,6 +31,7 @@ async function afterStudioRender() {
   if (!Auth.user || !Auth.isOwner() || !GH.token) return;
   if (ST.gh == null) { try { await GH.check(); ST.gh = true; } catch (e) { ST.gh = false; toast(e.message, 'error'); return render(); } }
   if (!ST.fresh) { ST.fresh = true; await Catalog.load(); }
+  supFromLink();
   countOpen();
   showTab();
 }
@@ -43,7 +42,7 @@ async function countOpen() {
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, roadmap: tRoadmap, accounts: tAccounts, home: tHome, shield: tShield }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, roadmap: tRoadmap, accounts: tAccounts, home: tHome, shield: tShield, support: tSupport }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -70,15 +69,6 @@ async function sendInvoice(u, g, resend) {
 async function sendNotice(body) { try { const r = await mailApi('notice', body); toast(`E-Mail an ${r.email} verschickt ✓`, 'ok'); } catch (e) { toast('E-Mail: ' + e.message, 'error'); } }
 
 // ---------- Übersicht ----------
-function tOverview() {
-  const c = C(); const games = c.games || []; const L = c.launcher;
-  return `<h1 class="sh">Übersicht</h1><div class="stats">${[[games.length, 'Spiele'], [(c.announcements || []).length, 'Ankündigungen'], [ST.data.openSales ?? '–', 'Offene Käufe'], [ST.data.openReports ?? '–', 'Offene Meldungen']].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
-    <div class="sgrid2"><div class="box"><h3>Spiele</h3>${games.map((g) => `<div class="kv"><span data-notr>${esc(g.title)}</span><b>${g.maintenance?.active ? '<span class="pill warn">Wartung</span> ' : ''}${g.status === 'comingsoon' ? '<span class="pill">Demnächst</span>' : `<span class="pill ok">Live ${esc(g.version || '')}</span>`} <button class="btn sm ghost" data-sx="editgame" data-id="${esc(g.id)}">Bearbeiten</button></b></div>`).join('')}</div>
-      <div class="box"><h3>Launcher</h3><div class="kv"><span>Aktuelle Version</span><b data-notr>${L ? esc(L.version) : '–'}</b></div><div class="kv"><span>Download auf der Website</span><b>${L && L.downloads ? '<span class="pill ok">Automatisch aktuell</span>' : '<span class="pill warn">Noch keine Version hochgeladen</span>'}</b></div>
-      <div class="kv"><span>Letzte Änderung im Store</span><b>${c.updated ? dateShort(c.updated) + ' ' + new Date(c.updated).toLocaleTimeString(i18n.locale(), { hour: '2-digit', minute: '2-digit' }) : '–'}</b></div>
-      <p class="note" style="margin-top:12px">Neue Spiel-Versionen und Launcher-Updates lädst du im Launcher-Studio hoch (große Dateien gehen nur dort). Alles andere kannst du hier ändern.</p></div></div>`;
-}
-
 // ---------- Spiele ----------
 function tGames() {
   if (ST.edit) return gameForm();

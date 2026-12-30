@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   let kind = '', cv = null, cx = null, raf = 0, parts = [], last = 0, next = 0, W = 0, H = 0;
-  // Eigene Wahl (Knopf unten rechts) geht vor. Ohne Wahl läuft der Effekt, außer der Launcher ist auf wenig Animation gestellt.
+  // Eigene Wahl (Knopf unten rechts) geht vor. Ohne Wahl läuft der Effekt, außer der Launcher ist ohne Animationen eingestellt.
   const pick = () => { try { return localStorage.getItem('ec_schnee'); } catch { return null; } };
-  const quiet = () => { const p = pick(); return p ? p === 'aus' : /\b(reduce|noanim)\b/.test(document.body.className); };
+  const quiet = () => { const p = pick(); return p ? p === 'aus' : /\bnoanim\b/.test(document.body.className); };
   let btn = null; function button() {
     if (!kind) { btn && btn.remove(); btn = null; return; }
     if (!btn) { btn = document.createElement('button'); btn.id = 'festbtn'; btn.type = 'button'; btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.2 10.6l3.4-.9-.9-3.4M20.8 13.4l-3.4.9.9 3.4M5.7 17.7l.9-3.4-3.4-.9M18.3 6.3l-.9 3.4 3.4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; btn.onclick = () => { try { localStorage.setItem('ec_schnee', quiet() ? 'an' : 'aus'); } catch {} const k = kind; kind = '-'; window.setSeason(k); }; document.body.append(btn); }

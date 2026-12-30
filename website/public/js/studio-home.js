@@ -94,4 +94,4 @@ document.addEventListener('change', async (e) => {
 });
 document.addEventListener('input', (e) => { if (e.target.id === 'hxDim') { const v = $('#hxDimV'); if (v) v.textContent = e.target.value; } });
 
-document.addEventListener('change', async (e) => { if (!e.target.matches('[data-season]') || !Auth.isOwner()) return; const v = e.target.value; if (await run('Festtags-Modus', () => GH.updateCatalog((c) => { if (v) c.season = v; else delete c.season; }, 'Festtags-Modus: ' + (v || 'aus')))) setSeason(v); });
+document.addEventListener('change', async (e) => { if (!e.target.matches('[data-season]') || !Auth.isOwner()) return; const v = e.target.value; if (await run('Festtags-Modus', () => GH.updateCatalog((c) => { if (v) c.season = v; else delete c.season; }, 'Festtags-Modus: ' + (v || 'aus')))); });

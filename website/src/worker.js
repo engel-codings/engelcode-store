@@ -43,20 +43,48 @@ const SUPPORT = 'support@engelcodehub.de';
 // Bis dahin verschickt Gmail, Antworten landen trotzdem bei support@engelcodehub.de.
 const mailBox = (env) => (env.MAIL_PASS ? { host: 'smtp.strato.de', user: SUPPORT, pass: env.MAIL_PASS } : env.SMTP_USER && env.SMTP_PASS ? { host: 'smtp.gmail.com', user: env.SMTP_USER, pass: env.SMTP_PASS } : null);
 async function sendMail(env, { to, name, subject, html, text, attachments, reply }) {
-  const m = mailBox(env); if (!m) throw new Error('E-Mail ist noch nicht eingerichtet.');
+  const m = mailBox(env); if (!m) throw new Error('E-Mail ist noch nicht eingerichtet.'); html = await legalLine(html); text = toText(html);
   const mailer = await WorkerMailer.connect({ host: m.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: m.user, password: m.pass } });
   try { await mailer.send({ from: { name: 'EngelCode', email: m.user }, to: { name: name || to, email: to }, reply: reply || { name: 'EngelCode Support', email: SUPPORT }, subject, html, text, attachments }); }
   finally { try { await mailer.close(); } catch {} }
 }
-function shell(title, body, foot = '') {
-  return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:Segoe UI,Arial,sans-serif;color:#18181b">
-  <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
-  <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:14px;overflow:hidden">
-  <tr><td style="background:#0b0b0d;padding:22px 28px;color:#fff;font:900 20px Arial Black,Arial,sans-serif;letter-spacing:3px">ENGELCODE</td></tr>
-  <tr><td style="padding:28px"><h1 style="font-size:22px;margin:0 0 14px">${esc(title)}</h1>${body}</td></tr>
-  <tr><td style="padding:18px 28px;background:#fafafa;color:#71717a;font-size:12px;line-height:1.6">${foot || 'EngelCode · Spiele im EngelCode Hub'}</td></tr></table></td></tr></table></body></html>`;
+// Gemeinsame Vorlage aller E-Mails: Banner, Inhalt, Impressum und Datenschutz. Tabellen und Stile direkt im Element, weil Outlook sonst nichts anzeigt.
+const WEB = 'https://engelcodehub.de'; const MF = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const mailBtn = (text, url) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td bgcolor="#0b0b0d" style="border-radius:10px"><a href="${esc(url)}" style="display:inline-block;padding:14px 26px;${MF};font-size:15px;font-weight:700;color:#ffffff;text-decoration:none">${esc(text)}</a></td></tr></table>`;
+function shell(title, body, foot = '', o = {}) {
+  const en = o.lang === 'en'; const lk = (t, u) => `<a href="${WEB}${u}" style="color:#52525b;text-decoration:underline">${t}</a>`;
+  return `<!doctype html><html lang="${en ? 'en' : 'de'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(title)}</title></head><body style="margin:0;padding:0;background:#ececef;${MF};color:#18181b">
+  <div style="display:none;max-height:0;overflow:hidden">${esc(o.pre || title)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ececef"><tr><td align="center" style="padding:28px 12px">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:100%;max-width:600px;border-radius:16px;overflow:hidden;border:1px solid #dedee3">
+  <tr><td bgcolor="#0b0b0d" style="line-height:0"><a href="${WEB}/" style="color:#ffffff;text-decoration:none"><img src="${WEB}/assets/mail-banner.jpg" width="600" alt="ENGELCODE HUB" style="display:block;width:100%;max-width:600px;height:auto;border:0;color:#ffffff;font:700 24px/80px Arial,sans-serif;text-align:center"></a></td></tr>
+  <tr><td style="padding:32px 32px 26px;font-size:15px;line-height:1.65;color:#18181b">${o.ticket ? `<div style="font-size:12px;color:#71717a;margin-bottom:8px">${en ? 'Request' : 'Anfrage'} <b style="color:#18181b">${esc(o.ticket)}</b></div>` : ''}<h1 style="font-size:22px;line-height:1.3;margin:0 0 16px">${esc(title)}</h1>${body}</td></tr>
+  <tr><td bgcolor="#f7f7f8" style="padding:22px 32px;border-top:1px solid #e4e4e7;color:#71717a;font-size:12px;line-height:1.7">${foot ? foot + '<br><br>' : ''}<!--legal-->
+  <br><br>${o.why || (en ? 'You receive this email because you contacted us or use an EngelCode account. It is not a newsletter.' : 'Du bekommst diese E-Mail, weil du uns geschrieben hast oder ein EngelCode-Konto nutzt. Sie ist kein Newsletter.')} ${en ? 'We use your details only to handle your request. Details are in our privacy policy.' : 'Deine Angaben nutzen wir nur, um dein Anliegen zu bearbeiten. Mehr dazu steht in der Datenschutzerklärung.'}
+  <br><br>${lk(en ? 'Website' : 'Website', '/')} &nbsp;·&nbsp; ${lk('Support', '/support')} &nbsp;·&nbsp; ${lk(en ? 'Privacy policy' : 'Datenschutz', '/datenschutz')} &nbsp;·&nbsp; ${lk(en ? 'Legal notice' : 'Impressum', '/impressum')}</td></tr></table></td></tr></table></body></html>`;
 }
-const toText = (html) => html.replace(/<br\s*\/?>/g, '\n').replace(/<\/(p|tr|h1|h2|li)>/g, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
+async function legalLine(html) { // Anbieterangaben kommen aus dem Studio (Rechtliches), damit sie überall gleich sind
+  if (!html.includes('<!--legal-->')) return html; let c = {}; try { c = await (await fetch(STORE_RAW, { cf: { cacheTtl: 300, cacheEverything: true } })).json(); } catch {}
+  const l = globalThis.ECPages.legal(c); return html.replace('<!--legal-->', `<b style="color:#3f3f46">${esc(l.brand)}</b> · ${esc([l.name, l.street, l.city, l.country].filter(Boolean).join(', '))}<br><a href="mailto:${esc(l.email)}" style="color:#52525b">${esc(l.email)}</a>`);
+}
+// ---------- Support-Antworten aus dem Studio ----------
+const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" style="color:#15803d">${u}</a>`);
+const paras = (t) => String(t).trim().split(/\n{2,}/).map((x) => (/^(\d+\.|[-•]) /.test(x.trim()) ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px">${x.trim().split('\n').map((l) => { const m = /^(\d+\.|[-•]) (.*)$/.exec(l.trim()) || [0, '', l]; return `<tr><td valign="top" style="padding:3px 10px 3px 0;font-size:15px;line-height:1.6;color:#15803d;font-weight:700">${m[1] === '-' ? '•' : esc(m[1])}</td><td style="padding:3px 0;font-size:15px;line-height:1.6">${linkify(m[2])}</td></tr>`; }).join('')}</table>` : `<p style="margin:0 0 14px;line-height:1.65">${linkify(x).replace(/\n/g, '<br>')}</p>`)).join('');
+const MAILRE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
+/** b.own = eigene Nachricht: nur der Text, genau wie geschrieben */
+async function supportMail(env, b, send) {
+  const to = line(b.to, 120), name = line(b.name, 80), subject = line(b.subject, 160), text = String(b.text || '').trim().slice(0, 8000), quote = String(b.quote || '').trim().slice(0, 4000), ticket = /^EC-[A-Z0-9]{6}$/.test(b.ticket || '') ? b.ticket : '', en = b.lang === 'en';
+  if (send) { if (!MAILRE.test(to)) throw new Error('Bitte gib eine gültige E-Mail-Adresse ein.'); if (!subject) throw new Error('Bitte gib einen Betreff ein.'); if (text.length < 5) throw new Error('Bitte schreib eine Antwort.'); }
+  const sign = line(b.sign, 60) || 'EngelCode Support', own = !!b.own, head = line(b.head, 120), pic = /^https:\/\/[^\s"'<>]+$/.test(b.img || '') ? `<img src="${esc(b.img)}" alt="" width="536" style="display:block;width:100%;max-width:536px;height:auto;border-radius:12px;margin:0 0 18px">` : ''; const btn = b.btnText && /^https:\/\/\S+$/.test(b.btnUrl || '') ? mailBtn(line(b.btnText, 60), b.btnUrl) : '';
+  const html = await legalLine(shell(head || subject || (en ? 'Your request' : 'Deine Anfrage'), `${pic}${own ? '' : `<p style="margin:0 0 14px">${en ? 'Hello' : 'Hallo'}${name ? ' ' + esc(name) : ''},</p>`}${paras(text)}${btn}${own ? '' : `<p style="margin:22px 0 0">${en ? 'Kind regards' : 'Viele Grüße'}<br><b>${esc(sign)}</b></p>
+    <p style="margin:18px 0 0;font-size:13px;color:#71717a">${en ? 'Any more questions? Just reply to this email.' : 'Noch Fragen? Antworte einfach auf diese E-Mail.'}</p>`}${quote ? `<div style="margin-top:24px;padding:14px 18px;border-left:3px solid #d4d4d8;background:#fafafa;font-size:13px;line-height:1.6;color:#71717a"><b>${en ? 'Your message' : 'Deine Nachricht'}</b><br>${esc(quote).replace(/\n/g, '<br>')}</div>` : ''}`, '', { ticket, lang: b.lang, pre: text.replace(/\s+/g, ' ').slice(0, 110) }));
+  if (!send) return { html }; const subj = subject + (ticket && !subject.includes(ticket) ? ` [${ticket}]` : '');
+  await sendMail(env, { to, name, subject: subj, html, text: toText(html) }); let copy = false; if (b.copy !== false) try { await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', subject: `[Gesendet an ${to}] ${subj}`.slice(0, 200), html, text: toText(html) }); copy = true; } catch {}
+  return { ok: true, email: to, copy };
+}
+const newTicket = () => 'EC-' + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
+const linkData = (o) => { const u = new TextEncoder().encode(JSON.stringify(o)); let t = ''; for (const x of u) t += String.fromCharCode(x); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const toText = (html) => html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<div style="display:none[^>]*>[^<]*<\/div>/, '').replace(/<a href="(https?:[^"]+)"[^>]*>([^<]+)<\/a>/g, (m, u, t) => (u === t ? t : `${t} (${u})`)).replace(/<br\s*\/?>/g, '\n').replace(/<\/td><td/g, ' </td><td').replace(/<\/(p|tr|h1|h2|li|div)>/g, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
 
 // ---------- Rechnung ----------
 const money = (n, cur = 'EUR') => new Intl.NumberFormat('de-DE', { style: 'currency', currency: cur }).format(n || 0);
@@ -197,7 +225,14 @@ async function form(env, req, kind, b) {
   const text = String(b.text || '').trim().slice(0, 4000), contract = line(b.contract, 200); if (kind === 'contact' ? text.length < 5 : !contract) throw new Error(kind === 'contact' ? 'Bitte schreib eine Nachricht.' : 'Bitte gib an, welchen Kauf du widerrufen möchtest.');
   if (!(await store(env, 'limit', { ip: (await hashes(env, req, [])).ip })).ok) throw new Error('Zu viele Nachrichten. Bitte versuche es später noch einmal oder schreib an ' + SUPPORT + '.');
   const when = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'long', timeStyle: 'medium' }); const p = (t) => `<p style="line-height:1.6;white-space:pre-wrap">${t}</p>`; const reply = { name, email };
-  if (kind === 'contact') { const topic = (globalThis.ECPages.TOPICS.find((x) => x[0] === b.topic) || [0, 'Allgemeine Frage'])[1]; const html = shell('Neue Nachricht: ' + topic, p(`<b>Von:</b> ${esc(name)} (${esc(email)})\n<b>Eingang:</b> ${when}`) + p(esc(text))); await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', reply, subject: `[Support] ${topic} – ${name}`, html, text: toText(html) }); return { ok: true }; }
+  if (kind === 'contact') {
+    const topic = (globalThis.ECPages.TOPICS.find((x) => x[0] === b.topic) || [0, 'Allgemeine Frage'])[1]; const ticket = newTicket();
+    const quick = `${WEB}/studio#antwort=${linkData({ to: email, name, topic: b.topic, topicName: topic, ticket, text: text.slice(0, 1200) })}`; // steht hinter dem #: wird nie an einen Server übertragen
+    const html = shell('Neue Nachricht: ' + topic, p(`<b>Von:</b> ${esc(name)} (${esc(email)})\n<b>Eingang:</b> ${when}`) + `<div style="padding:16px 18px;border-left:3px solid #22c55e;background:#f7f7f8;white-space:pre-wrap">${esc(text)}</div>` + mailBtn('Schnell antworten', quick), '', { ticket, why: 'Diese Nachricht kommt vom Kontaktformular auf engelcodehub.de.' });
+    await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', reply, subject: `[Support] ${topic} – ${name} [${ticket}]`, html, text: toText(html) });
+    const conf = shell('Wir haben deine Nachricht bekommen', p(`Hallo ${esc(name)},`) + p(`danke für deine Nachricht zum Thema <b>${esc(topic)}</b>. Wir lesen jede Anfrage selbst und melden uns so schnell wie möglich.`) + p('Möchtest du etwas ergänzen? Antworte einfach auf diese E-Mail.') + p('Viele Grüße\n<b>EngelCode Support</b>'), '', { ticket, why: 'Du bekommst diese E-Mail, weil diese Adresse im Kontaktformular auf engelcodehub.de angegeben wurde. Warst du das nicht, kannst du sie einfach löschen.' });
+    try { await sendMail(env, { to: email, name, subject: `Wir haben deine Nachricht bekommen [${ticket}]`, html: conf, text: toText(conf) }); } catch {} return { ok: true, ticket };
+  }
   const facts = p(`<b>Erklärung:</b> Hiermit widerrufe ich den unten genannten Vertrag.\n<b>Name:</b> ${esc(name)}\n<b>Vertrag:</b> ${esc(contract)}\n<b>E-Mail:</b> ${esc(email)}\n<b>Eingang:</b> ${when} Uhr`);
   const own = shell('Widerruf eingegangen', facts); await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', reply, subject: `[Widerruf] ${contract} – ${name}`.slice(0, 200), html: own, text: toText(own) });
   const html = shell('Dein Widerruf ist eingegangen', p('Hallo ' + esc(name) + ',') + p('wir bestätigen den Eingang deines Widerrufs mit folgendem Inhalt:') + facts + p('Wir prüfen ihn jetzt und melden uns bei dir. Diese E-Mail bestätigt nur den Eingang.'));
@@ -256,6 +291,7 @@ export default {
       const dv = /^\/api\/device\/(ban|unban|info)$/.exec(url.pathname); if (dv) return json(await deviceAdmin(env, dv[1], body));
       if (url.pathname === '/api/mail/invoice') return json(await sendInvoice(env, token, body));
       if (url.pathname === '/api/mail/notice') return json(await sendNotice(env, token, body));
+      if (url.pathname === '/api/mail/support') return json(await supportMail(env, body, !body.preview));
       if (url.pathname === '/api/mail/test') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const html = shell('Test-E-Mail', '<p style="line-height:1.6">Wenn du das liest, funktioniert der E-Mail-Versand. 🎉</p>'); await sendMail(env, { to: s.contactEmail || SUPPORT, subject: 'EngelCode – Test-E-Mail', html, text: toText(html) }); return json({ ok: true, to: s.contactEmail || env.SMTP_USER }); }
       if (url.pathname === '/api/mail/preview') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const inv = { nr: 'RE-VORSCHAU', title: 'Rostwald', name: 'Max Mustermann', email: 'kunde@beispiel.de', code: 'ABC123', price: 9.99, currency: 'EUR', method: 'PayPal', ref: 'EC-ABC123-ROSTWALD', date: Date.now(), amounts: amounts(9.99, s) }; return json({ pdf: await invoicePdf(inv, { name: s.name || 'Dein Name', address: s.address || 'Deine Anschrift', ...s }) }); }
       return json({ error: 'Unbekannt' }, 404);
