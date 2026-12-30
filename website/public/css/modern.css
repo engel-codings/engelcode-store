@@ -93,3 +93,16 @@ html[data-vt="in"]::view-transition-old(root) { animation: vZo .34s ease both; }
 }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } .gcard:hover .cov { transform: none; } }
 .smain .sh + .note { margin: -8px 0 20px; font-size: 14px; color: var(--mut); }
+
+/* Feste Seiten, Support, Altersangaben */
+.doc, .prose { max-width: 820px; margin: 0 auto; } .prose { margin: 0; } .doc { padding-top: 10px; } .doc h1 { font-size: 38px; margin-bottom: 14px; overflow-wrap: break-word; hyphens: auto; }
+.doc h2, .prose h2 { font-size: 20px; margin: 32px 0 10px; } .doc h3 { font-size: 16.5px; margin: 20px 0 8px; } .doc p, .doc li, .prose p, .prose li { color: #d4d4d8; line-height: 1.7; margin: 0 0 12px; } .doc li, .prose li { margin-bottom: 6px; }
+.doc :is(p, li, .note) a:not(.btn), .prose :is(p, li) a:not(.btn), .note a, .check a, #foot .revoke:hover { text-decoration: underline; text-underline-offset: 3px; } .doc .lead, .prose .lead { font-size: 18px; color: var(--text); } .doc form { margin: 22px 0 30px; }
+.legalnote { display: none; } html:not([lang="de"]) .legalnote { display: block; } .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.aboutgrid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 34px; } .aboutgrid p, .aboutgrid li { color: #c4c4cc; line-height: 1.7; } .aboutgrid h3 { font-size: 18px; margin-bottom: 10px; } .aboutgrid p { margin: 0 0 12px; } .aboutgrid ul { padding-left: 18px; } .aboutgrid li a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.faq details { border-bottom: 1px solid var(--line); } .faq summary { cursor: pointer; padding: 16px 4px; font-weight: 700; } .faq p { color: #c4c4cc; line-height: 1.7; margin: 0 4px 18px; }
+.agebadge { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; } .agebadge > b { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; background: #e4e4e7; color: #0b0b0d; font: 900 18px Montserrat, sans-serif; } .agebadge.a18 > b { background: #dc2626; color: #fff; } .agebadge.a16 > b { background: #2563eb; color: #fff; } .agebadge.a12 > b { background: #16a34a; color: #fff; } .agebadge.a6 > b { background: #facc15; } .agebadge span { min-width: 0; } .agebadge span b { display: block; } .agebadge small { color: var(--mut); line-height: 1.4; display: block; }
+.agebig { display: inline-grid; place-items: center; width: 92px; height: 92px; border-radius: 22px; background: #dc2626; color: #fff; font: 900 40px Montserrat, sans-serif; margin-bottom: 20px; } .btn.danger { color: #f87171; }
+#foot .fcols { flex-wrap: wrap; gap: 32px 56px; } #foot .revoke { color: var(--text); font-weight: 700; } .pre img { max-width: 300px; border-radius: 14px; }
+@media (max-width: 860px) { .aboutgrid { grid-template-columns: 1fr; gap: 22px; } #foot .fcols { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .doc h1 { font-size: 28px; } }
+.agegate h1 { font-size: clamp(26px, 4vw, 40px) !important; margin-bottom: 12px; }

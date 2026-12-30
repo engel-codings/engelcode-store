@@ -85,6 +85,9 @@ const Auth = {
     name = String(name || '').trim(); const bad = checkName(name); if (bad) throw new Error(bad);
     const taken = await fetch(`${CFG.db}/names/${encodeURIComponent(keyOf(name))}.json`).then((r) => r.json()).catch(() => null);
     if (taken) throw new Error('Dieser Spielername ist schon vergeben.');
+    // Von einem gesperrten Internetanschluss aus gibt es vorübergehend keine neuen Konten (wie im Launcher)
+    const chk = await fetch('/api/device/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).then((r) => r.json()).catch(() => ({}));
+    if (chk.ok === false) throw new Error('Über diesen Internetanschluss können gerade keine neuen Konten erstellt werden.');
     const d = await post(`${IDT}signUp?key=${CFG.apiKey}`, { email, password: pw, returnSecureToken: true });
     const owner = await fetch(`${CFG.db}/names/${encodeURIComponent(keyOf(name))}.json?auth=${d.idToken}`).then((r) => r.json()).catch(() => null);
     if (owner && owner !== d.localId) { await post(`${IDT}delete?key=${CFG.apiKey}`, { idToken: d.idToken }).catch(() => {}); throw new Error('Dieser Spielername ist schon vergeben.'); }
@@ -208,4 +211,4 @@ const TR = {
     return [];
   },
 };
-const TRF = { game: ['tagline', 'description', 'genre', 'richDefault'], dlc: ['title', 'description'], news: ['title', 'text'], promo: ['title', 'text', 'badge'], maint: ['message'], payment: ['name', 'info', 'note'], hist: ['changelog'], btn: ['label'], link: ['label'], sale: ['title', 'text'], launcher: ['notes'] };
+const TRF = { game: ['tagline', 'description', 'genre', 'richDefault', 'ageWhy'], dlc: ['title', 'description'], news: ['title', 'text'], promo: ['title', 'text', 'badge'], maint: ['message'], payment: ['name', 'info', 'note'], hist: ['changelog'], btn: ['label'], link: ['label'], sale: ['title', 'text'], launcher: ['notes'] };

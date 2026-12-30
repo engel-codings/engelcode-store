@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -43,7 +43,7 @@ async function countOpen() {
 }
 function showTab() {
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, accounts: tAccounts, home: tHome, shield: tShield }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, accounts: tAccounts, home: tHome, shield: tShield }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -99,7 +99,8 @@ function gameForm() {
   <div class="box"><h3>Grunddaten</h3><div class="f2">${inp('title', 'Titel', 60)}${isNew ? inp('id', 'Kennung <em>klein, ohne Leerzeichen – z. B. rostwald</em>', 30) : `<div class="fl"><span>Kennung</span><div class="in ro" data-notr>${esc(f.id)}</div></div>`}</div>
     <div class="f3">${inp('genre', 'Genre', 60, 'Survival · Simulation')}${inp('developer', 'Entwickler', 40, 'EngelCode')}${inp('releaseDate', 'Erscheinungsdatum', 10, '', 'date')}</div>
     ${inp('tagline', 'Kurzbeschreibung', 120, 'Ein Satz, der neugierig macht')}${area('description', 'Beschreibung <em>Markdown: ## Überschrift, - Aufzählung, **fett**</em>', 6000, 10)}
-    <div class="f3">${inp('tagsText', 'Tags <em>mit Komma getrennt</em>', 200, 'Survival, Autos, Open World')}<label class="fl">Status<select class="in" data-g="status"><option value="released" ${f.status !== 'comingsoon' ? 'selected' : ''}>Veröffentlicht</option><option value="comingsoon" ${f.status === 'comingsoon' ? 'selected' : ''}>Demnächst</option></select></label><label class="fl">Altersfreigabe (USK)<select class="in" data-g="age">${['', '0', '6', '12', '16', '18'].map((a) => `<option value="${a}" ${String(f.age ?? '') === a ? 'selected' : ''}>${a ? 'USK ' + a : '–'}</option>`).join('')}</select></label></div>
+    ${inp('ageWhy', 'Grund für die Altersangabe <em>steht direkt neben dem Alter</em>', 120, 'z. B. Horror, Blut, Gewalt')}
+    <div class="f3">${inp('tagsText', 'Tags <em>mit Komma getrennt</em>', 200, 'Survival, Autos, Open World')}<label class="fl">Status<select class="in" data-g="status"><option value="released" ${f.status !== 'comingsoon' ? 'selected' : ''}>Veröffentlicht</option><option value="comingsoon" ${f.status === 'comingsoon' ? 'selected' : ''}>Demnächst</option></select></label><label class="fl">Alter (eigene Einschätzung)<select class="in" data-g="age">${['', '0', '6', '12', '16', '18'].map((a) => `<option value="${a}" ${String(f.age ?? '') === a ? 'selected' : ''}>${a ? (a === '0' ? 'Ohne Beschränkung' : 'Ab ' + a) : '–'}</option>`).join('')}</select></label></div>
     <div class="checks">${[['featured', 'Groß auf der Startseite'], ['hidden', 'Versteckt'], ['markNew', 'Als „Neu“ markieren'], ['offlineMode', 'Hat Offline-Modus']].map(([k, l]) => `<label class="check"><input type="checkbox" data-g="${k}" ${f[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
     <div class="f3"><div class="fl"><span>Spielmodi</span><div class="checks">${Object.entries(MODES).map(([k, l]) => `<label class="check"><input type="checkbox" data-gm="${k}" ${(f.modes || []).includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>
       <div class="fl"><span>Sprachen</span><div class="checks">${Object.entries(LANGNAMES).map(([k, l]) => `<label class="check"><input type="checkbox" data-gl="${k}" ${(f.languages || []).includes(k) ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>${inp('priority', 'Reihenfolge <em>höher = weiter vorne</em>', 4, '0', 'number')}</div></div>
@@ -157,7 +158,7 @@ async function saveGame() {
   for (const l of f.links) if (l.url && !/^https?:\/\//i.test(l.url)) return toast(`Link „${l.label}“: Die Adresse muss mit https:// beginnen.`, 'error');
   const mt = f.maintenance || {}; const maint = { active: !!mt.active, message: String(mt.message || '').trim(), until: mt.until ? new Date(mt.until).toISOString() : null };
   const ok = await run('Speichere ' + f.title, async () => {
-    const fields = { title: f.title.trim(), tagline: f.tagline || '', description: f.description || '', genre: f.genre || '', developer: f.developer || 'EngelCode', releaseDate: f.releaseDate || '', status: f.status, age: f.age || '', tags: f.tags, featured: !!f.featured, hidden: !!f.hidden, markNew: !!f.markNew, offlineMode: !!f.offlineMode,
+    const fields = { title: f.title.trim(), tagline: f.tagline || '', description: f.description || '', genre: f.genre || '', developer: f.developer || 'EngelCode', releaseDate: f.releaseDate || '', status: f.status, age: f.age || '', ageWhy: String(f.ageWhy || '').trim(), tags: f.tags, featured: !!f.featured, hidden: !!f.hidden, markNew: !!f.markNew, offlineMode: !!f.offlineMode,
       modes: f.modes, languages: f.languages, priority: parseInt(f.priority, 10) || 0, cover: f.cover || '', hero: f.hero || '', logo: f.logo || '', screenshots: f.screenshots || [], videos: f.videos || [], pricing, maintenance: maint,
       links: f.links.filter((l) => l.url), requirements: f.requirements,
       playName: String(f.playName || '').trim(), richDefault: String(f.richDefault || '').trim(), discordAppId: String(f.discordAppId || '').trim() };
@@ -170,7 +171,7 @@ async function saveGame() {
     await GH.updateCatalog((c) => {
       c.games = c.games || []; let g = c.games.find((x) => x.id === f.id);
       if (!g) { g = { id: f.id, history: [], dlcs: [] }; c.games.push(g); }
-      Object.assign(g, tmp); for (const k of ['playName', 'richDefault', 'discordAppId']) if (!g[k]) { delete g[k]; delete g[k + '_en']; delete g[k + '_ru']; } if (hist.length) g.history = hist; if (dlcs.length) g.dlcs = dlcs.map((d) => ({ ...(g.dlcs || []).find((x) => x.id === d.id), ...d }));
+      Object.assign(g, tmp); for (const k of ['playName', 'richDefault', 'discordAppId', 'ageWhy']) if (!g[k]) { delete g[k]; delete g[k + '_en']; delete g[k + '_ru']; } if (hist.length) g.history = hist; if (dlcs.length) g.dlcs = dlcs.map((d) => ({ ...(g.dlcs || []).find((x) => x.id === d.id), ...d }));
       g.updated = new Date().toISOString(); delete g.tagsText;
     }, `Website-Studio: ${f.title}`);
   });
@@ -381,13 +382,23 @@ function userCardHtml(u, reportId) {
   return `<div class="box ucard"><div class="prof"><span class="av"><b>${esc((u.name || '?').slice(0, 1).toUpperCase())}</b></span><div><b data-notr>${esc(u.name)}</b><small data-notr>${esc(u.email || 'E-Mail unbekannt')} · ${esc(u.code)}</small></div>${u.ban ? `<span class="pill warn">${u.ban.type === 'perma' ? 'Dauerhaft gesperrt' : 'Gesperrt bis ' + dateShort(u.ban.until)}</span>` : ''}</div>
     <div class="kv"><span>Verwarnungen</span><b>${u.warnings}</b></div>${u.history.map((h) => `<div class="kv"><span>${{ warn: 'Verwarnung', tempban: 'Zeitsperre', permaban: 'Dauersperre', unban: 'Entsperrt' }[h.action] || esc(h.action)}${h.days ? ` (${h.days} Tage)` : ''}</span><b data-notr>${esc(h.reason || '')} · ${fmtTime(h.t)}</b></div>`).join('')}
     <label class="fl" style="margin-top:12px">Grund<input class="in" id="modReason" maxlength="200" placeholder="z. B. Beleidigungen im Chat"></label>
-    <div class="btnrow"><button class="btn sm" data-sx="mod" data-a="warn" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Verwarnen</button><select class="in" id="modDays" style="width:auto;height:34px"><option value="1">1 Tag</option><option value="3">3 Tage</option><option value="7" selected>7 Tage</option><option value="30">30 Tage</option></select><button class="btn sm" data-sx="mod" data-a="tempban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Zeitsperre</button><button class="btn sm danger" data-sx="mod" data-a="permaban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Dauerhaft sperren</button>${u.ban ? `<button class="btn sm ghost" data-sx="mod" data-a="unban" data-u="${esc(u.id)}">Entsperren</button>` : ''}</div>
+    <div class="btnrow"><button class="btn sm" data-sx="mod" data-a="warn" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Verwarnen</button><select class="in" id="modDays" style="width:auto;height:34px"><option value="1">1 Tag</option><option value="3">3 Tage</option><option value="7" selected>7 Tage</option><option value="30">30 Tage</option></select><button class="btn sm" data-sx="mod" data-a="tempban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Zeitsperre</button><button class="btn sm danger" data-sx="mod" data-a="permaban" data-u="${esc(u.id)}" data-r="${esc(reportId || '')}">Dauerhaft sperren</button>${u.ban ? `<button class="btn sm ghost" data-sx="mod" data-a="unban" data-u="${esc(u.id)}">Entsperren</button>` : ''}<button class="btn sm ghost" data-sx="moddev" data-u="${esc(u.id)}">PC &amp; Anschluss</button></div>
+    <label class="check"><input type="checkbox" id="modDev" checked> Beim Sperren auch den PC sperren (kein anderes Konto kann dort spielen)</label><label class="check"><input type="checkbox" id="modIp" checked> Neue Konten über seinen Internetanschluss sperren (höchstens 30 Tage)</label><div id="modDevOut"></div>
     <p class="note">Der Spieler bekommt automatisch eine E-Mail (über Gmail).</p></div>`;
+}
+async function deviceApi(op, body) { const r = await fetch('/api/device/' + op, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (await Auth.token()) }, body: JSON.stringify(body) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Fehler ' + r.status); return d; }
+async function deviceInfo(u) { // welche Konten teilen sich PC oder Anschluss?
+  const out = $('#modDevOut'); out.innerHTML = '<p class="mut">Lade …</p>';
+  try {
+    const d = await deviceApi('info', { uid: u }); const who = async (l) => (l.length ? (await Promise.all(l.slice(0, 8).map((x) => DB.get(`players/${x}/name`).catch(() => null)))).map((n) => `<b data-notr>${esc(n || '?')}</b>`).join(', ') : 'keine');
+    out.innerHTML = `<p class="note">${d.blocked.hw || d.blocked.ip ? `<b>${[d.blocked.hw && 'PC gesperrt', d.blocked.ip && 'Anschluss für neue Konten gesperrt'].filter(Boolean).join(' · ')}</b>` : d.pc ? 'PC und Anschluss sind bekannt und nicht gesperrt.' : 'Noch nichts bekannt. Der Spieler war noch nicht mit Launcher 2.1 oder neuer online.'}<br>Weitere Konten auf diesem PC: ${await who(d.samePc)}<br>Weitere Konten an diesem Anschluss: ${await who(d.sameNet)}</p>`;
+  } catch (e) { out.innerHTML = `<p class="mut">${esc(e.message)}</p>`; }
 }
 async function modAct(a, u, r) {
   const reason = $('#modReason')?.value.trim() || ''; const days = parseInt($('#modDays')?.value, 10) || 7;
   if (a !== 'unban' && !reason) return toast('Bitte einen Grund eintragen.', 'error');
   if (!confirm({ warn: 'Spieler verwarnen?', tempban: `Spieler für ${days} Tage sperren?`, permaban: 'Spieler dauerhaft sperren?', unban: 'Sperre aufheben?' }[a])) return;
+  const device = $('#modDev')?.checked !== false, ip = $('#modIp')?.checked !== false; const until = a === 'tempban' ? Date.now() + days * 86400000 : null;
   try {
     const by = Auth.user.id;
     if (a === 'warn') await DB.post(`moderation/${u}/warnings`, { reason, t: SV, by });
@@ -396,6 +407,10 @@ async function modAct(a, u, r) {
     if (a === 'unban') await DB.del(`moderation/${u}/ban`);
     await DB.post(`moderation/${u}/history`, { action: a, reason, days: a === 'tempban' ? days : null, t: SV, by, report: r || null });
     if (r) await DB.patch(`reports/${r}`, { status: 'done', action: a, handled: SV }).catch(() => {});
+    if (a !== 'warn') try { // zusätzlich PC und Internetanschluss sperren bzw. freigeben
+      const l = await deviceApi(a === 'unban' ? 'unban' : 'ban', { uid: u, until, reason, device, ip });
+      if (a !== 'unban' && !l.hw && !l.ip && (device || ip)) toast('PC und Anschluss sind noch nicht bekannt. Sie werden gesperrt, sobald sich der Spieler wieder meldet.');
+    } catch (e) { toast('Konto erledigt, PC und Anschluss noch nicht: ' + e.message, 'error'); }
     toast('Erledigt', 'ok');
     const usr = await findUserById(u);
     if (usr.email) await sendNotice({ uid: u, kind: a, reason, days });
@@ -483,19 +498,27 @@ async function publishRelease(id) {
 }
 
 // ---------- Rechnungen & E-Mail ----------
+function tLegal() {
+  const l = ECPages.legal(C()); const inp = (k, t, max, ph = '') => `<label class="fl">${t}<input class="in" data-lg="${k}" maxlength="${max}" value="${esc(l[k] || '')}" placeholder="${ph}" data-notr></label>`;
+  return `<h1 class="sh">Rechtliches</h1><p class="mut">Diese Angaben stehen für alle sichtbar im Impressum, in der Datenschutzerklärung, in den AGB und beim Widerruf.</p>
+    <div class="box"><div class="f2">${inp('name', 'Name', 80)}${inp('brand', 'Marke', 60)}</div><div class="f2">${inp('street', 'Straße und Hausnummer', 80)}${inp('city', 'PLZ und Ort', 80)}</div><div class="f2">${inp('email', 'E-Mail', 80)}${inp('phone', 'Telefon <em>optional</em>', 40)}</div>
+      <div class="f2">${inp('taxId', 'USt-IdNr. oder Wirtschafts-IdNr. <em>nur wenn vorhanden</em>', 60)}<label class="fl">Umsatzsteuer<select class="in" data-lg="tax"><option value="">Kein Hinweis</option><option value="klein" ${l.tax === 'klein' ? 'selected' : ''}>Kleinunternehmer (§ 19 UStG)</option><option value="ust" ${l.tax === 'ust' ? 'selected' : ''}>Mit Umsatzsteuer</option></select></label></div>
+      <label class="fl">Jugendschutzbeauftragte Person <em>Name und Kontakt</em><textarea class="in" data-lg="youth" rows="2" maxlength="300" data-notr>${esc(l.youth || '')}</textarea></label><button class="btn primary" data-sx="savelegal">Speichern</button></div>
+    <div class="box"><h3>Seiten ansehen</h3><div class="btnrow">${Object.entries(ECPages.PAGES).map(([p, x]) => `<a class="btn ghost sm" href="${p}" data-link>${x[0].split(':')[0]}</a>`).join('')}</div><p class="note">Die Texte sind Vorlagen und keine Rechtsberatung. Lass sie vor dem ersten Verkauf prüfen.</p></div>`;
+}
 async function tBilling() {
   let s = {}, inv = {}, st = {}; let err = '';
   try { s = (await DB.get('billing/settings')) || {}; inv = (await DB.get('billing/invoices')) || {}; } catch (e) { err = e.status === 401 ? 'Die Firebase-Regel für „billing“ fehlt noch (siehe Chat mit Claude).' : e.message; }
   try { st = await (await fetch('/api/mail/status')).json(); } catch {}
   const list = Object.values(inv).sort((a, b) => (b.date || 0) - (a.date || 0));
   return `<h1 class="sh">Rechnungen &amp; E-Mail</h1>${err ? `<div class="callout">⚠️ ${esc(err)}</div>` : ''}
-    <div class="box"><h3>E-Mail-Versand</h3><div class="kv"><span>Absender</span><b data-notr>${esc(st.from || '–')}</b></div><div class="kv"><span>Status</span><b>${st.configured ? '<span class="pill ok">Eingerichtet</span>' : '<span class="pill warn">Gmail-App-Passwort fehlt noch</span>'}</b></div>
+    <div class="box"><h3>E-Mail-Versand</h3><div class="kv"><span>Absender</span><b data-notr>${esc(st.from || '–')}</b></div><div class="kv"><span>Status</span><b>${st.configured ? '<span class="pill ok">Eingerichtet</span>' : '<span class="pill warn">Noch nicht eingerichtet</span>'}</b></div>
       <p class="note" style="margin-top:10px">Automatisch verschickt werden: die Rechnung (PDF) nach dem Freischalten, ein Hinweis beim Ablehnen einer Kaufanfrage und E-Mails bei Verwarnung oder Sperre.</p>
       <div class="btnrow"><button class="btn ghost" data-sx="mailtest" ${st.configured ? '' : 'disabled'}>Test-E-Mail an mich</button><button class="btn ghost" data-sx="invprev">Rechnungs-Vorschau (PDF)</button></div></div>
     <div class="box"><h3>Rechnungsdaten</h3><p class="note">Name und vollständige Anschrift sind in Deutschland Pflicht auf jeder Rechnung. Ohne Anschrift werden keine Rechnungen verschickt.</p>
       <label class="fl">Name / Firma<input class="in" id="bName" maxlength="80" value="${esc(s.name || 'EngelCode – Max Hofmann')}"></label>
       <label class="fl">Anschrift<textarea class="in" id="bAddr" maxlength="200" rows="3" placeholder="Straße Hausnummer&#10;PLZ Ort">${esc(s.address || '')}</textarea></label>
-      <div class="f3"><label class="fl">E-Mail für Rückfragen<input class="in" id="bMail" type="email" maxlength="80" value="${esc(s.contactEmail || 'engelcode.support@gmail.com')}"></label>
+      <div class="f3"><label class="fl">E-Mail für Rückfragen<input class="in" id="bMail" type="email" maxlength="80" value="${esc(s.contactEmail || 'support@engelcodehub.de')}"></label>
         <label class="fl">Umsatzsteuer<select class="in" id="bTax"><option value="klein" ${s.taxMode !== 'ust' ? 'selected' : ''}>Kleinunternehmer (§ 19 UStG)</option><option value="ust" ${s.taxMode === 'ust' ? 'selected' : ''}>Mit Umsatzsteuer</option></select></label>
         <label class="fl">Steuersatz %<input class="in" id="bRate" type="number" min="0" max="30" value="${esc(s.vatRate ?? 19)}"></label></div>
       <label class="fl">Steuernummer oder USt-IdNr. <em>bei Umsatzsteuer Pflicht</em><input class="in" id="bTaxId" maxlength="40" value="${esc(s.taxId || '')}"></label>
@@ -579,6 +602,7 @@ document.addEventListener('click', async (e) => {
     case 'rdone': await DB.patch(`reports/${d.r}`, { status: 'done', handled: SV }).catch((er) => toast(er.message, 'error')); countOpen(); return showTab();
     case 'ruser': case 'rfind': { const out = $('#ruOut'); try { const u = k === 'ruser' ? await findUserById(d.u) : await findUser($('#ruQ').value); out.innerHTML = userCardHtml(u, d.r); out.scrollIntoView({ behavior: 'smooth' }); } catch (er) { out.innerHTML = `<p class="mut">${esc(er.message)}</p>`; } return; }
     case 'mod': return modAct(d.a, d.u, d.r);
+    case 'moddev': return deviceInfo(d.u);
     case 'savelauncher': return saveLauncher();
     case 'acc': return accDetail(d.u);
     case 'acctab': ST.accTab = d.v; return showTab();
@@ -587,6 +611,7 @@ document.addEventListener('click', async (e) => {
     case 'reinv': { if (b.textContent.includes('RE-') && !confirm('Rechnung erneut an den Spieler senden?')) return; b.disabled = true; await sendInvoice(d.u, d.g, true); b.disabled = false; return showTab(); }
     case 'mailtest': try { const r = await mailApi('test'); toast(`Test-E-Mail an ${r.to} verschickt ✓`, 'ok'); } catch (er) { toast(er.message, 'error'); } return;
     case 'invprev': try { const r = await mailApi('preview'); const bin = atob(r.pdf); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); window.open(URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })), '_blank'); } catch (er) { toast(er.message, 'error'); } return;
+    case 'savelegal': { const v = {}; $$('[data-lg]').forEach((i) => { const x = i.value.trim(); if (x) v[i.dataset.lg] = x; }); if (!v.name || !v.street || !v.city || !v.email) return toast('Name, Straße, Ort und E-Mail sind Pflicht.', 'error'); return run('Rechtliches speichern', () => GH.updateCatalog((c) => { c.legal = v; }, 'Rechtliche Angaben')); }
     case 'savebilling': { const v = { name: $('#bName').value.trim(), address: $('#bAddr').value.trim(), contactEmail: $('#bMail').value.trim(), taxMode: $('#bTax').value, vatRate: parseInt($('#bRate').value, 10) || 19, taxId: $('#bTaxId').value.trim(), footer: $('#bFoot').value.trim() };
       if (!v.name || !v.address) return toast('Bitte Name und Anschrift eintragen.', 'error'); if (v.taxMode === 'ust' && !v.taxId) return toast('Mit Umsatzsteuer brauchst du eine Steuernummer oder USt-IdNr.', 'error');
       try { await DB.put('billing/settings', v); toast('Rechnungsdaten gespeichert', 'ok'); } catch (er) { toast(er.status === 401 ? 'Die Firebase-Regel für „billing“ fehlt noch.' : er.message, 'error'); } return; }

@@ -1,12 +1,12 @@
 extends Node
-## EngelCode Shield – Schutz-Modul für Godot-4-Spiele (Version 1.0)
+## EngelCode Shield – Schutz-Modul für Godot-4-Spiele (Version 1.1)
 ##
 ## Einbau (einmalig, dauert 2 Minuten):
 ##   1. Datei nach res://addons/engelcode/engelcode_shield.gd kopieren
 ##   2. Projekt > Projekteinstellungen > Autoload: Datei hinzufügen, Name „EngelCodeShield“,
 ##      in der Liste UNTER „EngelCodeHub“
 ##   3. GAME_ID (wie in engelcode_hub.gd) und SAVE_SALT (eigener langer Zufallstext) eintragen. SAVE_SALT danach NIE mehr ändern!
-##   4. Bei kostenpflichtigen Spielen REQUIRE_PASS auf true stellen
+##   4. REQUIRE_PASS auf true lassen: Dann startet das Spiel nur mit Unterschrift des EngelCode-Servers (offline gilt der letzte Ausweis 7 Tage)
 ##
 ## Was es macht:
 ##   - signierter „Herzschlag“ zum Launcher (eigener Thread, läuft auch in Ladebildschirmen) -> Speedhacks fallen auf
@@ -17,14 +17,14 @@ extends Node
 
 signal shield_ready(level: String)            ## Schutz aktiv: "standard" oder "strict"
 signal tampered(code: String, detail: String) ## Eingriff erkannt (memory / save / speed / eigene Codes)
-signal kick(seconds: int, reason: String)     ## Spiel wird gleich beendet (nur Stufe „streng“) – das Speichern löst EngelCodeHub.before_forced_quit aus
+signal kick(seconds: int, reason: String)     ## Spiel wird gleich beendet – das Speichern löst EngelCodeHub.before_forced_quit aus
 signal pass_checked(ok: bool, info: Dictionary)
 
 const GAME_ID := "boellerbude"
 const SAVE_SALT := "BITTE-EIGENEN-LANGEN-ZUFALLSTEXT-EINTRAGEN"
-const REQUIRE_PASS := false
-const SDK := "godot-1.0"
-const BEAT_SECONDS := 10.0
+const REQUIRE_PASS := true
+const SDK := "godot-1.1"
+const BEAT_SECONDS := 5.0
 const SAVE_HEAD := "ECS1"
 const PUBLIC_KEY := """-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyaMjtpEesyfTCwuhZrLg
@@ -52,6 +52,7 @@ var _queue: Array = []
 var _crypto := Crypto.new()
 var _reported := {}
 var _kicked := false
+var _start_tries := 0
 
 
 # ======================================================================
@@ -205,9 +206,17 @@ func request_pass(nonce := "") -> void:
 
 func _pass_done(ok: bool, p: String) -> void:
 	pass_token = p if ok else ""
+	if _start_tries > 0:   # Pflicht-Prüfung beim Start läuft noch
+		if ok:
+			_start_tries = 0
+		elif _start_tries < 3:   # kurze Störung? noch zweimal versuchen
+			_start_tries += 1
+			await get_tree().create_timer(3.0, true, false, true).timeout
+			request_pass()
+			return
+		else:
+			_block_no_pass()
 	pass_checked.emit(ok, pass_info if ok else {})
-	if not ok and REQUIRE_PASS and not OS.has_feature("editor"):
-		_block_no_pass()
 
 func _b64url(s: String) -> PackedByteArray:
 	s = s.replace("-", "+").replace("_", "/")
@@ -243,9 +252,9 @@ func _check_pass(p: String, nonce: String) -> bool:
 	return true
 
 const TEXTS := {
-	"de": ["Lizenz konnte nicht bestätigt werden", "Bitte prüfe deine Internetverbindung, aktualisiere den EngelCode Hub und starte das Spiel neu.", "Zum EngelCode Hub"],
-	"en": ["License could not be confirmed", "Please check your internet connection, update EngelCode Hub and restart the game.", "Open EngelCode Hub"],
-	"ru": ["Не удалось подтвердить лицензию", "Проверь интернет, обнови EngelCode Hub и перезапусти игру.", "Открыть EngelCode Hub"],
+	"de": ["Zugang konnte nicht bestätigt werden", "Bitte prüfe deine Internetverbindung, aktualisiere den EngelCode Hub und starte das Spiel neu.", "Zum EngelCode Hub"],
+	"en": ["Access could not be confirmed", "Please check your internet connection, update EngelCode Hub and restart the game.", "Open EngelCode Hub"],
+	"ru": ["Не удалось подтвердить доступ", "Проверь интернет, обнови EngelCode Hub и перезапусти игру.", "Открыть EngelCode Hub"],
 }
 func _block_no_pass() -> void:
 	var t: Array = TEXTS.get(OS.get_environment("EC_HUB_LANG"), TEXTS["de"])
@@ -261,11 +270,15 @@ func _block_no_pass() -> void:
 # ======================================================================
 #  Ab hier nichts ändern: Verbindung zum Launcher
 # ======================================================================
+## Wie in engelcode_hub.gd: Nur das offene Projekt im Editor zählt als Entwickler-Start
+static func _is_dev() -> bool:
+	return OS.has_feature("editor") and not FileAccess.file_exists("res://project.binary")
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if SAVE_SALT.begins_with("BITTE"):
 		push_warning("EngelCode Shield: Bitte SAVE_SALT in engelcode_shield.gd eintragen.")
-	if OS.has_feature("editor") and OS.get_environment("EC_HUB_FORCE") == "":
+	if _is_dev() and OS.get_environment("EC_HUB_FORCE") == "":
 		return
 	_ticket = OS.get_environment("EC_HUB_TICKET")
 	for a in OS.get_cmdline_args() + OS.get_cmdline_user_args():
@@ -276,6 +289,7 @@ func _ready() -> void:
 	if _ticket == "":
 		return   # ohne Launcher gestartet – darum kümmert sich EngelCodeHub
 	if REQUIRE_PASS:
+		_start_tries = 1
 		request_pass()
 	var k := OS.get_environment("EC_SHIELD_KEY")
 	OS.unset_environment("EC_SHIELD_KEY")
@@ -381,9 +395,9 @@ func _on_kick(seconds: int, reason: String) -> void:
 	kick.emit(seconds, reason)
 	var hub := get_node_or_null("/root/EngelCodeHub")
 	if hub and hub.has_method("_start_quit"):
-		hub._start_quit(seconds, "EngelCode Shield: " + reason)   # zeigt den Countdown, speichert (before_forced_quit) und beendet
+		hub._start_quit(seconds, "EngelCode Shield: " + reason, 2)   # zeigt den Countdown, speichert (before_forced_quit) und beendet
 	else:
-		await get_tree().create_timer(maxf(seconds, 5.0)).timeout
+		await get_tree().create_timer(maxf(seconds, 2.0)).timeout
 		get_tree().quit()
 
 # Das störende Programm wurde rechtzeitig geschlossen – Countdown wieder weg

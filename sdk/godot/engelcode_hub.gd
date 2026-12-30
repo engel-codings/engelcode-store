@@ -1,5 +1,5 @@
 extends Node
-## EngelCode Hub SDK für Godot 4
+## EngelCode Hub SDK für Godot 4 (Version 1.1)
 ##
 ## Einbau (einmalig):
 ##   1. Diese Datei ins Projekt kopieren, z. B. nach res://addons/engelcode/engelcode_hub.gd
@@ -16,7 +16,8 @@ extends Node
 ##   - Ankündigungen, Update-Hinweise und Live-Einstellungen kommen sofort ins laufende Spiel
 ##   - Freunde (dieselben wie im Hub und in Orbit): Liste, einladen, Status/Lobby setzen, Beitreten
 ##   - Texte im Spiel in der Sprache des Launchers (Deutsch, Englisch, Russisch)
-##   - Im Godot-Editor ist alles abgeschaltet, damit du normal testen kannst.
+##   - Wird der Hub geschlossen, speichert das Spiel nach kurzer Zeit und beendet sich
+##   - In deinem Projekt im Godot-Editor ist alles abgeschaltet, damit du normal testen kannst (das fertige Spiel lässt sich so nicht öffnen).
 
 signal ready_ok(user_name: String)          ## Prüfung bestanden – das Spiel darf laufen
 signal announcement(title: String, text: String)
@@ -31,8 +32,8 @@ signal join_game(target: Dictionary)         ## Spieler will einem Freund beitre
 signal join_requested(uid: String, name: String)  ## Ein Freund möchte deinem Spiel beitreten -> accept_join(uid) / decline_join(uid)
 
 const GAME_ID := "rostwald"
-const HUB_DOWNLOAD := "https://engel-codings.github.io/engelcode-store/"
-const POLL_SECONDS := 30.0
+const HUB_DOWNLOAD := "https://engelcodehub.de/download"
+const POLL_SECONDS := 10.0
 
 var user_name := ""
 var user_id := ""
@@ -192,10 +193,15 @@ func cloud_list() -> void:
 		h.queue_free(), CONNECT_ONE_SHOT)
 	h.request("http://127.0.0.1:%d/v1/saves?ticket=%s" % [_port, _ticket])
 
+## Nur das offene Projekt im Editor zählt als Entwickler-Start. Ein fertiges Spiel enthält immer project.binary –
+## wird seine .pck mit einem Godot-Editor geöffnet, gilt trotzdem: nur über den Hub.
+static func _is_dev() -> bool:
+	return OS.has_feature("editor") and not FileAccess.file_exists("res://project.binary")
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_ui()
-	if OS.has_feature("editor") and OS.get_environment("EC_HUB_FORCE") == "":
+	if _is_dev() and OS.get_environment("EC_HUB_FORCE") == "":
 		active = true
 		user_name = "Entwickler"
 		ready_ok.emit(user_name)
@@ -273,12 +279,13 @@ func _on_poll(result: int, code: int, _h: PackedStringArray, body: PackedByteArr
 	if result == HTTPRequest.RESULT_SUCCESS and code == 402:
 		_block(_t("not_owned"), _t("not_owned_text"), _t("to_store"), "engelcode://game/" + GAME_ID)
 		return
+	if result == HTTPRequest.RESULT_SUCCESS and code == 403 and str(_parse(body).get("reason", "")) == "banned":
+		_start_quit(10, _t("banned"))
+		return
 	if result != HTTPRequest.RESULT_SUCCESS or code != 200:
 		_fails += 1
-		if _fails == 2:
-			_toast(_t("hub_lost_title"), _t("hub_lost_text"))
-		if _fails >= 4:
-			_start_quit(60, _t("hub_closed"))
+		if _fails >= 2:   # zweimal hintereinander keine Antwort: der Hub ist zu
+			_start_quit(15, _t("hub_closed"))
 		return
 	_fails = 0
 	var d := _parse(body)
@@ -290,12 +297,15 @@ func _on_poll(result: int, code: int, _h: PackedStringArray, body: PackedByteArr
 		live_config_changed.emit(live)
 	var up = d.get("update", {})
 	var mt = d.get("maintenance", {})
-	if mt is Dictionary and mt.get("active", false):
+	if mt is Dictionary and mt.get("active", false) and mt.get("shield", false):
+		_start_quit(int(mt.get("secondsLeft", 10)), str(mt.get("message", "EngelCode Shield")), 2)
+	elif mt is Dictionary and mt.get("active", false):
 		_start_quit(int(mt.get("secondsLeft", 300)), _t("maint") + ": " + str(mt.get("message", "")))
 	elif up is Dictionary and up.get("available", false) and not up.get("offlineOnly", false):
 		_start_quit(int(up.get("secondsLeft", 300)), _t("mandatory") % str(up.get("version", "")))
-	elif _quit_at > 0 and _quit_reason != _t("hub_closed"):
-		_quit_at = -1.0   # Wartung wurde wieder beendet
+	elif _quit_at > 0:
+		_quit_at = -1.0   # Wartung beendet, Programm geschlossen oder Hub wieder da
+		_quit_reason = ""
 		_banner.visible = false
 
 func _handle_news(d: Dictionary) -> void:
@@ -304,11 +314,12 @@ func _handle_news(d: Dictionary) -> void:
 			_toast(str(a.get("title", "")), str(a.get("text", "")), a.get("level", "") == "important")
 			announcement.emit(str(a.get("title", "")), str(a.get("text", "")))
 
-func _start_quit(seconds: int, reason: String) -> void:
-	if _quit_at > 0 and _quit_reason == reason:
+func _start_quit(seconds: int, reason: String, least := 10) -> void:
+	var at: float = Time.get_ticks_msec() / 1000.0 + maxi(seconds, least)
+	if _quit_at > 0 and (_quit_reason == reason or _quit_at <= at):   # der frühere Zeitpunkt gewinnt
 		return
 	_quit_reason = reason
-	_quit_at = Time.get_ticks_msec() / 1000.0 + max(seconds, 10)
+	_quit_at = at
 	_banner.visible = true
 	_toast(reason, _t("quit_soon"), true)
 

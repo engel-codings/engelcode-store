@@ -4,6 +4,9 @@
 // geheimer Wert bei Cloudflare (SMTP_PASS) – nie im Code und nie im Browser.
 import { WorkerMailer } from 'worker-mailer';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { BanStore, hashes, store } from './devices.js';
+import { site } from './seo.js';
+export { BanStore };
 
 const PROJECT = 'orbit-game-8f095';
 const OWNER = 'ut9GJlm8XyZZNhBjwZzsA81vnKj2';
@@ -35,10 +38,14 @@ async function fb(token, method, path, body, headers = {}) {
 }
 
 // ---------- E-Mail ----------
-async function sendMail(env, { to, name, subject, html, text, attachments }) {
-  if (!env.SMTP_USER || !env.SMTP_PASS) throw new Error('E-Mail ist noch nicht eingerichtet (Gmail-App-Passwort fehlt).');
-  const mailer = await WorkerMailer.connect({ host: 'smtp.gmail.com', port: 465, secure: true, authType: 'plain', credentials: { username: env.SMTP_USER, password: env.SMTP_PASS } });
-  try { await mailer.send({ from: { name: 'EngelCode', email: env.SMTP_USER }, to: { name: name || to, email: to }, reply: { name: 'EngelCode Support', email: env.SMTP_USER }, subject, html, text, attachments }); }
+const SUPPORT = 'support@engelcodehub.de';
+// Sobald bei Cloudflare das Geheimnis MAIL_PASS (Passwort des STRATO-Postfachs) liegt, kommen alle E-Mails direkt von support@engelcodehub.de.
+// Bis dahin verschickt Gmail, Antworten landen trotzdem bei support@engelcodehub.de.
+const mailBox = (env) => (env.MAIL_PASS ? { host: 'smtp.strato.de', user: SUPPORT, pass: env.MAIL_PASS } : env.SMTP_USER && env.SMTP_PASS ? { host: 'smtp.gmail.com', user: env.SMTP_USER, pass: env.SMTP_PASS } : null);
+async function sendMail(env, { to, name, subject, html, text, attachments, reply }) {
+  const m = mailBox(env); if (!m) throw new Error('E-Mail ist noch nicht eingerichtet.');
+  const mailer = await WorkerMailer.connect({ host: m.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: m.user, password: m.pass } });
+  try { await mailer.send({ from: { name: 'EngelCode', email: m.user }, to: { name: name || to, email: to }, reply: reply || { name: 'EngelCode Support', email: SUPPORT }, subject, html, text, attachments }); }
   finally { try { await mailer.close(); } catch {} }
 }
 function shell(title, body, foot = '') {
@@ -168,12 +175,42 @@ async function shieldKeys(env) {
 }
 async function shieldPublic(env) { const { PUB } = await shieldKeys(env); const b = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('spki', PUB)))); return `-----BEGIN PUBLIC KEY-----\n${b.match(/.{1,64}/g).join('\n')}\n-----END PUBLIC KEY-----\n`; }
 async function catalogNow() { const r = await fetch(STORE_RAW, { cf: { cacheTtl: 60, cacheEverything: true } }); if (!r.ok) throw new Error('Katalog nicht erreichbar'); return r.json(); }
-async function shieldPass(env, token, uid, body) {
+// ---------- Sperren: Konto, PC und Internetanschluss ----------
+const API_KEY = 'AIzaSyDehLuW3rirZSso_FjJzf6P1vxOjFIoGRs'; // öffentlicher Firebase-Schlüssel (steht auch im Launcher)
+async function createdAt(token) { const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: token }) }); const d = await r.json().catch(() => ({})); return Number(d.users?.[0]?.createdAt) || 1; }
+const activeBan = (b) => (b && (b.type === 'perma' || (Number(b.until) || 0) > Date.now()) ? { until: b.type === 'perma' ? null : Number(b.until), reason: b.reason || '' } : null);
+async function deviceCheck(env, req, token, uid, hw) {
+  const h = await hashes(env, req, hw); if (!uid) return store(env, 'check', h);
+  let fbBan; try { fbBan = activeBan((await fb(token, 'GET', `moderation/${uid}/ban`)).data); } catch { fbBan = undefined; } // Datenbank kurz weg: vorhandene Sperren gelten weiter
+  const a = { uid, ...h, fbBan, exempt: uid === OWNER }; let r = await store(env, 'check', a); if (r.needCreated) r = await store(env, 'check', { ...a, created: await createdAt(token) }); return r;
+}
+async function deviceAdmin(env, op, body) {
+  const uid = String(body.uid || '').replace(/[^\w-]/g, '').slice(0, 128); if (!uid) throw new Error('Spieler fehlt'); if (uid === OWNER && op === 'ban') throw new Error('Das Owner-Konto kann nicht gesperrt werden.');
+  return store(env, op, { uid, until: Number(body.until) || null, reason: String(body.reason || ''), device: body.device !== false, ip: body.ip !== false });
+}
+
+// ---------- Formulare: Support und Widerruf (ohne Anmeldung) ----------
+const line = (s, n) => String(s || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
+async function form(env, req, kind, b) {
+  if (b.website) return { ok: true }; // Falle für Spam-Programme
+  const name = line(b.name, 80), email = line(b.email, 120); if (!name) throw new Error('Bitte gib deinen Namen an.'); if (!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/.test(email)) throw new Error('Bitte gib eine gültige E-Mail-Adresse an.');
+  const text = String(b.text || '').trim().slice(0, 4000), contract = line(b.contract, 200); if (kind === 'contact' ? text.length < 5 : !contract) throw new Error(kind === 'contact' ? 'Bitte schreib eine Nachricht.' : 'Bitte gib an, welchen Kauf du widerrufen möchtest.');
+  if (!(await store(env, 'limit', { ip: (await hashes(env, req, [])).ip })).ok) throw new Error('Zu viele Nachrichten. Bitte versuche es später noch einmal oder schreib an ' + SUPPORT + '.');
+  const when = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'long', timeStyle: 'medium' }); const p = (t) => `<p style="line-height:1.6;white-space:pre-wrap">${t}</p>`; const reply = { name, email };
+  if (kind === 'contact') { const topic = (globalThis.ECPages.TOPICS.find((x) => x[0] === b.topic) || [0, 'Allgemeine Frage'])[1]; const html = shell('Neue Nachricht: ' + topic, p(`<b>Von:</b> ${esc(name)} (${esc(email)})\n<b>Eingang:</b> ${when}`) + p(esc(text))); await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', reply, subject: `[Support] ${topic} – ${name}`, html, text: toText(html) }); return { ok: true }; }
+  const facts = p(`<b>Erklärung:</b> Hiermit widerrufe ich den unten genannten Vertrag.\n<b>Name:</b> ${esc(name)}\n<b>Vertrag:</b> ${esc(contract)}\n<b>E-Mail:</b> ${esc(email)}\n<b>Eingang:</b> ${when} Uhr`);
+  const own = shell('Widerruf eingegangen', facts); await sendMail(env, { to: SUPPORT, name: 'EngelCode Support', reply, subject: `[Widerruf] ${contract} – ${name}`.slice(0, 200), html: own, text: toText(own) });
+  const html = shell('Dein Widerruf ist eingegangen', p('Hallo ' + esc(name) + ',') + p('wir bestätigen den Eingang deines Widerrufs mit folgendem Inhalt:') + facts + p('Wir prüfen ihn jetzt und melden uns bei dir. Diese E-Mail bestätigt nur den Eingang.'));
+  let mailed = true; try { await sendMail(env, { to: email, name, subject: 'Eingangsbestätigung deines Widerrufs', html, text: toText(html) }); } catch { mailed = false; } return { ok: true, when, mailed };
+}
+
+async function shieldPass(env, token, uid, body, req) {
   const game = String(body.game || '').replace(/[^\w-]/g, '').slice(0, 60); const nonce = String(body.nonce || '').replace(/[^\w-]/g, '').slice(0, 64);
   const [cat, ban, name] = await Promise.all([catalogNow(), fb(token, 'GET', `moderation/${uid}/ban`).then((r) => r.data).catch((e) => { if (e.status === 401) return null; throw e; }), fb(token, 'GET', `players/${uid}/name`).then((r) => r.data).catch(() => null)]);
   const now = Date.now();
   if (ban && (ban.type === 'perma' || (Number(ban.until) || 0) > now)) return json({ error: 'Konto gesperrt', reason: 'banned' }, 403);
   const g = (cat.games || []).find((x) => x.id === game); if (!g) return json({ error: 'Unbekanntes Spiel', reason: 'unknown_game' }, 404);
+  const dev = await deviceCheck(env, req, token, uid, body.hw).catch(() => ({ ok: true })); if (!dev.ok) return json({ error: 'Gesperrt', reason: 'banned', why: dev.why, until: dev.until }, 403);
   const paid = !!(g.pricing && g.pricing.paid);
   if (paid && uid !== OWNER) { const lic = (await fb(token, 'GET', `licenses/${uid}/${game}`)).data; if (!lic) return json({ error: 'Nicht gekauft', reason: 'not_owned' }, 402); }
   const { PRIV: key } = await shieldKeys(env); const iat = Math.floor(now / 1000);
@@ -195,24 +232,31 @@ async function shieldVerify(env, body) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    if (url.pathname === '/api/mail/status') return json({ configured: !!(env.SMTP_USER && env.SMTP_PASS), from: env.SMTP_USER || null });
+    if (!url.pathname.startsWith('/api/')) return site(req, env);
+    if (url.pathname === '/api/mail/status') return json({ configured: !!mailBox(env), from: mailBox(env)?.user || null, own: !!env.MAIL_PASS });
     if (url.pathname === '/api/shield/key') { try { return new Response(await shieldPublic(env), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }); } catch (e) { return json({ error: e.message }, 500); } }
     if (req.method !== 'POST') return json({ error: 'Nur POST' }, 405);
     if (Number(req.headers.get('content-length') || 0) > 64 * 1024) return json({ error: 'Zu groß' }, 413);
     if (url.pathname === '/api/shield/verify') return shieldVerify(env, await req.json().catch(() => ({}))).catch(() => json({ ok: false, reason: 'error' }, 500));
+    const fm = /^\/api\/(contact|widerruf)$/.exec(url.pathname); if (fm) { try { return json(await form(env, req, fm[1], await req.json().catch(() => ({})))); } catch (e) { return json({ error: e.message }, 400); } }
+    if (url.pathname === '/api/account/forget') { try { const uid = await verify((req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '')); return json(await store(env, 'forget', { uid })); } catch (e) { return json({ error: e.message }, 401); } }
+    if (url.pathname === '/api/device/check') { // ohne Anmeldung = Vorprüfung vor dem Registrieren
+      const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''); let uid = ''; if (token) try { uid = await verify(token); } catch (e) { return json({ error: e.message, reason: 'login' }, 401); }
+      try { return json(await deviceCheck(env, req, token, uid, (await req.json().catch(() => ({}))).hw)); } catch (e) { return json({ error: e.message }, 502); }
+    }
     if (url.pathname === '/api/shield/pass') {
       const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''); let uid;
       try { uid = await verify(token); } catch (e) { return json({ error: e.message, reason: 'login' }, 401); }
-      try { return await shieldPass(env, token, uid, await req.json().catch(() => ({}))); } catch (e) { return json({ error: e.message }, 502); }
+      try { return await shieldPass(env, token, uid, await req.json().catch(() => ({})), req); } catch (e) { return json({ error: e.message }, 502); }
     }
     try {
       const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       const uid = await verify(token); if (uid !== OWNER) return json({ error: 'Nur für den Owner.' }, 403);
       const body = await req.json().catch(() => ({}));
+      const dv = /^\/api\/device\/(ban|unban|info)$/.exec(url.pathname); if (dv) return json(await deviceAdmin(env, dv[1], body));
       if (url.pathname === '/api/mail/invoice') return json(await sendInvoice(env, token, body));
       if (url.pathname === '/api/mail/notice') return json(await sendNotice(env, token, body));
-      if (url.pathname === '/api/mail/test') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const html = shell('Test-E-Mail', '<p style="line-height:1.6">Wenn du das liest, funktioniert der E-Mail-Versand über Gmail. 🎉</p>'); await sendMail(env, { to: s.contactEmail || env.SMTP_USER, subject: 'EngelCode – Test-E-Mail', html, text: toText(html) }); return json({ ok: true, to: s.contactEmail || env.SMTP_USER }); }
+      if (url.pathname === '/api/mail/test') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const html = shell('Test-E-Mail', '<p style="line-height:1.6">Wenn du das liest, funktioniert der E-Mail-Versand. 🎉</p>'); await sendMail(env, { to: s.contactEmail || SUPPORT, subject: 'EngelCode – Test-E-Mail', html, text: toText(html) }); return json({ ok: true, to: s.contactEmail || env.SMTP_USER }); }
       if (url.pathname === '/api/mail/preview') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const inv = { nr: 'RE-VORSCHAU', title: 'Rostwald', name: 'Max Mustermann', email: 'kunde@beispiel.de', code: 'ABC123', price: 9.99, currency: 'EUR', method: 'PayPal', ref: 'EC-ABC123-ROSTWALD', date: Date.now(), amounts: amounts(9.99, s) }; return json({ pdf: await invoicePdf(inv, { name: s.name || 'Dein Name', address: s.address || 'Deine Anschrift', ...s }) }); }
       return json({ error: 'Unbekannt' }, 404);
     } catch (e) { return json({ error: e.message || String(e) }, e.message === 'Nicht angemeldet' || /Anmeldung/.test(e.message) ? 401 : 400); }

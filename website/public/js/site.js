@@ -157,6 +157,7 @@ async function pageHome() {
       }
       return '';
     }).join('')}
+    ${ECPages.homeText(Catalog.data)}
     <section class="band"><img src="/assets/mark.svg" alt=""><div><h2>Ein Launcher. Alle Spiele von EngelCode.</h2><p>Automatische Updates, Freunde, Chat, Cloud-Spielstände und ein Konto für alles.</p></div>${dlButtons()}</section>`;
 }
 function pageDeals() {
@@ -165,9 +166,15 @@ function pageDeals() {
     ${games.length ? `<div class="grid" style="margin-top:26px">${games.map(gameCard).join('')}</div>` : '<div class="empty"><h3>Gerade keine Angebote</h3><p>Schau bald wieder vorbei.</p></div>'}`;
 }
 
+/** Spiele ab 18: erst das Alter bestätigen lassen */
+function ageGate(g) {
+  return `<div class="empty big agegate"><span class="agebig">18</span><h1>Bist du mindestens 18 Jahre alt?</h1><h3 data-notr>${esc(g.title)}</h3><p class="mut">Dieses Spiel ist nur für Erwachsene.${g.ageWhy ? ` <span data-notr>${esc(loc(g, 'ageWhy'))}</span>` : ''}</p>
+    <div class="btnrow" style="justify-content:center"><button class="btn primary" data-age18>Ja, ich bin mindestens 18</button><a class="btn ghost" href="/" data-link>Nein, zurück</a></div></div>`;
+}
+const ageBadge = (g) => (g.age === '' || g.age == null ? '' : `<div class="agebadge a${+g.age}"><b>${+g.age || 0}</b><span><b>${ECPages.ageText(g)}</b>${g.ageWhy ? `<small data-notr>${esc(loc(g, 'ageWhy'))}</small>` : ''}</span></div>`);
 function pageGame(id) {
   const g = Catalog.game(id); if (!g || g.hidden) return pageNotFound();
-  document.title = `${g.title} – EngelCode`;
+  if (+g.age >= 18 && !store.get('age18') && !Auth.isOwner()) return ageGate(g);
   const media = [...(g.videos || []).map((v) => ({ v })), ...[g.hero, ...(g.screenshots || [])].filter(Boolean).map((i) => ({ i }))];
   const mi = Math.min(S.mediaIdx || 0, Math.max(0, media.length - 1)); const cur = media[mi];
   const q = isPaid(g) ? quote(g) : null; const L = launcherInfo();
@@ -193,13 +200,14 @@ function pageGame(id) {
     ${req.minimum || req.recommended ? `<h2 class="h2">Systemanforderungen</h2><div class="req">${reqCol(req.minimum, 'Mindestens')}${reqCol(req.recommended, 'Empfohlen')}</div>` : ''}
   </div>
   <aside class="gpside">
+    ${ageBadge(g)}
     <div class="sprice">${g.status === 'comingsoon' ? '<span class="pill light">Demnächst</span>' : isPaid(g) ? (owns(g) && Auth.user && !Auth.isOwner() ? '<span class="owned">In deiner Bibliothek</span>' : `${priceTag(q)}${q.old && q.label ? `<small>${esc(q.label)}${q.until ? ' · endet ' + endsIn(q.until) : ''}</small>` : ''}`) : '<b class="free">Kostenlos</b>'}</div>
     ${action}
     ${g.status !== 'comingsoon' ? `<a class="btn ghost block" href="/download" data-link>${ICON.dl} EngelCode Hub herunterladen</a>` : ''}
     ${links}
     ${webShieldNote(g)}
     <p class="note">Gespielt wird im EngelCode Hub – mit deinem EngelCode-Konto. Dasselbe Konto gilt für den Launcher, die Website und alle Spiele.</p>
-    <div class="info">${[['Bewertung', g.status !== 'comingsoon' ? `<span class="rtag" data-rtag="${esc(g.id)}"></span>` : ''], ['Entwickler', g.developer || 'EngelCode'], ['Genre', loc(g, 'genre')], ['Version', g.version], ['Download', g.builds?.x64?.size ? size(g.builds.x64.size) : ''], ['Erschienen', g.releaseDate ? date(g.releaseDate) : ''], ['Spielmodi', (g.modes || []).map((m) => i18n.tr(MODES[m] || m)).join(', ')], ['Sprachen', (g.languages || []).map((l) => i18n.tr(LANGNAMES[l] || l)).join(', ')], ['Plattform', g.builds?.x64 && g.builds?.ia32 ? 'Windows 32/64 Bit' : g.builds?.x64 ? 'Windows 64 Bit' : g.status === 'comingsoon' ? '' : 'Windows'], ['Altersfreigabe', g.age && g.age !== '0' ? 'USK ' + g.age : g.age === '0' ? 'USK 0' : '']].filter(([, v]) => v).map(([k, v]) => `<div class="kv"><span>${k}</span><b>${k === 'Bewertung' ? v : esc(v)}</b></div>`).join('')}</div>
+    <div class="info">${[['Bewertung', g.status !== 'comingsoon' ? `<span class="rtag" data-rtag="${esc(g.id)}"></span>` : ''], ['Entwickler', g.developer || 'EngelCode'], ['Genre', loc(g, 'genre')], ['Version', g.version], ['Download', g.builds?.x64?.size ? size(g.builds.x64.size) : ''], ['Erschienen', g.releaseDate ? date(g.releaseDate) : ''], ['Spielmodi', (g.modes || []).map((m) => i18n.tr(MODES[m] || m)).join(', ')], ['Sprachen', (g.languages || []).map((l) => i18n.tr(LANGNAMES[l] || l)).join(', ')], ['Plattform', g.builds?.x64 && g.builds?.ia32 ? 'Windows 32/64 Bit' : g.builds?.x64 ? 'Windows 64 Bit' : g.status === 'comingsoon' ? '' : 'Windows'], ['Alter (eigene Einschätzung)', g.age === '' || g.age == null ? '' : i18n.tr(ECPages.ageText(g))]].filter(([, v]) => v).map(([k, v]) => `<div class="kv"><span>${k}</span><b>${k === 'Bewertung' ? v : esc(v)}</b></div>`).join('')}</div>
   </aside></div></div>`;
 }
 function patchHtml(g, h, open = false) {
@@ -257,7 +265,7 @@ function authBox(mode = 'login') {
       <label class="fl">E-Mail<input class="in" name="email" type="email" autocomplete="email" required></label>
       ${mode !== 'reset' ? `<label class="fl">Passwort${mode === 'login' ? '<a class="fr" data-auth-mode="reset">Vergessen?</a>' : ''}<input class="in" name="pw" type="password" autocomplete="${mode === 'register' ? 'new-password' : 'current-password'}" required minlength="6"></label>` : ''}
       ${mode === 'register' ? '<label class="fl">Passwort wiederholen<input class="in" name="pw2" type="password" autocomplete="new-password" required></label>' : ''}
-      <div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
+      ${mode === 'register' ? '<label class="check"><input type="checkbox" name="ok" required> <span>Ich akzeptiere die <a href="/agb" target="_blank">AGB</a> und die <a href="/regeln" target="_blank">Community-Regeln</a>. Bin ich unter 16, sind meine Eltern einverstanden.</span></label><p class="note">Wie wir deine Daten verarbeiten, steht in der <a href="/datenschutz" target="_blank">Datenschutzerklärung</a>.</p>' : ''}<div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
     <p class="aswitch">${mode === 'login' ? 'Noch kein Konto? <a data-auth-mode="register">Jetzt registrieren</a>' : 'Schon ein Konto? <a data-auth-mode="login">Anmelden</a>'}</p></div>`;
 }
 function loginModal(mode = 'login') { modal(authBox(mode), 'auth'); }
@@ -268,7 +276,7 @@ function pageAccount() {
   return `<div class="ph"><h1>Mein Konto</h1></div><div class="acc">
     <div class="box"><div class="prof"><span class="av" style="--h:${[...u.name].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc(u.name.slice(0, 1).toUpperCase())}</b></span><div><b data-notr>${esc(u.name)}</b><small data-notr>${esc(u.email || '')}</small></div></div>
       <div class="kv"><span>Freundescode</span><b data-notr>${esc(u.code)}</b></div><div class="kv"><span>Anmeldung</span><b>${u.google ? 'Google-Konto' : 'E-Mail & Passwort'}</b></div>
-      <div class="btnrow"><button class="btn ghost" data-acc="rename">Spielernamen ändern</button>${!u.google ? '<button class="btn ghost" data-acc="pw">Passwort ändern</button>' : ''}<button class="btn ghost" data-acc="logout">Abmelden</button></div></div>
+      <div class="btnrow"><button class="btn ghost" data-acc="rename">Spielernamen ändern</button>${!u.google ? '<button class="btn ghost" data-acc="pw">Passwort ändern</button>' : ''}<button class="btn ghost" data-acc="logout">Abmelden</button>${Auth.isOwner() ? '' : '<button class="btn ghost danger" data-acc="delete">Konto löschen</button>'}</div></div>
     <div class="box"><h3>Meine Käufe</h3>${pend.map(([id, p]) => `<div class="kv"><span data-notr>${esc(title(id))}</span><b><span class="pill warn">Zahlung wird geprüft</span> <small data-notr>${esc(p.ref || '')}</small></b></div>`).join('')}${lic.map(([id, l]) => `<div class="kv"><span data-notr>${esc(title(id))}</span><b><span class="pill ok">${l.by === 'key' ? 'Schlüssel eingelöst' : 'Gekauft'}</span></b></div>`).join('') || (pend.length ? '' : '<p class="mut">Noch keine Käufe. Kostenlose Spiele kannst du direkt im Launcher spielen.</p>')}
       <div class="btnrow"><button class="btn ghost" data-acc="redeem">Spielschlüssel einlösen</button></div></div>
     <div class="box"><h3>EngelCode Hub</h3><p class="mut">Mit diesem Konto meldest du dich im Launcher und in allen Spielen von EngelCode an.</p>${dlButtons()}</div>
@@ -289,7 +297,7 @@ function buyDialog(gid, did) {
     ${pay.length ? `<div class="fl"><span>Zahlungsart wählen</span>${pay.map((p, i) => `<label class="pm"><input type="radio" name="pm" value="${esc(p.id)}" ${i ? '' : 'checked'}><span class="pmi">${pmIcon(p.type)}</span><span><b>${esc(loc(p, 'name'))}</b>${loc(p, 'note') ? `<small>${esc(loc(p, 'note'))}</small>` : ''}</span></label>`).join('')}</div>
       ${(Catalog.data.coupons || []).length ? `<div class="coupon"><input class="in" id="cpIn" maxlength="30" placeholder="Rabattcode" value="${esc(BUY.code)}" data-notr><button class="btn ghost" data-buyx="coupon">Anwenden</button></div>` : ''}
       <label class="check"><input type="checkbox" id="buyOk"> <span>Ich möchte das Spiel sofort nach der Zahlung nutzen und stimme zu, dass EngelCode vor Ablauf der Widerrufsfrist mit der Bereitstellung beginnt. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.</span></label>
-      <button class="btn primary block lg" data-buyx="pay">Weiter zur Zahlung · ${money(q.now, q.cur)}</button>` : !hasKey ? '<p class="mut">Gerade ist keine Zahlungsart verfügbar.</p>' : ''}
+      <p class="note">Es gelten unsere <a href="/agb" target="_blank">AGB</a>. Hier findest du die <a href="/widerruf" target="_blank">Widerrufsbelehrung</a>.</p><button class="btn primary block lg" data-buyx="pay">Zahlungspflichtig bestellen · ${money(q.now, q.cur)}</button>` : !hasKey ? '<p class="mut">Gerade ist keine Zahlungsart verfügbar.</p>' : ''}
     ${hasKey ? `<div class="keybox"><b>🔑 Spielschlüssel einlösen</b><div class="coupon"><input class="in" id="keyIn" maxlength="40" placeholder="XXXXX-XXXXX-XXXXX" data-notr><button class="btn primary" data-buyx="redeem">Einlösen</button></div></div>` : ''}`, 'buy');
 }
 async function doBuy(action) {
@@ -441,6 +449,7 @@ const ROUTES = [
   [/^\/$/, () => pageHome()], [/^\/angebote$/, () => pageDeals()], [/^\/spiel\/([^/]+)$/, (m) => pageGame(decodeURIComponent(m[1]))],
   [/^\/neuigkeiten$/, () => pageNews(new URLSearchParams(location.search).get('f'))], [/^\/neuigkeiten\/(.+)$/, (m) => pageNewsItem(decodeURIComponent(m[1]))],
   [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccount()], [/^\/shield$/, () => pageShieldWeb()],
+  [/^\/(ueber|support|regeln|jugendschutz|impressum|datenschutz|agb|widerruf)$/, (m) => ECPages.page('/' + m[1], Catalog.data)],
   [/^\/studio(\/.*)?$/, () => (typeof pageStudio === 'function' ? pageStudio() : pageNotFound())],
 ];
 let renderSeq = 0;
@@ -450,7 +459,7 @@ async function render(keepScroll, back = 0) {
   let html = null; for (const [re, fn] of ROUTES) { const m = re.exec(path); if (m) { html = await fn(m); break; } }
   if (seq !== renderSeq) return;
   if (html == null) html = pageNotFound();
-  if (!/^\/spiel\//.test(path)) document.title = 'EngelCode – Spiele & EngelCode Hub';
+  document.title = ECPages.meta(path, Catalog.data).title; const can = document.querySelector('link[rel=canonical]'); if (can) can.href = ECPages.HOST + path;
   const v = view(); const y = window.scrollY;
   const swap = () => { v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''} ${keepScroll ? 'still' : ''}">${html}</div>`; jump(keepScroll ? y : back || 0); afterPage(); };
   if (!keepScroll && S.booted) await pageTransition(S.lastPath, path, swap); else swap();
@@ -471,6 +480,7 @@ function headerHtml() {
 document.addEventListener('click', async (e) => {
   const a = e.target.closest('a[data-link]');
   if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.target !== '_blank') { e.preventDefault(); closeModal(); $('#nav').classList.remove('open'); return go(a.getAttribute('href')); }
+  if (e.target.closest('[data-rvback]')) { e.preventDefault(); const f = $('#revokeForm'); f.dataset.step = '1'; f.querySelector('.rv1').hidden = false; f.querySelector('.rv2').innerHTML = ''; f.querySelector('[type=submit]').textContent = 'Weiter'; return; }
   if (e.target.closest('[data-close]') || e.target.id === 'modal') return closeModal();
   if (e.target.closest('[data-auth-open]')) return loginModal();
   const am = e.target.closest('[data-auth-mode]'); if (am) { S.authMode = am.dataset.authMode; if ($('#modal').classList.contains('hidden')) return render(); return loginModal(am.dataset.authMode); }
@@ -487,6 +497,7 @@ document.addEventListener('click', async (e) => {
   if (e.target.closest('[data-torev]')) { $('[data-rev]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (e.target.closest('[data-revmore]')) { S.revMore = true; return fillReviews(); }
   const rd = e.target.closest('[data-rvdel]'); if (rd && Auth.isOwner()) { if (!confirm('Diese Bewertung löschen?')) return; try { await DB.del(`reviews/${rd.dataset.rvdel}/${rd.dataset.u}`); toast('Gelöscht', 'ok'); await loadReviews(rd.dataset.rvdel, true); fillReviews(); fillRatings(); } catch (er) { toast(er.message, 'error'); } return; }
+  if (e.target.closest('[data-age18]')) { store.set('age18', 1); return render(); }
   const b = e.target.closest('[data-buy]'); if (b) return buyDialog(b.dataset.buy, b.dataset.dlc);
   const bx = e.target.closest('[data-buyx]'); if (bx) return doBuy(bx.dataset.buyx);
   if (e.target.closest('#burger')) return $('#nav').classList.toggle('open');
@@ -494,12 +505,44 @@ document.addEventListener('click', async (e) => {
   if (ac) {
     const k = ac.dataset.acc;
     if (k === 'logout') { Auth.logout(); return go('/'); }
+    if (k === 'delete') return deleteDialog();
     if (k === 'redeem') { BUY.g = null; modal(`<h2>Spielschlüssel einlösen</h2><p class="mut">Gib deinen Code ein. Das Spiel ist danach sofort in deinem Launcher.</p><div class="coupon"><input class="in" id="keyIn" maxlength="40" placeholder="XXXXX-XXXXX-XXXXX" data-notr><button class="btn primary" data-buyx="redeem">Einlösen</button></div>`); return; }
     if (k === 'rename') { modal(`<h2>Spielernamen ändern</h2><p class="mut">Jeder Name gibt es nur einmal. Er gilt im Launcher, auf der Website und in allen Spielen.</p><form id="nameForm"><input class="in" name="n" maxlength="20" value="${esc(Auth.user.name)}" required><div class="aerr" id="nerr"></div><button class="btn primary block" type="submit">Speichern</button></form>`); return; }
     if (k === 'pw') { try { await Auth.reset(Auth.user.email); toast('E-Mail zum Ändern des Passworts verschickt.', 'ok'); } catch (er) { toast(er.message, 'error'); } return; }
   }
 });
+// ---------- Konto löschen ----------
+function deleteDialog() {
+  const g = Auth.user.google;
+  modal(`<h2>Konto löschen</h2><p>Dein Profil, dein Spielername, deine Spielstände, Freunde und Bewertungen werden gelöscht. Du verlierst auch den Zugriff auf gekaufte Spiele. Das lässt sich nicht rückgängig machen.</p><p class="note">Rechnungen müssen wir gesetzlich aufbewahren.</p>
+    <form id="delForm">${g ? '<p>Zur Sicherheit meldest du dich gleich noch einmal mit Google an.</p>' : '<label class="fl">Passwort zur Bestätigung<input class="in" name="pw" type="password" autocomplete="current-password" required></label>'}<label class="check"><input type="checkbox" required> <span>Ja, ich möchte mein Konto endgültig löschen.</span></label><div class="aerr" role="status"></div>
+    <div class="btnrow"><button class="btn ghost danger" type="submit">Endgültig löschen</button><button class="btn primary" type="button" data-close>Abbrechen</button></div></form>`);
+}
+async function deleteAccount(pw) {
+  const u = Auth.user; if (u.google) await Auth.google(); else await Auth.login(u.email, pw);
+  if (!Auth.user || Auth.user.id !== u.id) throw new Error('Das war ein anderes Konto. Bitte melde dich mit dem Konto an, das du löschen möchtest.');
+  const drop = (p) => DB.del(p).catch(() => {}); const friends = Object.keys((await DB.get(`friends/${u.id}`).catch(() => null)) || {});
+  await Promise.all(friends.map((f) => drop(`friends/${f}/${u.id}`))); await Promise.all(['launcher', ...(Catalog.data.games || []).map((g) => g.id)].map((t) => drop(`reviews/${t}/${u.id}`)));
+  const nk = keyOf(u.name); if ((await DB.get(`names/${encodeURIComponent(nk)}`).catch(() => null)) === u.id) await drop(`names/${encodeURIComponent(nk)}`);
+  await Promise.all(['saves', 'avatars', 'friends', 'invites', 'queue', 'codes/' + u.code].map((p) => drop(p.startsWith('codes/') ? p : `${p}/${u.id}`)));
+  const token = await Auth.token(); await fetch('/api/account/forget', { method: 'POST', headers: { authorization: 'Bearer ' + token } }).catch(() => {});
+  await drop(`private/${u.id}`); await drop(`players/${u.id}`); await post(`${IDT}delete?key=${CFG.apiKey}`, { idToken: token }); Auth.logout();
+}
+// ---------- Formulare: Support und Widerruf ----------
+async function sendForm(form, path) {
+  const err = form.querySelector('.aerr'), btn = form.querySelector('button[type=submit]'); err.textContent = ''; btn.disabled = true;
+  try { const r = await fetch('/api/' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Senden fehlgeschlagen. Bitte versuche es später noch einmal.'); return d; }
+  catch (e) { err.textContent = e.message; btn.disabled = false; return null; }
+}
 document.addEventListener('submit', async (e) => {
+  const f = e.target;
+  if (f.id === 'delForm') { e.preventDefault(); const err = f.querySelector('.aerr'), b = f.querySelector('[type=submit]'); b.disabled = true; try { await deleteAccount(new FormData(f).get('pw')); closeModal(); headerHtml(); go('/'); toast('Dein Konto wurde gelöscht.', 'ok'); } catch (er) { err.textContent = er.message; b.disabled = false; } return; }
+  if (f.id === 'contactForm') { e.preventDefault(); if (await sendForm(f, 'contact')) f.innerHTML = '<h3>Danke, deine Nachricht ist da.</h3><p>Wir antworten dir per E-Mail.</p>'; return; }
+  if (f.id === 'revokeForm') { // zweistufig: Angaben prüfen, dann bestätigen
+    e.preventDefault();
+    if (f.dataset.step === '1') { const v = Object.fromEntries(new FormData(f)); f.dataset.step = '2'; f.querySelector('.rv1').hidden = true; f.querySelector('.rv2').innerHTML = `<h3>Bitte prüfe deine Angaben</h3><div class="kv"><span>Name</span><b data-notr>${esc(v.name)}</b></div><div class="kv"><span>Kauf</span><b data-notr>${esc(v.contract)}</b></div><div class="kv"><span>E-Mail</span><b data-notr>${esc(v.email)}</b></div><p><a href="#" data-rvback>Angaben ändern</a></p>`; f.querySelector('[type=submit]').textContent = 'Widerruf bestätigen'; return; }
+    const d = await sendForm(f, 'widerruf'); if (d) f.innerHTML = `<h3>Dein Widerruf ist eingegangen</h3><p>${d.mailed === false ? 'Die Bestätigung konnte nicht per E-Mail zugestellt werden. Bitte mache ein Bildschirmfoto von dieser Seite.' : 'Du bekommst gleich eine Eingangsbestätigung per E-Mail.'}</p><p class="note" data-notr>${esc(d.when || '')}</p>`; return;
+  }
   if (e.target.id === 'authForm') {
     e.preventDefault(); const f = new FormData(e.target); const mode = e.target.dataset.mode; const err = $('#aerr'); const btn = e.target.querySelector('button[type=submit]'); err.textContent = '';
     try {

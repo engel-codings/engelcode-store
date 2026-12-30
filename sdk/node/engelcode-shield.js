@@ -1,4 +1,4 @@
-// EngelCode Shield – Modul für Electron-/Node-Spiele (z. B. Orbit für PC). Version 1.0
+// EngelCode Shield – Modul für Electron-/Node-Spiele (z. B. Orbit für PC). Version 1.1
 // Im HAUPTPROZESS benutzen, bevor das Fenster geöffnet wird:
 //   const shield = require('./engelcode-shield')({ gameId: 'orbit' });
 //   const s = await shield.start();                       // { ok, reason, user, level }
@@ -18,7 +18,7 @@ X2DHk+MpL70g2lq4AEzm/ogw0gbY+idhsfhpVpSZnCPJPxbWRByUK+QvMiikmLAd
 igmSJyAPDB6WDZreKnuClcP6ssGK7TYuKHYYpjNbuk3TEKocRW8GEtK9eWNYxZtN
 KwIDAQAB
 -----END PUBLIC KEY-----`;
-const SDK = 'node-1.0';
+const SDK = 'node-1.1';
 
 function checkPass(pass, { gameId, uid = '', nonce = '', key = PUBLIC_KEY } = {}) {
   try {
@@ -43,23 +43,24 @@ class Shield extends EventEmitter {
   async start() {
     const openUrl = `engelcode://${this.ticket ? 'game' : 'play'}/${this.o.gameId}`; if (!this.ticket) return { ok: false, reason: 'no_hub', openUrl };
     const s = await this.call('GET', '/v1/session'); if (s.code !== 200) return { ok: false, reason: s.d.reason || 'no_hub', message: s.d.message, openUrl };
-    if (this.o.requirePass && !(await this.pass())) return { ok: false, reason: 'no_pass', openUrl };
-    if (this.key) { const h = await this.call('POST', '/v1/shield/hello', { sdk: SDK, sig: this.mac(`hello|${this.ticket}|${SDK}`) }); if (h.d.active && h.d.sig === this.mac(`ok|${this.ticket}|${h.d.level}`)) { this.level = h.d.level; this.bt = setInterval(() => this.beat(), 10000); this.beat(); } }
-    this.pt = setInterval(() => this.poll(), 30000); return { ok: true, user: s.d.user, level: this.level, live: s.d.live };
+    if (this.o.requirePass !== false && !(await this.passTry())) return { ok: false, reason: 'no_pass', openUrl };
+    if (this.key) { const h = await this.call('POST', '/v1/shield/hello', { sdk: SDK, sig: this.mac(`hello|${this.ticket}|${SDK}`) }); if (h.d.active && h.d.sig === this.mac(`ok|${this.ticket}|${h.d.level}`)) { this.level = h.d.level; this.bt = setInterval(() => this.beat(), 5000); this.beat(); } }
+    this.pt = setInterval(() => this.poll(), 10000); return { ok: true, user: s.d.user, level: this.level, live: s.d.live };
   }
   async beat() {
     const n = ++this.n, t = Math.round(performance.now()); const r = await this.call('POST', '/v1/shield/beat', { n, t, sig: this.mac(`beat|${this.ticket}|${n}|${t}`) });
     if (r.d.kick && r.d.sig === this.mac(`ok|${this.ticket}|${n}|1`)) this.quit(r.d.kick.secondsLeft, 'EngelCode Shield: ' + r.d.kick.reason); else if (r.d.ok) this.clear('EngelCode Shield');
   }
   async poll() {
-    const r = await this.call('GET', '/v1/poll'); if (r.code === 402) return this.quit(10, 'Spiel nicht gekauft'); if (r.code !== 200) { if (++this.fails >= 4) this.quit(60, 'EngelCode Hub wurde geschlossen'); return; }
+    const r = await this.call('GET', '/v1/poll'); if (r.code === 402) return this.quit(10, 'Spiel nicht gekauft'); if (r.code === 403 && r.d.reason === 'banned') return this.quit(10, 'Konto gesperrt'); if (r.code !== 200) { if (++this.fails >= 2) this.quit(15, 'EngelCode Hub wurde geschlossen'); return; }
     this.fails = 0; for (const a of r.d.announcements || []) this.emit('news', a); const m = r.d.maintenance || {}, u = r.d.update || {};
     if (m.active) this.quit(m.secondsLeft, m.shield ? m.message : 'Wartungsarbeiten: ' + m.message); else if (u.available && !u.offlineOnly) this.quit(u.secondsLeft, 'Pflicht-Update ' + u.version); else this.clear('');
   }
-  quit(seconds, reason) { if (this.quitting === reason) return; this.quitting = reason; this.emit('quit', { seconds: Math.max(5, Number(seconds) || 5), reason }); }
+  quit(seconds, reason) { const s = Math.max(2, Number(seconds) || 2), at = Date.now() + s * 1000; if (this.quitting && (this.quitting === reason || this.quitAt <= at)) return; this.quitting = reason; this.quitAt = at; this.emit('quit', { seconds: s, reason }); } // der frühere Zeitpunkt gewinnt
   clear(only) { if (!this.quitting || (only && !this.quitting.includes(only))) return; this.quitting = null; this.emit('clear'); }
   report(code, detail = '') { detail = String(detail).slice(0, 120); return this.key ? this.call('POST', '/v1/shield/event', { code, detail, sig: this.mac(`event|${this.ticket}|${code}|${detail}`) }) : null; }
   async pass(nonce = '') { const r = await this.call('GET', '/v1/shield/pass?nonce=' + encodeURIComponent(nonce)); const info = r.d.pass && checkPass(r.d.pass, { gameId: this.o.gameId, uid: this.uid, nonce }); return info ? { token: r.d.pass, ...info } : null; }
+  async passTry() { for (let i = 0; i < 3; i++) { if (i) await new Promise((r) => setTimeout(r, 3000)); const p = await this.pass(); if (p) return p; } return null; } // kurze Störung? noch zweimal versuchen
   stop() { clearInterval(this.bt); clearInterval(this.pt); }
 }
 module.exports = (o) => new Shield(o); module.exports.checkPass = checkPass;

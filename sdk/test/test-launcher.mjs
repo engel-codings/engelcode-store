@@ -7,7 +7,8 @@
 //   --kick  20    nach 20 Sekunden „Spiel wird beendet“ (30 s Countdown) – das Spiel muss vorher speichern und sich selbst schließen
 //   --clear 10    10 Sekunden nach dem Kick Entwarnung geben – das Spiel muss weiterlaufen
 //   --timeout 60  Spiel nach 60 Sekunden beenden (Standard)
-// Hinweis: Echte Ausweise unterschreibt nur der EngelCode-Server. Mit REQUIRE_PASS = true MUSS hier „Lizenz konnte nicht bestätigt werden“ erscheinen.
+// Hinweis: Echte Ausweise unterschreibt nur der EngelCode-Server. Mit REQUIRE_PASS = true MUSS hier nach etwa 10 Sekunden „Zugang konnte nicht bestätigt werden“ erscheinen.
+// Für die übrigen Prüfungen REQUIRE_PASS kurz auf false stellen und vor dem Export wieder auf true.
 import http from 'node:http'; import crypto from 'node:crypto'; import { spawn } from 'node:child_process';
 const A = process.argv.slice(2); const cut = A.indexOf('--'); const opt = {}; for (let i = 0; i < (cut < 0 ? A.length : cut); i += 2) opt[A[i].replace(/^--/, '')] = A[i + 1]; const cmd = cut < 0 ? [] : A.slice(cut + 1);
 if (!opt.game || !cmd.length) { console.log('Aufruf: node test-launcher.mjs --game <id> --version <x.y.z> [--level standard|strict|off|old] [--kick s] [--clear s] [--timeout s] -- <spiel> [argumente]'); process.exit(1); }
@@ -37,5 +38,5 @@ srv.listen(47820, '127.0.0.1', () => {
   if (opt.kick) setTimeout(() => { kickAt = Date.now() + 30000; log('→ Kick ausgelöst (30 s)'); if (opt.clear) setTimeout(() => { kickAt = 0; log('→ Entwarnung'); }, opt.clear * 1000); }, opt.kick * 1000);
   setTimeout(() => { byUs = true; c.kill(); }, (Number(opt.timeout) || 60) * 1000);
   c.on('exit', (code) => { const s = (Date.now() - t0) / 1000; log(byUs ? 'Zeit um – Spiel beendet' : `Spiel hat sich selbst beendet (Code ${code})`); console.log('\nErgebnis');
-    const row = (ok, t) => console.log(ok ? '  ✓' : '  ✗', t); row(R.session, 'Anmeldung beim Launcher'); if (on) { row(!!R.hello, `Shield-Modul verbunden${R.hello ? ' (' + R.hello + ')' : ''}`); row(R.beats >= Math.floor(s / 10) - 2 && R.beats > 0, `Herzschläge: ${R.beats} in ${Math.round(s)} s (etwa alle 10 s)`); row(!R.bad, 'Unterschriften stimmen'); } console.log('  Meldungen vom Spiel:', R.events.length ? R.events.join(' | ') : 'keine', '| Ausweis-Anfragen:', R.pass); if (opt.kick && !opt.clear) row(!byUs, 'Spiel hat sich nach dem Kick selbst beendet'); if (opt.kick && opt.clear) row(byUs, 'Spiel lief nach der Entwarnung weiter'); process.exit(0); });
+    const row = (ok, t) => console.log(ok ? '  ✓' : '  ✗', t); row(R.session, 'Anmeldung beim Launcher'); if (on) { row(!!R.hello, `Shield-Modul verbunden${R.hello ? ' (' + R.hello + ')' : ''}`); row(R.beats >= Math.floor(s / 10) - 2 && R.beats > 0, `Herzschläge: ${R.beats} in ${Math.round(s)} s (etwa alle 5 s)`); row(!R.bad, 'Unterschriften stimmen'); } console.log('  Meldungen vom Spiel:', R.events.length ? R.events.join(' | ') : 'keine', '| Ausweis-Anfragen:', R.pass); if (opt.kick && !opt.clear) row(!byUs, 'Spiel hat sich nach dem Kick selbst beendet'); if (opt.kick && opt.clear) row(byUs, 'Spiel lief nach der Entwarnung weiter'); process.exit(0); });
 });

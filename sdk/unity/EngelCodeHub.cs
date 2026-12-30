@@ -1,4 +1,4 @@
-// EngelCode Hub + Shield – Modul für Unity-Spiele (Version 1.0, Unity 2021 oder neuer, Windows)
+// EngelCode Hub + Shield – Modul für Unity-Spiele (Version 1.1, Unity 2021 oder neuer, Windows)
 //
 // Einbau (einmalig):
 //   1. Datei nach Assets/EngelCode/EngelCodeHub.cs kopieren – mehr ist nicht nötig, das Modul startet sich selbst.
@@ -23,10 +23,10 @@ public class EngelCodeHub : MonoBehaviour
 {
     public const string GameId = "rauhnacht";
     public const string SaveSalt = "BITTE-EIGENEN-LANGEN-ZUFALLSTEXT-EINTRAGEN";
-    public const bool RequirePass = false;           // bei kostenpflichtigen Spielen: true
-    public const string HubDownload = "https://engelcode.hofmannmaxhofmann.workers.dev/download";
-    const string Sdk = "unity-1.0";
-    const int BeatMs = 10000, PollMs = 30000;
+    public const bool RequirePass = true;            // nur mit Unterschrift des EngelCode-Servers (offline gilt der letzte Ausweis 7 Tage)
+    public const string HubDownload = "https://engelcodehub.de/download";
+    const string Sdk = "unity-1.1";
+    const int BeatMs = 5000, PollMs = 10000;
     const string KeyN = "yaMjtpEesyfTCwuhZrLg1ldInxdx9VOUHcNk+pJrVitUuz/VrvKOAOQxsLNm4gS0eEiHb+LoeTZO1SuPxxGlJToS7+syjtQuXiTdVg4hIJbDsLHvbmIpNMUy97iPQKb9pa9TUYqUckXpZ5UShQTfaKToaaim253dYJ97UGh8vqT+G1tlPDueGAy5LP0/F5NUFC5xsykO946VpmVypeqSX2DHk+MpL70g2lq4AEzm/ogw0gbY+idhsfhpVpSZnCPJPxbWRByUK+QvMiikmLAdigmSJyAPDB6WDZreKnuClcP6ssGK7TYuKHYYpjNbuk3TEKocRW8GEtK9eWNYxZtNKw=="; // öffentlicher Schlüssel des EngelCode-Servers
     const string KeyE = "AQAB";
 
@@ -117,7 +117,8 @@ public class EngelCodeHub : MonoBehaviour
             {
                 nextPoll = now + PollMs; var p = Http("GET", "/v1/poll", null, out code);
                 if (code == 402) { _main.Enqueue(NotOwned); return; }
-                if (code != 200) { if (++fails >= 4) _main.Enqueue(() => StartQuit(60, T("EngelCode Hub wurde geschlossen", "EngelCode Hub was closed", "EngelCode Hub закрыт"))); }
+                if (code == 403 && Str(p, "reason") == "banned") _main.Enqueue(() => StartQuit(10, T("Konto gesperrt", "Account suspended", "Аккаунт заблокирован")));
+                else if (code != 200) { if (++fails >= 2) _main.Enqueue(() => StartQuit(15, T("EngelCode Hub wurde geschlossen", "EngelCode Hub was closed", "EngelCode Hub закрыт"))); }
                 else
                 {
                     fails = 0; object mo, uo; p.TryGetValue("maintenance", out mo); p.TryGetValue("update", out uo); var m = mo as Dictionary<string, object>; var up = uo as Dictionary<string, object>;
@@ -155,12 +156,17 @@ public class EngelCodeHub : MonoBehaviour
     {
         new Thread(() =>
         {
-            int code; var d = Http("GET", "/v1/shield/pass?nonce=" + Uri.EscapeDataString(nonce), null, out code);
-            var p = code == 200 ? Str(d, "pass") : ""; var info = CheckPass(p, nonce, UserId, KeyN); bool ok = info != null;
+            int code; string p = ""; Dictionary<string, object> info = null;
+            for (int i = 0; i < 3 && info == null; i++) // kurze Störung? noch zweimal versuchen
+            {
+                if (i > 0) Thread.Sleep(3000); var d = Http("GET", "/v1/shield/pass?nonce=" + Uri.EscapeDataString(nonce), null, out code);
+                p = code == 200 ? Str(d, "pass") : ""; info = CheckPass(p, nonce, UserId, KeyN);
+            }
+            bool ok = info != null;
             _main.Enqueue(() =>
             {
                 PassToken = ok ? p : ""; PassInfo = info ?? new Dictionary<string, object>(); PassChecked?.Invoke(ok);
-                if (!ok && RequirePass) Block(T("Lizenz konnte nicht bestätigt werden", "License could not be confirmed", "Не удалось подтвердить лицензию"), T("Bitte prüfe deine Internetverbindung, aktualisiere den EngelCode Hub und starte das Spiel neu.", "Please check your internet connection, update EngelCode Hub and restart the game.", "Проверь интернет, обнови EngelCode Hub и перезапусти игру."), "EngelCode Hub", "engelcode://game/" + GameId);
+                if (!ok && RequirePass) Block(T("Zugang konnte nicht bestätigt werden", "Access could not be confirmed", "Не удалось подтвердить доступ"), T("Bitte prüfe deine Internetverbindung, aktualisiere den EngelCode Hub und starte das Spiel neu.", "Please check your internet connection, update EngelCode Hub and restart the game.", "Проверь интернет, обнови EngelCode Hub и перезапусти игру."), "EngelCode Hub", "engelcode://game/" + GameId);
             });
         }) { IsBackground = true }.Start();
     }
@@ -237,8 +243,8 @@ public class EngelCodeHub : MonoBehaviour
         Block(T("EngelCode Hub benötigt", "EngelCode Hub required", "Нужен EngelCode Hub"), T("Dieses Spiel startet über den EngelCode Hub. Öffnet er sich nicht, lade ihn kostenlos herunter.", "This game starts via EngelCode Hub. If it does not open, download it for free.", "Игра запускается через EngelCode Hub. Если он не открылся, скачай его бесплатно."), T("Herunterladen", "Download", "Скачать"), HubDownload);
     }
     static void Block(string title, string text, string button, string url) { _blockTitle = title; _blockText = text; _blockButton = button; _blockUrl = url; SetPaused(true); }
-    static void StartQuit(int seconds, string reason) { if (_quitAt > 0 && _quitReason == reason) return; _quitReason = reason; _quitAt = Time.realtimeSinceStartup + Mathf.Max(seconds, 5); }
-    static void ClearQuit(string only) { if (_quitAt < 0 || only != "" && !_quitReason.Contains(only) || only == "" && _quitReason.Contains("Hub")) return; _quitAt = -1; }
+    static void StartQuit(int seconds, string reason) { float at = Time.realtimeSinceStartup + Mathf.Max(seconds, 2); if (_quitAt > 0 && (_quitReason == reason || _quitAt <= at)) return; _quitReason = reason; _quitAt = at; } // der frühere Zeitpunkt gewinnt
+    static void ClearQuit(string only) { if (_quitAt < 0 || only != "" && !_quitReason.Contains(only)) return; _quitAt = -1; }
 
     void Update()
     {
