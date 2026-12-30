@@ -834,14 +834,17 @@
           }
         }
       },
-      "version": "0.5.0"
+      "version": "0.5.0",
+      "ageWhy": "Horror, Blut, Gewalt, okkulte Themen",
+      "ageWhy_en": "Horror, blood, violence, occult themes",
+      "ageWhy_ru": "Ужасы, кровь, насилие, оккультные темы"
     }
   ],
   "announcements": [],
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-29T20:54:55.020Z",
+  "updated": "2026-12-30T02:11:24.000Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1031,5 +1034,13 @@
       "Cheat Engine"
     ],
     "ignore": []
+  },
+  "legal": {
+    "name": "Max Hofmann",
+    "brand": "EngelCode",
+    "street": "Cronsbruchstr. 1",
+    "city": "31691 Seggebruch",
+    "country": "Deutschland",
+    "email": "support@engelcodehub.de"
   }
 }
