@@ -1,7 +1,8 @@
 // Veröffentlicht alle bereitliegenden Spieldateien. Läuft nur in GitHub Actions (Knopf "Spiel veröffentlichen").
 // Jeder Zweig upload/<spiel>-<version>-<x64|ia32> enthält auftrag.json und die ZIP in Teilen (teil-01, teil-02 …).
 // Der Launcher liegt als upload/launcher-<version> bereit, mit beiden Installern (Ordner x64 und ia32) in einem Zweig.
-// Ablauf je Zweig: zusammensetzen → Prüfsumme prüfen → Release + ZIP → Shield-Dateiliste → Katalog → Zweig löschen.
+// Ablauf je Spielversion: 64 und 32 Bit zusammensetzen → Prüfsummen prüfen → Release + ZIPs → Shield-Dateilisten → Katalog → Zweige löschen.
+// 64 und 32 Bit einer Version gehen mit EINEM Katalog-Eintrag genau gleichzeitig online. Stimmt bei einer etwas nicht, geht keine online.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -37,7 +38,8 @@ function speichern(nachricht, aendern) {
   }
 }
 
-function veroeffentliche(zweig) {
+// Eine Architektur prüfen und ins Release legen. Im Store sieht man davon noch nichts.
+function vorbereiten(zweig) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ec-'));
   git('fetch', '-q', '--depth', '1', 'origin', `refs/heads/${zweig}`);
   const ordner = path.join(tmp, 'zweig'); git('worktree', 'add', '-q', '--detach', ordner, 'FETCH_HEAD');
@@ -69,17 +71,24 @@ function veroeffentliche(zweig) {
   const datei = JSON.parse(gh('api', `repos/${REPO}/releases/tags/${tag}`)).assets.find((x) => x.name === `${name}.zip`);
   muss(datei && datei.size === a.size, 'Die ZIP ist nicht vollständig im Release angekommen'); console.log('Release fertig:', datei.browser_download_url);
 
-  // 3. Shield-Dateiliste (die Adresse zeigt fest auf diesen Stand)
-  const liste = JSON.stringify({ v: 1, game: name, files }); const pfad = `shield/${name}.json`;
-  const stand = speichern(`Shield: Dateiliste ${name}`, () => fs.writeFileSync(pfad, liste));
+  const liste = JSON.stringify({ v: 1, game: name, files });
+  return { a, zweig, tmp, ordner, name, spiel, url: datei.browser_download_url, liste, pfad: `shield/${name}.json` };
+}
 
-  // 4. Store-Eintrag
+function veroeffentliche(gruppe) {
+  const teile = gruppe.map(vorbereiten); const { a, spiel } = teile[0];
+  if (teile.length < 2) console.log(`Hinweis: Von ${a.id} ${a.version} liegt nur ${a.arch} bereit, die andere Version bleibt im Store wie sie ist.`);
+
+  // 3. Shield-Dateilisten (die Adressen zeigen fest auf diesen Stand)
+  const stand = speichern(`Shield: Dateiliste ${teile.map((t) => t.name).join(' + ')}`, () => { for (const t of teile) fs.writeFileSync(t.pfad, t.liste); });
+
+  // 4. Store-Eintrag: alle Architekturen in einem Schritt
   speichern(`Update: ${spiel.title} ${a.version}`, () => {
     const c = JSON.parse(fs.readFileSync('catalog.json', 'utf8')); const g = c.games.find((x) => x.id === a.id); const jetzt = new Date().toISOString();
     g.builds = g.builds || {};
-    g.builds[a.arch] = {
-      parts: [datei.browser_download_url], size: a.size, installedSize: a.installedSize, sha256: a.sha256, exe: a.exe,
-      files: { url: `https://raw.githubusercontent.com/${REPO}/${stand}/${pfad}`, sha256: createHash('sha256').update(liste).digest('hex'), zip: a.sha256 },
+    for (const t of teile) g.builds[t.a.arch] = {
+      parts: [t.url], size: t.a.size, installedSize: t.a.installedSize, sha256: t.a.sha256, exe: t.a.exe,
+      files: { url: `https://raw.githubusercontent.com/${REPO}/${stand}/${t.pfad}`, sha256: createHash('sha256').update(t.liste).digest('hex'), zip: t.a.sha256 },
     };
     g.version = a.version; if (!g.status || g.status === 'comingsoon') g.status = a.status || 'released'; // sonst bleibt der Status aus dem Studio
     if (!g.releaseDate) g.releaseDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
@@ -93,9 +102,11 @@ function veroeffentliche(zweig) {
   });
 
   // 5. aufräumen
-  git('worktree', 'remove', '--force', ordner); fs.rmSync(tmp, { recursive: true, force: true });
-  git('push', '-q', 'origin', '--delete', zweig);
-  console.log(`✓ ${spiel.title} ${a.version} ist im Store.`);
+  for (const t of teile) {
+    git('worktree', 'remove', '--force', t.ordner); fs.rmSync(t.tmp, { recursive: true, force: true });
+    git('push', '-q', 'origin', '--delete', t.zweig);
+  }
+  console.log(`✓ ${spiel.title} ${a.version} ist im Store (${teile.map((t) => t.a.arch).join(' + ')}).`);
 }
 // Launcher: beide Installer prüfen → Release → erst dann der Store-Eintrag. Danach bieten alle Launcher und die Website das Update an.
 function launcherVeroeffentlichen(zweig) {
@@ -124,4 +135,9 @@ function launcherVeroeffentlichen(zweig) {
   });
   git('worktree', 'remove', '--force', ordner); fs.rmSync(tmp, { recursive: true, force: true }); git('push', '-q', 'origin', '--delete', zweig); console.log(`✓ EngelCode Hub ${a.version} ist veröffentlicht.`);
 }
-for (const z of zweige) (z.startsWith('upload/launcher-') ? launcherVeroeffentlichen : veroeffentliche)(z);
+const gruppen = new Map(); // upload/<spiel>-<version> → Zweige für x64 und ia32
+for (const z of zweige) {
+  if (z.startsWith('upload/launcher-')) { gruppen.set(z, [z]); continue; }
+  const k = z.replace(/-(x64|ia32)$/, ''); gruppen.set(k, [...(gruppen.get(k) || []), z]);
+}
+for (const [k, g] of gruppen) { if (k.startsWith('upload/launcher-')) launcherVeroeffentlichen(g[0]); else veroeffentliche(g); }
