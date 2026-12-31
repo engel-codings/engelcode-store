@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.17.0",
+          "date": "2026-12-31T07:39:47.741Z",
+          "changelog": "Neuer Charakter-Editor: Figur, Gesicht, Haare, Schminke, Schmuck und viel mehr Kleidung. Am Anfang gehört dir nur das Nötigste, den Rest kaufst du am Kleiderschrank\nNeuer Anfang: Tür und Fenster sind mit Brettern vernagelt – hol das Brecheisen aus der Garage und putz den Laden innen und außen\nBargeld nimmst du dem Kunden aus der Hand, dann geht die Kasse von selbst auf. Junge Leute sind fix, Opas lassen sich Zeit\nAusweise ansehen: Grün oder Rot zeigt das Alter. Ab Level 5 tauchen Fälschungen auf, dazu gibt es einen Ausweis-Scanner\nKunden fangen selbst ein Gespräch an und merken, wenn du einfach weggehst\nSackkarre für 4, 6 oder 8 Kartons auf einmal\nFrischmarkt: Ware direkt aus dem Regal in den Korb legen, an der Kasse nur noch bezahlen\nSalztonne im Lager: Sack hinein, Eimer immer wieder auffüllen\nStress und Zigaretten: Pausen helfen. Wer im Laden raucht, bekommt Ärger\nDosenwerfen am Wintermarkt mit echter Physik und Preisen. Dazu mehr Leben in der Stadt: Scheiben kratzen, Pizzabote, Jugendliche, Fotos und viele neue Gespräche\nLaufen, Kopfbewegung, Hände und getragene Ware sehen echter aus, Haare wehen im Wind\nMöbel im Großhandel nach Abteilungen sortiert, echte Vorschaubilder für alles\nBehoben: Feuerzeuge schweben nicht mehr, Leute bleiben nicht mehr am Musiker hängen, Läden machen nach Ladenschluss nicht mehr auf, der Wecker zeigt die richtige Uhrzeit",
+          "_tr": {
+            "changelog_en": "28ad542d9ac2",
+            "changelog_ru": "28ad542d9ac2"
+          },
+          "changelog_en": "New character editor: figure, face, hair, make-up, jewellery and far more clothes. You start with the basics and buy the rest at your wardrobe\nNew beginning: door and windows are boarded up – get the crowbar from the garage and clean the shop inside and out\nYou take cash from the customer's hand, then the till opens by itself. Young people are quick, grandpas take their time\nCheck IDs: green or red shows the age. From level 5 there are fakes – and an ID scanner to catch them\nCustomers start conversations themselves and notice if you simply walk away\nHand truck for 4, 6 or 8 boxes at once\nFrischmarkt: put goods from the shelf straight into your basket and only pay at the till\nSalt barrel in the storeroom: pour the bag in, refill your bucket again and again\nStress and cigarettes: breaks help. Smoking in the shop gets you into trouble\nTin can alley at the winter market with real physics and prizes. Plus more life in town: scraping windscreens, pizza deliveries, teenagers, photos and many new conversations\nWalking, head movement, hands and carried goods look more real, hair moves in the wind\nFurniture in the wholesaler sorted by department, real preview pictures for everything\nFixed: lighters no longer float, people no longer get stuck at the musician, shops stay closed after hours, the alarm clock shows the right time",
+          "changelog_ru": "Новый редактор персонажа: фигура, лицо, волосы, макияж, украшения и гораздо больше одежды. Сначала есть только самое нужное, остальное покупаешь у шкафа\nНовое начало: дверь и окна заколочены – возьми лом в гараже и убери магазин внутри и снаружи\nНаличные берёшь у покупателя из рук, и касса открывается сама. Молодые торопятся, дедушки – нет\nПроверка удостоверений: зелёный или красный цвет показывает возраст. С 5 уровня бывают подделки, а к ним – сканер\nПокупатели сами начинают разговор и замечают, если ты просто уходишь\nТележка на 4, 6 или 8 коробок сразу\n«Фришмаркт»: клади товар с полки прямо в корзину, на кассе только платишь\nБочка с солью на складе: высыпь мешок и наполняй ведро снова и снова\nСтресс и сигареты: перерывы помогают. Кто курит в магазине, получит неприятности\nИгра «Сбей банки» на зимнем рынке с настоящей физикой и призами. И больше жизни в городе: чистят стёкла машин, доставка пиццы, подростки, фотографии и много новых разговоров\nХодьба, движение головы, руки и товар в руках выглядят естественнее, волосы колышутся на ветру\nМебель у оптовика разложена по отделам, настоящие картинки для всего\nИсправлено: зажигалки не висят в воздухе, люди не застревают у музыканта, магазины закрыты после закрытия, будильник показывает верное время"
+        },
+        {
           "version": "1.16.0",
           "date": "2026-12-30T23:53:45.827Z",
           "changelog": "Fuchs-Körbchen im Laden und zu Hause: schick ihn mit [E] hinein, verschiebe es mit [R]. Manchmal legt er sich auch von allein hin\nRehe und Hirsche ziehen über die Wiesen, ganz selten sogar durch den Ort. Wer rennt oder böllert, verscheucht sie\nTierspuren im Schnee, dazu Krähenschwärme, Wildgänse, Hubschrauber und Flugzeuge am Himmel\nTiere füttern mit eigener Bewegung: Du hältst das Futter hin und der Fuchs beißt ab\nSchnee schieben geht jetzt überall: vor dem Haus, bei den Nachbarn und auf der Wiese\nStimmen brechen nicht mehr ab, sprechen ruhiger und klingen leiser, wenn jemand weiter weg oder hinter dir steht\nKassieren: Erst wenn der Kunde ausgeredet und sein Geld in der Hand hat, geht es weiter\nLizenzen kosten mehr und gibt es erst ab einem bestimmten Level. Marktpreise ändern sich nur noch alle 7 Tage\n[Q] kurz antippen steckt alles weg, [Q] halten öffnet das Werkzeug-Rad\nMehr Ausdauer, neuer Klang beim Levelaufstieg, Preisfenster schließt nach dem Übernehmen\nBehoben: Kinder stecken nicht mehr in Büschen, kein Schnee mehr in der Ladentür, Radio hängt nicht mehr in der Wand, Ständer an Roller und Rad klappen ein",
@@ -692,7 +703,7 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-30T23:54:39.013Z",
+      "updated": "2026-12-31T07:39:47.741Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
@@ -713,20 +724,20 @@
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.16.0/boellerbude-1.16.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.17.0/boellerbude-1.17.0-win-ia32.zip"
           ],
-          "size": 456453732,
-          "installedSize": 626679013,
-          "sha256": "b0ad6fa12a06fc70d97d47079b8ed38c463f12df815f97b399c91f66409fdb2b",
+          "size": 536006909,
+          "installedSize": 707799829,
+          "sha256": "506255ba39fcb448d51846850f36c65b395719d67f622f37fd9fd6f23480a35b",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/57ba50a6f58ee8bd138f16d3a0b6a607670a7926/shield/boellerbude-1.16.0-win-ia32.json",
-            "sha256": "753a7a5d2d5bfffaac1773884fc44dcf2d9e6b5dbde55ee64ae12a10453bab60",
-            "zip": "b0ad6fa12a06fc70d97d47079b8ed38c463f12df815f97b399c91f66409fdb2b"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/487c45d79dbd4987ce8d3de8ad1268e5cdf0a15f/shield/boellerbude-1.17.0-win-ia32.json",
+            "sha256": "f03565a6ef0360b1d5a1d40bdcad06b0bd1b56adff9f455b580cf0836342103b",
+            "zip": "506255ba39fcb448d51846850f36c65b395719d67f622f37fd9fd6f23480a35b"
           }
         }
       },
-      "version": "1.16.0",
+      "version": "1.17.0",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -890,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T03:35:59.000Z",
+  "updated": "2026-12-31T07:39:47.741Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
