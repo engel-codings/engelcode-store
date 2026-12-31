@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['mailing', 'E-Mail-Zentrale'], ['stats', 'Statistik'], ['reviews', 'Bewertungen'], ['history', 'Verlauf & Sicherung'], ['health', 'Sicherheits-Check'], ['roadmap', 'Roadmap'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['support', 'Support'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['looks', 'Feiertags-Looks'], ['mailing', 'E-Mail-Zentrale'], ['stats', 'Statistik'], ['reviews', 'Bewertungen'], ['history', 'Verlauf & Sicherung'], ['health', 'Sicherheits-Check'], ['roadmap', 'Roadmap'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['support', 'Support'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -45,7 +45,7 @@ let lastTab = '';
 function showTab() {
   const neu = ST.tab + (ST.tab === 'mailing' && ST.camp ? '+' : ''); if (lastTab && neu !== lastTab) window.scrollTo({ top: 0, behavior: 'instant' }); lastTab = neu;
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, roadmap: tRoadmap, accounts: tAccounts, home: tHome, shield: tShield, support: tSupport, mailing: tMailing, stats: tStats, reviews: tReviews, history: tHistory, health: tHealth }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, roadmap: tRoadmap, accounts: tAccounts, home: tHome, shield: tShield, support: tSupport, mailing: tMailing, looks: tLooks, stats: tStats, reviews: tReviews, history: tHistory, health: tHealth }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }

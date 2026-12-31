@@ -8,6 +8,9 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    ['Ältere Meldungen zeigen', 'Show older news', 'Показать старые новости'],
+    ['Kostenlos spielen', 'Play for free', 'Играть бесплатно'],
+    ['Mit den News per E-Mail erfährst du als Erstes, wenn etwas günstiger wird.', 'With news by email you are the first to know when something gets cheaper.', 'С новостями по почте ты первым узнаешь о скидках.'],
     ['News per E-Mail', 'News by email', 'Новости по почте'],
     ['News zu Spielen, Updates und Angeboten per E-Mail?', 'News about games, updates and offers by email?', 'Новости об играх, обновлениях и акциях по почте?'],
     ['Ja, gern', 'Yes, please', 'Да, хочу'],
