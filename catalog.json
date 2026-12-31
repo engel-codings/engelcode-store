@@ -664,7 +664,7 @@
         "paid": false
       },
       "maintenance": {
-        "active": true,
+        "active": false,
         "message": "",
         "until": null
       },
