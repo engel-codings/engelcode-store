@@ -69,11 +69,17 @@ function checkName(name) {
 const keyOf = (n) => String(n).trim().toLowerCase().replace(/[.#$\[\]\/]/g, '_');
 function codeOf(uid) { let h = 7; for (const ch of uid) h = (h * 31 + ch.charCodeAt(0)) % 4294967296; const al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = '', v = h; for (let i = 0; i < 6; i++) { s += al[v % al.length]; v = Math.floor(v / al.length); } return s; }
 
+/** Anmeldung merken: normal dauerhaft, ohne „Angemeldet bleiben“ nur bis der Browser-Tab zugeht */
+const RT = {
+  get stay() { return store.get('stay') !== false; }, set stay(v) { const t = this.get(); store.set('stay', v ? null : false); if (t) this.set(t); },
+  get() { try { return sessionStorage.getItem('ec.rt') || store.get('rt'); } catch { return store.get('rt'); } },
+  set(v) { const s = this.stay; store.set('rt', v && s ? v : null); try { v && !s ? sessionStorage.setItem('ec.rt', v) : sessionStorage.removeItem('ec.rt'); } catch {} },
+};
 const Auth = {
   user: null, idToken: null, exp: 0,
   async session(rt) {
     const d = await post(`https://securetoken.googleapis.com/v1/token?key=${CFG.apiKey}`, { grant_type: 'refresh_token', refresh_token: rt }, true);
-    this.idToken = d.id_token; this.exp = Date.now() + (Number(d.expires_in) - 60) * 1000; store.set('rt', d.refresh_token);
+    this.idToken = d.id_token; this.exp = Date.now() + (Number(d.expires_in) - 60) * 1000; RT.set(d.refresh_token);
     const u = (await post(`${IDT}lookup?key=${CFG.apiKey}`, { idToken: this.idToken })).users?.[0] || {};
     const p = await DB.get(`players/${u.localId}`).catch(() => null);
     this.user = { id: u.localId, email: u.email, name: (p && p.name) || u.displayName || (u.email || '').split('@')[0], code: codeOf(u.localId), google: (u.providerUserInfo || []).some((x) => x.providerId === 'google.com'), needsName: !(p && p.name) };
@@ -81,7 +87,7 @@ const Auth = {
     if (u.email) DB.patch(`private/${u.localId}`, { email: u.email, name: this.user.name, provider: this.user.google ? 'google' : 'password', web: true }).catch(() => {});
     document.dispatchEvent(new CustomEvent('auth')); return this.user;
   },
-  async restore() { if (window.ECHub) { const h = await window.ECHub.session().catch(() => null); if (h?.rt) store.set('rt', h.rt); if (h?.gh) store.set('ghToken', h.gh); } const rt = store.get('rt'); if (!rt) return null; try { return await this.session(rt); } catch (e) { if (/neu an/.test(e.message)) store.set('rt', null); return null; } },
+  async restore() { if (window.ECHub) { const h = await window.ECHub.session().catch(() => null); if (h?.rt) store.set('rt', h.rt); if (h?.gh) store.set('ghToken', h.gh); } const rt = RT.get(); if (!rt) return null; try { return await this.session(rt); } catch (e) { if (/neu an/.test(e.message)) RT.set(null); return null; } },
   async login(email, pw) { const d = await mfaFinish(await post(`${IDT}signInWithPassword?key=${CFG.apiKey}`, { email, password: pw, returnSecureToken: true })); return this.session(d.refreshToken); },
   async register(name, email, pw) {
     name = String(name || '').trim(); const bad = checkName(name); if (bad) throw new Error(bad);
@@ -131,7 +137,7 @@ const Auth = {
   },
   /** Rückkehr von Google nach der Anmeldung ohne Pop-up */
   async googleBack() { try { if (!sessionStorage.getItem('ec_gredir')) return null; sessionStorage.removeItem('ec_gredir'); } catch { return null; } let r; try { await this.prep(); r = await firebase.auth().getRedirectResult(); } catch (e) { return this.gFail(e); } return r && r.user ? this.gDone(r) : null; },
-  async token() { if (!this.idToken || Date.now() > this.exp) await this.session(store.get('rt')); return this.idToken; },
+  async token() { if (!this.idToken || Date.now() > this.exp) await this.session(RT.get()); return this.idToken; },
   async setName(name) {
     name = String(name || '').trim(); const bad = checkName(name); if (bad) throw new Error(bad);
     const k = keyOf(name); const cur = await DB.get(`names/${k}`).catch(() => null);
@@ -143,7 +149,7 @@ const Auth = {
     await post(`${IDT}update?key=${CFG.apiKey}`, { idToken: await this.token(), displayName: name, returnSecureToken: false }).catch(() => {});
     this.user.name = name; this.user.needsName = false; document.dispatchEvent(new CustomEvent('auth')); return this.user;
   },
-  logout() { this.user = null; this.idToken = null; store.set('rt', null); document.dispatchEvent(new CustomEvent('auth')); },
+  logout() { this.user = null; this.idToken = null; RT.set(null); document.dispatchEvent(new CustomEvent('auth')); },
   isOwner() { return !!(this.user && (Catalog.data?.owners || []).includes(this.user.id)); },
 };
 const SCR = {}; function loadScript(src) { return (SCR[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete SCR[src]; s.remove(); rej(new Error('Laden fehlgeschlagen')); }; document.head.appendChild(s); })); }

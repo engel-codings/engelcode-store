@@ -94,7 +94,8 @@
   const lang = () => { try { return Math.max(0, ['de', 'en', 'ru'].indexOf(i18n.lang)); } catch { return 0; } };
   const pick = () => { try { return localStorage.getItem('ec_schnee'); } catch { return null; } };
   const off = () => pick() === 'aus';
-  const still = () => off() || calm || (pick() !== 'an' && (/\bnoanim\b/.test(document.body.className) || matchMedia('(prefers-reduced-motion: reduce)').matches));
+  const calmPc = () => pick() !== 'an' && (/\bnoanim\b/.test(document.body.className) || matchMedia('(prefers-reduced-motion: reduce)').matches); // Animationen in den Einstellungen oder in Windows aus
+  const still = () => off() || calm || calmPc(); // nur was fliegt und fällt. Die feste Deko bleibt, bis der Owner den Look im Studio ausschaltet
   const preview = () => { try { return web && sessionStorage.getItem('ec_look') || ''; } catch { return ''; } };
   const IMG = new Map(); const img = (body) => { let i = IMG.get(body); if (!i) { i = new Image(); i.src = uri(body); IMG.set(body, i); } return i; };
   const lvl = () => [0.55, 1, 1.6][(cfg.level || 2) - 1] * (innerWidth < 700 ? 0.6 : 1);
@@ -147,7 +148,8 @@
   }
 
   // ---------- Feste Deko ----------
-  const CSS = `#fest{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+  const CSS = `#fest{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;view-transition-name:fest}#festbtn{view-transition-name:festbtn}
+::view-transition-group(fest){z-index:40;animation:none}::view-transition-group(festbtn){z-index:60;animation:none}::view-transition-old(fest),::view-transition-old(festbtn){display:none!important}::view-transition-new(fest),::view-transition-new(festbtn){animation:none!important;opacity:1;mix-blend-mode:normal}
 .fgar{position:absolute;left:0;right:0;top:100%;height:44px;pointer-events:none;z-index:1;overflow:hidden}.fgar i{position:absolute;inset:0;background:0 0/320px 44px repeat-x}.fgar.glow i:nth-child(2){animation:festA 3.2s ease-in-out infinite}.fgar.glow i:nth-child(3){animation:festA 3.2s ease-in-out -1.6s infinite}@keyframes festA{50%{opacity:.35;filter:none}}.fgar.glow i:nth-child(n+2){filter:drop-shadow(0 0 5px rgba(255,214,107,.45))}
 .fgar.fside{position:relative;top:auto;height:34px;margin:-12px -12px 2px;flex:none}.fgar.fside i{background-size:248px 34px}
 .fsce{position:absolute;right:max(14px,calc(50vw - 560px));bottom:100%;width:420px;max-width:92vw;pointer-events:none;line-height:0}.fsce svg{width:100%;height:auto;display:block}.fsce:not(.fside){-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.fsce.fside{position:relative;right:auto;bottom:auto;width:auto;max-width:none;margin:0 -12px -6px;flex:none;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}@media(max-height:760px){.fsce.fside{display:none}}@media(max-width:700px){.fsce{width:300px;right:8px}}
@@ -167,8 +169,8 @@ body.compact .fside{display:none}.fest-still :is(.fgar i,.fsce *,.fhat){animatio
     return [uri(wire, 320, 44), uri(Array.from({ length: n }, (_, i) => (i % 2 ? '' : one(i))).join(''), 320, 44), uri(Array.from({ length: n }, (_, i) => (i % 2 ? one(i) : '')).join(''), 320, 44)];
   }
   function deco() {
-    document.querySelectorAll('.fgar,.fsce,.fhat').forEach((e) => e.remove()); const b = document.body, L = LOOKS[kind], on = !!L && !off();
-    b.classList.toggle('fest-on', on); b.classList.toggle('fest-cap', on && !!L.cap); b.classList.toggle('fest-web', on && !!L.web); b.classList.toggle('fest-still', still()); if (!L) { b.style.removeProperty('--fico'); if (!web && typeof navIndicator === 'function') navIndicator(); return; } b.style.setProperty('--fico', `url("${uri(L.ico)}")`); if (!on || calm) { if (!web && typeof navIndicator === 'function') navIndicator(); return; }
+    document.querySelectorAll('.fgar,.fsce,.fhat').forEach((e) => e.remove()); const b = document.body, L = LOOKS[kind], on = !!L;
+    b.classList.toggle('fest-on', on); b.classList.toggle('fest-cap', on && !!L.cap); b.classList.toggle('fest-web', on && !!L.web); b.classList.toggle('fest-still', calmPc()); if (!L) { b.style.removeProperty('--fico'); if (!web && typeof navIndicator === 'function') navIndicator(); return; } b.style.setProperty('--fico', `url("${uri(L.ico)}")`); if (!on || calm) { if (!web && typeof navIndicator === 'function') navIndicator(); return; }
     const el = (c, h = '') => { const d = document.createElement('div'); d.className = c; d.innerHTML = h; d.setAttribute('aria-hidden', 'true'); return d; }, bg = (u) => `<i style='background-image:url("${u}")'></i>`;
     const g = el('fgar' + (L.glow ? ' glow' : '') + (web ? '' : ' fside'), garland(L).map(bg).join('')), s = el('fsce' + (web ? '' : ' fside'), S[kind] ? `<svg viewBox="0 0 420 102">${S[kind]()}</svg>` : '');
     const brand = document.querySelector(web ? '#top .brand' : '#sidebar .brand');
@@ -183,7 +185,7 @@ body.compact .fside{display:none}.fest-still :is(.fgar i,.fsce *,.fhat){animatio
   }
   /** Gruß auf der Startseite, an Silvester mit Uhr bis Mitternacht */
   function greet() {
-    const e = document.querySelector('[data-festhi]'); if (!e) return; const L = LOOKS[kind]; if (!L || off() || cfg.greet === false) { if (e.innerHTML) e.innerHTML = ''; return; }
+    const e = document.querySelector('[data-festhi]'); if (!e) return; const L = LOOKS[kind]; if (!L || cfg.greet === false) { if (e.innerHTML) e.innerHTML = ''; return; }
     const t = new Date(), y = t.getFullYear(), own = String(cfg.text || '').trim(), l = lang(); let c = '';
     if (L.count && midnight() < 7 * DAY) { const s = Math.floor(midnight() / 1000), v = [s / 86400 | 0, (s / 3600 | 0) % 24, (s / 60 | 0) % 60, s % 60]; c = `<div class="fc">${v.map((n, i) => (i || n ? `<span>${i ? String(n).padStart(2, '0') : n}<small>${T.u[l][i]}</small></span>` : '')).join('')}</div>`; }
     const esc = (x) => x.replace(/[<>&"]/g, (q) => `&#${q.charCodeAt(0)};`), txt = own ? esc(own) : L.count ? [`Guten Rutsch! ${y + 1} beginnt in`, `Happy New Year’s Eve! ${y + 1} starts in`, `С наступающим! ${y + 1} начнётся через`][l] : L.hi(kind === 'neujahr' && t.getMonth() > 6 ? y + 1 : y, t)[l]; const h = `<img src="${uri(L.ico)}" alt=""><span data-notr>${txt}</span>${c}`; if (e._h !== h) { e._h = h; e.innerHTML = h; }

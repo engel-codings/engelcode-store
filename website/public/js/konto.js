@@ -46,6 +46,7 @@ function secBox() {
     <div class="btnrow">${on ? '<button class="btn ghost danger" data-ks="off">2FA ausschalten</button>' : `<button class="btn primary" data-ks="on" ${i.verified && mfaReady() ? '' : 'disabled'}>2FA einschalten</button>`}</div>${on || mfaReady() ? '' : '<p class="note">Kommt mit der nächsten Version des EngelCode Hub.</p>'}
     <h3 style="margin-top:26px">E-Mails von uns</h3>
     <div class="kv"><span>Neue Anmeldung, Passwort, E-Mail, 2FA, Käufe</span><b><span class="pill ok">Immer an</span></b></div>
+    ${window.ECHub ? '' : `<label class="ssw"><span><b>Angemeldet bleiben</b><small>Aus: Du wirst abgemeldet, sobald du den Tab schließt. Gut für fremde Computer.</small></span><input type="checkbox" class="cksw" data-stay ${RT.stay ? 'checked' : ''}></label>`}
     <label class="ssw"><span><b>News per E-Mail</b><small>Neue Spiele, Updates, Neuigkeiten und Angebote. Jederzeit abbestellbar.</small></span><input type="checkbox" class="cksw" data-ksnews ${i.news ? 'checked' : ''}></label></div>`;
 }
 async function secLoad() { await accPing(); const b = $('#secBox'); if (b) { b.outerHTML = secBox(); i18n.apply?.($('#secBox')); } }
@@ -67,7 +68,7 @@ function mfaQr(s) {
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-ks]'); if (!b) return; if (!Auth.user) return loginModal(); const k = b.dataset.ks;
   if (k === 'verify') { b.disabled = true; try { await post(`${IDT}sendOobCode?key=${CFG.apiKey}`, { requestType: 'VERIFY_EMAIL', idToken: await Auth.token() }); toast('E-Mail verschickt. Klick auf den Link darin.', 'ok'); } catch (x) { toast(x.message, 'error'); } setTimeout(() => (b.disabled = false), 20000); return; }
-  if (k === 'reload') { try { await Auth.session(store.get('rt')); } catch {} await secLoad(); if (!KS.info?.verified) toast('Noch nicht bestätigt. Schau auch im Spam-Ordner nach.'); return; }
+  if (k === 'reload') { try { await Auth.session(RT.get()); } catch {} await secLoad(); if (!KS.info?.verified) toast('Noch nicht bestätigt. Schau auch im Spam-Ordner nach.'); return; }
   if (k === 'on') return mfaIntro();
   if (k === 'off') return modal(`<h2>2FA ausschalten</h2><p>Danach reicht zum Anmelden wieder dein Passwort oder Google.</p><form id="ksOff">${pwField()}<div class="aerr" role="status"></div><div class="btnrow"><button class="btn ghost danger" type="submit">Ausschalten</button><button class="btn primary" type="button" data-close>Abbrechen</button></div></form>`);
 });

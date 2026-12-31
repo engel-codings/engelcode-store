@@ -316,10 +316,10 @@ function authBox(mode = 'login') {
     <p class="mut">Ein EngelCode-Konto für die Website, den Hub und alle Spiele von EngelCode.</p>
     ${mode !== 'reset' ? `<button class="btn white block lg" data-auth="google"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Mit Google ${mode === 'register' ? 'registrieren' : 'anmelden'}</button><div class="or"><span>oder</span></div>` : ''}
     <form id="authForm" data-mode="${mode}">${mode === 'register' ? '<label class="fl">Spielername<input class="in" name="name" maxlength="20" autocomplete="nickname" required></label>' : ''}
-      <label class="fl">E-Mail<input class="in" name="email" type="email" autocomplete="email" required></label>
+      <label class="fl">E-Mail<input class="in" name="email" type="email" autocomplete="username" required></label>
       ${mode !== 'reset' ? `<label class="fl">Passwort${mode === 'login' ? '<a class="fr" data-auth-mode="reset">Vergessen?</a>' : ''}<input class="in" name="pw" type="password" autocomplete="${mode === 'register' ? 'new-password' : 'current-password'}" required minlength="6"></label>` : ''}
       ${mode === 'register' ? '<label class="fl">Passwort wiederholen<input class="in" name="pw2" type="password" autocomplete="new-password" required></label>' : ''}
-      ${mode === 'register' ? NEWSPICK + TERMSBOX : ''}<div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
+      ${mode === 'login' ? `<label class="check stay"><input type="checkbox" name="stay" ${RT.stay ? 'checked' : ''}> <span>Angemeldet bleiben</span></label>` : ''}${mode === 'register' ? NEWSPICK + TERMSBOX : ''}<div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
     <p class="aswitch">${mode === 'login' ? 'Noch kein Konto? <a data-auth-mode="register">Jetzt registrieren</a>' : 'Schon ein Konto? <a data-auth-mode="login">Anmelden</a>'}</p></div>`;
 }
 function loginModal(mode = 'login') { modal(authBox(mode), 'auth'); }
@@ -397,7 +397,7 @@ const BADGE_CLS = { NEU: 'new', NEW: 'new', UPDATE: 'upd', GRATIS: 'free', FREE:
 const badgesHtml = (g) => ((g.badges || []).length ? `<span class="bdgs">${g.badges.map((b) => `<span class="bdg b-${BADGE_CLS[b] || 'x'}">${esc(b)}</span>`).join('')}</span>` : '');
 function applyLookWeb() {
   EAV.blocked = new Set(Catalog.data?.noPics || []);
-  const lp = location.pathname; setSeason(lp.startsWith('/studio') ? '-' : Catalog.data?.season, Catalog.data?.fest, { calm: /^\/(impressum|datenschutz|agb|widerruf|jugendschutz|regeln)$/.test(lp) }); // im Studio und auf Lese-Seiten lenkt es nur ab
+  setSeason(Catalog.data?.season, Catalog.data?.fest); // läuft beim Seitenwechsel ohne Unterbrechung weiter
   const a = (Catalog.data?.look || {}).accent; const r = document.documentElement;
   if (/^#[0-9a-f]{6}$/i.test(a || '')) { r.style.setProperty('--acc', a); r.style.setProperty('--acc-ink', typeof hxInk === 'function' ? hxInk(a) : '#000'); } else { r.style.removeProperty('--acc'); r.style.removeProperty('--acc-ink'); }
 }
@@ -659,3 +659,5 @@ document.addEventListener('click', (e) => {
   setInterval(refreshCatalog, 2 * 60 * 1000);
   document.addEventListener('visibilitychange', refreshCatalog); window.addEventListener('focus', refreshCatalog);
 })();
+// ---------- Angemeldet bleiben: Haken beim Anmelden und Schalter unter „Mein Konto“ ----------
+document.addEventListener('change', (e) => { if (e.target.name !== 'stay' && !('stay' in (e.target.dataset || {}))) return; RT.stay = e.target.checked; if (Auth.user) toast(e.target.checked ? 'Du bleibst angemeldet.' : 'Du wirst abgemeldet, sobald du den Tab schließt.', 'ok'); });

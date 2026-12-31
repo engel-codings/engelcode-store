@@ -8,6 +8,10 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    ['Angemeldet bleiben', 'Stay signed in', 'Оставаться в системе'],
+    ['Aus: Du wirst abgemeldet, sobald du den Tab schließt. Gut für fremde Computer.', 'Off: you are signed out when you close the tab. Good for other people\'s computers.', 'Выкл.: выход при закрытии вкладки. Удобно на чужом компьютере.'],
+    ['Du bleibst angemeldet.', 'You stay signed in.', 'Ты останешься в системе.'],
+    ['Du wirst abgemeldet, sobald du den Tab schließt.', 'You are signed out when you close the tab.', 'Выход произойдёт при закрытии вкладки.'],
     ['Dein Browser hat das Google-Fenster blockiert. Klick bitte noch einmal oder erlaube Pop-ups für engelcodehub.de.', 'Your browser blocked the Google window. Please click again or allow pop-ups for engelcodehub.de.', 'Браузер заблокировал окно Google. Нажми ещё раз или разреши всплывающие окна для engelcodehub.de.'],
     ['Google ist gerade nicht erreichbar. Prüf deine Internetverbindung und versuch es noch einmal.', 'Google cannot be reached right now. Check your internet connection and try again.', 'Google сейчас недоступен. Проверь интернет и попробуй ещё раз.'],
     ['Ältere Meldungen zeigen', 'Show older news', 'Показать старые новости'],
