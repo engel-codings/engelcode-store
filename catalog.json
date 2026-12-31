@@ -901,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T13:55:32.037Z",
+  "updated": "2026-12-31T14:12:51.135Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1172,5 +1172,13 @@
       "text_en": "All games, news, help and the launcher in one place.",
       "text_ru": "Все игры, новости, помощь и лаунчер в одном месте."
     }
-  ]
+  ],
+  "replies": {
+    "launcher": {
+      "elSegJjDGAO3DVEAZ6VPc519Ubm1": {
+        "text": "Vielen Dank!",
+        "t": 1798726371135
+      }
+    }
+  }
 }
