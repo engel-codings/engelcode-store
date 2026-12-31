@@ -141,6 +141,16 @@ public class EngelCodeHub : MonoBehaviour
         foreach (var x in l) { var a = x as Dictionary<string, object>; if (a != null) Announcement?.Invoke(Str(a, "title"), Str(a, "text")); }
     }
 
+    /// Läuft gerade die kostenlose Demo (im Studio als „Demo“ hochgeladen)?
+    public static bool IsDemo { get { return Environment.GetEnvironmentVariable("EC_HUB_DEMO") == "1" || Array.IndexOf(Environment.GetCommandLineArgs(), "--ec-demo") >= 0; } }
+
+    /// Erfolg freischalten, z. B. EngelCodeHub.Unlock("erster_verkauf"). Die Kennung legst du im Studio beim Spiel unter „Erfolge“ an. Mehrfach aufrufen schadet nicht.
+    public static void Unlock(string id)
+    {
+        if (_ticket == "" || string.IsNullOrEmpty(id)) return;
+        new Thread(() => { int code; Http("POST", "/v1/achievements?id=" + Uri.EscapeDataString(id), "{}", out code); }) { IsBackground = true }.Start();
+    }
+
     /// Eigene Prüfungen melden, z. B. EngelCodeHub.Report("position", "durch die Wand"). Jede Meldung höchstens einmal pro Sitzung.
     public static void Report(string code, string detail = "")
     {

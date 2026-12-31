@@ -64,6 +64,16 @@ func get_live(key: String, default_value = null):
 func set_presence(rich_text: String, joinable := "closed", session := "") -> void:
 	_post_json("/v1/presence", {"rich": rich_text, "joinable": joinable, "session": session})
 
+## ---------- Erfolge und Demo ----------
+## Erfolg freischalten. Die Kennung legst du im Studio beim Spiel unter „Erfolge“ an. Mehrfach aufrufen schadet nicht.
+## Beispiel:  EngelCodeHub.unlock_achievement("erster_verkauf")
+func unlock_achievement(id: String) -> void:
+	_post_json("/v1/achievements?id=%s" % id.uri_encode(), {})
+
+## true, wenn gerade die kostenlose Demo läuft (im Studio als „Demo“ hochgeladen)
+func is_demo() -> bool:
+	return OS.get_environment("EC_HUB_DEMO") == "1" or "--ec-demo" in OS.get_cmdline_args() + OS.get_cmdline_user_args()
+
 func get_friends() -> void:
 	_simple_get("/v1/friends", func(d: Dictionary): friends_loaded.emit(d.get("friends", [])))
 

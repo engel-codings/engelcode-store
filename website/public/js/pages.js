@@ -154,7 +154,7 @@
   const FIXED = {
     '/roadmap': ['Roadmap: Daran arbeitet EngelCode', 'Was EngelCode plant, woran gerade gearbeitet wird und was fertig ist. Stimm ab, was dir am wichtigsten ist.'],
     '/community': ['Community: Chat und Spieler', 'Chatte mit anderen Spielern im EngelCode Hub, finde Mitspieler und hilf mit, die Spiele von EngelCode besser zu machen.'],
-    '/angebote': ['Angebote', 'Aktuelle Angebote und Rabatte auf PC-Spiele von EngelCode.'], '/neuigkeiten': ['Neuigkeiten & Updates', 'Ankündigungen, Spiel-Updates und Neuigkeiten zum EngelCode Hub.'],
+    '/spiele': ['Alle Spiele', 'Alle PC-Spiele von EngelCode: nach Preis, Genre und Merkmalen filtern, kostenlose Demos finden.'], '/angebote': ['Angebote', 'Aktuelle Angebote und Rabatte auf PC-Spiele von EngelCode.'], '/neuigkeiten': ['Neuigkeiten & Updates', 'Ankündigungen, Spiel-Updates und Neuigkeiten zum EngelCode Hub.'],
     '/updates': ['Patch Notes', 'Alle Änderungen in den Spielen von EngelCode und im EngelCode Hub.'], '/updates/launcher': ['EngelCode Hub: Patch Notes', 'Alle Versionen des EngelCode Hub und was sich geändert hat.'],
     '/newsletter': ['News per E-Mail', 'Updates, neue Spiele, Neuigkeiten und Angebote von EngelCode direkt per E-Mail. Jederzeit mit einem Klick abbestellbar.'],
     '/shield': ['EngelCode Shield: Schutz vor Cheats', 'So schützt EngelCode Shield die Spiele im EngelCode Hub vor Cheats und was es auf deinem PC prüft.'],

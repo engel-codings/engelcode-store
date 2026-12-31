@@ -1,5 +1,6 @@
 // Veröffentlicht alle bereitliegenden Spieldateien. Läuft nur in GitHub Actions (Knopf "Spiel veröffentlichen").
 // Jeder Zweig upload/<spiel>-<version>-<x64|ia32> enthält auftrag.json und die ZIP in Teilen (teil-01, teil-02 …).
+// Eine kostenlose Demo heißt upload/<spiel>-demo-<version>-<x64|ia32> und hat im Auftrag "channel": "demo". Sie landet neben dem Kaufspiel und ändert es nicht.
 // Der Launcher liegt als upload/launcher-<version> bereit, mit beiden Installern (Ordner x64 und ia32) in einem Zweig.
 // Ablauf je Spielversion: 64 und 32 Bit zusammensetzen → Prüfsummen prüfen → Release + ZIPs → Shield-Dateilisten → Katalog → Zweige löschen.
 // 64 und 32 Bit einer Version gehen mit EINEM Katalog-Eintrag genau gleichzeitig online. Stimmt bei einer etwas nicht, geht keine online.
@@ -45,8 +46,9 @@ function vorbereiten(zweig) {
   const ordner = path.join(tmp, 'zweig'); git('worktree', 'add', '-q', '--detach', ordner, 'FETCH_HEAD');
   const a = JSON.parse(fs.readFileSync(path.join(ordner, 'auftrag.json'), 'utf8'));
   muss(/^[a-z0-9-]{1,30}$/.test(a.id), 'Ungültige Spiel-ID'); muss(/^\d+(\.\d+){1,3}$/.test(a.version), 'Ungültige Version'); muss(['x64', 'ia32'].includes(a.arch), 'Ungültige Architektur');
-  muss(zweig === `upload/${a.id}-${a.version}-${a.arch}`, 'Zweig und Auftrag passen nicht zusammen');
-  const name = `${a.id}-${a.version}-win-${a.arch}`; console.log(`\n== ${name}`);
+  const demo = a.channel === 'demo'; muss(!a.channel || demo, 'Unbekannter Kanal'); const id = a.id + (demo ? '-demo' : '');
+  muss(zweig === `upload/${id}-${a.version}-${a.arch}`, 'Zweig und Auftrag passen nicht zusammen');
+  const name = `${id}-${a.version}-win-${a.arch}`; console.log(`\n== ${name}`);
 
   // 1. zusammensetzen und prüfen
   const zip = path.join(tmp, `${name}.zip`); fs.writeFileSync(zip, '');
@@ -65,8 +67,8 @@ function vorbereiten(zweig) {
 
   // 2. Release mit der ZIP
   const spiel = JSON.parse(fs.readFileSync('catalog.json', 'utf8')).games.find((g) => g.id === a.id); muss(spiel, `${a.id} steht noch nicht im Store`);
-  const tag = `${a.id}-v${a.version}`; let da = true; try { gh('api', `repos/${REPO}/releases/tags/${tag}`, '--silent'); } catch { da = false; }
-  if (!da) gh('release', 'create', tag, '-R', REPO, '--target', 'main', '--latest=false', '--title', `${spiel.title} ${a.version}`, '--notes', `${spiel.title} ${a.version}\n\n${a.changelog || ''}`);
+  const tag = `${id}-v${a.version}`, titel = spiel.title + (demo ? ' Demo' : ''); let da = true; try { gh('api', `repos/${REPO}/releases/tags/${tag}`, '--silent'); } catch { da = false; }
+  if (!da) gh('release', 'create', tag, '-R', REPO, '--target', 'main', '--latest=false', '--title', `${titel} ${a.version}`, '--notes', `${titel} ${a.version}\n\n${a.changelog || ''}`);
   gh('release', 'upload', tag, zip, '-R', REPO, '--clobber');
   const datei = JSON.parse(gh('api', `repos/${REPO}/releases/tags/${tag}`)).assets.find((x) => x.name === `${name}.zip`);
   muss(datei && datei.size === a.size, 'Die ZIP ist nicht vollständig im Release angekommen'); console.log('Release fertig:', datei.browser_download_url);
@@ -83,13 +85,18 @@ function veroeffentliche(gruppe) {
   const stand = speichern(`Shield: Dateiliste ${teile.map((t) => t.name).join(' + ')}`, () => { for (const t of teile) fs.writeFileSync(t.pfad, t.liste); });
 
   // 4. Store-Eintrag: alle Architekturen in einem Schritt
-  speichern(`Update: ${spiel.title} ${a.version}`, () => {
+  speichern(`${a.channel === 'demo' ? 'Demo' : 'Update'}: ${spiel.title} ${a.version}`, () => {
     const c = JSON.parse(fs.readFileSync('catalog.json', 'utf8')); const g = c.games.find((x) => x.id === a.id); const jetzt = new Date().toISOString();
-    g.builds = g.builds || {};
-    for (const t of teile) g.builds[t.a.arch] = {
+    const demo = a.channel === 'demo', builds = demo ? (g.demo && g.demo.version === a.version ? g.demo.builds || {} : {}) : (g.builds = g.builds || {});
+    for (const t of teile) builds[t.a.arch] = {
       parts: [t.url], size: t.a.size, installedSize: t.a.installedSize, sha256: t.a.sha256, exe: t.a.exe,
       files: { url: `https://raw.githubusercontent.com/${REPO}/${stand}/${t.pfad}`, sha256: createHash('sha256').update(t.liste).digest('hex'), zip: t.a.sha256 },
     };
+    if (demo) { // Kaufspiel, Version und Status bleiben, wie sie sind
+      g.demo = { ...(g.demo || {}), version: a.version, builds, changelog: a.changelog || '', date: jetzt, note: a.note || (g.demo && g.demo.note) || '' };
+      for (const k of ['changelog', 'note']) for (const l of ['en', 'ru']) if (a[`${k}_${l}`]) { g.demo[`${k}_${l}`] = a[`${k}_${l}`]; (g.demo._tr = g.demo._tr || {})[`${k}_${l}`] = sha1(g.demo[k]); }
+      g.updated = c.updated = jetzt; fs.writeFileSync('catalog.json', JSON.stringify(c, null, 2) + '\n'); return;
+    }
     g.version = a.version; if (!g.status || g.status === 'comingsoon') g.status = a.status || 'released'; // sonst bleibt der Status aus dem Studio
     if (!g.releaseDate) g.releaseDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
     g.history = g.history || [];
@@ -106,7 +113,7 @@ function veroeffentliche(gruppe) {
     git('worktree', 'remove', '--force', t.ordner); fs.rmSync(t.tmp, { recursive: true, force: true });
     git('push', '-q', 'origin', '--delete', t.zweig);
   }
-  console.log(`✓ ${spiel.title} ${a.version} ist im Store (${teile.map((t) => t.a.arch).join(' + ')}).`);
+  console.log(`✓ ${spiel.title}${a.channel === 'demo' ? ' Demo' : ''} ${a.version} ist im Store (${teile.map((t) => t.a.arch).join(' + ')}).`);
 }
 // Launcher: beide Installer prüfen → Release → erst dann der Store-Eintrag. Danach bieten alle Launcher und die Website das Update an.
 function launcherVeroeffentlichen(zweig) {

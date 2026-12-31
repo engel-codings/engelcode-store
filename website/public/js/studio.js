@@ -89,6 +89,7 @@ function gameForm() {
     <label class="madd"><input type="file" accept="${k === 'videos' ? 'video/mp4,video/webm' : 'image/png,image/jpeg,image/webp,image/gif'}" ${multi ? 'multiple' : ''} data-up="${k}" hidden>＋ ${multi || !list.length ? 'Hochladen' : 'Ersetzen'}</label></div></div>`; };
   return `<div class="shrow"><div><a class="back" data-sx="back">← Spiele</a><h1 class="sh">${isNew ? 'Neues Spiel' : esc(f.title)}</h1></div><div class="btnrow" style="margin:0">${!isNew ? `<a class="btn ghost" href="/spiel/${encodeURIComponent(f.id)}" target="_blank">Ansehen ↗</a>` : ''}<button class="btn primary" data-sx="savegame">Speichern</button></div></div>
   <div class="callout">ℹ️ Neue Versionen (Spieldateien) und DLC-Dateien lädst du im Launcher-Studio hoch – große Dateien gehen nur dort. Alles andere änderst du hier.</div>
+  ${f.demo && f.demo.version ? `<div class="box"><h3>Demo</h3><p class="mut" style="margin-top:0">Aktuelle Demo: <b data-notr>${esc(f.demo.version)}</b></p><label class="fl">Text zur Demo<input class="in" data-g="demo.note" maxlength="300" value="${esc(f.demo.note || '')}" placeholder="z. B. Die erste Stunde des Spiels"></label></div>` : ''}
   <div class="box"><h3>Grunddaten</h3><div class="f2">${inp('title', 'Titel', 60)}${isNew ? inp('id', 'Kennung <em>klein, ohne Leerzeichen – z. B. rostwald</em>', 30) : `<div class="fl"><span>Kennung</span><div class="in ro" data-notr>${esc(f.id)}</div></div>`}</div>
     <div class="f3">${inp('genre', 'Genre', 60, 'Survival · Simulation')}${inp('developer', 'Entwickler', 40, 'EngelCode')}${inp('releaseDate', 'Erscheinungsdatum', 10, '', 'date')}</div>
     ${inp('tagline', 'Kurzbeschreibung', 120, 'Ein Satz, der neugierig macht')}${area('description', 'Beschreibung <em>Markdown: ## Überschrift, - Aufzählung, **fett**</em>', 6000, 10)}
@@ -117,7 +118,7 @@ function gameForm() {
 function get(o, path) { return path.split('.').reduce((a, k) => (a == null ? a : a[k]), o); }
 function readGameForm() {
   const f = ST.form; if (!f) return;
-  $$('[data-g]').forEach((el) => { const k = el.dataset.g; f[k] = el.type === 'checkbox' ? el.checked : el.value; });
+  $$('[data-g]').forEach((el) => { const k = el.dataset.g; if (k === 'demo.note') { if (f.demo) f.demo.note = el.value.trim(); return; } f[k] = el.type === 'checkbox' ? el.checked : el.value; });
   f.tags = String(f.tagsText || '').split(',').map((s) => s.trim()).filter(Boolean);
   if ($('[data-gm]')) f.modes = $$('[data-gm]').filter((x) => x.checked).map((x) => x.dataset.gm);
   if ($('[data-gl]')) f.languages = $$('[data-gl]').filter((x) => x.checked).map((x) => x.dataset.gl);
@@ -159,6 +160,7 @@ async function saveGame() {
     const tmp = { ...fields, _tr: clone((C().games || []).find((x) => x.id === f.id)?._tr) || {} };
     for (const k of ['tagline', 'description', 'genre']) for (const l of ['en', 'ru']) { const old = (C().games || []).find((x) => x.id === f.id); if (old && old[`${k}_${l}`]) tmp[`${k}_${l}`] = old[`${k}_${l}`]; }
     await translateNote([[tmp, TRF.game], [tmp.maintenance, TRF.maint], ...tmp.links.map((l) => [l, TRF.link])]);
+    if (f.demo && f.demo.note) await translateNote([[f.demo, ['note']]]);
     const hist = (f.history || []).map((h) => ({ ...h })); for (const h of hist.slice(0, 3)) await translateNote([[h, TRF.hist]]);
     const dlcs = (f.dlcs || []).map((d) => { const dp = d.pricing || {}; const paid = !!dp.paid; return { ...d, pricing: paid ? { paid: true, price: num(dp.price), salePrice: num(dp.salePrice) || null, currency: pricing.currency || 'EUR', methods: pricing.methods || (C().payments || []).map((x) => x.id) } : { paid: false } }; });
     for (const d of dlcs) await translateNote([[d, TRF.dlc]]);
@@ -166,6 +168,7 @@ async function saveGame() {
       c.games = c.games || []; let g = c.games.find((x) => x.id === f.id);
       if (!g) { g = { id: f.id, history: [], dlcs: [] }; c.games.push(g); }
       Object.assign(g, tmp); for (const k of ['playName', 'richDefault', 'discordAppId', 'ageWhy']) if (!g[k]) { delete g[k]; delete g[k + '_en']; delete g[k + '_ru']; } if (hist.length) g.history = hist; if (dlcs.length) g.dlcs = dlcs.map((d) => ({ ...(g.dlcs || []).find((x) => x.id === d.id), ...d }));
+      if (g.demo && f.demo && (f.demo.note || '') !== (g.demo.note || '')) { g.demo.note = String(f.demo.note || '').slice(0, 300); for (const l of ['en', 'ru']) if (f.demo['note_' + l]) g.demo['note_' + l] = f.demo['note_' + l]; else delete g.demo['note_' + l]; }
       g.updated = new Date().toISOString(); delete g.tagsText;
     }, `Website-Studio: ${f.title}`);
   });

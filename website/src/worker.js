@@ -295,9 +295,12 @@ async function shieldPass(env, token, uid, body, req) {
   const g = (cat.games || []).find((x) => x.id === game); if (!g) return json({ error: 'Unbekanntes Spiel', reason: 'unknown_game' }, 404);
   const dev = await deviceCheck(env, req, token, uid, body.hw).catch(() => ({ ok: true })); if (!dev.ok) return json({ error: 'Gesperrt', reason: 'banned', why: dev.why, until: dev.until }, 403);
   const paid = !!(g.pricing && g.pricing.paid);
-  if (paid && uid !== OWNER) { const lic = (await fb(token, 'GET', `licenses/${uid}/${game}`)).data; if (!lic) return json({ error: 'Nicht gekauft', reason: 'not_owned' }, 402); }
+  // Demo: braucht keine Lizenz. Der Ausweis sagt es dem Spiel und den Spielservern (demo: true), damit niemand damit die Vollversion öffnet
+  const demo = body.demo === true && !!(g.demo && g.demo.version);
+  if (body.demo === true && !demo) return json({ error: 'Keine Demo', reason: 'not_owned' }, 402);
+  if (paid && !demo && uid !== OWNER) { const lic = (await fb(token, 'GET', `licenses/${uid}/${game}`)).data; if (!lic) return json({ error: 'Nicht gekauft', reason: 'not_owned' }, 402); }
   const { PRIV: key } = await shieldKeys(env); const iat = Math.floor(now / 1000);
-  const p = { v: 1, uid, name: String(name || '').slice(0, 20), game, ver: String(body.version || '').slice(0, 20), latest: g.version || '', paid, nonce, iat, exp: iat + 7 * 86400 };
+  const p = { v: 1, uid, name: String(name || '').slice(0, 20), game, ver: String(body.version || '').slice(0, 20), latest: (demo ? g.demo.version : g.version) || '', paid, ...(demo ? { demo: true } : {}), nonce, iat, exp: iat + 7 * 86400 };
   const head = `EC1.${b64e(new TextEncoder().encode(JSON.stringify(p)))}`;
   return json({ pass: `${head}.${b64e(await crypto.subtle.sign(RSA.name, key, new TextEncoder().encode(head)))}`, exp: p.exp });
 }
@@ -309,7 +312,7 @@ async function shieldVerify(env, body) {
   const now = Date.now() / 1000; if (!ok || !d) return json({ ok: false, reason: 'signature' }); if (d.exp < now) return json({ ok: false, reason: 'expired' });
   if (body.game && d.game !== body.game) return json({ ok: false, reason: 'wrong_game' }); if (body.nonce && d.nonce !== body.nonce) return json({ ok: false, reason: 'nonce' });
   if (body.maxAge && now - d.iat > Number(body.maxAge)) return json({ ok: false, reason: 'too_old' });
-  return json({ ok: true, uid: d.uid, name: d.name, game: d.game, ver: d.ver, iat: d.iat, exp: d.exp });
+  return json({ ok: true, uid: d.uid, name: d.name, game: d.game, ver: d.ver, demo: !!d.demo, iat: d.iat, exp: d.exp });
 }
 
 // Werkzeug für die Konto-E-Mails (src/account.js)

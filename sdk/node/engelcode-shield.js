@@ -59,6 +59,10 @@ class Shield extends EventEmitter {
   quit(seconds, reason) { const s = Math.max(2, Number(seconds) || 2), at = Date.now() + s * 1000; if (this.quitting && (this.quitting === reason || this.quitAt <= at)) return; this.quitting = reason; this.quitAt = at; this.emit('quit', { seconds: s, reason }); } // der frühere Zeitpunkt gewinnt
   clear(only) { if (!this.quitting || (only && !this.quitting.includes(only))) return; this.quitting = null; this.emit('clear'); }
   report(code, detail = '') { detail = String(detail).slice(0, 120); return this.key ? this.call('POST', '/v1/shield/event', { code, detail, sig: this.mac(`event|${this.ticket}|${code}|${detail}`) }) : null; }
+  /** Läuft gerade die kostenlose Demo? */
+  get demo() { return process.env.EC_HUB_DEMO === '1' || process.argv.includes('--ec-demo'); }
+  /** Erfolg freischalten (Kennung aus dem Studio, Bereich „Erfolge“). Mehrfach aufrufen schadet nicht */
+  unlock(id) { return this.call('POST', '/v1/achievements?id=' + encodeURIComponent(id), {}); }
   async pass(nonce = '') { const r = await this.call('GET', '/v1/shield/pass?nonce=' + encodeURIComponent(nonce)); const info = r.d.pass && checkPass(r.d.pass, { gameId: this.o.gameId, uid: this.uid, nonce }); return info ? { token: r.d.pass, ...info } : null; }
   async passTry() { for (let i = 0; i < 3; i++) { if (i) await new Promise((r) => setTimeout(r, 3000)); const p = await this.pass(); if (p) return p; } return null; } // kurze Störung? noch zweimal versuchen
   stop() { clearInterval(this.bt); clearInterval(this.pt); }

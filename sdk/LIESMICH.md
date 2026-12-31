@@ -15,6 +15,13 @@ Die Anleitung steht oben in jeder Datei. Der öffentliche Schlüssel darin gehö
 
 **Was die Module können:** signierte Verbindung zum Launcher (erkennt Speedhacks), geschützte Zahlen, signierte Spielstände, eigene Prüfungen melden, unterschriebener Ausweis (Konto echt, nicht gesperrt, Spiel gekauft).
 
+**Neu in 1.2 (ab Hub 2.4)**
+- **Erfolge:** im Studio beim Spiel anlegen (Kennung, Titel, Text, XP), im Spiel freischalten. Der Hub zeigt die Meldung, merkt sich alles je Konto und gleicht es über die Cloud ab. Mehrfach aufrufen schadet nicht.
+  - Godot: `EngelCodeHub.unlock_achievement("erster_verkauf")` · Unity: `EngelCodeHub.Unlock("erster_verkauf")` · Node: `shield.unlock('erster_verkauf')`
+- **Demo erkennen:** Godot `EngelCodeHub.is_demo()` · Unity `EngelCodeHub.IsDemo` · Node `shield.demo`. Die Demo ist immer ein eigener, gekürzter Export. Nie die ganze Vollversion hochladen und nur im Code sperren: Die Dateien der Demo darf jeder haben.
+- **Demo hochladen:** im Studio beim Spiel Kanal „Demo“ wählen, oder als Zweig `upload/<spiel>-demo-<version>-<x64|ia32>` mit `"channel": "demo"` in der `auftrag.json` (dazu gern `note`, `note_en`, `note_ru`).
+- Im Ausweis steht bei der Demo `demo: true`. Spielserver der Vollversion müssen solche Ausweise ablehnen.
+
 **Neu in 1.1**
 - Ein fertiges Spiel lässt sich nicht mehr mit einem Godot-Editor öffnen, um den Hub zu umgehen.
 - `REQUIRE_PASS` ist jetzt für alle Spiele an: Ohne Unterschrift des EngelCode-Servers startet nichts. Offline gilt der letzte Ausweis 7 Tage.
