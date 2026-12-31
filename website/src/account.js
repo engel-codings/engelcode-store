@@ -2,6 +2,7 @@
 // Der Browser oder Launcher meldet sich nach der Anmeldung kurz mit seinem Anmeldetoken. Was sich geändert hat, prüft der Server selbst bei Firebase.
 // Niemand kann damit E-Mails an fremde Adressen schicken: Empfänger ist immer die Adresse des angemeldeten Kontos.
 import { store, mac } from './devices.js';
+import { welcomeNews } from './newsletter.js';
 
 const DAY = 864e5;
 export const SCHEMA = [
@@ -9,23 +10,24 @@ export const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS known (uid TEXT, h TEXT, last INTEGER, PRIMARY KEY (uid, h))',
   'CREATE TABLE IF NOT EXISTS claims (k TEXT PRIMARY KEY, t INTEGER)',
   'CREATE TABLE IF NOT EXISTS mails (uid TEXT, t INTEGER)',
-  'CREATE TABLE IF NOT EXISTS letters (id INTEGER PRIMARY KEY, items TEXT, t INTEGER)',
-  'CREATE TABLE IF NOT EXISTS outbox (letter INTEGER, uid TEXT, PRIMARY KEY (letter, uid))',
+  'CREATE TABLE IF NOT EXISTS audit (t INTEGER, what TEXT, info TEXT)',
 ];
 /** Datenbank-Befehle, laufen im Durable Object (this = BanStore) */
+/** Spalten, die später dazukamen: ok = Adresse bestätigt, newsAt = wann die News eingeschaltet wurden (Nachweis) */
+export const COLUMNS = ['ALTER TABLE acct ADD COLUMN ok INTEGER DEFAULT 0', 'ALTER TABLE acct ADD COLUMN newsAt INTEGER DEFAULT 0', "ALTER TABLE acct ADD COLUMN terms TEXT DEFAULT ''", 'ALTER TABLE acct ADD COLUMN termsAt INTEGER DEFAULT 0'];
 export const ACCT = {
   /** Vergleicht den Stand bei Firebase mit dem letzten bekannten Stand und sagt, welche E-Mails fällig sind */
-  acct({ uid, email, name, pw, mfa, created, verified, dev, lang, orders = [], news, now }) {
+  acct({ uid, email, name, pw, mfa, created, verified, dev, lang, orders = [], terms, news, now }) {
     const old = this.all('SELECT * FROM acct WHERE uid = ?', uid)[0]; let ev = [];
     if (!old) {
-      this.sql.exec('INSERT INTO acct VALUES (?, ?, ?, ?, ?, ?, ?, ?)', uid, email, name, pw, mfa, news === true ? 1 : 0, lang, now);
+      this.sql.exec('INSERT INTO acct (uid, email, name, pw, mfa, news, lang, t, ok) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)', uid, email, name, pw, mfa, lang, now, verified ? 1 : 0);
       if (now - created < 36e5) ev.push({ k: 'welcome' });
     } else {
       if (old.email && old.email !== email) ev.push({ k: 'email', to: old.email }, { k: 'email', to: email });
       if (pw > (old.pw || 0) + 1000) ev.push({ k: 'password' });
       if (mfa > old.mfa) ev.push({ k: 'mfaon' }); if (mfa < old.mfa) ev.push({ k: 'mfaoff' });
       if (name && old.name && name !== old.name && now - created > 36e5) ev.push({ k: 'name', old: old.name });
-      this.sql.exec('UPDATE acct SET email = ?, name = ?, pw = ?, mfa = ?, lang = ?, t = ? WHERE uid = ?', email, name || old.name, pw, mfa, lang, now, uid);
+      this.sql.exec('UPDATE acct SET email = ?, name = ?, pw = ?, mfa = ?, lang = ?, t = ?, ok = ? WHERE uid = ?', email, name || old.name, pw, mfa, lang, now, verified ? 1 : 0, uid);
     }
     if (dev) {
       const any = this.all('SELECT COUNT(*) AS n FROM known WHERE uid = ?', uid)[0].n, mine = this.all('SELECT h FROM known WHERE uid = ? AND h = ?', uid, dev)[0];
@@ -36,26 +38,21 @@ export const ACCT = {
     for (const o of orders) if (this.claim({ k: `order|${uid}|${o.id}|${o.t}`, now }).ok) ev.push({ k: 'order', ...o });
     this.sql.exec('DELETE FROM mails WHERE t < ?', now - DAY); const room = 12 - this.all('SELECT COUNT(*) AS n FROM mails WHERE uid = ?', uid)[0].n;
     ev = ev.slice(0, Math.max(0, room)); for (const _ of ev) this.sql.exec('INSERT INTO mails VALUES (?, ?)', uid, now);
-    return { events: ev, news: !!this.all('SELECT news FROM acct WHERE uid = ?', uid)[0].news };
+    if (terms) this.sql.exec('UPDATE acct SET terms = ?, termsAt = ? WHERE uid = ? AND terms <> ?', terms, now, uid, terms); // Nachweis: wann welcher Fassung zugestimmt wurde
+    if (news === true) this.sql.exec('UPDATE acct SET news = 1, newsAt = ? WHERE uid = ? AND news = 0', now, uid);
+    const s = this.all('SELECT news, terms FROM acct WHERE uid = ?', uid)[0]; return { events: ev, news: !!s.news, terms: s.terms || '' };
   },
   claim({ k, now }) { if (this.all('SELECT k FROM claims WHERE k = ?', k)[0]) return { ok: false }; this.sql.exec('INSERT INTO claims VALUES (?, ?)', k, now); return { ok: true }; },
-  newsSet({ uid, on }) { this.sql.exec('UPDATE acct SET news = ? WHERE uid = ?', on ? 1 : 0, uid); if (!on) this.sql.exec('DELETE FROM outbox WHERE uid = ?', uid); return { ok: true, news: !!on }; },
-  /** Neues aus dem Store: beim allerersten Mal nur merken, danach höchstens ein Sammelbrief alle 12 Stunden */
-  newsScan({ items, send, now }) {
-    const first = !this.all("SELECT k FROM claims WHERE k = 'news-start'")[0]; const fresh = items.filter((x) => !this.all('SELECT k FROM claims WHERE k = ?', 'news|' + x.key)[0]);
-    if (first) { this.claim({ k: 'news-start', now }); for (const x of fresh) this.claim({ k: 'news|' + x.key, now }); return { first: true, letter: null }; }
-    const last = this.all('SELECT MAX(t) AS t FROM letters')[0].t || 0; if (!fresh.length || !send || now - last < DAY / 2) return { letter: null, waiting: fresh.length };
-    for (const x of fresh) this.claim({ k: 'news|' + x.key, now });
-    const id = (this.all('SELECT MAX(id) AS id FROM letters')[0].id || 0) + 1; this.sql.exec('INSERT INTO letters VALUES (?, ?, ?)', id, JSON.stringify(fresh.slice(0, 8)), now);
-    this.sql.exec("INSERT INTO outbox SELECT ?, uid FROM acct WHERE news = 1 AND email <> ''", id); return { letter: id, count: this.all('SELECT COUNT(*) AS n FROM outbox')[0].n };
+  /** Was der Inhaber zu einem Konto nachweisen kann */
+  acctInfo({ uid }) { const a = this.all('SELECT ok, news, newsAt, terms, termsAt, mfa, t FROM acct WHERE uid = ?', uid)[0]; return a ? { found: true, ...a, devices: this.all('SELECT COUNT(*) AS n FROM known WHERE uid = ?', uid)[0].n } : { found: false }; },
+  /** Protokoll: was im Studio über den Server ausgelöst wurde. Ein Jahr lang */
+  audit({ what, info = '', now }) { this.sql.exec('INSERT INTO audit VALUES (?, ?, ?)', now, String(what).slice(0, 60), String(info).slice(0, 200)); this.sql.exec('DELETE FROM audit WHERE t < ?', now - 366 * DAY); return { ok: true }; },
+  auditList({ n = 100 }) { return { list: this.all('SELECT * FROM audit ORDER BY t DESC LIMIT ?', n) }; },
+  newsSet({ uid, on, verified = true, now }) {
+    const a = this.all('SELECT email, name, lang, news FROM acct WHERE uid = ?', uid)[0]; if (!a) return { ok: false, news: false }; this.sql.exec('UPDATE acct SET news = ?, newsAt = ? WHERE uid = ?', on ? 1 : 0, now, uid); if (on && verified) this.sql.exec('UPDATE acct SET ok = 1 WHERE uid = ?', uid);
+    return { ok: true, news: !!on, first: on && verified && !a.news && this.claim({ k: `newsok|${uid}|${Math.floor(now / DAY)}`, now }).ok ? { uid, email: a.email, name: a.name, lang: a.lang } : null };
   },
-  /** Nächste Empfänger. Sie werden vor dem Senden ausgetragen, damit nie jemand denselben Brief zweimal bekommt */
-  newsNext({ n = 10 }) {
-    const l = this.all('SELECT o.letter, o.uid, a.email, a.name, a.lang, l.items FROM outbox o JOIN acct a ON a.uid = o.uid JOIN letters l ON l.id = o.letter WHERE a.news = 1 LIMIT ?', n);
-    for (const x of l) this.sql.exec('DELETE FROM outbox WHERE letter = ? AND uid = ?', x.letter, x.uid); return { list: l.map((x) => ({ ...x, items: JSON.parse(x.items) })) };
-  },
-  newsStats() { return { subs: this.all('SELECT COUNT(*) AS n FROM acct WHERE news = 1')[0].n, accounts: this.all('SELECT COUNT(*) AS n FROM acct')[0].n, open: this.all('SELECT COUNT(*) AS n FROM outbox')[0].n, last: this.all('SELECT MAX(t) AS t FROM letters')[0].t || 0 }; },
-  acctForget(uid) { const a = this.all('SELECT email, name, lang FROM acct WHERE uid = ?', uid)[0] || null; for (const t of ['acct', 'known', 'mails', 'outbox']) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid); this.sql.exec("DELETE FROM claims WHERE k LIKE 'order|' || ? || '|%'", uid); return a; },
+  acctForget(uid) { const a = this.all('SELECT email, name, lang FROM acct WHERE uid = ?', uid)[0] || null; for (const t of ['acct', 'known', 'mails', 'campq']) this.sql.exec(`DELETE FROM ${t} WHERE uid = ?`, uid); this.sql.exec("DELETE FROM claims WHERE k LIKE 'order|' || ? || '|%'", uid); return a; },
 };
 
 // ---------- Texte ----------
@@ -90,38 +87,17 @@ export async function ping(env, req, token, uid, b, h) {
   for (const o of orders) o.title = await h.titleOf(o.id);
   const verified = !!u.emailVerified, dev = /^[a-z0-9-]{16,64}$/i.test(b.dev || '') ? await mac(env, 'dev|' + b.dev) : ''; const pl = (await h.fb(token, 'GET', `players/${uid}/name`).catch(() => ({}))).data;
   const a = { uid, email: u.email, name: String(pl || u.displayName || '').slice(0, 40), lang: ['en', 'ru'].includes(b.lang) ? 'en' : 'de', agent: agent(req.headers.get('user-agent') || '', b.app), country: String(req.cf?.country || '') };
-  const res = await store(env, 'acct', { ...a, agent: undefined, country: undefined, pw: Number(u.passwordUpdatedAt) || 0, mfa: (u.mfaInfo || []).length, created: Number(u.createdAt) || 1, verified, dev, orders, news: verified && b.news === true });
+  const res = await store(env, 'acct', { ...a, agent: undefined, country: undefined, pw: Number(u.passwordUpdatedAt) || 0, mfa: (u.mfaInfo || []).length, created: Number(u.createdAt) || 1, verified, dev, orders, terms: /^[\w.-]{4,20}$/.test(b.terms || '') ? b.terms : '', news: b.news === true });
   for (const e of res.events) { const m = letter(e, a, h); if (m) try { await h.mail({ to: e.to || a.email, name: a.name, subject: m.subject, html: h.shell(m.subject, m.body, '', { lang: m.lang, why: m.lang === 'en' ? 'You receive this email because of an event in your EngelCode account. It is not a newsletter.' : 'Du bekommst diese E-Mail wegen eines Vorgangs in deinem EngelCode-Konto. Sie ist kein Newsletter.' }) }); } catch (x) { console.log('Konto-Mail', e.k, x.message); } }
-  return { ok: true, verified, mfa: (u.mfaInfo || []).map((m) => ({ id: m.mfaEnrollmentId, name: m.displayName || '', t: m.enrolledAt || '' })), news: res.news, sent: res.events.map((e) => e.k) };
+  return { ok: true, verified, mfa: (u.mfaInfo || []).map((m) => ({ id: m.mfaEnrollmentId, name: m.displayName || '', t: m.enrolledAt || '' })), news: res.news, terms: res.terms, sent: res.events.map((e) => e.k) };
 }
 export async function setNews(env, token, uid, on, h) {
-  if (on) { const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${h.API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: token }) }); const u = (await r.json().catch(() => ({}))).users?.[0]; if (!u?.emailVerified) throw new Error('Bestätige zuerst deine E-Mail-Adresse.'); }
-  return store(env, 'newsSet', { uid, on: !!on });
+  let verified = true; if (on) { const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${h.API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: token }) }); const u = (await r.json().catch(() => ({}))).users?.[0]; verified = !!u?.emailVerified; } // unbestätigt: gemerkt, aber es geht erst etwas raus, wenn die Adresse bestätigt ist
+  const r = await store(env, 'newsSet', { uid, on: !!on, verified }); if (!r.ok) throw new Error('Bitte lade die Seite neu und versuch es noch einmal.'); if (r.first) await welcomeNews(env, r.first, h); return { ok: true, news: r.news };
 }
 export async function forgotten(env, a, h) { if (!a?.email) return; const m = letter({ k: 'deleted' }, a, h); try { await h.mail({ to: a.email, name: a.name, subject: m.subject, html: h.shell(m.subject, m.body, '', { lang: m.lang }) }); } catch (e) { console.log('Konto-Mail deleted', e.message); } }
 
-// ---------- Update-Mails (nur wer sie eingeschaltet hat) ----------
-export function newsItems(c) {
-  const out = [], loc = (o, k) => ({ de: String(o[k] || ''), en: String(o[k + '_en'] || o[k] || '') });
-  if (c.launcher?.version) out.push({ key: 'hub|' + c.launcher.version, kind: 'hub', title: { de: 'EngelCode Hub ' + c.launcher.version, en: 'EngelCode Hub ' + c.launcher.version }, text: loc(c.launcher, 'notes'), url: '/updates/launcher' });
-  for (const g of c.games || []) { if (g.hidden || !g.version || ['comingsoon', 'withdrawn'].includes(g.status)) continue; const n = (g.history || []).find((x) => x.version === g.version) || {}; out.push({ key: `game|${g.id}|${g.version}`, kind: 'game', title: { de: `${g.title} ${g.version}`, en: `${g.title} ${g.version}` }, text: loc(n, 'changelog'), url: '/spiel/' + g.id }); }
-  for (const x of c.announcements || []) if (x.id && (!x.until || new Date(x.until) > new Date())) out.push({ key: 'news|' + x.id, kind: 'news', title: loc(x, 'title'), text: loc(x, 'text'), url: '/neuigkeiten' });
-  return out.map((x) => ({ ...x, text: { de: x.text.de.slice(0, 700), en: x.text.en.slice(0, 700) } }));
-}
-export function newsLetter(x, link, h) {
-  const l = x.lang === 'en' ? 'en' : 'de', en = l === 'en', { esc, btn, WEB } = h; const plain = (t) => esc(t.replace(/\*\*|__|^#+ /gm, '')).replace(/\n/g, '<br>');
-  const subject = x.items.length === 1 ? (en ? 'New: ' : 'Neu: ') + x.items[0].title[l] : en ? `${x.items.length} new things at EngelCode` : `${x.items.length} Neuigkeiten bei EngelCode`;
-  const body = `<p style="margin:0 0 18px">${en ? 'Hello' : 'Hallo'} ${esc(x.name)},</p>` + x.items.map((i) => `<div style="margin:0 0 22px;padding:16px 18px;border:1px solid #e4e4e7;border-radius:12px"><b style="font-size:16px">${esc(i.title[l])}</b>${i.text[l] ? `<div style="margin-top:8px;font-size:14px;line-height:1.6;color:#3f3f46">${plain(i.text[l])}${i.text[l].length >= 700 ? ' …' : ''}</div>` : ''}<div style="margin-top:10px"><a href="${WEB}${i.url}" style="color:#15803d;font-weight:700">${en ? 'Read more' : 'Mehr ansehen'}</a></div></div>`).join('') + btn(en ? 'Open EngelCode' : 'EngelCode öffnen', WEB + '/');
-  const why = en ? `You receive this email because you switched on update emails in your account. <a href="${link}" style="color:#52525b">Unsubscribe with one click</a>.` : `Du bekommst diese E-Mail, weil du Update-Mails in deinem Konto eingeschaltet hast. <a href="${link}" style="color:#52525b">Mit einem Klick abbestellen</a>.`;
-  return { subject, html: h.shell(subject, body, '', { lang: l, why }) };
-}
-export const offLink = async (env, uid, WEB) => `${WEB}/api/mail/abmelden?u=${encodeURIComponent(uid)}&s=${await mac(env, 'news-off|' + uid)}`;
-export async function newsRun(env, h, now = new Date()) {
-  const hour = Number(now.toLocaleString('de-DE', { hour: '2-digit', hour12: false, timeZone: 'Europe/Berlin' }).replace(/\D/g, '')); const r = await fetch(h.STORE_RAW + '?t=' + Math.floor(now / 6e5)); if (!r.ok) return null; const c = await r.json();
-  const scan = await store(env, 'newsScan', { items: newsItems(c), send: hour >= 9 && hour < 21, now: +now }); const { list } = await store(env, 'newsNext', { n: 10 }); let sent = 0;
-  for (const x of list) { const link = await offLink(env, x.uid, h.WEB), m = newsLetter(x, link, h); try { await h.mail({ to: x.email, name: x.name, ...m, headers: { 'List-Unsubscribe': `<${link}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } }); sent++; } catch (e) { console.log('Update-Mail', e.message); } }
-  return { ...scan, sent };
-}
+// ---------- Abbestellen ----------
 export async function unsubscribe(env, req, url, h) {
   const uid = url.searchParams.get('u') || '', ok = uid && url.searchParams.get('s') === (await mac(env, 'news-off|' + uid)); const page = (t, x) => new Response(`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${t}</title><link rel="icon" href="/assets/icon.png"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0d;color:#fff;font:16px/1.6 "Segoe UI",Roboto,Arial,sans-serif}main{max-width:420px;padding:32px;text-align:center}h1{font-size:24px}p{color:#a1a1aa}button,a.b{display:inline-block;margin-top:14px;padding:13px 24px;border:0;border-radius:10px;background:#fff;color:#111;font:700 15px inherit;cursor:pointer;text-decoration:none}</style></head><body><main><h1>${t}</h1>${x}</main></body></html>`, { status: ok ? 200 : 400, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' } });
   if (!ok) return page('Link ungültig', '<p>Du kannst die Update-Mails auch in deinem Konto ausschalten.</p><a class="b" href="/konto?t=sicherheit">Zu meinem Konto</a>');

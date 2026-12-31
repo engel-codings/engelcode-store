@@ -3,7 +3,7 @@
 // 3) Firebase-Regeln erlauben Freischalten, Käufe, Meldungen und Strafen nur dem Owner-Konto.
 'use strict';
 const ST = { tab: 'overview', edit: null, form: null, busy: false, log: [], data: {}, gh: null };
-const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['roadmap', 'Roadmap'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['support', 'Support'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
+const STABS = [['overview', 'Übersicht'], ['home', 'Startseite & Design'], ['games', 'Spiele'], ['maint', 'Wartung'], ['news', 'Ankündigungen'], ['mailing', 'E-Mail-Zentrale'], ['stats', 'Statistik'], ['reviews', 'Bewertungen'], ['history', 'Verlauf & Sicherung'], ['health', 'Sicherheits-Check'], ['roadmap', 'Roadmap'], ['ads', 'Werbung'], ['payments', 'Zahlungsarten'], ['deals', 'Rabatte & Aktionen'], ['sales', 'Verkäufe'], ['billing', 'Rechnungen & E-Mail'], ['legal', 'Rechtliches'], ['accounts', 'Konten'], ['support', 'Support'], ['reports', 'Meldungen'], ['shield', 'EngelCode Shield'], ['launcher', 'Launcher'], ['translate', 'Übersetzungen'], ['connect', 'Verbindung']];
 const C = () => Catalog.data || {};
 const uid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const num = (v) => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
@@ -41,9 +41,11 @@ async function countOpen() {
   try { const r = (await DB.get('reports', '&orderBy=%22t%22&limitToLast=300')) || {}; const op = Object.values(r).filter((x) => !x.status || x.status === 'open'); ST.data.openShield = op.filter((x) => x.kind === 'shield').length; ST.data.openReports = op.length - ST.data.openShield; } catch {}
   $$('.snav button').forEach((b) => { const k = b.dataset.st; const n = k === 'sales' ? ST.data.openSales : k === 'reports' ? ST.data.openReports : k === 'shield' ? ST.data.openShield : k === 'support' ? ST.data.mail : 0; b.querySelector('i')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<i>${n}</i>`); });
 }
+let lastTab = '';
 function showTab() {
+  const neu = ST.tab + (ST.tab === 'mailing' && ST.camp ? '+' : ''); if (lastTab && neu !== lastTab) window.scrollTo({ top: 0, behavior: 'instant' }); lastTab = neu;
   const m = $('#smain'); if (!m) return; $$('.snav button').forEach((b) => b.classList.toggle('on', b.dataset.st === ST.tab));
-  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, roadmap: tRoadmap, accounts: tAccounts, home: tHome, shield: tShield, support: tSupport }[ST.tab];
+  const fn = { overview: tOverview, games: tGames, maint: tMaint, news: tNews, ads: tAds, payments: tPayments, deals: tDeals, sales: tSales, reports: tReports, launcher: tLauncher, translate: tTranslate, connect: tConnect, billing: tBilling, legal: tLegal, roadmap: tRoadmap, accounts: tAccounts, home: tHome, shield: tShield, support: tSupport, mailing: tMailing, stats: tStats, reviews: tReviews, history: tHistory, health: tHealth }[ST.tab];
   Promise.resolve(fn()).then((html) => { if (html != null) { m.innerHTML = html + logHtml(); counters(); } });
 }
 function logHtml() { return ST.log.length ? `<div class="slog">${ST.log.slice(-6).map((l) => `<div>${esc(l)}</div>`).join('')}</div>` : ''; }
@@ -205,7 +207,7 @@ function tNews() {
     <label class="fl">Titel<input class="in" id="nT" maxlength="90" value="${esc(a.title || '')}"></label><label class="fl">Text <em>Markdown</em><textarea class="in" id="nX" maxlength="3000" rows="10">${esc(a.text || '')}</textarea></label>
     <div class="f3"><label class="fl">Spiel<select class="in" id="nG"><option value="">– Allgemein –</option>${(C().games || []).map((g) => `<option value="${esc(g.id)}" ${a.gameId === g.id ? 'selected' : ''}>${esc(g.title)}</option>`).join('')}</select></label><label class="fl">Wichtigkeit<select class="in" id="nL"><option value="normal">Normal</option><option value="important" ${a.level === 'important' ? 'selected' : ''}>Wichtig</option></select></label>
       <div class="fl"><span>Bild <em>optional</em></span><div class="media">${a.image ? `<div class="mitem"><img src="${esc(a.image)}"><button data-sx="nimgrm">✕</button></div>` : ''}<label class="madd"><input type="file" accept="image/*" data-up="news" hidden>＋ Bild</label></div></div></div>
-    <div class="checks">${[['showOnWeb', 'Auf der Website'], ['showInLauncher', 'Im Launcher'], ['showInGame', 'Im Spiel einblenden']].map(([k, l]) => `<label class="check"><input type="checkbox" data-nf="${k}" ${a[k] !== false ? 'checked' : ''}> ${l}</label>`).join('')}</div>
+    <div class="checks">${[['showOnWeb', 'Auf der Website'], ['showInLauncher', 'Im Launcher'], ['showInGame', 'Im Spiel einblenden']].map(([k, l]) => `<label class="check"><input type="checkbox" data-nf="${k}" ${a[k] !== false ? 'checked' : ''}> ${l}</label>`).join('')}<label class="check"><input type="checkbox" id="nMail" ${a.mail ? 'checked' : ''}> Auch per E-Mail schicken</label></div>
     <div class="btnrow"><button class="btn primary lg" data-sx="savenews">${a.id ? 'Speichern' : 'Veröffentlichen'}</button>${a.id ? '<button class="btn danger" data-sx="delnews">Löschen</button>' : ''}</div></div>`; }
   const list = C().announcements || [];
   return `<div class="shrow"><h1 class="sh">Ankündigungen</h1><button class="btn primary" data-sx="newnews">＋ Neue Ankündigung</button></div>
@@ -213,14 +215,14 @@ function tNews() {
 }
 async function saveNews() {
   const a = ST.newsEdit; a.title = $('#nT').value.trim(); a.text = $('#nX').value.trim(); a.gameId = $('#nG').value || null; a.level = $('#nL').value;
-  $$('[data-nf]').forEach((el) => { a[el.dataset.nf] = el.checked; });
+  $$('[data-nf]').forEach((el) => { a[el.dataset.nf] = el.checked; }); const mail = $('#nMail').checked; delete a.mail;
   if (!a.title || !a.text) return toast('Bitte Titel und Text eintragen.', 'error');
   const isNew = !a.id; if (isNew) { a.id = uid('n'); a.date = new Date().toISOString(); }
   const ok = await run(isNew ? 'Veröffentliche Ankündigung' : 'Speichere Ankündigung', async () => {
     const t = clone(a); await translateNote([[t, TRF.news]]);
     await GH.updateCatalog((c) => { c.announcements = c.announcements || []; const i = c.announcements.findIndex((x) => x.id === t.id); if (i >= 0) c.announcements[i] = { ...c.announcements[i], ...t }; else c.announcements.unshift(t); }, `Ankündigung: ${t.title}`);
   });
-  if (ok) { ST.newsEdit = null; showTab(); }
+  if (ok) { ST.newsEdit = null; if (mail) { ST.camp = await campFrom('news|' + a.id); ST.campLang = 'de'; campSave(); ST.tab = 'mailing'; toast('Gespeichert. Prüf jetzt die E-Mail und schick sie ab.', 'ok'); } showTab(); }
 }
 
 // ---------- Werbung ----------
@@ -445,6 +447,7 @@ async function accDetail(id) {
     ${ST.pic ? `<div class="box"><h3>Profilbild</h3><div class="mepub"><span class="av xl"><img class="avpic" src="${ST.pic}" alt=""></span><div style="flex:1"><p class="mut">${(C().noPics || []).includes(id) ? 'Du hast dieses Bild ausgeblendet. Andere sehen den Avatar.' : 'Verstößt das Bild gegen die Regeln, blende es für alle aus.'}</p></div><button class="btn ${(C().noPics || []).includes(id) ? 'ghost' : 'danger'}" data-sx="nopic" data-u="${esc(id)}">${(C().noPics || []).includes(id) ? 'Wieder erlauben' : 'Bild ausblenden'}</button></div></div>` : ''}
     <div class="box"><h3>Spiele &amp; Käufe</h3>${prods.map(([pid, l]) => { const p = (pur || {})[pid]; return `<div class="kv"><span data-notr>${esc(l)}${p && !p.canceled ? ` <small class="mut">· ${{ pending: 'Anfrage offen', done: 'gekauft', revoked: 'entzogen', rejected: 'abgelehnt' }[p.status] || esc(p.status)}${p.invoice ? ' · ' + esc(p.invoice) : ''}</small>` : ''}</span><b>${L[pid] ? `<span class="pill ok">Besitzt es</span> <button class="btn sm ghost" data-sx="revoke" data-u="${esc(id)}" data-g="${esc(pid)}">Entziehen</button>` : `<button class="btn sm" data-sx="grant" data-u="${esc(id)}" data-g="${esc(pid)}">Freischalten / schenken</button>`}</b></div>`; }).join('') || '<p class="mut">Keine kostenpflichtigen Produkte.</p>'}</div>`;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  adminApi('account', { uid: id }).then((x) => { const d = (t) => (t ? new Date(t).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : ''); const row = (n, v) => `<div class="kv"><span>${n}</span><b data-notr>${v}</b></div>`; out.insertAdjacentHTML('beforeend', `<div class="box"><h3>Nachweise</h3>${x.found ? row('E-Mail-Adresse', x.ok ? 'bestätigt' : 'nicht bestätigt') + row('AGB und Datenschutz bestätigt', x.terms ? `${d(x.termsAt)} (Fassung ${esc(x.terms)})` : 'noch nicht') + row('News per E-Mail', x.news ? `eingewilligt am ${d(x.newsAt)}` : x.newsAt ? `abbestellt am ${d(x.newsAt)}` : 'nein') + row('2FA', x.mfa ? 'an' : 'aus') + row('Bekannte Geräte', x.devices) : '<p class="mut">Seit dem 31.12.2026 nicht mehr angemeldet gewesen. Die Nachweise erscheinen nach der nächsten Anmeldung.</p>'}</div>`); }).catch(() => {});
 }
 document.addEventListener('input', (e) => { if (e.target.id === 'accQ') $('#accList').innerHTML = accRows(e.target.value); });
 

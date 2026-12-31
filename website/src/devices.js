@@ -5,7 +5,8 @@
 //   Konto gesperrt  -> nirgends mehr spielen
 //   PC gesperrt     -> kein Konto kann auf diesem PC spielen (auch kein neues)
 //   Netz gesperrt   -> nur NEUE Konten werden abgelehnt. Alte Konten im selben Haushalt spielen weiter, denn eine IP gehört oft mehreren Leuten.
-import { ACCT, SCHEMA } from './account.js';
+import { ACCT, SCHEMA, COLUMNS } from './account.js';
+import { CAMP, CSCHEMA } from './newsletter.js';
 const DAY = 864e5, KEEP = 180 * DAY, IP_DAYS = 30;
 
 export class BanStore {
@@ -16,10 +17,11 @@ export class BanStore {
     this.sql.exec('CREATE TABLE IF NOT EXISTS bans (uid TEXT PRIMARY KEY, until INTEGER, reason TEXT, t INTEGER, dev INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS forms (h TEXT, t INTEGER)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS blocks (kind TEXT, h TEXT, uid TEXT, until INTEGER, t INTEGER, PRIMARY KEY (kind, h, uid))');
-    for (const q of SCHEMA) this.sql.exec(q);
+    for (const q of [...SCHEMA, ...CSCHEMA]) this.sql.exec(q);
+    for (const q of COLUMNS) try { this.sql.exec(q); } catch {} // gibt es die Spalte schon, meldet SQLite einen Fehler
   }
   all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
-  async fetch(req) { const { op, ...a } = await req.json(); if (!['check', 'ban', 'unban', 'info', 'forget', 'limit', 'acct', 'claim', 'newsSet', 'newsScan', 'newsNext', 'newsStats'].includes(op)) return Response.json({ error: 'op' }, { status: 400 }); return Response.json(this[op]({ now: Date.now(), ...a })); }
+  async fetch(req) { const { op, ...a } = await req.json(); if (!['check', 'ban', 'unban', 'info', 'forget', 'limit', 'acct', 'claim', 'newsSet', 'acctInfo', 'audit', 'auditList', 'campAdd', 'campNext', 'campDone', 'campStop', 'campList'].includes(op)) return Response.json({ error: 'op' }, { status: 400 }); return Response.json(this[op]({ now: Date.now(), ...a })); }
 
   ban({ uid, until = null, reason = '', device = true, ip = true, now }) {
     this.sql.exec('INSERT OR REPLACE INTO bans VALUES (?, ?, ?, ?, ?)', uid, until, String(reason).slice(0, 300), now, device ? 1 : 0); this.sql.exec('DELETE FROM blocks WHERE uid = ?', uid);
@@ -64,7 +66,7 @@ export class BanStore {
   }
 }
 
-Object.assign(BanStore.prototype, ACCT);
+Object.assign(BanStore.prototype, ACCT, CAMP);
 
 // ---------- Hilfen für den Server ----------
 let HK = null;

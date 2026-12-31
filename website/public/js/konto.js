@@ -1,7 +1,7 @@
 // EngelCode – Kontosicherheit: Anmeldung in zwei Schritten (Authenticator-App), E-Mail bestätigen, Konto- und Update-Mails.
 // Die zwei Schritte prüft Firebase selbst: Ohne den Code gibt es kein Anmeldetoken, auch nicht an der Website vorbei.
 const IDT2 = 'https://identitytoolkit.googleapis.com/v2/accounts/';
-const KS = { info: null, enroll: null };
+const KS = { info: null, enroll: null, agree: null };
 
 // ---------- Kennung dieses Browsers (für die Warnung bei neuen Geräten) ----------
 function devId() { let d = store.get('dev'); if (!d) { d = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join(''); store.set('dev', d); } return d; }
@@ -46,7 +46,7 @@ function secBox() {
     <div class="btnrow">${on ? '<button class="btn ghost danger" data-ks="off">2FA ausschalten</button>' : `<button class="btn primary" data-ks="on" ${i.verified && mfaReady() ? '' : 'disabled'}>2FA einschalten</button>`}</div>${on || mfaReady() ? '' : '<p class="note">Kommt mit der nächsten Version des EngelCode Hub.</p>'}
     <h3 style="margin-top:26px">E-Mails von uns</h3>
     <div class="kv"><span>Neue Anmeldung, Passwort, E-Mail, 2FA, Käufe</span><b><span class="pill ok">Immer an</span></b></div>
-    <label class="ssw"><span><b>Updates und Neuigkeiten</b><small>Höchstens zweimal am Tag, wenn es neue Versionen oder Ankündigungen gibt. Jederzeit abbestellbar.</small></span><input type="checkbox" class="cksw" data-ksnews ${i.news ? 'checked' : ''} ${i.verified ? '' : 'disabled'}></label></div>`;
+    <label class="ssw"><span><b>News per E-Mail</b><small>Neue Spiele, Updates, Neuigkeiten und Angebote. Jederzeit abbestellbar.</small></span><input type="checkbox" class="cksw" data-ksnews ${i.news ? 'checked' : ''}></label></div>`;
 }
 async function secLoad() { await accPing(); const b = $('#secBox'); if (b) { b.outerHTML = secBox(); i18n.apply?.($('#secBox')); } }
 
@@ -73,7 +73,7 @@ document.addEventListener('click', async (e) => {
 });
 document.addEventListener('change', async (e) => {
   if (!('ksnews' in e.target.dataset)) return; const on = e.target.checked;
-  try { const r = await fetch('/api/account/news', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (await Auth.token()) }, body: JSON.stringify({ on }) }); const d = await r.json(); if (!r.ok) throw new Error(d.error); KS.info.news = d.news; toast(on ? 'Du bekommst ab jetzt Update-Mails.' : 'Update-Mails sind aus.', 'ok'); } catch (x) { e.target.checked = !on; toast(x.message, 'error'); }
+  try { await newsSwitch(on); toast(on ? 'Du bekommst ab jetzt News per E-Mail.' : 'Abbestellt.', 'ok'); if (on && !KS.info.verified) toast('Bestätige noch deine E-Mail-Adresse, vorher verschicken wir nichts.'); } catch (x) { e.target.checked = !on; toast(x.message, 'error'); }
 });
 document.addEventListener('submit', async (e) => {
   const f = e.target; if (!['ksOn', 'ksCode', 'ksOff'].includes(f.id)) return; e.preventDefault(); const er = f.querySelector('.aerr'), b = f.querySelector('[type=submit]'); er.textContent = ''; b.disabled = true;
@@ -83,4 +83,36 @@ document.addEventListener('submit', async (e) => {
     if (f.id === 'ksOff') { let t = await freshToken(f.elements.pw?.value), rt = null; for (const m of KS.info.mfa) { const r = await post(`${IDT2}mfaEnrollment:withdraw?key=${CFG.apiKey}`, { idToken: t, mfaEnrollmentId: m.id }); if (r.idToken) t = r.idToken; if (r.refreshToken) rt = r.refreshToken; } if (rt) await Auth.session(rt); closeModal(); toast('2FA ist aus.', 'ok'); await secLoad(); }
   } catch (x) { er.textContent = i18n.tr(x.message); } finally { b.disabled = false; }
 });
-document.addEventListener('auth', () => { if (!Auth.user) { KS.info = null; KS.uid = null; } else if (KS.uid !== Auth.user.id) { KS.uid = Auth.user.id; setTimeout(async () => { const want = store.get('wantNews'); const r = await accPing(); if (want && r?.verified && !r.news) { try { await fetch('/api/account/news', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (await Auth.token()) }, body: '{"on":true}' }); store.set('wantNews', null); } catch {} } }, 1500); } });
+document.addEventListener('auth', () => {
+  if (!Auth.user) { KS.info = null; KS.uid = null; $('#agreeBox')?.remove(); return; } if (KS.uid === Auth.user.id) return; KS.uid = Auth.user.id;
+  setTimeout(async () => { const a = KS.agree; KS.agree = null; await accPing(a ? { terms: a.terms, ...(a.news ? { news: true } : {}) } : {}); if ($('[data-nlbox]')) nlFill(); agreeCheck(); }, a0());
+});
+const a0 = () => (KS.agree ? 0 : 1200);
+
+// ---------- Zustimmung zu AGB und Datenschutz ----------
+/** Wer sich mit Google oder im Launcher angemeldet hat, bestätigt einmal. Ändern sich die AGB wesentlich, wird ECPages.TERMS erhöht und es wird neu gefragt */
+function agreeCheck() {
+  const i = KS.info; if (!Auth.user || !i || i.email === false || i.terms === undefined || i.terms === ECPages.TERMS || $('#agreeBox') || Auth.isOwner() || window.ECHub || /^\/(agb|datenschutz|regeln|impressum|widerruf|support|jugendschutz)/.test(location.pathname)) return;
+  const d = document.createElement('div'); d.id = 'agreeBox'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+  d.innerHTML = `<form class="dialog mfa"><img src="/assets/mark.svg" alt="" class="amark"><h2>Kurz bestätigen</h2><p class="mut">Damit du dein EngelCode-Konto nutzen kannst, brauchen wir einmal deine Bestätigung.</p>${i.news ? '' : NEWSPICK}${TERMSBOX}<div class="aerr" role="status"></div><button class="btn primary block lg" type="submit">Bestätigen</button><button class="btn ghost block" type="button" data-x>Abmelden</button></form>`; document.body.appendChild(d); i18n.apply?.(d);
+  const f = d.firstChild; f.querySelector('[data-x]').onclick = () => { d.remove(); Auth.logout(); render(); };
+  f.onsubmit = async (e) => { e.preventDefault(); const b = f.querySelector('[type=submit]'); b.disabled = true; const r = await accPing({ terms: ECPages.TERMS, ...(f.elements.news?.value === '1' ? { news: true } : {}) }); if (r?.terms === ECPages.TERMS) { d.remove(); if ($('[data-nlbox]')) nlFill(); if ($('#secBox')) secLoad(); return; } b.disabled = false; f.querySelector('.aerr').textContent = i18n.tr('Das hat nicht geklappt. Versuch es bitte noch einmal.'); };
+}
+addEventListener('popstate', () => setTimeout(agreeCheck, 300)); document.addEventListener('click', (e) => { if (e.target.closest('[data-link]')) setTimeout(agreeCheck, 600); });
+
+// ---------- Seite „News per E-Mail“ ----------
+function pageNewsletter() {
+  setTimeout(nlFill, 60); const gs = (Catalog.data.games || []).filter((g) => !g.hidden && g.hero), img = gs[0]?.hero;
+  return `<div class="nl"><div class="nlhero">${img ? `<img src="${esc(img)}" alt="">` : ''}<div><small>News per E-Mail</small><h1>Verpass nichts mehr</h1><p>Updates, neue Spiele, Neuigkeiten und Angebote von EngelCode. Direkt in dein Postfach.</p></div></div>
+    <div class="nlgrid"><div>${[['Updates zuerst', 'Du erfährst sofort, was neu ist, wenn ein Spiel oder der Hub ein Update bekommt.'], ['Neue Spiele', 'Wir schreiben dir, wenn etwas Neues erscheint.'], ['Angebote', 'Rabatte und Aktionen, bevor sie vorbei sind.'], ['Kein Spam', 'Wir schreiben nur, wenn es sich lohnt. Abbestellen geht mit einem Klick.']].map(([t, x]) => `<div class="nlp"><b>${t}</b><p>${x}</p></div>`).join('')}</div><div class="box" data-nlbox><p class="mut">Wird geladen …</p></div></div></div>`;
+}
+function nlFill() {
+  const b = $('[data-nlbox]'); if (!b) return; const i = KS.info;
+  if (!Auth.user) b.innerHTML = '<h3>Mit deinem Konto anmelden</h3><p class="mut">Du brauchst ein kostenloses EngelCode-Konto. Beim Erstellen kannst du die News gleich auswählen.</p><button class="btn primary block lg" data-nl="reg">Konto erstellen</button><button class="btn ghost block" data-nl="log" style="margin-top:10px">Ich habe schon ein Konto</button>';
+  else if (!i) { b.innerHTML = '<p class="mut">Wird geladen …</p>'; accPing().then(() => KS.info && nlFill()); }
+  else b.innerHTML = i.news ? `<h3>Du bist dabei</h3><p class="mut">News gehen an <b data-notr>${esc(Auth.user.email || '')}</b>.</p>${i.verified ? '' : '<div class="callout">Bestätige noch deine E-Mail-Adresse, vorher verschicken wir nichts.</div><button class="btn primary block" data-ks="verify">Bestätigungs-Mail senden</button>'}<button class="btn ghost block" data-nl="off" style="margin-top:10px">Abbestellen</button>` : `<h3>News einschalten</h3><p class="mut">Wir schicken sie an <b data-notr>${esc(Auth.user.email || '')}</b>.</p><button class="btn primary block lg" data-nl="on">Ja, schickt mir News</button><p class="note">Du kannst sie jederzeit in jeder E-Mail oder hier abbestellen. Mehr dazu in der <a href="/datenschutz" data-link>Datenschutzerklärung</a>.</p>`;
+}
+async function newsSwitch(on) { const r = await fetch('/api/account/news', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (await Auth.token()) }, body: JSON.stringify({ on }) }); const d = await r.json(); if (!r.ok) throw new Error(d.error); if (KS.info) KS.info.news = d.news; return d.news; }
+document.addEventListener('click', async (e) => { const b = e.target.closest('[data-nl]'); if (!b) return; const k = b.dataset.nl; if (k === 'reg') return loginModal('register'); if (k === 'log') return loginModal('login'); b.disabled = true; try { await newsSwitch(k === 'on'); toast(k === 'on' ? 'Du bekommst ab jetzt News per E-Mail.' : 'Abbestellt.', 'ok'); nlFill(); } catch (x) { toast(x.message, 'error'); b.disabled = false; } });
+/** Hat jemand in der E-Mail abbestellt, steht der Schalter beim Zurückkommen auf die Website gleich richtig */
+let ksSeen = 0; document.addEventListener('visibilitychange', async () => { if (document.hidden || !Auth.user || !KS.info || !$('#secBox, [data-nlbox]') || Date.now() - ksSeen < 3000) return; ksSeen = Date.now(); const was = KS.info.news; await accPing(); if (KS.info.news !== was) { nlFill(); const s = $('[data-ksnews]'); if (s) s.checked = KS.info.news; } });

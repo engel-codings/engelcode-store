@@ -289,6 +289,10 @@ const ROW = [['plan', 'Geplant'], ['work', 'In Arbeit'], ['done', 'Fertig']];
 function pageNotFound() { return `<div class="empty big"><h1 class="display">404</h1><h3>Diese Seite gibt es nicht.</h3><a class="btn primary" href="/" data-link>Zum Store</a></div>`; }
 
 // ---------- Konto ----------
+/** Pflicht-Haken beim Registrieren und beim ersten Anmelden mit Google. Datum und Fassung merkt sich der Server */
+const TERMSBOX = `<label class="check"><input type="checkbox" name="ok" required> <span>Ich akzeptiere die <a href="/agb" target="_blank">AGB</a> und die <a href="/regeln" target="_blank">Community-Regeln</a>. Bin ich unter 16, sind meine Eltern einverstanden.</span></label><label class="check"><input type="checkbox" name="ds" required> <span>Ich habe die <a href="/datenschutz" target="_blank">Datenschutzerklärung</a> gelesen und zur Kenntnis genommen.</span></label>`;
+/** Bewusste Wahl statt vorausgewähltem Haken: Nur so ist die Einwilligung gültig */
+const NEWSPICK = `<fieldset class="npick"><legend>News zu Spielen, Updates und Angeboten per E-Mail?</legend><label><input type="radio" name="news" value="1" required><span><b>Ja, gern</b><small>Jederzeit abbestellbar</small></span></label><label><input type="radio" name="news" value="0" required><span><b>Nein, danke</b><small>Nur E-Mails zu deinem Konto</small></span></label></fieldset>`;
 function authBox(mode = 'login') {
   return `<div class="authbox"><img src="/assets/mark.svg" alt="" class="amark"><h2>${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'Passwort vergessen' : 'Anmelden'}</h2>
     <p class="mut">Ein EngelCode-Konto für die Website, den Hub und alle Spiele von EngelCode.</p>
@@ -297,7 +301,7 @@ function authBox(mode = 'login') {
       <label class="fl">E-Mail<input class="in" name="email" type="email" autocomplete="email" required></label>
       ${mode !== 'reset' ? `<label class="fl">Passwort${mode === 'login' ? '<a class="fr" data-auth-mode="reset">Vergessen?</a>' : ''}<input class="in" name="pw" type="password" autocomplete="${mode === 'register' ? 'new-password' : 'current-password'}" required minlength="6"></label>` : ''}
       ${mode === 'register' ? '<label class="fl">Passwort wiederholen<input class="in" name="pw2" type="password" autocomplete="new-password" required></label>' : ''}
-      ${mode === 'register' ? '<label class="check"><input type="checkbox" name="ok" required> <span>Ich akzeptiere die <a href="/agb" target="_blank">AGB</a> und die <a href="/regeln" target="_blank">Community-Regeln</a>. Bin ich unter 16, sind meine Eltern einverstanden.</span></label><p class="note">Wie wir deine Daten verarbeiten, steht in der <a href="/datenschutz" target="_blank">Datenschutzerklärung</a>.</p><label class="check"><input type="checkbox" name="news"> <span>Schickt mir E-Mails zu neuen Spielen und Updates. Das kann ich jederzeit abbestellen.</span></label>' : ''}<div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
+      ${mode === 'register' ? NEWSPICK + TERMSBOX : ''}<div class="aerr" id="aerr"></div><button class="btn primary block lg" type="submit">${mode === 'register' ? 'Konto erstellen' : mode === 'reset' ? 'E-Mail senden' : 'Anmelden'}</button></form>
     <p class="aswitch">${mode === 'login' ? 'Noch kein Konto? <a data-auth-mode="register">Jetzt registrieren</a>' : 'Schon ein Konto? <a data-auth-mode="login">Anmelden</a>'}</p></div>`;
 }
 function loginModal(mode = 'login') { modal(authBox(mode), 'auth'); }
@@ -436,7 +440,7 @@ async function fillReviews() {
     box.innerHTML = `<div class="h2row"><h2 class="h2">Bewertungen</h2><button class="btn sm ${mine ? 'ghost' : 'primary'}" data-review="${esc(target)}">${mine ? 'Meine Bewertung ändern' : 'Bewertung schreiben'}</button></div>
       ${n ? `<div class="rvsum"><div class="rvavg"><b>${avg.toFixed(1).replace('.', i18n.lang === 'en' ? '.' : ',')}</b>${starsHtml(avg, 'lg')}<small>${n === 1 ? '1 Bewertung' : n + ' Bewertungen'}</small></div>
         <div class="rvdist">${dist.map(([s, c]) => `<div><span>${s} ★</span><i><b style="width:${n ? (c / n) * 100 : 0}%"></b></i><small>${c}</small></div>`).join('')}</div></div>
-        <div class="rvlist">${list.slice(0, S.revMore ? 100 : 6).map((r) => `<article class="rv"><div class="rvh"><span class="av sm" style="--h:${[...(r.name || '?')].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc((r.name || '?').slice(0, 1).toUpperCase())}</b></span><b data-notr>${esc(r.name || 'Spieler')}</b>${starsHtml(r.stars)}<small>${dateShort(r.t)}</small>${Auth.isOwner() ? `<button class="rvdel" data-rvdel="${esc(target)}" data-u="${esc(r.uid)}" title="Löschen">✕</button>` : ''}</div>${r.text ? `<p data-notr>${esc(r.text)}</p>` : ''}</article>`).join('')}</div>
+        <div class="rvlist">${list.slice(0, S.revMore ? 100 : 6).map((r) => `<article class="rv"><div class="rvh"><span class="av sm" style="--h:${[...(r.name || '?')].reduce((a, c) => a + c.charCodeAt(0), 0) % 360}"><b>${esc((r.name || '?').slice(0, 1).toUpperCase())}</b></span><b data-notr>${esc(r.name || 'Spieler')}</b>${starsHtml(r.stars)}<small>${dateShort(r.t)}</small>${Auth.isOwner() ? `<button class="rvdel" data-rvdel="${esc(target)}" data-u="${esc(r.uid)}" title="Löschen">✕</button>` : ''}</div>${r.text ? `<p data-notr>${esc(r.text)}</p>` : ''}${Catalog.data.replies?.[target]?.[r.uid] ? `<div class="rvans"><b>Antwort von EngelCode</b><p data-notr>${esc(Catalog.data.replies[target][r.uid].text)}</p></div>` : ''}</article>`).join('')}</div>
         ${n > 6 && !S.revMore ? '<button class="btn ghost sm" data-revmore>Alle Bewertungen anzeigen</button>' : ''}` : '<p class="mut">Noch keine Bewertungen – sei der Erste!</p>'}`;
   }
 }
@@ -468,7 +472,7 @@ function thanksDialog(arch) {
 const ROUTES = [
   [/^\/$/, () => pageHome()], [/^\/angebote$/, () => pageDeals()], [/^\/spiel\/([^/]+)$/, (m) => pageGame(decodeURIComponent(m[1]))],
   [/^\/neuigkeiten$/, () => pageNews(new URLSearchParams(location.search).get('f'))], [/^\/neuigkeiten\/(.+)$/, (m) => pageNewsItem(decodeURIComponent(m[1]))],
-  [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccountNew()], [/^\/community$/, () => pageSocial()], [/^\/freunde$/, () => pageFriendsWeb()], [/^\/profil\/([^/]+)$/, (m) => pageProfileWeb(decodeURIComponent(m[1]))], [/^\/shield$/, () => pageShieldWeb()],
+  [/^\/updates$/, () => pageUpdatesIndex()], [/^\/updates\/([^/]+)$/, (m) => pageUpdates(decodeURIComponent(m[1]))], [/^\/download$/, () => pageDownload()], [/^\/konto$/, () => pageAccountNew()], [/^\/community$/, () => pageSocial()], [/^\/newsletter$/, () => pageNewsletter()], [/^\/freunde$/, () => pageFriendsWeb()], [/^\/profil\/([^/]+)$/, (m) => pageProfileWeb(decodeURIComponent(m[1]))], [/^\/shield$/, () => pageShieldWeb()],
   [/^\/roadmap$/, () => pageRoadmap()], [/^\/aktion$/, () => pageAction()],
   [/^\/(ueber|support|regeln|jugendschutz|impressum|datenschutz|agb|widerruf)$/, (m) => { const h = ECPages.page('/' + m[1], Catalog.data), t = new URLSearchParams(location.search).get('thema'); return t && m[1] === 'support' ? h.replace(`<option value="${esc(t)}"`, '$& selected') : h; }],
   [/^\/studio(\/.*)?$/, () => (typeof pageStudio === 'function' ? pageStudio() : pageNotFound())],
@@ -571,10 +575,10 @@ document.addEventListener('submit', async (e) => {
     try {
       btn.disabled = true;
       if (mode === 'reset') { await Auth.reset(f.get('email')); err.className = 'aerr ok'; err.textContent = 'E-Mail verschickt – schau in dein Postfach.'; return; }
-      if (mode === 'register') { if (f.get('pw') !== f.get('pw2')) throw new Error('Die Passwörter stimmen nicht überein.'); if (f.get('news')) store.set('wantNews', true); await Auth.register(f.get('name'), f.get('email'), f.get('pw')); }
+      if (mode === 'register') { if (f.get('pw') !== f.get('pw2')) throw new Error('Die Passwörter stimmen nicht überein.'); KS.agree = { terms: ECPages.TERMS, news: f.get('news') === '1' }; await Auth.register(f.get('name'), f.get('email'), f.get('pw')); }
       else await Auth.login(f.get('email'), f.get('pw'));
       afterLogin();
-    } catch (er) { err.className = 'aerr'; err.textContent = er.message; } finally { btn.disabled = false; }
+    } catch (er) { KS.agree = null; err.className = 'aerr'; err.textContent = er.message; } finally { btn.disabled = false; }
   }
   if (e.target.id === 'nameForm') {
     e.preventDefault(); try { await Auth.setName(new FormData(e.target).get('n')); closeModal(); toast('Spielername gespeichert', 'ok'); render(); } catch (er) { $('#nerr').textContent = er.message; }

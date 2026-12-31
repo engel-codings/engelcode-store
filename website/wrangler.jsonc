@@ -14,7 +14,7 @@
   // Sperrliste (PC-Kennungen und Anschlüsse als Prüfwerte)
   "durable_objects": { "bindings": [{ "name": "BANS", "class_name": "BanStore" }] },
   "migrations": [{ "tag": "bans-v1", "new_sqlite_classes": ["BanStore"] }],
-  // alle 10 Minuten: gibt es neue Versionen oder Ankündigungen für die Update-Mails?
-  "triggers": { "crons": ["*/10 * * * *"] },
+  // alle 5 Minuten: E-Mails aus der E-Mail-Zentrale weiter verschicken und geplante starten
+  "triggers": { "crons": ["*/5 * * * *"] },
   "vars": { "SMTP_USER": "engelcode.support@gmail.com" }
 }

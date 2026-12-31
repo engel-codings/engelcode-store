@@ -7,7 +7,8 @@ import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { BanStore, hashes, store } from './devices.js';
 import { site } from './seo.js';
 import { mailbox, filed, checkBox } from './imap.js';
-import { ping, setNews, forgotten, newsRun, unsubscribe } from './account.js';
+import { ping, setNews, forgotten, unsubscribe } from './account.js';
+import { campRun, campAdmin } from './newsletter.js';
 export { BanStore };
 
 const PROJECT = 'orbit-game-8f095';
@@ -76,8 +77,8 @@ function shell(title, body, foot = '', o = {}) {
   <br><br>${lk(en ? 'Website' : 'Website', '/')} &nbsp;·&nbsp; ${lk('Support', '/support')} &nbsp;·&nbsp; ${lk(en ? 'Privacy policy' : 'Datenschutz', '/datenschutz')} &nbsp;·&nbsp; ${lk(en ? 'Legal notice' : 'Impressum', '/impressum')}</td></tr></table></td></tr></table></body></html>`;
 }
 async function legalLine(html) { // Anbieterangaben kommen aus dem Studio (Rechtliches), damit sie überall gleich sind
-  if (!html.includes('<!--legal-->')) return html; let c = {}; try { c = await (await fetch(STORE_RAW, { cf: { cacheTtl: 300, cacheEverything: true } })).json(); } catch {}
-  const l = globalThis.ECPages.legal(c); return html.replace('<!--legal-->', `<b style="color:#3f3f46">${esc(l.brand)}</b> · ${esc([l.name, l.street, l.city, l.country].filter(Boolean).join(', '))}<br><a href="mailto:${esc(l.email)}" style="color:#52525b">${esc(l.email)}</a>`);
+  const dark = html.includes('<!--legal-dark-->'); if (!dark && !html.includes('<!--legal-->')) return html; let c = {}; try { c = await (await fetch(STORE_RAW, { cf: { cacheTtl: 300, cacheEverything: true } })).json(); } catch {}
+  const l = globalThis.ECPages.legal(c); return html.replace(dark ? '<!--legal-dark-->' : '<!--legal-->', `<b style="color:${dark ? '#d4d4d8' : '#3f3f46'}">${esc(l.brand)}</b> · ${esc([l.name, l.street, l.city, l.country].filter(Boolean).join(', '))}<br><a href="mailto:${esc(l.email)}" style="color:${dark ? '#a1a1aa' : '#52525b'}">${esc(l.email)}</a>`);
 }
 // ---------- Support-Antworten aus dem Studio ----------
 const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" style="color:#15803d">${u}</a>`);
@@ -312,10 +313,10 @@ async function shieldVerify(env, body) {
 }
 
 // Werkzeug für die Konto-E-Mails (src/account.js)
-const accountKit = (env) => ({ API_KEY, WEB, STORE_RAW, esc, shell, btn: mailBtn, fb, money, titleOf, mail: (m) => sendMail(env, m) });
+const accountKit = (env) => ({ API_KEY, WEB, STORE_RAW, esc, shell, btn: mailBtn, fb, money, titleOf, paras, legal: legalLine, mail: (m) => sendMail(env, m) });
 export default {
-  async scheduled(_e, env, ctx) { ctx.waitUntil(newsRun(env, accountKit(env)).then((r) => r && (r.letter || r.sent) && console.log('Update-Mails', JSON.stringify(r))).catch((e) => console.log('Update-Mails', e.message))); },
-  async fetch(req, env) {
+  async scheduled(_e, env, ctx) { ctx.waitUntil(campRun(env, accountKit(env)).then((r) => (r.sent || r.fail) && console.log('E-Mail-Zentrale', JSON.stringify(r))).catch((e) => console.log('E-Mail-Zentrale', e.message))); },
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === '/googled58380a4f7009987.html') return new Response('google-site-verification: googled58380a4f7009987.html', { headers: { 'content-type': 'text/html' } }); // Inhabernachweis für Google, nicht löschen
     if (url.pathname.startsWith('/__/')) return authProxy(req, url);
@@ -325,7 +326,7 @@ export default {
     if (url.pathname === '/api/mail/status') return json({ configured: !!mailBox(env), from: mailBox(env)?.user || null, own: !!env.MAIL_PASS });
     if (url.pathname === '/api/shield/key') { try { return new Response(await shieldPublic(env), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }); } catch (e) { return json({ error: e.message }, 500); } }
     if (req.method !== 'POST') return json({ error: 'Nur POST' }, 405);
-    if (Number(req.headers.get('content-length') || 0) > (url.pathname === '/api/mail/support' ? 9e6 : 64 * 1024)) return json({ error: 'Zu groß' }, 413);
+    if (Number(req.headers.get('content-length') || 0) > (url.pathname === '/api/mail/support' ? 9e6 : 128 * 1024)) return json({ error: 'Zu groß' }, 413);
     if (url.pathname === '/api/shield/verify') return shieldVerify(env, await req.json().catch(() => ({}))).catch(() => json({ ok: false, reason: 'error' }, 500));
     const fm = /^\/api\/(contact|widerruf)$/.exec(url.pathname); if (fm) { try { return json(await form(env, req, fm[1], await req.json().catch(() => ({})))); } catch (e) { return json({ error: e.message }, 400); } }
     if (url.pathname === '/api/account/ping' || url.pathname === '/api/account/news') {
@@ -346,13 +347,16 @@ export default {
       const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       const uid = await verify(token); if (uid !== OWNER) return json({ error: 'Nur für den Owner.' }, 403);
       const body = await req.json().catch(() => ({}));
-      const dv = /^\/api\/device\/(ban|unban|info)$/.exec(url.pathname); if (dv) return json(await deviceAdmin(env, dv[1], body));
+      const dv = /^\/api\/device\/(ban|unban|info)$/.exec(url.pathname); if (dv) { if (dv[1] !== 'info') await store(env, 'audit', { what: dv[1] === 'ban' ? 'Gerät gesperrt' : 'Gerätesperre aufgehoben', info: body.uid || '' }).catch(() => {}); return json(await deviceAdmin(env, dv[1], body)); }
+      const act = { '/api/mail/invoice': 'Rechnung verschickt', '/api/mail/notice': 'Hinweis-Mail verschickt', '/api/mail/campaign': body.op === 'send' ? 'E-Mail an alle verschickt' : body.op === 'stop' ? 'Versand gestoppt' : '', '/api/mail/support': body.preview ? '' : 'Support-Mail verschickt' }[url.pathname]; if (act) await store(env, 'audit', { what: act, info: body.data?.subject || body.subject || body.item || '' }).catch(() => {});
       if (url.pathname === '/api/mail/invoice') return json(await sendInvoice(env, token, body));
       if (url.pathname === '/api/mail/notice') return json(await sendNotice(env, token, body));
       if (url.pathname === '/api/mail/box') { // Postfach: nur Rohdaten, zerlegt wird im Browser
         try { const x = await mailbox(env, body); return x.raw ? new Response(x.raw, { headers: { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' } }) : json(x); } catch (e) { return json({ error: e.message, code: e.code }, 400); } }
       if (url.pathname === '/api/mail/check') { const out = { box: '', send: '' }; try { await checkBox(env); out.box = 'ok'; } catch (e) { out.box = e.message; } try { const m = mailBox(env); const x = await WorkerMailer.connect({ host: m.host, port: 465, secure: true, authType: ['plain', 'login'], credentials: { username: m.user, password: m.pass } }); await x.close(); out.send = 'ok'; out.from = m.user; } catch (e) { out.send = 'Versand: ' + e.message; } return json(out); }
-      if (url.pathname === '/api/mail/news') return json(await store(env, 'newsStats'));
+      if (url.pathname === '/api/admin/audit') return json(await store(env, 'auditList'));
+      if (url.pathname === '/api/admin/account') return json(await store(env, 'acctInfo', { uid: String(body.uid || '') }));
+      if (url.pathname === '/api/mail/campaign') { const u = body.op === 'test' ? (await (await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken: token }) })).json().catch(() => ({}))).users?.[0] : null; return json(await campAdmin(env, ctx, body, { uid, email: u?.email || SUPPORT, name: u?.displayName || 'EngelCode' }, accountKit(env))); }
       if (url.pathname === '/api/mail/support') return json(await supportMail(env, body, !body.preview));
       if (url.pathname === '/api/mail/test') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const html = shell('Test-E-Mail', '<p style="line-height:1.6">Wenn du das liest, funktioniert der E-Mail-Versand. 🎉</p>'); await sendMail(env, { to: s.contactEmail || SUPPORT, subject: 'EngelCode – Test-E-Mail', html, text: toText(html) }); return json({ ok: true, to: s.contactEmail || env.SMTP_USER }); }
       if (url.pathname === '/api/mail/preview') { const s = (await fb(token, 'GET', 'billing/settings')).data || {}; const inv = { nr: 'RE-VORSCHAU', title: 'Rostwald', name: 'Max Mustermann', email: 'kunde@beispiel.de', code: 'ABC123', price: 9.99, currency: 'EUR', method: 'PayPal', ref: 'EC-ABC123-ROSTWALD', date: Date.now(), amounts: amounts(9.99, s) }; return json({ pdf: await invoicePdf(inv, { name: s.name || 'Dein Name', address: s.address || 'Deine Anschrift', ...s }) }); }
