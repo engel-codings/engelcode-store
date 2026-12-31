@@ -901,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T17:15:19.072Z",
+  "updated": "2026-12-31T17:16:01.726Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1074,8 +1074,8 @@
     "heroGames": [
       "rostwald",
       "orbit",
-      "rauhnacht",
-      "boellerbude"
+      "boellerbude",
+      "rauhnacht"
     ],
     "heroSeconds": 8,
     "sections": [
