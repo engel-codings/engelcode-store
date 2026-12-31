@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.19.0",
+          "date": "2026-12-31T23:10:10.085Z",
+          "changelog": "Neue Grafik: tiefe Abendsonne, nasse Straßen mit Spiegelungen, Laternen mit Lichthof, echte Berge, bessere Haut, Kleidung und Autolack\nNeue Grafikstufe „Kino“ für starke Grafikkarten, dazu einzelne Schalter für Filmlook und Dunst\nRauchen neu: Der Arm bleibt am Körper. Linke Maustaste halten zieht – je länger, desto mehr Rauch\nAnsicht von vorne: [V] mehrmals drücken. Auch mit Karton oder Werkzeug in der Hand kannst du dich rundum anschauen\nTablet wird in den Rucksack gesteckt, am PC richtet man sich erst auf, bevor es weitergeht\nLeute gehen echter: Füße rutschen nicht mehr, beim Umdrehen machen sie kleine Schritte, um Ecken laufen sie im Bogen\nBehoben: Das Fuchskörbchen stellt sich neu hin, falls es in einer Wand oder außerhalb des Ladens steht",
+          "_tr": {
+            "changelog_en": "2563f4ee2e03",
+            "changelog_ru": "2563f4ee2e03"
+          },
+          "changelog_en": "New graphics: low evening sun, wet roads with reflections, street lamps with halos, real mountains, better skin, clothes and car paint\nNew graphics level “Cinema” for powerful graphics cards, plus separate switches for film look and haze\nSmoking reworked: the arm stays on the body. Hold the left mouse button to drag – the longer, the more smoke\nView from the front: press [V] several times. You can look at yourself from all sides even with a box or tool in your hand\nThe tablet goes into the backpack, and at the PC you straighten up before you walk on\nPeople walk more naturally: feet no longer slide, they take small steps when turning and walk in a curve around corners\nFixed: the fox basket finds a new spot if it is stuck in a wall or outside the shop",
+          "changelog_ru": "Новая графика: низкое вечернее солнце, мокрые дороги с отражениями, фонари с ореолом, настоящие горы, лучше кожа, одежда и лак машин\nНовый уровень графики «Кино» для мощных видеокарт и отдельные переключатели для киношного вида и дымки\nКурение переделано: рука больше не отрывается от тела. Удерживай левую кнопку мыши, чтобы затянуться – чем дольше, тем больше дыма\nВид спереди: нажми [V] несколько раз. Себя можно осмотреть со всех сторон даже с коробкой или инструментом в руках\nПланшет убирается в рюкзак, а от компьютера сначала выпрямляешься и только потом идёшь\nЛюди ходят естественнее: ноги не скользят, при повороте делают маленькие шаги, углы обходят по дуге\nИсправлено: корзинка лисы встаёт на новое место, если оказалась в стене или вне магазина"
+        },
+        {
           "version": "1.18.0",
           "date": "2026-12-31T18:38:18.026Z",
           "changelog": "Verfolger-Ansicht: ruhiger Gang, weiches Drehen, Kehrtwende mit Gewicht, sanfte Kamera\nEin- und Ausräumen: Die Hand nimmt jede Packung aus dem offenen Karton und stellt sie ins Fach. Leere Kartons kommen flachgedrückt in die Papiertonne\nTattoos für Hals, Arme, Hände und Gesicht – manche Leute in der Stadt haben auch welche\nHautton frei mischbar, Frisuren sitzen auf jedem Kopf neu, zweites Auge in anderer Farbe geht wieder\nRadmenü mit Gruppen. Das Brecheisen verschwindet, wenn alle Bretter ab sind\nFotomodus neu: übersichtliche Liste, Bildformate, Posen – und Esc beendet ihn\nKasse: Karte liegt auf dem Gerät, viele sagen vorher, wie sie zahlen, Verabschiedungen passen. Der Imbiss bedankt sich\nMüllabfuhr und Lieferwagen: fahren richtig durchs Tor, es schließt gleich danach, und sie kommen sich nicht mehr in die Quere\nAn den Feuertonnen auf dem Weihnachtsmarkt kannst du dich aufwärmen\nGroßhandel: jede Ware groß ansehen, auch gesperrte. Streusalztonne lässt sich verschieben\nAutofahrer halten das Lenkrad richtig und stoßen nicht mehr durchs Dach\nBehoben: Tür bleibt zu, solange ein Brett davor ist. Leute laufen nicht mehr auf der Stelle, gegen den Musiker oder durch Blumenkübel. Das Haus steht nicht mehr auf der Straße. Stimmen und Gitarre sind auch von der Seite gut zu hören, Belohnungstöne sind leiser. Fenster und Türen zuhause stimmen",
@@ -715,41 +726,41 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-31T18:38:18.026Z",
+      "updated": "2026-12-31T23:10:10.085Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.18.0/boellerbude-1.18.0-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.19.0/boellerbude-1.19.0-win-x64.zip"
           ],
-          "size": 565031812,
-          "installedSize": 727724501,
-          "sha256": "9ad452da4b311a555166a0b2455c3be8690a1d20a6e7628f2cacd0807c3a055e",
+          "size": 572074052,
+          "installedSize": 735565781,
+          "sha256": "6754124c64b5c8a59dffa3d44e937008923fc4b6d92e18452667f7aed150c99c",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/320e7049c7f57159ea487bda2eac24e243db8d37/shield/boellerbude-1.18.0-win-x64.json",
-            "sha256": "09c96ddf13d5f5ebc5f532e21a0262df0ce474f7978f62d96e50259aa5922041",
-            "zip": "9ad452da4b311a555166a0b2455c3be8690a1d20a6e7628f2cacd0807c3a055e"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/9bca3182f643b18b463b840bf41fd5cae8c6451a/shield/boellerbude-1.19.0-win-x64.json",
+            "sha256": "bb9c6cf97ccc2299dc3c13a5810be0d6be81966c0bb2cda852326a20e673d658",
+            "zip": "6754124c64b5c8a59dffa3d44e937008923fc4b6d92e18452667f7aed150c99c"
           }
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.18.0/boellerbude-1.18.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.19.0/boellerbude-1.19.0-win-ia32.zip"
           ],
-          "size": 567043839,
-          "installedSize": 740488661,
-          "sha256": "9da6bf9d305e26761dca2c111b8d2645ea7aad427d2fbad92d054d3ff0036fc3",
+          "size": 574098487,
+          "installedSize": 748329941,
+          "sha256": "fb8d5f67486c804d98bbdb1d6e63e0b4bea96905fd4d3c245b3a5fc88c6023cb",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/320e7049c7f57159ea487bda2eac24e243db8d37/shield/boellerbude-1.18.0-win-ia32.json",
-            "sha256": "a2570483a49055f8d89feb561a96cf180be4c8e9a0644b0c3c7d36fd50ed59ee",
-            "zip": "9da6bf9d305e26761dca2c111b8d2645ea7aad427d2fbad92d054d3ff0036fc3"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/9bca3182f643b18b463b840bf41fd5cae8c6451a/shield/boellerbude-1.19.0-win-ia32.json",
+            "sha256": "52341b8dea89c18ec974f281d355c3a80e5040c93ffcbea2de50f87cba31548e",
+            "zip": "fb8d5f67486c804d98bbdb1d6e63e0b4bea96905fd4d3c245b3a5fc88c6023cb"
           }
         }
       },
-      "version": "1.18.0",
+      "version": "1.19.0",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -935,7 +946,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T22:18:09.511Z",
+  "updated": "2026-12-31T23:10:10.085Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
