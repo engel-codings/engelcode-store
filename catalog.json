@@ -205,7 +205,7 @@
       },
       "markNew": true,
       "hidden": true,
-      "priority": 30,
+      "priority": 40,
       "modes": [
         "single",
         "local",
@@ -326,7 +326,7 @@
       "description_ru": "Перепрыгивай с планеты на планету, уклоняйся от астероидов и лети все дальше вглубь Вселенной. **Orbit – Planet Jump** быстро осваивается, но трудно дается в совершенстве.\n\n## Играть везде\n- **ПК:** здесь, в хабе EngelCode — вы автоматически авторизованы в своей учетной записи EngelCode\n- **Android:** в виде приложения\n- **Apple (iPhone и iPad) и браузер:** на любом устройстве, без установки\n\nТвоя учетная запись и прогресс одинаковы везде.",
       "genre_en": "Arcade · Skill",
       "genre_ru": "Аркада · Ловкость",
-      "priority": 20,
+      "priority": 10,
       "kickMinutes": 5,
       "live": {},
       "markNew": false,
@@ -627,7 +627,7 @@
         "Singleplayer",
         "Kostenlos"
       ],
-      "featured": false,
+      "featured": true,
       "hidden": false,
       "markNew": true,
       "offlineMode": false,
@@ -639,7 +639,7 @@
         "en",
         "ru"
       ],
-      "priority": 10,
+      "priority": 30,
       "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/my4gwous-boellerbude-cover.png",
       "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/winter-banner.jpg",
       "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/boellerbude/my4gwv7n-boellerbude-logo.png",
@@ -803,7 +803,7 @@
       "languages": [
         "de"
       ],
-      "priority": 25,
+      "priority": 20,
       "cover": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-rauhnacht-cover.png",
       "hero": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/wmy96pr5spcx-bild_01.jpg",
       "logo": "https://raw.githubusercontent.com/engel-codings/engelcode-store/main/media/rauhnacht/my4qgeng-rauhnacht-logo.png",
@@ -901,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T16:24:10.337Z",
+  "updated": "2026-12-31T17:15:19.072Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1074,6 +1074,7 @@
     "heroGames": [
       "rostwald",
       "orbit",
+      "rauhnacht",
       "boellerbude"
     ],
     "heroSeconds": 8,
