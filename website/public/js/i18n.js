@@ -8,6 +8,8 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    ['Dein Browser hat das Google-Fenster blockiert. Klick bitte noch einmal oder erlaube Pop-ups für engelcodehub.de.', 'Your browser blocked the Google window. Please click again or allow pop-ups for engelcodehub.de.', 'Браузер заблокировал окно Google. Нажми ещё раз или разреши всплывающие окна для engelcodehub.de.'],
+    ['Google ist gerade nicht erreichbar. Prüf deine Internetverbindung und versuch es noch einmal.', 'Google cannot be reached right now. Check your internet connection and try again.', 'Google сейчас недоступен. Проверь интернет и попробуй ещё раз.'],
     ['Ältere Meldungen zeigen', 'Show older news', 'Показать старые новости'],
     ['Kostenlos spielen', 'Play for free', 'Играть бесплатно'],
     ['Mit den News per E-Mail erfährst du als Erstes, wenn etwas günstiger wird.', 'With news by email you are the first to know when something gets cheaper.', 'С новостями по почте ты первым узнаешь о скидках.'],

@@ -102,18 +102,35 @@ const Auth = {
   },
   async reset(email) { await post(`${IDT}sendOobCode?key=${CFG.apiKey}`, { requestType: 'PASSWORD_RESET', email }); },
   domain() { return (this._dom ||= fetch('/api/auth/domain').then((r) => r.json()).then((d) => d.domain || `${CFG.projectId}.firebaseapp.com`).catch(() => `${CFG.projectId}.firebaseapp.com`)); }, // Adresse, die Google bei der Anmeldung zeigt
-  async google() {
-    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'); await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
-    if (!firebase.apps.length) firebase.initializeApp({ apiKey: CFG.apiKey, authDomain: await this.domain(), projectId: CFG.projectId });
-    const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
-    try { const r = await firebase.auth().signInWithPopup(p); const u = await this.session(r.user.refreshToken); firebase.auth().signOut().catch(() => {}); return u; }
+  /** Lädt alles für die Google-Anmeldung schon beim Öffnen des Fensters. Browser erlauben ein Pop-up nur direkt nach dem Klick */
+  gReady: false,
+  prep() {
+    return (this._prep ||= (async () => {
+      const F = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-'; const [, dom] = await Promise.all([loadScript(F + 'app-compat.js').then(() => loadScript(F + 'auth-compat.js')), this.domain()]);
+      if (!firebase.apps.length) firebase.initializeApp({ apiKey: CFG.apiKey, authDomain: dom, projectId: CFG.projectId }); this._gdom = dom;
+      const a = firebase.auth(), d = a._delegate; try { await d._initializationPromise; await Promise.race([d._popupRedirectResolver._initialize(d), new Promise((r) => setTimeout(r, 8000))]); } catch {} this.gReady = true;
+    })().catch((e) => { this._prep = null; throw e; }));
+  },
+  gProv() { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return p; },
+  async gDone(r) { const u = await this.session(r.user.refreshToken); firebase.auth().signOut().catch(() => {}); return u; },
+  async gFail(e) {
+    if (e && e.code === 'auth/multi-factor-auth-required' && e.customData?._serverResponse?.mfaPendingCredential) return this.session((await mfaFinish(e.customData._serverResponse)).refreshToken);
+    const c = (e && e.code) || ''; if (c === 'auth/unauthorized-domain') throw new Error('Die Anmeldung mit Google geht auf dieser Adresse gerade nicht. Bitte nutze engelcodehub.de.');
+    if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' || c === 'auth/user-cancelled') throw new Error('Abgebrochen.');
+    if (c === 'auth/popup-blocked') throw new Error('Dein Browser hat das Google-Fenster blockiert. Klick bitte noch einmal oder erlaube Pop-ups für engelcodehub.de.');
+    if (c === 'auth/network-request-failed' || !c) throw new Error('Google ist gerade nicht erreichbar. Prüf deine Internetverbindung und versuch es noch einmal.');
+    throw new Error('Google-Anmeldung hat nicht geklappt: ' + c);
+  },
+  /** redirect: blockiert der Browser das Fenster, geht es ohne Pop-up auf derselben Seite weiter. Klappt nur, wenn die Anmeldeseite unter unserer eigenen Adresse läuft */
+  async google(redirect = false) {
+    try { if (!this.gReady) await this.prep(); return await this.gDone(await firebase.auth().signInWithPopup(this.gProv())); }
     catch (e) {
-      if (e && e.code === 'auth/multi-factor-auth-required' && e.customData?._serverResponse?.mfaPendingCredential) return this.session((await mfaFinish(e.customData._serverResponse)).refreshToken);
-      if (e && e.code === 'auth/unauthorized-domain') throw new Error('Die Anmeldung mit Google geht auf dieser Adresse gerade nicht. Bitte nutze engelcodehub.de.');
-      if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) throw new Error('Abgebrochen.');
-      throw new Error('Google-Anmeldung hat nicht geklappt: ' + (e.code || e.message));
+      if (redirect && e?.code === 'auth/popup-blocked' && this._gdom === location.hostname) { try { sessionStorage.setItem('ec_gredir', '1'); } catch { return this.gFail(e); } try { await firebase.auth().signInWithRedirect(this.gProv()); return new Promise(() => {}); } catch (x) { sessionStorage.removeItem('ec_gredir'); return this.gFail(x); } }
+      return this.gFail(e);
     }
   },
+  /** Rückkehr von Google nach der Anmeldung ohne Pop-up */
+  async googleBack() { try { if (!sessionStorage.getItem('ec_gredir')) return null; sessionStorage.removeItem('ec_gredir'); } catch { return null; } let r; try { await this.prep(); r = await firebase.auth().getRedirectResult(); } catch (e) { return this.gFail(e); } return r && r.user ? this.gDone(r) : null; },
   async token() { if (!this.idToken || Date.now() > this.exp) await this.session(store.get('rt')); return this.idToken; },
   async setName(name) {
     name = String(name || '').trim(); const bad = checkName(name); if (bad) throw new Error(bad);
@@ -129,7 +146,7 @@ const Auth = {
   logout() { this.user = null; this.idToken = null; store.set('rt', null); document.dispatchEvent(new CustomEvent('auth')); },
   isOwner() { return !!(this.user && (Catalog.data?.owners || []).includes(this.user.id)); },
 };
-function loadScript(src) { return new Promise((res, rej) => { if ($(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Laden fehlgeschlagen')); document.head.appendChild(s); }); }
+const SCR = {}; function loadScript(src) { return (SCR[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete SCR[src]; s.remove(); rej(new Error('Laden fehlgeschlagen')); }; document.head.appendChild(s); })); }
 
 // ---------- Datenbank (Realtime Database über REST) ----------
 const DB = {

@@ -55,7 +55,7 @@ async function freshToken(pw) {
   const u = Auth.user; if (u.google) { await Auth.google(); if (Auth.user?.id !== u.id) throw new Error('Das war ein anderes Konto.'); return Auth.token(); }
   const d = await mfaFinish(await post(`${IDT}signInWithPassword?key=${CFG.apiKey}`, { email: u.email, password: pw, returnSecureToken: true })); await Auth.session(d.refreshToken); return d.idToken;
 }
-const pwField = () => (Auth.user.google ? `<p>${i18n.tr('Zur Sicherheit meldest du dich gleich noch einmal mit Google an.')}</p>` : '<label class="fl">Dein Passwort<input class="in" name="pw" type="password" autocomplete="current-password" required></label>');
+const pwField = () => (Auth.user.google ? (Auth.prep().catch(() => {}), '') + `<p>${i18n.tr('Zur Sicherheit meldest du dich gleich noch einmal mit Google an.')}</p>` : '<label class="fl">Dein Passwort<input class="in" name="pw" type="password" autocomplete="current-password" required></label>');
 function mfaIntro() { modal(`<h2>2FA einschalten</h2><p class="mut">Du brauchst eine Authenticator-App auf deinem Handy, zum Beispiel <b>Google Authenticator</b> oder Microsoft Authenticator. Beide sind kostenlos.</p><form id="ksOn">${pwField()}<div class="aerr" role="status"></div><button class="btn primary block lg" type="submit">Weiter</button></form>`); }
 function mfaQr(s) {
   const name = Auth.user.email || Auth.user.name; const url = `otpauth://totp/${encodeURIComponent('EngelCode:' + name)}?secret=${s.sharedSecretKey}&issuer=EngelCode&algorithm=${String(s.hashingAlgorithm || 'SHA1').replace('_', '')}&digits=${s.verificationCodeLength || 6}&period=${s.periodSec || 30}`;

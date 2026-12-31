@@ -23,7 +23,7 @@ function pageStudio() {
 function connectHtml() {
   return `<div class="center"><div class="authbox" style="max-width:560px;text-align:left"><img src="/assets/mark.svg" alt="" class="amark"><h2 style="text-align:center">Studio verbinden</h2>
     <p class="mut" style="text-align:center">Einmal deinen GitHub-Schlüssel eintragen – derselbe wie im Launcher-Studio. Er wird nur in diesem Browser gespeichert und nur an GitHub geschickt.</p>
-    <label class="fl">GitHub-Schlüssel<input class="in" id="ghTok" type="password" placeholder="ghp_… oder github_pat_…" autocomplete="off" data-notr></label><div class="aerr" id="ghErr">${ST.gh === false ? 'Der gespeicherte Schlüssel funktioniert nicht mehr. Bitte neu eintragen.' : ''}</div>
+    <label class="fl">GitHub-Schlüssel<input class="in" id="ghTok" type="text" style="-webkit-text-security:disc" placeholder="ghp_… oder github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-notr></label><div class="aerr" id="ghErr">${ST.gh === false ? 'Der gespeicherte Schlüssel funktioniert nicht mehr. Bitte neu eintragen.' : ''}</div>
     <button class="btn primary block lg" data-sx="connect">Verbinden</button>
     <details class="howto"><summary>Wo bekomme ich den Schlüssel?</summary><ol><li><a href="https://github.com/settings/tokens/new?scopes=repo&description=EngelCode%20Website-Studio" target="_blank" rel="noopener">Diesen Link öffnen</a> (bei GitHub als <b>engel-codings</b> angemeldet).</li><li>Ablaufdatum wählen, „repo“ ist schon angehakt.</li><li>Unten „Generate token“ klicken, den Schlüssel kopieren und hier einfügen.</li></ol></details></div></div>`;
 }
