@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.3.4",
-    "notes": "Pop-ups, Emojis und Discord\nPop-ups: Läuft der Hub im Hintergrund, siehst du Nachrichten, Anfragen, Neuigkeiten und Updates in der Bildschirmecke. Ecke und Ton stellst du unter „Freunde & Meldungen“ ein.\nEmojis: In allen Chats gibt es jetzt eine Emoji-Auswahl mit Suche.\nDiscord: Zeigt auch, wenn du nur im Hub bist. Ein Klick auf Bild oder Text führt auf die Website. Ob die Verbindung steht, siehst du unter „Allgemein“.\nSprachen: Launcher und Website sind jetzt durchgehend auf Englisch und Russisch übersetzt.\nFreunde-Leiste: Ein Klick daneben klappt sie ein.",
+    "version": "2.4.0",
+    "notes": "Neues Design, Demos und viel mehr Funktionen\nNeues Design: Launcher und Website sehen komplett neu aus. Der Hintergrund nimmt die Farben des Spiels an.\nEffekte: Schnee, Feuerwerk und Co. liegen jetzt fest im Hintergrund. Sie scrollen nicht mit und fliegen nicht mehr über Texte.\nDemos: Kaufspiele können eine kostenlose Demo haben. Du findest sie direkt neben dem Kaufen-Knopf.\nInstallieren: Ordner, freien Platz und Verknüpfung siehst du vor dem Download. Spiele lassen sich später in einen anderen Ordner verschieben.\nDurchsuchen: Alle Spiele nach Preis, Genre und Merkmalen filtern.\nBibliothek: Eigene Sammlungen anlegen und Updates für jedes Spiel einzeln ausschalten.\nSchnellstart: Deine letzten Spiele stehen links in der Leiste und im Menü bei der Uhr.\nErfolge: Spiele können jetzt Erfolge haben. Sie sind an dein Konto gebunden.\nElternkontrolle: Unter „Privatsphäre“ sperrst du Spiele nach Alter und Käufe mit einer PIN.",
     "mandatory": true,
-    "date": "2026-12-31T18:14:40.935Z",
+    "date": "2026-12-31T22:18:09.511Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.4/EngelCode-Hub-Setup-2.3.4-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.4/EngelCode-Hub-Setup-2.3.4-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.4.0/EngelCode-Hub-Setup-2.4.0-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.4.0/EngelCode-Hub-Setup-2.4.0-ia32.exe"
     },
     "sha256": {
-      "x64": "23e2e6a21a24cb3ced2225ff9a9c9f2950cfb3db454f3c1125874c2b2dc4fa93",
-      "ia32": "20d722d6cb9c8f8dda1c0136de57189db7ea81e62cd71944198dc7a46979a4b3"
+      "x64": "8460ad4855355a77b34d467fa246eb54ef10b0b559f4558b1bb472aaca0357c1",
+      "ia32": "e05da170269be3b5096b6fca434ac4a9b7c4e3a7153c20ba2569f2f5810cfd78"
     },
     "size": {
-      "x64": 112595088,
-      "ia32": 91405428
+      "x64": 112590051,
+      "ia32": 91424369
     },
     "_tr": {
-      "notes_en": "2656e1aef2c5",
-      "notes_ru": "2656e1aef2c5"
+      "notes_en": "759406e91d31",
+      "notes_ru": "759406e91d31"
     },
-    "notes_en": "Pop-ups, emojis and Discord\nPop-ups: While the Hub runs in the background, messages, requests, news and updates appear in the corner of the screen. Choose corner and sound under “Friends & alerts”.\nEmojis: All chats now have an emoji picker with search.\nDiscord: Also shows when you are only in the Hub. Clicking the image or text opens the website. Under “General” you can see whether Discord is connected.\nLanguages: Launcher and website are now fully translated into English and Russian.\nFriends bar: Click next to it to close it.",
-    "notes_ru": "Уведомления, эмодзи и Discord\nУведомления: Когда хаб работает в фоне, сообщения, заявки, новости и обновления появляются в углу экрана. Угол и звук выбираются в настройках друзей и уведомлений.\nЭмодзи: Во всех чатах теперь есть выбор эмодзи с поиском.\nDiscord: Показывает и то, что ты просто в хабе. Нажатие на картинку или текст открывает сайт. В разделе «Общие» видно, подключён ли Discord.\nЯзыки: Лаунчер и сайт теперь полностью переведены на английский и русский.\nПанель друзей: Нажми рядом с ней, чтобы закрыть."
+    "notes_en": "New design, demos and many more features\nNew design: Launcher and website look completely new. The background takes on the colours of the game.\nEffects: Snow, fireworks and the like now stay fixed in the background. They no longer scroll along or fly over text.\nDemos: Paid games can have a free demo. You find it right next to the buy button.\nInstalling: See folder, free space and shortcut before the download. You can move games to another folder later.\nBrowse: Filter all games by price, genre and features.\nLibrary: Create your own collections and turn off updates for single games.\nQuick start: Your latest games are in the sidebar and in the tray menu.\nAchievements: Games can now have achievements. They are tied to your account.\nParental controls: Under “Privacy” you can lock games by age and purchases with a PIN.",
+    "notes_ru": "Новый дизайн, демо и много новых функций\nНовый дизайн: Лаунчер и сайт выглядят совсем по-новому. Фон принимает цвета игры.\nЭффекты: Снег, фейерверки и прочее теперь закреплены на заднем плане. Они не прокручиваются и не летают поверх текста.\nДемо: У платных игр может быть бесплатное демо. Оно рядом с кнопкой покупки.\nУстановка: Папка, свободное место и ярлык видны до загрузки. Позже игру можно переместить в другую папку.\nОбзор: Все игры с фильтрами по цене, жанру и особенностям.\nБиблиотека: Создавай свои коллекции и отключай обновления для отдельных игр.\nБыстрый запуск: Последние игры есть в боковой панели и в меню возле часов.\nДостижения: В играх теперь могут быть достижения. Они привязаны к твоему аккаунту.\nРодительский контроль: В разделе «Приватность» можно закрыть игры по возрасту и покупки с помощью PIN."
   },
   "promos": [
     {
@@ -935,7 +935,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T18:38:18.026Z",
+  "updated": "2026-12-31T22:18:09.511Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -981,6 +981,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.4.0",
+      "date": "2026-12-31T22:18:09.511Z",
+      "notes": "Neues Design, Demos und viel mehr Funktionen\nNeues Design: Launcher und Website sehen komplett neu aus. Der Hintergrund nimmt die Farben des Spiels an.\nEffekte: Schnee, Feuerwerk und Co. liegen jetzt fest im Hintergrund. Sie scrollen nicht mit und fliegen nicht mehr über Texte.\nDemos: Kaufspiele können eine kostenlose Demo haben. Du findest sie direkt neben dem Kaufen-Knopf.\nInstallieren: Ordner, freien Platz und Verknüpfung siehst du vor dem Download. Spiele lassen sich später in einen anderen Ordner verschieben.\nDurchsuchen: Alle Spiele nach Preis, Genre und Merkmalen filtern.\nBibliothek: Eigene Sammlungen anlegen und Updates für jedes Spiel einzeln ausschalten.\nSchnellstart: Deine letzten Spiele stehen links in der Leiste und im Menü bei der Uhr.\nErfolge: Spiele können jetzt Erfolge haben. Sie sind an dein Konto gebunden.\nElternkontrolle: Unter „Privatsphäre“ sperrst du Spiele nach Alter und Käufe mit einer PIN.",
+      "notes_en": "New design, demos and many more features\nNew design: Launcher and website look completely new. The background takes on the colours of the game.\nEffects: Snow, fireworks and the like now stay fixed in the background. They no longer scroll along or fly over text.\nDemos: Paid games can have a free demo. You find it right next to the buy button.\nInstalling: See folder, free space and shortcut before the download. You can move games to another folder later.\nBrowse: Filter all games by price, genre and features.\nLibrary: Create your own collections and turn off updates for single games.\nQuick start: Your latest games are in the sidebar and in the tray menu.\nAchievements: Games can now have achievements. They are tied to your account.\nParental controls: Under “Privacy” you can lock games by age and purchases with a PIN.",
+      "notes_ru": "Новый дизайн, демо и много новых функций\nНовый дизайн: Лаунчер и сайт выглядят совсем по-новому. Фон принимает цвета игры.\nЭффекты: Снег, фейерверки и прочее теперь закреплены на заднем плане. Они не прокручиваются и не летают поверх текста.\nДемо: У платных игр может быть бесплатное демо. Оно рядом с кнопкой покупки.\nУстановка: Папка, свободное место и ярлык видны до загрузки. Позже игру можно переместить в другую папку.\nОбзор: Все игры с фильтрами по цене, жанру и особенностям.\nБиблиотека: Создавай свои коллекции и отключай обновления для отдельных игр.\nБыстрый запуск: Последние игры есть в боковой панели и в меню возле часов.\nДостижения: В играх теперь могут быть достижения. Они привязаны к твоему аккаунту.\nРодительский контроль: В разделе «Приватность» можно закрыть игры по возрасту и покупки с помощью PIN.",
+      "mandatory": true
+    },
     {
       "version": "2.3.4",
       "date": "2026-12-31T18:14:40.935Z",
