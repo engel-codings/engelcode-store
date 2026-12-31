@@ -1,0 +1,22 @@
+name: Kleine Bilder erzeugen
+on:
+  push:
+    branches: [main]
+    paths: ['media/**', '!media/klein/**', '!media/mail/**']
+permissions:
+  contents: write
+concurrency: bilder-klein
+jobs:
+  klein:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: command -v convert || (sudo apt-get update -q && sudo apt-get install -yq imagemagick webp)
+      - run: ./tools/bilder-klein.sh
+      - run: |
+          git add media/klein
+          git diff --cached --quiet && exit 0
+          git config user.name "engelcode-bot"; git config user.email "support@engelcodehub.de"
+          git commit -qm "Kleine Bilder aktualisiert"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
