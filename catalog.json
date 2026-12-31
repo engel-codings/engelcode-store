@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.3.0",
-    "notes": "Freunde und Overlay\nFreunde-Leiste: Oben rechts öffnest du mit einem Klick deine Freunde. Du siehst, wer spielt, kannst chatten, beitreten und neue Freunde hinzufügen.\nOverlay im Spiel: Mit Umschalt + F2 öffnest du Freunde und Chat direkt über dem Spiel. Die Taste änderst du in den Einstellungen unter „Im Spiel“.\nMeldungen im Spiel: Nachrichten und Einladungen erscheinen kurz in einer Ecke. Auch das kannst du ausschalten.\nPasswort merken: Auf Wunsch merkt sich der Hub dein Passwort, von Windows verschlüsselt und nur auf deinem PC. Ein- und ausschalten geht jederzeit unter „Profil“.\nFeiertage: Schnee und Feuerwerk laufen beim Wechseln der Seiten weiter. Schaltest du die Effekte aus, bleibt die Deko stehen.",
+    "version": "2.3.1",
+    "notes": "Overlay-Tasten\nNeue Tasten: Das Overlay öffnest du jetzt mit Strg + Alt + Tab oder einfach mit F2.\nFrei einstellbar: Unter Einstellungen, „Im Spiel“ änderst du die Kombination und die einzelne Taste getrennt. Jede kannst du auch ausschalten.\nNur im Spiel: Die Tasten gelten nur, wenn das Spiel vorne ist. Auf dem Desktop bleibt alles normal.",
     "mandatory": true,
-    "date": "2026-12-31T12:11:31.667Z",
+    "date": "2026-12-31T13:55:32.037Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.0/EngelCode-Hub-Setup-2.3.0-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.0/EngelCode-Hub-Setup-2.3.0-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.1/EngelCode-Hub-Setup-2.3.1-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.1/EngelCode-Hub-Setup-2.3.1-ia32.exe"
     },
     "sha256": {
-      "x64": "d12c411f0398eea09f0d47a7c363d5d663b854b8e3ff3fef4a0e78266e34d596",
-      "ia32": "7b06341bd4da1ccc343b9143b5bfff4bac0fbce86e97e1f213db8db68c3b8b30"
+      "x64": "bf3b0383d9ef18e3b01fda8a49101a2e60d670b3066f1983d57c845fbc99f7a1",
+      "ia32": "a1f75887746b7fc91c9c5dd4c245b44f500fd62e16f9eccc2973021489319206"
     },
     "size": {
-      "x64": 112456955,
-      "ia32": 91264045
+      "x64": 112423870,
+      "ia32": 91272648
     },
     "_tr": {
-      "notes_en": "3845f868d4dc",
-      "notes_ru": "3845f868d4dc"
+      "notes_en": "9193942b238f",
+      "notes_ru": "9193942b238f"
     },
-    "notes_en": "Friends and overlay\nFriends panel: Open your friends with one click at the top right. See who is playing, chat, join and add new friends.\nIn-game overlay: Press Shift + F2 to open friends and chat right on top of the game. Change the key in the settings under “In game”.\nIn-game notifications: Messages and invites appear briefly in a corner. You can switch this off too.\nRemember password: If you like, the Hub remembers your password, encrypted by Windows and only on your PC. Switch it on or off any time under “Profile”.\nHolidays: Snow and fireworks keep running when you change pages. If you turn effects off, the decoration stays.",
-    "notes_ru": "Друзья и оверлей\nПанель друзей: Открой друзей одним нажатием вверху справа. Видно, кто играет, можно писать, присоединяться и добавлять новых друзей.\nОверлей в игре: Shift + F2 открывает друзей и чат прямо поверх игры. Клавишу можно сменить в настройках в разделе «В игре».\nУведомления в игре: Сообщения и приглашения кратко появляются в углу. Это тоже можно отключить.\nЗапомнить пароль: По желанию Hub запомнит твой пароль, зашифрованный Windows и только на твоём ПК. Включить и выключить можно в разделе «Профиль».\nПраздники: Снег и фейерверк не прерываются при смене страниц. Если выключить эффекты, украшения останутся."
+    "notes_en": "Overlay keys\nNew keys: Open the overlay with Ctrl + Alt + Tab or simply with F2.\nYour choice: Under settings, “In game”, you change the combination and the single key separately. You can also switch each one off.\nOnly in game: The keys only work while the game is in front. Everything stays normal on the desktop.",
+    "notes_ru": "Клавиши оверлея\nНовые клавиши: Оверлей открывается через Ctrl + Alt + Tab или просто F2.\nНа твой выбор: В настройках, раздел «В игре», сочетание и отдельная клавиша меняются независимо. Каждую можно отключить.\nТолько в игре: Клавиши работают, только когда игра на переднем плане. На рабочем столе всё как обычно."
   },
   "promos": [
     {
@@ -901,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T12:11:31.667Z",
+  "updated": "2026-12-31T13:55:32.037Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -947,6 +947,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.3.1",
+      "date": "2026-12-31T13:55:32.037Z",
+      "notes": "Overlay-Tasten\nNeue Tasten: Das Overlay öffnest du jetzt mit Strg + Alt + Tab oder einfach mit F2.\nFrei einstellbar: Unter Einstellungen, „Im Spiel“ änderst du die Kombination und die einzelne Taste getrennt. Jede kannst du auch ausschalten.\nNur im Spiel: Die Tasten gelten nur, wenn das Spiel vorne ist. Auf dem Desktop bleibt alles normal.",
+      "notes_en": "Overlay keys\nNew keys: Open the overlay with Ctrl + Alt + Tab or simply with F2.\nYour choice: Under settings, “In game”, you change the combination and the single key separately. You can also switch each one off.\nOnly in game: The keys only work while the game is in front. Everything stays normal on the desktop.",
+      "notes_ru": "Клавиши оверлея\nНовые клавиши: Оверлей открывается через Ctrl + Alt + Tab или просто F2.\nНа твой выбор: В настройках, раздел «В игре», сочетание и отдельная клавиша меняются независимо. Каждую можно отключить.\nТолько в игре: Клавиши работают, только когда игра на переднем плане. На рабочем столе всё как обычно.",
+      "mandatory": true
+    },
     {
       "version": "2.3.0",
       "date": "2026-12-31T12:11:31.667Z",
