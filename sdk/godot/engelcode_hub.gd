@@ -74,6 +74,21 @@ func unlock_achievement(id: String) -> void:
 func is_demo() -> bool:
 	return OS.get_environment("EC_HUB_DEMO") == "1" or "--ec-demo" in OS.get_cmdline_args() + OS.get_cmdline_user_args()
 
+## Bilder je Sekunde für die Auslastung im Overlay. Läuft von selbst, du musst nichts aufrufen.
+var _fps_req: HTTPRequest
+var _fps_next := 0.0
+func _send_fps() -> void:
+	if _ticket == "" or Time.get_ticks_msec() < _fps_next:
+		return
+	_fps_next = Time.get_ticks_msec() + 2000.0
+	if _fps_req == null:
+		_fps_req = HTTPRequest.new()
+		_fps_req.use_threads = true
+		_fps_req.timeout = 5.0
+		add_child(_fps_req)
+	if _fps_req.get_http_client_status() == HTTPClient.STATUS_DISCONNECTED:
+		_fps_req.request(_url("/v1/fps?v=%d" % int(Engine.get_frames_per_second())), ["Content-Type: application/json"], HTTPClient.METHOD_POST, "{}")
+
 func get_friends() -> void:
 	_simple_get("/v1/friends", func(d: Dictionary): friends_loaded.emit(d.get("friends", [])))
 
@@ -334,6 +349,7 @@ func _start_quit(seconds: int, reason: String, least := 10) -> void:
 	_toast(reason, _t("quit_soon"), true)
 
 func _process(_delta: float) -> void:
+	_send_fps()
 	if _quit_at < 0:
 		return
 	var left := int(ceil(_quit_at - Time.get_ticks_msec() / 1000.0))

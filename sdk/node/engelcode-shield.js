@@ -63,6 +63,8 @@ class Shield extends EventEmitter {
   get demo() { return process.env.EC_HUB_DEMO === '1' || process.argv.includes('--ec-demo'); }
   /** Erfolg freischalten (Kennung aus dem Studio, Bereich „Erfolge“). Mehrfach aufrufen schadet nicht */
   unlock(id) { return this.call('POST', '/v1/achievements?id=' + encodeURIComponent(id), {}); }
+  /** Bilder je Sekunde für die Auslastung im Overlay, etwa alle 2 Sekunden */
+  fps(v) { return this.call('POST', '/v1/fps?v=' + Math.round(v), {}); }
   async pass(nonce = '') { const r = await this.call('GET', '/v1/shield/pass?nonce=' + encodeURIComponent(nonce)); const info = r.d.pass && checkPass(r.d.pass, { gameId: this.o.gameId, uid: this.uid, nonce }); return info ? { token: r.d.pass, ...info } : null; }
   async passTry() { for (let i = 0; i < 3; i++) { if (i) await new Promise((r) => setTimeout(r, 3000)); const p = await this.pass(); if (p) return p; } return null; } // kurze Störung? noch zweimal versuchen
   stop() { clearInterval(this.bt); clearInterval(this.pt); }

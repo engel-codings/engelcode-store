@@ -256,8 +256,17 @@ public class EngelCodeHub : MonoBehaviour
     static void StartQuit(int seconds, string reason) { float at = Time.realtimeSinceStartup + Mathf.Max(seconds, 2); if (_quitAt > 0 && (_quitReason == reason || _quitAt <= at)) return; _quitReason = reason; _quitAt = at; } // der frühere Zeitpunkt gewinnt
     static void ClearQuit(string only) { if (_quitAt < 0 || only != "" && !_quitReason.Contains(only)) return; _quitAt = -1; }
 
+    int _frames; float _fpsAt; volatile bool _fpsBusy;
+    /// Bilder je Sekunde für die Auslastung im Overlay, läuft von selbst
+    void SendFps()
+    {
+        _frames++; float now = Time.realtimeSinceStartup; if (now - _fpsAt < 2f) return; int v = Mathf.RoundToInt(_frames / (now - _fpsAt)); _frames = 0; _fpsAt = now;
+        if (_ticket == "" || _fpsBusy) return; _fpsBusy = true;
+        new Thread(() => { try { int code; Http("POST", "/v1/fps?v=" + v, "{}", out code); } catch { } finally { _fpsBusy = false; } }) { IsBackground = true }.Start();
+    }
     void Update()
     {
+        SendFps();
         Action a; while (_main.TryDequeue(out a)) { try { a(); } catch (Exception e) { Debug.LogException(e); } }
         if (_quitAt > 0 && Time.realtimeSinceStartup >= _quitAt) { _quitAt = -1; try { BeforeForcedQuit?.Invoke(); } catch (Exception e) { Debug.LogException(e); } Application.Quit(); }
     }
