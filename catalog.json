@@ -901,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T14:15:48.838Z",
+  "updated": "2026-12-31T14:22:12.771Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1140,7 +1140,7 @@
     "country": "Deutschland",
     "email": "support@engelcodehub.de"
   },
-  "season": "winter",
+  "season": "auto",
   "roadmap": [
     {
       "id": "hub21",
@@ -1200,5 +1200,11 @@
         "t": 1798726466408
       }
     }
+  },
+  "fest": {
+    "level": 2,
+    "greet": true,
+    "text": "",
+    "off": []
   }
 }
