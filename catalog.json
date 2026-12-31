@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.3.2",
-    "notes": "Feiertags-Look im Overlay\nOverlay: Schnee, Feuerwerk, Girlande und Winterszene gibt es jetzt auch im Spiel-Overlay. Sie laufen nur, solange es offen ist.\nNeue Taste: Einzeln öffnest du das Overlay jetzt mit F12 statt F2. Strg + Alt + Tab bleibt.\nSchlitten: Weihnachtsmann und Rentiere fliegen nicht mehr über die Fenster, sie stehen fest in der Winterszene.",
+    "version": "2.3.3",
+    "notes": "Overlay mit Shift + Tab\nNeue Kombination: Das Overlay öffnest du jetzt mit Shift + Tab. F12 bleibt als einzelne Taste.\nFrei einstellbar: Beide Tasten änderst du unter Einstellungen, „Im Spiel“.",
     "mandatory": true,
-    "date": "2026-12-31T14:33:41.611Z",
+    "date": "2026-12-31T16:24:10.337Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.2/EngelCode-Hub-Setup-2.3.2-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.2/EngelCode-Hub-Setup-2.3.2-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.3/EngelCode-Hub-Setup-2.3.3-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.3/EngelCode-Hub-Setup-2.3.3-ia32.exe"
     },
     "sha256": {
-      "x64": "88552f260b4a7db58057d7672ff6acda19a40c97066d980d19903e8d385665cc",
-      "ia32": "39c32ef8bf03af796406d5617d36ae0c9e04820a45b2b23dba8c70dec558494d"
+      "x64": "08dc1745c9e31c5afa4973bf58997a20135156d97fc66916935a9be6721d0df6",
+      "ia32": "513387d1b4061d483f9aa58e1ea1232076b0fe2d712df6143309ae98c569e5a9"
     },
     "size": {
-      "x64": 112451198,
-      "ia32": 91269390
+      "x64": 112457542,
+      "ia32": 91269053
     },
     "_tr": {
-      "notes_en": "9f20559533ac",
-      "notes_ru": "9f20559533ac"
+      "notes_en": "66703e38abd5",
+      "notes_ru": "66703e38abd5"
     },
-    "notes_en": "Holiday look in the overlay\nOverlay: Snow, fireworks, garland and winter scene are now in the in-game overlay too. They only run while it is open.\nNew key: The single key for the overlay is now F12 instead of F2. Ctrl + Alt + Tab stays.\nSleigh: Santa and his reindeer no longer fly across the windows, they have a fixed place in the winter scene.",
-    "notes_ru": "Праздничный вид в оверлее\nОверлей: Снег, фейерверк, гирлянда и зимняя сцена теперь есть и в игровом оверлее. Они работают, только пока он открыт.\nНовая клавиша: Оверлей теперь открывается через F12 вместо F2. Ctrl + Alt + Tab остаётся.\nСани: Дед Мороз и олени больше не летают поверх окон, у них постоянное место в зимней сцене."
+    "notes_en": "Overlay with Shift + Tab\nNew combination: Open the overlay with Shift + Tab. F12 stays as the single key.\nYour choice: Change both keys in the settings under “In game”.",
+    "notes_ru": "Оверлей через Shift + Tab\nНовое сочетание: Оверлей теперь открывается через Shift + Tab. Отдельная клавиша F12 остаётся.\nНа твой выбор: Обе клавиши меняются в настройках, раздел «В игре»."
   },
   "promos": [
     {
@@ -901,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T14:33:41.611Z",
+  "updated": "2026-12-31T16:24:10.337Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -947,6 +947,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.3.3",
+      "date": "2026-12-31T16:24:10.337Z",
+      "notes": "Overlay mit Shift + Tab\nNeue Kombination: Das Overlay öffnest du jetzt mit Shift + Tab. F12 bleibt als einzelne Taste.\nFrei einstellbar: Beide Tasten änderst du unter Einstellungen, „Im Spiel“.",
+      "notes_en": "Overlay with Shift + Tab\nNew combination: Open the overlay with Shift + Tab. F12 stays as the single key.\nYour choice: Change both keys in the settings under “In game”.",
+      "notes_ru": "Оверлей через Shift + Tab\nНовое сочетание: Оверлей теперь открывается через Shift + Tab. Отдельная клавиша F12 остаётся.\nНа твой выбор: Обе клавиши меняются в настройках, раздел «В игре».",
+      "mandatory": true
+    },
     {
       "version": "2.3.2",
       "date": "2026-12-31T14:33:41.611Z",
