@@ -8,6 +8,8 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    ["EngelCode Hub herunterladen (Windows)", "Download EngelCode Hub (Windows)", "Скачать EngelCode Hub (Windows)"],
+    ["Wartung", "Maintenance", "Техработы"],
     ["Demo", "Demo", "Демо"],
     ["Demo installiert", "Demo installed", "Демо установлена"],
     ["Demo läuft", "Demo running", "Демо запущена"],
