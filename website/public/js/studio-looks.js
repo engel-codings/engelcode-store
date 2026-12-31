@@ -4,7 +4,7 @@ const lookName = () => { const s = C().season || ''; return s === 'auto' ? 'Auto
 /** Nächster Zeitraum eines Feiertags als Text */
 function lookWhen(k) {
   const L = FEST.LOOKS[k], t = new Date(); if (!L.on) return 'Nur von Hand'; let r = L.on(t.getFullYear()); if (new Date(+r[1] + 864e5) <= t) r = L.on(t.getFullYear() + 1);
-  const f = (d, y) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}) }); return FEST.inRange(k, t) ? `Läuft bis ${f(r[1])}` : +r[0] === +r[1] ? f(r[0], 1) : `${f(r[0])} bis ${f(r[1], 1)}`;
+  const f = (d, y) => d.toLocaleDateString(i18n.locale(), { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}) }); return FEST.inRange(k, t) ? `Läuft bis ${f(r[1])}` : +r[0] === +r[1] ? f(r[0], 1) : `${f(r[0])} bis ${f(r[1], 1)}`;
 }
 function tLooks() {
   const f = FST(), auto = f.season === 'auto', now = FEST.today(new Date(), f.off), dirty = JSON.stringify([C().season || '', { level: 2, greet: true, text: '', off: [], ...(C().fest || {}) }]) !== JSON.stringify([f.season, { level: f.level, greet: f.greet, text: f.text, off: f.off }]);

@@ -9,7 +9,7 @@ const shieldLevel = (g) => { const c = Catalog.data?.shield || {}; if (c.on === 
 function webShieldNote(g) { const l = shieldLevel(g); return !shieldLive() || g.status === 'comingsoon' || l === 'off' ? '' : `<a class="shnote" href="/shield" data-link>${SHICON}<div><b>Geschützt durch EngelCode Shield</b><span>${l === 'strict' ? 'Schutzstufe: Streng' : 'Schutzstufe: Standard'}</span></div></a>`; }
 
 function pageShieldWeb() {
-  document.title = 'EngelCode Shield – Schutz vor Cheats';
+  document.title = i18n.tr('EngelCode Shield – Schutz vor Cheats');
   const v21 = hubAtLeast(2, 1); // Live-Prüfung, Rauswurf und Sperren gibt es ab EngelCode Hub 2.1
   const steps = [['Dein Konto', 'Der EngelCode Hub bestätigt, dass du angemeldet bist und das Spiel dir gehört.'], ['Spieldateien', 'Jede wichtige Datei wird mit der offiziellen Prüfsumme verglichen. Wurde etwas verändert, repariert der Launcher das Spiel.'], ['Cheat-Programme', 'Läuft ein Speicher-Editor, Trainer oder Injektor, startet das Spiel nicht. Du siehst genau, welches Programm du schließen musst.'], ['Während du spielst', v21 ? 'Shield prüft laufend weiter, auch ohne Internet: Programme, Spieldateien, Speedhacks und veränderte Werte. Bei einem Fund endet das Spiel.' : 'Shield achtet auf fremde Eingriffe, Speedhacks und veränderte Werte, bis du das Spiel beendest.']];
   const faq = [

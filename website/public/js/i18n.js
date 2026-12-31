@@ -8,6 +8,136 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    // Schlagwörter der Spiele
+    ["Survival", "Survival", "Выживание"],
+    ["Autos", "Cars", "Машины"],
+    ["Open World", "Open world", "Открытый мир"],
+    ["Simulation", "Simulation", "Симулятор"],
+    ["Singleplayer", "Single player", "Одиночная игра"],
+    ["Online + Coop", "Online + co-op", "Онлайн + кооператив"],
+    ["Sandbox", "Sandbox", "Песочница"],
+    ["Arcade", "Arcade", "Аркада"],
+    ["Weltraum", "Space", "Космос"],
+    ["Bestenliste", "Leaderboard", "Таблица рекордов"],
+    ["Casual", "Casual", "Казуальная"],
+    ["Shop", "Shop", "Магазин"],
+    ["Feuerwerk", "Fireworks", "Фейерверк"],
+    ["Silvester", "New Year’s Eve", "Новый год"],
+    ["Management", "Management", "Менеджмент"],
+    ["Horror", "Horror", "Хоррор"],
+    ["Psycho-Horror", "Psychological horror", "Психологический хоррор"],
+    ["Ab 18", "18+", "18+"],
+    ["Story", "Story", "Сюжет"],
+    ["Ego-Perspektive", "First person", "От первого лица"],
+    ["Rätsel", "Puzzle", "Загадки"],
+    ["Dämonen", "Demons", "Демоны"],
+    ["Hexenbrett", "Ouija board", "Доска Уиджи"],
+    ["Nur für den Owner.", "For the owner only.", "Только для владельца."],
+    ["Nicht angemeldet", "Not signed in", "Не выполнен вход"],
+    ["Ungültige Anmeldung", "Invalid sign-in", "Недействительный вход"],
+    ["Konto nicht gefunden", "Account not found", "Аккаунт не найден"],
+    ["Bitte lade die Seite neu und versuch es noch einmal.", "Please reload the page and try again.", "Обнови страницу и попробуй ещё раз."],
+    ["Bitte neu laden.", "Please reload.", "Обнови страницу."],
+    ["Der Zeitpunkt liegt in der Vergangenheit.", "The time is in the past.", "Это время уже прошло."],
+    ["Höchstens 90 Tage im Voraus.", "90 days in advance at most.", "Не более чем на 90 дней вперёд."],
+    ["Diese E-Mail wurde schon verschickt.", "This email has already been sent.", "Это письмо уже отправлено."],
+    ["E-Mail ist noch nicht eingerichtet.", "Email is not set up yet.", "Почта ещё не настроена."],
+    ["Ein Anhang konnte nicht gelesen werden.", "An attachment could not be read.", "Не удалось прочитать вложение."],
+    ["Bitte gib eine gültige E-Mail-Adresse ein.", "Please enter a valid email address.", "Введи верный адрес почты."],
+    ["Bitte gib eine gültige E-Mail-Adresse an.", "Please enter a valid email address.", "Укажи верный адрес почты."],
+    ["Bitte gib einen Betreff ein.", "Please enter a subject.", "Укажи тему."],
+    ["Bitte schreib eine Antwort.", "Please write a reply.", "Напиши ответ."],
+    ["Bitte gib deinen Namen an.", "Please enter your name.", "Укажи своё имя."],
+    ["Bitte schreib eine Nachricht.", "Please write a message.", "Напиши сообщение."],
+    ["Bitte gib an, welchen Kauf du widerrufen möchtest.", "Please state which purchase you want to withdraw from.", "Укажи, от какой покупки ты хочешь отказаться."],
+    ["Rechnungsnummer konnte nicht vergeben werden – bitte erneut versuchen.", "Invoice number could not be assigned – please try again.", "Не удалось присвоить номер счёта – попробуй ещё раз."],
+    ["Diese Bestellung ist noch nicht freigeschaltet.", "This order is not unlocked yet.", "Этот заказ ещё не открыт."],
+    ["Kostenlos freigeschaltet – keine Rechnung nötig.", "Unlocked for free – no invoice needed.", "Открыто бесплатно – счёт не нужен."],
+    ["Für diesen Spieler ist keine E-Mail-Adresse bekannt.", "No email address is known for this player.", "Почта этого игрока неизвестна."],
+    ["Das Owner-Konto kann nicht gesperrt werden.", "The owner account cannot be banned.", "Аккаунт владельца нельзя заблокировать."],
+    ["Katalog nicht erreichbar", "Catalogue not reachable", "Каталог недоступен"],
+    ["Unbekanntes Spiel", "Unknown game", "Неизвестная игра"],
+    ["Gesperrt", "Banned", "Заблокирован"],
+    ["Nicht gekauft", "Not purchased", "Не куплено"],
+    ["Zu groß", "Too large", "Слишком большой"],
+    ["Gerät gesperrt", "Device blocked", "Устройство заблокировано"],
+    ["Gerätesperre aufgehoben", "Device block lifted", "Блокировка устройства снята"],
+    ["Rechnung verschickt", "Invoice sent", "Счёт отправлен"],
+    ["E-Mail an alle verschickt", "Email sent to everyone", "Письмо отправлено всем"],
+    ["Versand gestoppt", "Sending stopped", "Отправка остановлена"],
+    ["STRATO hat die Verbindung beendet.", "STRATO closed the connection.", "STRATO закрыл соединение."],
+    ["Unerwartete Antwort vom Postfach.", "Unexpected answer from the mailbox.", "Неожиданный ответ почты."],
+    ["Diese E-Mail ist zu groß für das Studio (über 20 MB). Öffne sie bei STRATO.", "This email is too large for the studio (over 20 MB). Open it at STRATO.", "Это письмо слишком большое для студии (больше 20 МБ). Открой его в STRATO."],
+    ["Postfach lehnt die Anfrage ab.", "The mailbox rejects the request.", "Почта отклоняет запрос."],
+    ["Das Postfach ist noch nicht verbunden.", "The mailbox is not connected yet.", "Почта ещё не подключена."],
+    ["Diesen Ordner gibt es im Postfach nicht.", "This folder does not exist in the mailbox.", "Такой папки в ящике нет."],
+    ["Keine E-Mail ausgewählt.", "No email selected.", "Письмо не выбрано."],
+    ["Diese E-Mail gibt es nicht mehr.", "This email no longer exists.", "Этого письма больше нет."],
+    ["Das hat zu lange gedauert. Fang bitte noch einmal von vorn an.", "That took too long. Please start again.", "Это заняло слишком много времени. Начни, пожалуйста, сначала."],
+    ["2FA ist schon eingeschaltet.", "2FA is already switched on.", "2FA уже включена."],
+    ["Das ist gerade noch nicht freigeschaltet.", "This is not available yet.", "Это пока недоступно."],
+    ["Google-Anmeldung hat nicht geklappt:", "Google sign-in did not work:", "Вход через Google не удался:"],
+    ["Laden fehlgeschlagen", "Loading failed", "Не удалось загрузить"],
+    ["Keine Berechtigung", "No permission", "Нет доступа"],
+    ["Keine Verbindung zu GitHub.", "No connection to GitHub.", "Нет связи с GitHub."],
+    ["Der GitHub-Schlüssel ist ungültig oder abgelaufen.", "The GitHub key is invalid or expired.", "Ключ GitHub недействителен или истёк."],
+    ["Der GitHub-Schlüssel hat keine Schreibrechte für den Store.", "The GitHub key has no write access to the store.", "У ключа GitHub нет прав на запись в магазин."],
+    ["Tageslimit des Übersetzers erreicht – die Übersetzung wird später nachgeholt.", "Daily limit of the translator reached – the translation will be added later.", "Дневной лимит переводчика исчерпан – перевод будет добавлен позже."],
+    ["Übersetzer nicht erreichbar.", "Translator not reachable.", "Переводчик недоступен."],
+    ["Das war ein anderes Konto.", "That was a different account.", "Это был другой аккаунт."],
+    ["Du brauchst eine Authenticator-App auf deinem Handy, zum Beispiel", "You need an authenticator app on your phone, for example", "Нужно приложение-аутентификатор на телефоне, например"],
+    ["oder Microsoft Authenticator. Beide sind kostenlos.", "or Microsoft Authenticator. Both are free.", "или Microsoft Authenticator. Оба бесплатны."],
+    ["Allgemeine Geschäftsbedingungen und Nutzungsbedingungen", "General terms and conditions and terms of use", "Общие условия продажи и использования"],
+    ["Über EngelCode: Spieleentwickler aus Deutschland", "About EngelCode: game developer from Germany", "О EngelCode: разработчик игр из Германии"],
+    ["Wer hinter EngelCode steht, welche PC-Spiele entstehen und warum es mit dem EngelCode Hub einen eigenen Launcher gibt.", "Who is behind EngelCode, which PC games are being made and why there is a launcher of its own, the EngelCode Hub.", "Кто стоит за EngelCode, какие игры для ПК создаются и зачем нужен собственный лаунчер EngelCode Hub."],
+    ["Hilfe zu EngelCode-Spielen, zum EngelCode Hub, zu Konto und Käufen. Häufige Fragen und Kontaktformular.", "Help with EngelCode games, the EngelCode Hub, accounts and purchases. Frequently asked questions and contact form.", "Помощь по играм EngelCode, EngelCode Hub, аккаунту и покупкам. Частые вопросы и форма обратной связи."],
+    ["Diese Regeln gelten für Chat, Bewertungen und alle Spiele von EngelCode.", "These rules apply to chat, reviews and all games by EngelCode.", "Эти правила действуют для чата, отзывов и всех игр EngelCode."],
+    ["Altersangaben zu allen Spielen von EngelCode und Tipps für Eltern.", "Age information for all games by EngelCode and tips for parents.", "Возрастные рекомендации ко всем играм EngelCode и советы родителям."],
+    ["Impressum und Kontakt von EngelCode.", "Legal notice and contact of EngelCode.", "Выходные данные и контакты EngelCode."],
+    ["Welche Daten EngelCode auf der Website, im EngelCode Hub und in den Spielen verarbeitet und welche Rechte du hast.", "Which data EngelCode processes on the website, in the EngelCode Hub and in the games, and which rights you have.", "Какие данные EngelCode обрабатывает на сайте, в EngelCode Hub и в играх и какие у тебя права."],
+    ["AGB und Nutzungsbedingungen", "Terms and conditions", "Условия использования"],
+    ["Bedingungen für das EngelCode-Konto, den EngelCode Hub und den Kauf von Spielen.", "Terms for the EngelCode account, the EngelCode Hub and the purchase of games.", "Условия для аккаунта EngelCode, EngelCode Hub и покупки игр."],
+    ["Kauf bei EngelCode online widerrufen, mit Widerrufsbelehrung und Muster-Formular.", "Withdraw from a purchase at EngelCode online, with withdrawal information and model form.", "Отказ от покупки в EngelCode онлайн, с информацией о праве отказа и образцом формы."],
+    ["Was EngelCode plant, woran gerade gearbeitet wird und was fertig ist. Stimm ab, was dir am wichtigsten ist.", "What EngelCode is planning, what is being worked on and what is done. Vote for what matters most to you.", "Что планирует EngelCode, над чем идёт работа и что уже готово. Голосуй за то, что для тебя важнее."],
+    ["Community: Chat und Spieler", "Community: chat and players", "Сообщество: чат и игроки"],
+    ["Chatte mit anderen Spielern im EngelCode Hub, finde Mitspieler und hilf mit, die Spiele von EngelCode besser zu machen.", "Chat with other players in the EngelCode Hub, find people to play with and help make the games by EngelCode better.", "Общайся с игроками в EngelCode Hub, находи напарников и помогай делать игры EngelCode лучше."],
+    ["Aktuelle Angebote und Rabatte auf PC-Spiele von EngelCode.", "Current offers and discounts on PC games by EngelCode.", "Актуальные акции и скидки на игры EngelCode для ПК."],
+    ["Ankündigungen, Spiel-Updates und Neuigkeiten zum EngelCode Hub.", "Announcements, game updates and news about the EngelCode Hub.", "Объявления, обновления игр и новости EngelCode Hub."],
+    ["Alle Änderungen in den Spielen von EngelCode und im EngelCode Hub.", "All changes in the games by EngelCode and in the EngelCode Hub.", "Все изменения в играх EngelCode и в EngelCode Hub."],
+    ["Alle Versionen des EngelCode Hub und was sich geändert hat.", "All versions of the EngelCode Hub and what has changed.", "Все версии EngelCode Hub и что изменилось."],
+    ["Updates, neue Spiele, Neuigkeiten und Angebote von EngelCode direkt per E-Mail. Jederzeit mit einem Klick abbestellbar.", "Updates, new games, news and offers from EngelCode by email. Unsubscribe at any time with one click.", "Обновления, новые игры, новости и акции EngelCode по почте. Отписаться можно в любой момент одним нажатием."],
+    ["So schützt EngelCode Shield die Spiele im EngelCode Hub vor Cheats und was es auf deinem PC prüft.", "How EngelCode Shield protects the games in the EngelCode Hub from cheats and what it checks on your PC.", "Как EngelCode Shield защищает игры в EngelCode Hub от читов и что проверяет на твоём ПК."],
+    ["Lade den kostenlosen EngelCode Hub für Windows 10 und 11 herunter: alle Spiele von EngelCode mit automatischen Updates, Freunden und Cloud-Spielständen.", "Download the free EngelCode Hub for Windows 10 and 11: all games by EngelCode with automatic updates, friends and cloud saves.", "Скачай бесплатный EngelCode Hub для Windows 10 и 11: все игры EngelCode с автообновлениями, друзьями и облачными сохранениями."],
+    ["EngelCode: PC-Spiele und EngelCode Hub Launcher", "EngelCode: PC games and the EngelCode Hub launcher", "EngelCode: игры для ПК и лаунчер EngelCode Hub"],
+    ["Seite nicht gefunden – EngelCode", "Page not found – EngelCode", "Страница не найдена – EngelCode"],
+    ["Mein Konto – EngelCode", "My account – EngelCode", "Мой аккаунт – EngelCode"],
+    ["Dein Konto – EngelCode", "Your account – EngelCode", "Твой аккаунт – EngelCode"],
+    ["Freunde – EngelCode", "Friends – EngelCode", "Друзья – EngelCode"],
+    ["Sale", "Sale", "Скидка"],
+    ["Streng", "Strict", "Строгий"],
+    ["EngelCode Shield prüft ein Spiel vor dem Start", "EngelCode Shield checks a game before it starts", "EngelCode Shield проверяет игру перед запуском"],
+    ["Download folgt in Kürze", "Download coming soon", "Загрузка скоро появится"],
+    ["EngelCode Hub herunterladen", "Download EngelCode Hub", "Скачать EngelCode Hub"],
+    ["Launcher laden", "Get the launcher", "Скачать лаунчер"],
+    ["EngelCode: PC-Spiele und EngelCode Hub", "EngelCode: PC games and EngelCode Hub", "EngelCode: игры для ПК и EngelCode Hub"],
+    ["Dieses Spiel ist nur für Erwachsene.", "This game is for adults only.", "Эта игра только для взрослых."],
+    ["Im Launcher spielen", "Play in the launcher", "Играть в лаунчере"],
+    ["Noch keine Version", "No version yet", "Версии пока нет"],
+    ["– Patch Notes", "– Patch notes", "– Список изменений"],
+    ["Alle Patch Notes", "All patch notes", "Все списки изменений"],
+    ["Vorschau des EngelCode Hub", "Preview of the EngelCode Hub", "Предпросмотр EngelCode Hub"],
+    ["Beliebt", "Popular", "Популярно"],
+    ["Bewertungen sind gleich verfügbar – bitte später nochmal versuchen.", "Reviews will be available shortly – please try again later.", "Отзывы скоро появятся – попробуй позже."],
+    ["Diese Bewertung löschen?", "Delete this review?", "Удалить этот отзыв?"],
+    ["Das war ein anderes Konto. Bitte melde dich mit dem Konto an, das du löschen möchtest.", "That was a different account. Please sign in with the account you want to delete.", "Это был другой аккаунт. Войди в тот аккаунт, который хочешь удалить."],
+    ["Senden fehlgeschlagen. Bitte versuche es später noch einmal.", "Sending failed. Please try again later.", "Не удалось отправить. Попробуй позже."],
+    ["Die Bestätigung konnte nicht per E-Mail zugestellt werden. Bitte mache ein Bildschirmfoto von dieser Seite.", "The confirmation could not be delivered by email. Please take a screenshot of this page.", "Подтверждение не удалось доставить по почте. Сделай, пожалуйста, снимок этой страницы."],
+    ["Menü", "Menu", "Меню"],
+    ["EngelCode · Alle Rechte vorbehalten", "EngelCode · All rights reserved", "EngelCode · Все права защищены"],
+    ["Wird gesendet …", "Sending …", "Отправка …"],
+    ["Bearbeiten", "Edit", "Изменить"],
+    ["Angemeldet als", "Signed in as", "Вход выполнен:"],
+    ["Gelöscht", "Deleted", "Удалено"],
     ['Angemeldet bleiben', 'Stay signed in', 'Оставаться в системе'],
     ['Aus: Du wirst abgemeldet, sobald du den Tab schließt. Gut für fremde Computer.', 'Off: you are signed out when you close the tab. Good for other people\'s computers.', 'Выкл.: выход при закрытии вкладки. Удобно на чужом компьютере.'],
     ['Du bleibst angemeldet.', 'You stay signed in.', 'Ты останешься в системе.'],
@@ -998,6 +1128,15 @@
     [/^Freundescode: $/, 'Friend code: ', 'Код друга: '],
     [/^Dein EngelCode-Konto ist gesperrt bis (.+) Uhr\.$/, 'Your EngelCode account is suspended until $1.', 'Твой аккаунт EngelCode заблокирован до $1.'],
     [/^(.+) melden$/, 'Report $1', 'Пожаловаться на $1'],
+    [/^Übersetze (.+?) → (.+?) …$/, "Translating $1 → $2 …", "Перевожу $1 → $2 …"],
+    [/^Fragen zum Jugendschutz beantworten wir unter (.+?)\.$/, "We answer questions about youth protection at $1.", "На вопросы о защите молодёжи мы отвечаем по адресу $1."],
+    [/^(.+?) – PC-Spiel von EngelCode$/, "$1 – PC game by EngelCode", "$1 – игра для ПК от EngelCode"],
+    [/^Alle Updates und Änderungen in (.+?)\.$/, "All updates and changes in $1.", "Все обновления и изменения в $1."],
+    [/^(.+?) von 5$/, "$1 of 5", "$1 из 5"],
+    [/^(.+?) Sterne$/, "$1 stars", "Звёзд: $1"],
+    [/^Zu viele Nachrichten\. Bitte versuche es später noch einmal oder schreib an (.+?)$/, "Too many messages. Please try again later or write to $1", "Слишком много сообщений. Попробуй позже или напиши на $1"],
+    [/^Bild (\d+)$/, "Image $1", "Изображение $1"],
+    [/^(\S+) \((\d\d) Bit\)$/, "$1 ($2-bit)", "$1 ($2 бит)"],
     // allgemeine Muster zuletzt
     [/^([\d.,]+ [KMG]B) von ([\d.,]+ [KMG]B|–)$/, '$1 of $2', '$1 из $2'],
     [/^Version (\S+)$/, 'Version $1', 'Версия $1'],
@@ -1023,17 +1162,29 @@
     }
     return null;
   }
+  // ---------- Ganze Absätze ----------
+  // In Bereichen mit data-tb wird ein Absatz samt Links und Fettschrift am Stück übersetzt. Schlüssel: Tags als <0>…</0>, feste Teile (Adresse, E-Mail, Umbruch) als {0}
+  const BLOCK = 'p,li,h1,h2,h3,h4,summary,td,th,dt,dd', docs = { en: new Map(), ru: new Map() };
+  const fixed = (e) => e.nodeType !== 3 && (e.nodeType !== 1 || e.hasAttribute('data-notr') || /^(BR|IMG|svg|INPUT|HR)$/.test(e.tagName));
+  function blockKey(el, list = []) { let s = ''; for (const n of el.childNodes) { if (n.nodeType === 3) s += n.nodeValue; else if (n.nodeType === 8) continue; else { const i = list.push(n) - 1; s += fixed(n) ? `{${i}}` : `<${i}>${blockKey(n, list).key}</${i}>`; } } return { key: s, list }; }
+  const norm = (s) => s.replace(/\s+/g, ' ').trim();
+  function block(el) {
+    if (el.hasAttribute('data-tbd') || el.closest('[data-notr]') || el.querySelector(BLOCK)) return; const { key, list } = blockKey(el), to = docs[lang].get(norm(key)); if (to == null) return;
+    const out = [[el, []]]; for (const m of to.matchAll(/<(\d+)>|<\/(\d+)>|\{(\d+)\}|([^<{]+|[<{])/g)) { const top = out[out.length - 1]; if (m[1]) out.push([list[+m[1]], []]); else if (m[2]) { const [e, k] = out.pop(); e.replaceChildren(...k); out[out.length - 1][1].push(e); } else if (m[3]) top[1].push(list[+m[3]]); else top[1].push(document.createTextNode(m[4])); }
+    el.setAttribute('data-tbd', ''); el.replaceChildren(...out[0][1]);
+  }
+  function blocks(root) { const q = `[data-tb] :is(${BLOCK})`; if (root.matches && root.matches(q)) block(root); if (root.querySelectorAll) root.querySelectorAll(q).forEach(block); }
   const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE']);
-  function inUserContent(n) { for (let e = n.parentElement; e; e = e.parentElement) { if (e.hasAttribute && e.hasAttribute('data-notr')) return true; if (SKIP.has(e.tagName)) return true; } return false; }
+  function inUserContent(n) { for (let e = n.parentElement; e; e = e.parentElement) { if (e.hasAttribute && (e.hasAttribute('data-notr') || e.hasAttribute('data-tbd') || (e.hasAttribute('data-tb') && !docs.en.size))) return true; if (SKIP.has(e.tagName)) return true; } return false; }
   function run(root) {
     if (lang === 'de' || !root) return;
     if (root.nodeType === 3) { if (!inUserContent(root)) { const t = tr(root.nodeValue); if (t != null) root.nodeValue = t; } return; }
-    if (root.nodeType !== 1) return;
+    if (root.nodeType !== 1) return; blocks(root);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
     for (const n of nodes) { if (inUserContent(n)) continue; const t = tr(n.nodeValue); if (t != null) n.nodeValue = t; }
-    const els = root.querySelectorAll ? [root, ...root.querySelectorAll('[placeholder],[title]')] : [];
-    for (const e of els) for (const a of ['placeholder', 'title']) { if (e.getAttribute && e.hasAttribute(a)) { const t = tr(e.getAttribute(a)); if (t != null) e.setAttribute(a, t); } }
+    const els = root.querySelectorAll ? [root, ...root.querySelectorAll('[placeholder],[title],[aria-label],[alt],optgroup[label]')] : [];
+    for (const e of els) for (const a of ['placeholder', 'title', 'aria-label', 'alt', 'label']) { if (e.getAttribute && e.hasAttribute(a)) { const t = tr(e.getAttribute(a)); if (t != null) e.setAttribute(a, t); } }
   }
   const obs = new MutationObserver((list) => {
     if (lang === 'de') return;
@@ -1046,9 +1197,21 @@
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 
   function guess() { if (window.ECHub?.lang && LANGS[window.ECHub.lang]) return window.ECHub.lang; if (/bot\b|crawl|spider|slurp|Google-InspectionTool|Chrome-Lighthouse/i.test(navigator.userAgent)) return 'de'; /* Suchmaschinen melden Englisch, die Seiten sind aber auf Deutsch */ const n = (navigator.language || 'de').slice(0, 2).toLowerCase(); return LANGS[n] ? n : 'en'; }
+  const got = new Set(); /** Weitere Wörterbücher erst bei Bedarf laden */
+  function load(n) { if (got.has(n) || !document.head) return; got.add(n); const x = document.createElement('script'); x.src = `/js/${n}.js`; document.head.append(x); }
+  const lines = (s) => String(s ?? '').split('\n').map((l) => tr(l) ?? l).join('\n'); // Rückfragen und Eingabefenster
+  for (const n of ['confirm', 'prompt', 'alert']) { const f = window[n]; if (f) window[n] = (t, ...x) => f.call(window, lines(t), ...x); }
+  /** Technische Angaben wie „GTX 1050 oder besser“: nur die deutschen Wörter darin tauschen */
+  const SPEC = [[/ oder besser/g, ' or better', ' или лучше'], [/ oder mehr/g, ' or more', ' или больше'], [/Vulkan-fähig/g, 'Vulkan capable', 'с поддержкой Vulkan'], [/DirectX-11-\/?/g, 'DirectX 11 / ', 'DirectX 11 / '], [/ \/ Vulkan/g, ' / Vulkan', ' / Vulkan'], [/Grafikkarte/g, 'graphics card', 'видеокарта'], [/(\d+) Kerne/g, '$1 cores', '$1 ядер'], [/\betwa\b/g, 'e.g.', 'напр.'], [/(\d+) Bit/g, '$1-bit', '$1 бит'], [/\bGB\b/g, 'GB', 'ГБ'], [/\bMB\b/g, 'MB', 'МБ'], [/\bGHz\b/g, 'GHz', 'ГГц'], [/(\d),(\d)/g, '$1.$2', '$1,$2']];
+  const spec = (s) => (lang === 'de' ? String(s || '') : SPEC.reduce((x, r) => x.replace(r[0], r[lang === 'en' ? 1 : 2]), String(s || '')).replace('DirectX 11 / graphics', 'DirectX 11 graphics').replace('DirectX 11 / видео', 'DirectX 11 видео'));
   window.i18n = {
     LANGS, get lang() { return lang }, locale: () => LOCALE[lang],
-    set(l) { const was = lang; lang = LANGS[l] ? l : 'de'; document.documentElement.lang = lang; return was !== lang; },
+    set(l) { const was = lang; lang = LANGS[l] ? l : 'de'; document.documentElement.lang = lang; if (lang !== 'de') load('i18n-doc'); return was !== lang; },
+    load: (n) => { if (lang !== 'de') load(n); },
     guess, tr: (s) => tr(s) ?? s, apply: () => run(document.body),
+    /** Ist der Text im Wörterbuch (auch wenn er in der Sprache gleich heißt)? */
+    spec, known: (s) => maps.en.has(s) || known.has(s) || P.some((x) => x[0].test(s)),
+    /** Weitere Texte nachladen: [Deutsch, Englisch, Russisch]. doc = ganze Absätze */
+    add(list, doc) { for (const [de, en, ru] of list) { if (de instanceof RegExp) { P.push([de, en, ru]); continue; } const M = doc ? docs : maps; M.en.set(doc ? norm(de) : de, en); M.ru.set(doc ? norm(de) : de, ru); if (!doc) { known.add(en); known.add(ru); } } if (lang !== 'de' && document.body) run(document.body); },
   };
 })();

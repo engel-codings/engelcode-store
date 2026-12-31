@@ -202,7 +202,7 @@ function pageGame(id) {
   else action = `<a class="btn primary block lg" href="engelcode://game/${encodeURIComponent(g.id)}">${ICON.play} Im Launcher spielen</a>`;
   const links = (g.links || []).map((l) => `<a class="btn ghost block" href="${esc(l.url)}" target="_blank" rel="noopener">${ICON[l.icon] || ICON.web} ${esc(loc(l, 'label'))}</a>`).join('');
   const req = g.requirements || {}; const rk = [['os', 'Betriebssystem'], ['cpu', 'Prozessor'], ['ram', 'Arbeitsspeicher'], ['gpu', 'Grafik'], ['storage', 'Speicherplatz']];
-  const reqCol = (o, t) => o ? `<div><h4>${t}</h4>${rk.filter(([k]) => o[k]).map(([k, l]) => `<div class="kv"><span>${l}</span><b data-notr>${esc(o[k])}</b></div>`).join('')}</div>` : '';
+  const reqCol = (o, t) => o ? `<div><h4>${t}</h4>${rk.filter(([k]) => o[k]).map(([k, l]) => `<div class="kv"><span>${l}</span><b data-notr>${esc(i18n.spec(o[k]))}</b></div>`).join('')}</div>` : '';
   S.gallery = media; S.mediaIdx = mi; S.poster = g.hero || g.cover;
   const hist = uniqHist(g);
   return `<div class="gp"><div class="gp-bg"><img src="${esc(g.hero || g.cover)}" alt=""></div><div class="gph">${g.logo ? `<h1 class="sr" data-notr>${esc(g.title)}</h1><img class="glogo" src="${esc(g.logo)}" alt="">` : `<h1 class="display" data-notr>${esc(g.title)}</h1>`}${g.status !== 'comingsoon' ? `<a class="rtag big link" data-rtag="${esc(g.id)}" data-torev></a>` : ''}<div class="gtags">${(g.tags || []).slice(0, 12).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div></div>
@@ -502,7 +502,7 @@ async function render(keepScroll, back = 0) {
   let html = null; for (const [re, fn] of ROUTES) { const m = re.exec(path); if (m) { html = await fn(m); break; } }
   if (seq !== renderSeq) return;
   if (html == null) html = pageNotFound();
-  document.title = ECPages.meta(path, Catalog.data).title; const can = document.querySelector('link[rel=canonical]'); if (can) can.href = ECPages.HOST + path;
+  if (path.startsWith('/studio')) i18n.load('i18n-studio'); const tt = ECPages.meta(path, Catalog.data).title; document.title = i18n.known(tt) ? i18n.tr(tt) : tt.replace(/^(.+?)(: Patch Notes)?( – EngelCode)$/, (_, x, y, z) => i18n.tr(x) + (y || '') + z); const can = document.querySelector('link[rel=canonical]'); if (can) can.href = ECPages.HOST + path;
   const v = view(); const y = window.scrollY;
   const swap = () => { v.innerHTML = `<div class="page ${path.startsWith('/studio') ? 'wide' : ''} ${keepScroll ? 'still' : ''}">${html}</div>`; jump(keepScroll ? y : back || 0); afterPage(); };
   if (!keepScroll && S.booted) await pageTransition(S.lastPath, path, swap); else swap();

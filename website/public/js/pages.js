@@ -11,7 +11,8 @@
   const names = (c) => visible(c).filter((g) => g.status !== 'comingsoon').map((g) => g.title);
   const paid = (g) => !!(g.pricing && g.pricing.paid);
   const note = '<p class="note legalnote">Rechtlich gilt nur die deutsche Fassung dieser Seite.</p>';
-  const doc = (title, body) => `<article class="doc"><h1>${title}</h1>${note}<div data-notr>${body}</div></article>`;
+  const doc = (title, body) => `<article class="doc"><h1>${title}</h1>${note}<div data-tb>${body}</div></article>`;
+  const nt = (t) => `<span data-notr>${t}</span>`; // Namen, Adressen: nie übersetzen
   const a = (href, t) => `<a href="${href}" data-link>${t}</a>`;
 
   // ---------- Startseite: Text für Besucher und Suchmaschinen ----------
@@ -61,10 +62,10 @@
   // ---------- Impressum ----------
   function impressum(c) {
     const l = legal(c);
-    return doc('Impressum', `<h2>Angaben gemäß § 5 DDG</h2><p>${addr(l)}</p>${l.street ? '' : '<p>Die Anschrift wird ergänzt.</p>'}
+    return doc('Impressum', `<h2>Angaben gemäß § 5 DDG</h2><p data-notr>${addr(l)}</p>${l.street ? '' : '<p>Die Anschrift wird ergänzt.</p>'}
       <h2>Kontakt</h2><p>E-Mail: ${mail(l)}<br>${l.phone ? `Telefon: ${esc(l.phone)}<br>` : ''}Kontaktformular: ${a('/support', 'engelcodehub.de/support')}</p>
       ${l.taxId ? `<h2>Umsatzsteuer</h2><p>${esc(l.taxId)}</p>` : ''}
-      <h2>Verantwortlich für redaktionelle Inhalte nach § 18 Abs. 2 MStV</h2><p>${esc(l.name)}${l.street ? `, ${esc(l.street)}, ${esc(l.city)}` : ''}</p>
+      <h2>Verantwortlich für redaktionelle Inhalte nach § 18 Abs. 2 MStV</h2><p data-notr>${esc(l.name)}${l.street ? `, ${esc(l.street)}, ${esc(l.city)}` : ''}</p>
       ${l.youth ? `<h2>Jugendschutzbeauftragte Person nach § 7 JMStV</h2><p>${esc(l.youth).replace(/\n/g, '<br>')}</p>` : ''}
       <h2>Kontaktstelle nach dem Digital Services Act</h2><p>Behörden und Nutzer erreichen uns unter ${mail(l)}, auf Deutsch oder Englisch.</p>
       <h2>Streitbeilegung</h2><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
@@ -75,7 +76,7 @@
   function privacy(c) {
     const l = legal(c); const S = (t, b) => `<h2>${t}</h2>${b}`; const P = (t) => `<p>${t}</p>`; const U = (x) => `<ul>${x.map((y) => `<li>${y}</li>`).join('')}</ul>`;
     return doc('Datenschutzerklärung', P(`Diese Erklärung gilt für die Website engelcodehub.de, den EngelCode Hub (Launcher) und die Spiele, die darüber laufen. Stand: ${STAND}`)
-      + S('1. Verantwortlicher', P(`${addr(l)}<br>E-Mail: ${mail(l)}`))
+      + S('1. Verantwortlicher', P(`${nt(addr(l))}<br>E-Mail: ${mail(l)}`))
       + S('2. Das Wichtigste in Kürze', U(['Wir nutzen keine Werbe- oder Analyse-Dienste und setzen keine Tracking-Cookies.', 'Wir verkaufen keine Daten.', 'Du kannst dein Konto unter „Mein Konto“ selbst löschen.']))
       + S('3. Besuch der Website', P('Beim Aufruf verarbeitet unser Hoster Cloudflare technisch nötige Daten: IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser und Betriebssystem. Das ist nötig, um die Seite auszuliefern und Angriffe abzuwehren (Art. 6 Abs. 1 Buchst. f DSGVO).') + P('Bilder, Spieldaten, der Store-Katalog und Downloads kommen von GitHub. Dabei erhält GitHub deine IP-Adresse. Grundlage ist unser Interesse an einer zuverlässigen Auslieferung (Art. 6 Abs. 1 Buchst. f DSGVO).'))
       + S('4. Cookies und Speicher im Browser', P('Beim ersten Besuch fragt dich ein Fenster, was du erlaubst. Deine Auswahl änderst du jederzeit unten auf der Seite unter „Cookie-Einstellungen“.') + U(['<b>Notwendig:</b> Anmeldung, Sprache, Altersbestätigung, deine Auswahl und eine Kopie des Store-Katalogs. Dafür ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG).', '<b>Videos (freiwillig):</b> Trailer starten automatisch. Sie werden von GitHub geladen, dabei wird deine IP-Adresse übertragen. Ohne Erlaubnis lädt ein Trailer erst, wenn du auf Abspielen klickst.', '<b>Komfort (freiwillig):</b> die Lautstärke der Trailer.', '<b>Trustpilot (freiwillig):</b> der Bewertungsknopf auf der Startseite und weiteren Seiten. Erlaubst du ihn, lädt dein Browser ihn direkt von Trustpilot. Trustpilot erhält dabei deine IP-Adresse und Angaben zu deinem Browser, zählt die Aufrufe des Knopfs und kann Cookies setzen. Ohne Erlaubnis siehst du nur einen einfachen Link. Mehr dazu in der <a href="https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms" target="_blank" rel="noopener">Datenschutzerklärung von Trustpilot</a>.']) + P('Grundlage für die freiwilligen Bereiche ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO, § 25 Abs. 1 TDDDG). Dienste von Google werden erst geladen, wenn du „Mit Google anmelden“ anklickst.'))
@@ -98,7 +99,7 @@
   function terms(c) {
     const l = legal(c); const S = (t, b) => `<h2>${t}</h2>${b.map((x) => `<p>${x}</p>`).join('')}`;
     return doc('Allgemeine Geschäftsbedingungen und Nutzungsbedingungen', `<p>Stand: ${STAND}</p>`
-      + S('1. Geltung und Anbieter', [`Diese Bedingungen gelten für die Website engelcodehub.de, den EngelCode Hub, das EngelCode-Konto und die darüber angebotenen Spiele und Erweiterungen. Anbieter ist ${esc(l.name)}${l.street ? `, ${esc(l.street)}, ${esc(l.city)}` : ''} („EngelCode“).`, 'Das Angebot richtet sich an Verbraucher.'])
+      + S('1. Geltung und Anbieter', [`Diese Bedingungen gelten für die Website engelcodehub.de, den EngelCode Hub, das EngelCode-Konto und die darüber angebotenen Spiele und Erweiterungen. Anbieter ist ${nt(`${esc(l.name)}${l.street ? `, ${esc(l.street)}, ${esc(l.city)}` : ''}`)} („EngelCode“).`, 'Das Angebot richtet sich an Verbraucher.'])
       + S('2. Konto', ['Für die Nutzung brauchst du ein kostenloses Konto. Deine Angaben müssen stimmen, und du darfst deine Zugangsdaten nicht weitergeben.', 'Bist du unter 16 Jahre alt, brauchst du die Zustimmung deiner Eltern. Käufe durch Minderjährige brauchen die Zustimmung der Eltern, soweit das Gesetz nichts anderes vorsieht.', 'Du kannst dein Konto jederzeit löschen. Damit verlierst du den Zugriff auf Spiele, die an das Konto gebunden sind.'])
       + S('3. Nutzungsrecht', ['Du erhältst ein einfaches, nicht übertragbares Recht, die Spiele und den Hub privat zu nutzen. Weitergeben, verkaufen, öffentlich verbreiten oder das Umgehen von Schutzfunktionen ist nicht erlaubt. Gesetzlich erlaubte Nutzungen, insbesondere nach §§ 69d und 69e UrhG, bleiben unberührt.', 'Streams und Videos von den Spielen sind erlaubt, auch wenn du damit Geld verdienst.'])
       + S('4. Technische Voraussetzungen', ['Die Spiele laufen nur zusammen mit dem EngelCode Hub unter Windows. Für Anmeldung, Downloads und Updates brauchst du Internet. Manche Spiele sind offline spielbar, solange sich der Hub regelmäßig verbinden kann, zurzeit mindestens alle 7 Tage.', 'Der Hub enthält EngelCode Shield. Es prüft beim Spielen Spieldateien und laufende Cheat-Programme. Bei einem Fund kann das Spiel beendet werden. Mehr dazu steht in der ' + a('/datenschutz', 'Datenschutzerklärung') + '.'])
@@ -121,21 +122,21 @@
         <label class="fl">Welcher Kauf? <em>Rechnungsnummer, Verwendungszweck oder Spiel und Kaufdatum</em><input class="in" name="contract" maxlength="200" required></label>
         <label class="fl">E-Mail für die Eingangsbestätigung<input class="in" name="email" type="email" maxlength="120" autocomplete="email" required></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
         <div class="rv2"></div><div class="aerr" role="status"></div><button class="btn primary block lg" type="submit">Weiter</button></form>
-      ${note}<div data-notr><h2>Widerrufsbelehrung</h2><h3>Widerrufsrecht</h3>
+      ${note}<div data-tb><h2>Widerrufsbelehrung</h2><h3>Widerrufsrecht</h3>
       <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
-      <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${[l.name, l.street, l.city].filter(Boolean).map(esc).join(', ')}, E-Mail: ${mail(l)}${l.phone ? `, Telefon: ${esc(l.phone)}` : ''}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+      <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${nt([l.name, l.street, l.city].filter(Boolean).map(esc).join(', '))}, E-Mail: ${mail(l)}${l.phone ? `, Telefon: ${esc(l.phone)}` : ''}) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
       <p>Sie können Ihr Widerrufsrecht auch online unter ${a('/widerruf', HOST + '/widerruf')} ausüben. Wenn Sie diese Online-Funktion nutzen, werden wir Ihnen unverzüglich eine Eingangsbestätigung auf einem dauerhaften Datenträger (z. B. per E-Mail) mit dem Inhalt der Widerrufserklärung sowie dem Datum und der Uhrzeit ihres Eingangs übermitteln.</p>
       <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
       <h3>Folgen des Widerrufs</h3><p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
       <h3>Vorzeitiges Erlöschen bei digitalen Inhalten</h3><p>Das Widerrufsrecht erlischt bei einem Vertrag über digitale Inhalte, wenn wir mit der Vertragserfüllung begonnen haben, nachdem Sie ausdrücklich zugestimmt haben, dass wir vor Ablauf der Widerrufsfrist beginnen, Sie Ihre Kenntnis davon bestätigt haben, dass Sie dadurch Ihr Widerrufsrecht verlieren, und wir Ihnen eine Bestätigung des Vertrags mit diesen Angaben zur Verfügung gestellt haben.</p>
       <h2>Muster-Widerrufsformular</h2><p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
-      <ul><li>An ${[l.name, l.street, l.city].filter(Boolean).map(esc).join(', ')}, ${esc(l.email)}:</li><li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden digitalen Inhalte (*)</li><li>Bestellt am (*)/erhalten am (*)</li><li>Name des/der Verbraucher(s)</li><li>Anschrift des/der Verbraucher(s)</li><li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li><li>Datum</li></ul><p>(*) Unzutreffendes streichen.</p></div></article>`;
+      <ul><li>An ${nt(`${[l.name, l.street, l.city].filter(Boolean).map(esc).join(', ')}, ${esc(l.email)}`)}:</li><li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden digitalen Inhalte (*)</li><li>Bestellt am (*)/erhalten am (*)</li><li>Name des/der Verbraucher(s)</li><li>Anschrift des/der Verbraucher(s)</li><li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li><li>Datum</li></ul><p>(*) Unzutreffendes streichen.</p></div></article>`;
   }
 
   // ---------- Jugendschutz ----------
   const youth = (c) => { const l = legal(c); return `<div class="ph"><h1>Jugendschutz</h1></div><div class="prose">
     <p>Bei jedem Spiel steht, ab welchem Alter wir es empfehlen und warum. Die Angaben sind unsere eigene Einschätzung und keine Freigabe der USK.</p>
-    <h2>Alter unserer Spiele</h2><ul>${visible(c).map((g) => `<li><a href="/spiel/${encodeURIComponent(g.id)}" data-link data-notr>${esc(g.title)}</a>: <b>${g.age === '' || g.age == null ? 'Altersangabe folgt' : ageText(g)}</b>${g.ageWhy ? ` · <span data-notr>${esc(g.ageWhy)}</span>` : ''}</li>`).join('')}</ul>
+    <h2>Alter unserer Spiele</h2><ul>${visible(c).map((g) => `<li><a href="/spiel/${encodeURIComponent(g.id)}" data-link data-notr>${esc(g.title)}</a>: <b>${g.age === '' || g.age == null ? 'Altersangabe folgt' : ageText(g)}</b>${g.ageWhy ? ` · <span data-notr>${esc(typeof loc === 'function' ? loc(g, 'ageWhy') : g.ageWhy)}</span>` : ''}</li>`).join('')}</ul>
     <h2>Tipps für Eltern</h2><ul><li>Richte für dein Kind ein eigenes Windows-Konto mit Familieneinstellungen ein.</li><li>Sprich darüber, dass im Chat keine privaten Daten geteilt werden.</li><li>Unangenehme Nachrichten lassen sich im EngelCode Hub direkt melden, und Freunde kannst du jederzeit entfernen.</li></ul>
     <h2>Kontakt</h2><p>Fragen zum Jugendschutz beantworten wir unter ${mail(l)}.</p><p><a class="btn primary" href="/support?thema=jugend" data-link>Nachricht schreiben</a></p></div>`; };
   const ageText = (g) => (+g.age > 0 ? `Ab ${+g.age} Jahren` : 'Ohne Altersbeschränkung');
