@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.3.3",
-    "notes": "Overlay mit Shift + Tab\nNeue Kombination: Das Overlay öffnest du jetzt mit Shift + Tab. F12 bleibt als einzelne Taste.\nFrei einstellbar: Beide Tasten änderst du unter Einstellungen, „Im Spiel“.",
+    "version": "2.3.4",
+    "notes": "Pop-ups, Emojis und Discord\nPop-ups: Läuft der Hub im Hintergrund, siehst du Nachrichten, Anfragen, Neuigkeiten und Updates in der Bildschirmecke. Ecke und Ton stellst du unter „Freunde & Meldungen“ ein.\nEmojis: In allen Chats gibt es jetzt eine Emoji-Auswahl mit Suche.\nDiscord: Zeigt auch, wenn du nur im Hub bist. Ein Klick auf Bild oder Text führt auf die Website. Ob die Verbindung steht, siehst du unter „Allgemein“.\nSprachen: Launcher und Website sind jetzt durchgehend auf Englisch und Russisch übersetzt.\nFreunde-Leiste: Ein Klick daneben klappt sie ein.",
     "mandatory": true,
-    "date": "2026-12-31T16:24:10.337Z",
+    "date": "2026-12-31T18:14:40.935Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.3/EngelCode-Hub-Setup-2.3.3-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.3/EngelCode-Hub-Setup-2.3.3-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.4/EngelCode-Hub-Setup-2.3.4-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.4/EngelCode-Hub-Setup-2.3.4-ia32.exe"
     },
     "sha256": {
-      "x64": "08dc1745c9e31c5afa4973bf58997a20135156d97fc66916935a9be6721d0df6",
-      "ia32": "513387d1b4061d483f9aa58e1ea1232076b0fe2d712df6143309ae98c569e5a9"
+      "x64": "23e2e6a21a24cb3ced2225ff9a9c9f2950cfb3db454f3c1125874c2b2dc4fa93",
+      "ia32": "20d722d6cb9c8f8dda1c0136de57189db7ea81e62cd71944198dc7a46979a4b3"
     },
     "size": {
-      "x64": 112457542,
-      "ia32": 91269053
+      "x64": 112595088,
+      "ia32": 91405428
     },
     "_tr": {
-      "notes_en": "66703e38abd5",
-      "notes_ru": "66703e38abd5"
+      "notes_en": "2656e1aef2c5",
+      "notes_ru": "2656e1aef2c5"
     },
-    "notes_en": "Overlay with Shift + Tab\nNew combination: Open the overlay with Shift + Tab. F12 stays as the single key.\nYour choice: Change both keys in the settings under “In game”.",
-    "notes_ru": "Оверлей через Shift + Tab\nНовое сочетание: Оверлей теперь открывается через Shift + Tab. Отдельная клавиша F12 остаётся.\nНа твой выбор: Обе клавиши меняются в настройках, раздел «В игре»."
+    "notes_en": "Pop-ups, emojis and Discord\nPop-ups: While the Hub runs in the background, messages, requests, news and updates appear in the corner of the screen. Choose corner and sound under “Friends & alerts”.\nEmojis: All chats now have an emoji picker with search.\nDiscord: Also shows when you are only in the Hub. Clicking the image or text opens the website. Under “General” you can see whether Discord is connected.\nLanguages: Launcher and website are now fully translated into English and Russian.\nFriends bar: Click next to it to close it.",
+    "notes_ru": "Уведомления, эмодзи и Discord\nУведомления: Когда хаб работает в фоне, сообщения, заявки, новости и обновления появляются в углу экрана. Угол и звук выбираются в настройках друзей и уведомлений.\nЭмодзи: Во всех чатах теперь есть выбор эмодзи с поиском.\nDiscord: Показывает и то, что ты просто в хабе. Нажатие на картинку или текст открывает сайт. В разделе «Общие» видно, подключён ли Discord.\nЯзыки: Лаунчер и сайт теперь полностью переведены на английский и русский.\nПанель друзей: Нажми рядом с ней, чтобы закрыть."
   },
   "promos": [
     {
@@ -924,7 +924,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T17:26:18.911Z",
+  "updated": "2026-12-31T18:14:40.935Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -970,6 +970,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.3.4",
+      "date": "2026-12-31T18:14:40.935Z",
+      "notes": "Pop-ups, Emojis und Discord\nPop-ups: Läuft der Hub im Hintergrund, siehst du Nachrichten, Anfragen, Neuigkeiten und Updates in der Bildschirmecke. Ecke und Ton stellst du unter „Freunde & Meldungen“ ein.\nEmojis: In allen Chats gibt es jetzt eine Emoji-Auswahl mit Suche.\nDiscord: Zeigt auch, wenn du nur im Hub bist. Ein Klick auf Bild oder Text führt auf die Website. Ob die Verbindung steht, siehst du unter „Allgemein“.\nSprachen: Launcher und Website sind jetzt durchgehend auf Englisch und Russisch übersetzt.\nFreunde-Leiste: Ein Klick daneben klappt sie ein.",
+      "notes_en": "Pop-ups, emojis and Discord\nPop-ups: While the Hub runs in the background, messages, requests, news and updates appear in the corner of the screen. Choose corner and sound under “Friends & alerts”.\nEmojis: All chats now have an emoji picker with search.\nDiscord: Also shows when you are only in the Hub. Clicking the image or text opens the website. Under “General” you can see whether Discord is connected.\nLanguages: Launcher and website are now fully translated into English and Russian.\nFriends bar: Click next to it to close it.",
+      "notes_ru": "Уведомления, эмодзи и Discord\nУведомления: Когда хаб работает в фоне, сообщения, заявки, новости и обновления появляются в углу экрана. Угол и звук выбираются в настройках друзей и уведомлений.\nЭмодзи: Во всех чатах теперь есть выбор эмодзи с поиском.\nDiscord: Показывает и то, что ты просто в хабе. Нажатие на картинку или текст открывает сайт. В разделе «Общие» видно, подключён ли Discord.\nЯзыки: Лаунчер и сайт теперь полностью переведены на английский и русский.\nПанель друзей: Нажми рядом с ней, чтобы закрыть.",
+      "mandatory": true
+    },
     {
       "version": "2.3.3",
       "date": "2026-12-31T16:24:10.337Z",
