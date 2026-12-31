@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.2.0",
-    "notes": "Mehr Schutz für dein Konto\n2FA: Du kannst die Anmeldung in zwei Schritten einschalten. Dann brauchst du zusätzlich einen Code aus einer Authenticator-App, zum Beispiel Google Authenticator. Einschalten geht auf engelcodehub.de unter „Mein Konto“, „Anmeldung und Daten“.\nE-Mails: Du bekommst jetzt eine E-Mail, wenn sich jemand auf einem neuen Gerät bei deinem Konto anmeldet oder dein Passwort geändert wird. Auch Bestellungen werden per E-Mail bestätigt.\nUpdates per E-Mail: Wer mag, schaltet auf der Website E-Mails zu neuen Versionen ein.",
+    "version": "2.3.0",
+    "notes": "Freunde und Overlay\nFreunde-Leiste: Oben rechts öffnest du mit einem Klick deine Freunde. Du siehst, wer spielt, kannst chatten, beitreten und neue Freunde hinzufügen.\nOverlay im Spiel: Mit Umschalt + F2 öffnest du Freunde und Chat direkt über dem Spiel. Die Taste änderst du in den Einstellungen unter „Im Spiel“.\nMeldungen im Spiel: Nachrichten und Einladungen erscheinen kurz in einer Ecke. Auch das kannst du ausschalten.\nPasswort merken: Auf Wunsch merkt sich der Hub dein Passwort, von Windows verschlüsselt und nur auf deinem PC. Ein- und ausschalten geht jederzeit unter „Profil“.\nFeiertage: Schnee und Feuerwerk laufen beim Wechseln der Seiten weiter. Schaltest du die Effekte aus, bleibt die Deko stehen.",
     "mandatory": true,
-    "date": "2026-12-30T23:57:26.748Z",
+    "date": "2026-12-31T12:11:31.667Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.2.0/EngelCode-Hub-Setup-2.2.0-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.2.0/EngelCode-Hub-Setup-2.2.0-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.0/EngelCode-Hub-Setup-2.3.0-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.3.0/EngelCode-Hub-Setup-2.3.0-ia32.exe"
     },
     "sha256": {
-      "x64": "15421f3bff4309ec3bb4968d5fd7d114f45757442fb7655b8b397da6c6315935",
-      "ia32": "724ea0d3121a5a8f2dcd764219a3a7e755a63bb7dcccfc756dc26dfa520159bf"
+      "x64": "d12c411f0398eea09f0d47a7c363d5d663b854b8e3ff3fef4a0e78266e34d596",
+      "ia32": "7b06341bd4da1ccc343b9143b5bfff4bac0fbce86e97e1f213db8db68c3b8b30"
     },
     "size": {
-      "x64": 112433645,
-      "ia32": 91241087
+      "x64": 112456955,
+      "ia32": 91264045
     },
     "_tr": {
-      "notes_en": "9f1509c7e097",
-      "notes_ru": "9f1509c7e097"
+      "notes_en": "3845f868d4dc",
+      "notes_ru": "3845f868d4dc"
     },
-    "notes_en": "More protection for your account\n2FA: You can switch on two-step sign-in. You then also need a code from an authenticator app, for example Google Authenticator. Switch it on at engelcodehub.de under “My account”, “Sign-in and data”.\nEmails: You now receive an email when someone signs in to your account on a new device or your password is changed. Orders are confirmed by email too.\nUpdates by email: If you like, switch on emails about new versions on the website.",
-    "notes_ru": "Больше защиты для аккаунта\n2FA: можно включить двухэтапный вход. Тогда понадобится ещё код из приложения-аутентификатора, например Google Authenticator. Включить можно на engelcodehub.de в разделе «Мой аккаунт», «Вход и данные».\nПисьма: теперь ты получишь письмо, если кто-то войдёт в твой аккаунт с нового устройства или изменится пароль. Заказы тоже подтверждаются по почте.\nОбновления по почте: при желании включи на сайте письма о новых версиях."
+    "notes_en": "Friends and overlay\nFriends panel: Open your friends with one click at the top right. See who is playing, chat, join and add new friends.\nIn-game overlay: Press Shift + F2 to open friends and chat right on top of the game. Change the key in the settings under “In game”.\nIn-game notifications: Messages and invites appear briefly in a corner. You can switch this off too.\nRemember password: If you like, the Hub remembers your password, encrypted by Windows and only on your PC. Switch it on or off any time under “Profile”.\nHolidays: Snow and fireworks keep running when you change pages. If you turn effects off, the decoration stays.",
+    "notes_ru": "Друзья и оверлей\nПанель друзей: Открой друзей одним нажатием вверху справа. Видно, кто играет, можно писать, присоединяться и добавлять новых друзей.\nОверлей в игре: Shift + F2 открывает друзей и чат прямо поверх игры. Клавишу можно сменить в настройках в разделе «В игре».\nУведомления в игре: Сообщения и приглашения кратко появляются в углу. Это тоже можно отключить.\nЗапомнить пароль: По желанию Hub запомнит твой пароль, зашифрованный Windows и только на твоём ПК. Включить и выключить можно в разделе «Профиль».\nПраздники: Снег и фейерверк не прерываются при смене страниц. Если выключить эффекты, украшения останутся."
   },
   "promos": [
     {
@@ -901,7 +901,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T11:56:10.684Z",
+  "updated": "2026-12-31T12:11:31.667Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -947,6 +947,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.3.0",
+      "date": "2026-12-31T12:11:31.667Z",
+      "notes": "Freunde und Overlay\nFreunde-Leiste: Oben rechts öffnest du mit einem Klick deine Freunde. Du siehst, wer spielt, kannst chatten, beitreten und neue Freunde hinzufügen.\nOverlay im Spiel: Mit Umschalt + F2 öffnest du Freunde und Chat direkt über dem Spiel. Die Taste änderst du in den Einstellungen unter „Im Spiel“.\nMeldungen im Spiel: Nachrichten und Einladungen erscheinen kurz in einer Ecke. Auch das kannst du ausschalten.\nPasswort merken: Auf Wunsch merkt sich der Hub dein Passwort, von Windows verschlüsselt und nur auf deinem PC. Ein- und ausschalten geht jederzeit unter „Profil“.\nFeiertage: Schnee und Feuerwerk laufen beim Wechseln der Seiten weiter. Schaltest du die Effekte aus, bleibt die Deko stehen.",
+      "notes_en": "Friends and overlay\nFriends panel: Open your friends with one click at the top right. See who is playing, chat, join and add new friends.\nIn-game overlay: Press Shift + F2 to open friends and chat right on top of the game. Change the key in the settings under “In game”.\nIn-game notifications: Messages and invites appear briefly in a corner. You can switch this off too.\nRemember password: If you like, the Hub remembers your password, encrypted by Windows and only on your PC. Switch it on or off any time under “Profile”.\nHolidays: Snow and fireworks keep running when you change pages. If you turn effects off, the decoration stays.",
+      "notes_ru": "Друзья и оверлей\nПанель друзей: Открой друзей одним нажатием вверху справа. Видно, кто играет, можно писать, присоединяться и добавлять новых друзей.\nОверлей в игре: Shift + F2 открывает друзей и чат прямо поверх игры. Клавишу можно сменить в настройках в разделе «В игре».\nУведомления в игре: Сообщения и приглашения кратко появляются в углу. Это тоже можно отключить.\nЗапомнить пароль: По желанию Hub запомнит твой пароль, зашифрованный Windows и только на твоём ПК. Включить и выключить можно в разделе «Профиль».\nПраздники: Снег и фейерверк не прерываются при смене страниц. Если выключить эффекты, украшения останутся.",
+      "mandatory": true
+    },
     {
       "version": "2.2.0",
       "date": "2026-12-30T23:57:26.748Z",
