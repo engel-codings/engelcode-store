@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.4.0",
-    "notes": "Neues Design, Demos und viel mehr Funktionen\nNeues Design: Launcher und Website sehen komplett neu aus. Der Hintergrund nimmt die Farben des Spiels an.\nEffekte: Schnee, Feuerwerk und Co. liegen jetzt fest im Hintergrund. Sie scrollen nicht mit und fliegen nicht mehr über Texte.\nDemos: Kaufspiele können eine kostenlose Demo haben. Du findest sie direkt neben dem Kaufen-Knopf.\nInstallieren: Ordner, freien Platz und Verknüpfung siehst du vor dem Download. Spiele lassen sich später in einen anderen Ordner verschieben.\nDurchsuchen: Alle Spiele nach Preis, Genre und Merkmalen filtern.\nBibliothek: Eigene Sammlungen anlegen und Updates für jedes Spiel einzeln ausschalten.\nSchnellstart: Deine letzten Spiele stehen links in der Leiste und im Menü bei der Uhr.\nErfolge: Spiele können jetzt Erfolge haben. Sie sind an dein Konto gebunden.\nElternkontrolle: Unter „Privatsphäre“ sperrst du Spiele nach Alter und Käufe mit einer PIN.",
+    "version": "2.5.0",
+    "notes": "Das neue Overlay im Spiel\nFenster: Alles im Overlay kannst du jetzt frei verschieben, größer ziehen und unten in der Leiste ein- und ausblenden. Der Hub merkt sich, wo alles steht.\nFreunde einladen: Lade Freunde direkt im Spiel ein. Das geht bei allen Spielen mit gemeinsamen Runden.\nAuslastung: Prozessor, Grafikkarte, Arbeitsspeicher, Internet und Ping auf einen Blick. Auf Wunsch auch als kleine Zeile beim Spielen.\nMusik: Lied wechseln, anhalten und Lautstärke ändern, ohne das Spiel zu verlassen.\nScreenshots: Ein Klick, und das Bild liegt in deinem Bilder-Ordner.\nNotizen und Erfolge: Schreib dir etwas zum Spiel auf und sieh, welche Erfolge noch fehlen.",
     "mandatory": true,
-    "date": "2026-12-31T22:18:09.511Z",
+    "date": "2026-12-31T23:58:13.588Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.4.0/EngelCode-Hub-Setup-2.4.0-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.4.0/EngelCode-Hub-Setup-2.4.0-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.5.0/EngelCode-Hub-Setup-2.5.0-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.5.0/EngelCode-Hub-Setup-2.5.0-ia32.exe"
     },
     "sha256": {
-      "x64": "8460ad4855355a77b34d467fa246eb54ef10b0b559f4558b1bb472aaca0357c1",
-      "ia32": "e05da170269be3b5096b6fca434ac4a9b7c4e3a7153c20ba2569f2f5810cfd78"
+      "x64": "44f0e550cacab50e52d94fbf33105d948da4b857237cadd81f1f3516d4a54560",
+      "ia32": "e51d501bfe99f6f4e331a79f800858bd661b2ea765b56067f3441d79e620167c"
     },
     "size": {
-      "x64": 112590051,
-      "ia32": 91424369
+      "x64": 112616943,
+      "ia32": 91436369
     },
     "_tr": {
-      "notes_en": "759406e91d31",
-      "notes_ru": "759406e91d31"
+      "notes_en": "8a4e0aa41033",
+      "notes_ru": "8a4e0aa41033"
     },
-    "notes_en": "New design, demos and many more features\nNew design: Launcher and website look completely new. The background takes on the colours of the game.\nEffects: Snow, fireworks and the like now stay fixed in the background. They no longer scroll along or fly over text.\nDemos: Paid games can have a free demo. You find it right next to the buy button.\nInstalling: See folder, free space and shortcut before the download. You can move games to another folder later.\nBrowse: Filter all games by price, genre and features.\nLibrary: Create your own collections and turn off updates for single games.\nQuick start: Your latest games are in the sidebar and in the tray menu.\nAchievements: Games can now have achievements. They are tied to your account.\nParental controls: Under “Privacy” you can lock games by age and purchases with a PIN.",
-    "notes_ru": "Новый дизайн, демо и много новых функций\nНовый дизайн: Лаунчер и сайт выглядят совсем по-новому. Фон принимает цвета игры.\nЭффекты: Снег, фейерверки и прочее теперь закреплены на заднем плане. Они не прокручиваются и не летают поверх текста.\nДемо: У платных игр может быть бесплатное демо. Оно рядом с кнопкой покупки.\nУстановка: Папка, свободное место и ярлык видны до загрузки. Позже игру можно переместить в другую папку.\nОбзор: Все игры с фильтрами по цене, жанру и особенностям.\nБиблиотека: Создавай свои коллекции и отключай обновления для отдельных игр.\nБыстрый запуск: Последние игры есть в боковой панели и в меню возле часов.\nДостижения: В играх теперь могут быть достижения. Они привязаны к твоему аккаунту.\nРодительский контроль: В разделе «Приватность» можно закрыть игры по возрасту и покупки с помощью PIN."
+    "notes_en": "The new in-game overlay\nWindows: You can now move and resize everything in the overlay and show or hide it from the bar at the bottom. The Hub remembers where everything is.\nInvite friends: Invite friends right from the game. This works in all games with shared sessions.\nPerformance: Processor, graphics card, memory, internet and ping at a glance. If you like, also as a small line while playing.\nMusic: Change tracks, pause and adjust the volume without leaving the game.\nScreenshots: One click and the picture is in your Pictures folder.\nNotes and achievements: Write something down about the game and see which achievements are still missing.",
+    "notes_ru": "Новый оверлей в игре\nОкна: Всё в оверлее теперь можно перемещать, растягивать, показывать и скрывать через панель внизу. Хаб помнит, где что стоит.\nПриглашения: Приглашай друзей прямо из игры. Работает во всех играх с совместными сессиями.\nНагрузка: Процессор, видеокарта, память, интернет и пинг на одном экране. По желанию и небольшой строкой во время игры.\nМузыка: Переключай треки, ставь на паузу и меняй громкость, не выходя из игры.\nСкриншоты: Один клик, и снимок лежит в папке «Изображения».\nЗаметки и достижения: Записывай что-нибудь об игре и смотри, каких достижений ещё не хватает."
   },
   "promos": [
     {
@@ -946,7 +946,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T23:10:10.085Z",
+  "updated": "2026-12-31T23:58:13.588Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -992,6 +992,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.5.0",
+      "date": "2026-12-31T23:58:13.588Z",
+      "notes": "Das neue Overlay im Spiel\nFenster: Alles im Overlay kannst du jetzt frei verschieben, größer ziehen und unten in der Leiste ein- und ausblenden. Der Hub merkt sich, wo alles steht.\nFreunde einladen: Lade Freunde direkt im Spiel ein. Das geht bei allen Spielen mit gemeinsamen Runden.\nAuslastung: Prozessor, Grafikkarte, Arbeitsspeicher, Internet und Ping auf einen Blick. Auf Wunsch auch als kleine Zeile beim Spielen.\nMusik: Lied wechseln, anhalten und Lautstärke ändern, ohne das Spiel zu verlassen.\nScreenshots: Ein Klick, und das Bild liegt in deinem Bilder-Ordner.\nNotizen und Erfolge: Schreib dir etwas zum Spiel auf und sieh, welche Erfolge noch fehlen.",
+      "notes_en": "The new in-game overlay\nWindows: You can now move and resize everything in the overlay and show or hide it from the bar at the bottom. The Hub remembers where everything is.\nInvite friends: Invite friends right from the game. This works in all games with shared sessions.\nPerformance: Processor, graphics card, memory, internet and ping at a glance. If you like, also as a small line while playing.\nMusic: Change tracks, pause and adjust the volume without leaving the game.\nScreenshots: One click and the picture is in your Pictures folder.\nNotes and achievements: Write something down about the game and see which achievements are still missing.",
+      "notes_ru": "Новый оверлей в игре\nОкна: Всё в оверлее теперь можно перемещать, растягивать, показывать и скрывать через панель внизу. Хаб помнит, где что стоит.\nПриглашения: Приглашай друзей прямо из игры. Работает во всех играх с совместными сессиями.\nНагрузка: Процессор, видеокарта, память, интернет и пинг на одном экране. По желанию и небольшой строкой во время игры.\nМузыка: Переключай треки, ставь на паузу и меняй громкость, не выходя из игры.\nСкриншоты: Один клик, и снимок лежит в папке «Изображения».\nЗаметки и достижения: Записывай что-нибудь об игре и смотри, каких достижений ещё не хватает.",
+      "mandatory": true
+    },
     {
       "version": "2.4.0",
       "date": "2026-12-31T22:18:09.511Z",
