@@ -897,11 +897,32 @@
       "ageWhy_ru": "Ужасы, кровь, насилие, оккультные темы"
     }
   ],
-  "announcements": [],
+  "announcements": [
+    {
+      "id": "nmybtws01",
+      "title": "Guten Rutsch ins Jahr 2027! 🎆",
+      "text": "Hey,\n\nwir sind noch ganz frisch dabei: EngelCode ist gerade erst gestartet. Wenn du das hier liest, gehörst du also zu den Allerersten. Schön, dass du hergefunden hast!\n\nMit der Böllerbude kannst du schon loslegen, sie ist kostenlos und passt perfekt zu Silvester. Als Nächstes kommt Rauhnacht – Die Dreizehnte. 2027 wollen wir richtig durchstarten, mit neuen Spielen und vielen Updates.\n\nDu hast eine Idee, einen Wunsch oder einen Fehler gefunden? Schreib uns! Gerade am Anfang hilft uns jede Rückmeldung.\n\nHeute Abend läuft im Launcher und auf der Website ein Countdown bis Mitternacht, mit Feuerwerk.\n\nWir wünschen dir und deiner Familie einen guten Rutsch und ein gesundes, glückliches neues Jahr. Feier schön und pass beim Böllern auf dich auf!\n\nDein EngelCode-Team ❤️",
+      "gameId": null,
+      "level": "info",
+      "showInGame": false,
+      "showInLauncher": true,
+      "date": "2026-12-31T17:19:35.617Z",
+      "_tr": {
+        "title_en": "93d4ad066923",
+        "title_ru": "93d4ad066923",
+        "text_en": "5f8cb97bc6e2",
+        "text_ru": "5f8cb97bc6e2"
+      },
+      "title_en": "Happy New Year 2027! 🎆",
+      "title_ru": "Счастливого Нового 2027 года! 🎆",
+      "text_en": "Hey,\n\nWe're still very new to this: EngelCode has just launched. So, if you're reading this, you're one of the very first people to do so. We're glad you found us!\n\nYou can already get started with the Böllerbude. It's free and perfect for New Year's Eve. Next up is Rauhnacht – The Thirteenth. In 2027, we want to really hit the ground running, with new games and lots of updates.\n\nDo you have an idea, a request, or have you found a bug? Write to us! Especially at the beginning, every piece of feedback helps us.\n\nTonight, there will be a countdown to midnight with fireworks in the launcher and on the website.\n\nWe wish you and your family a happy New Year and a healthy, happy year ahead. Have a great celebration and take care of yourself when setting off fireworks!\n\nYour AngelCode Team ❤️",
+      "text_ru": "Привет!\n\nМы еще совсем новички: EngelCode только что стартовал. Если ты читаешь это, значит, ты один из первых. Мы рады, что ты нас нашел!\n\nТы уже можешь начать играть в Böllerbude — она бесплатна и идеально подходит для празднования Нового года. Следующей будет игра «Rauhnacht – Die Dreizehnte». В 2027 году мы хотим взять хороший старт с новыми играми и множеством обновлений.\n\nУ тебя есть идея, пожелание или ты обнаружил ошибку? Напиши нам! Особенно на начальном этапе любая обратная связь будет нам полезна.\n\nСегодня вечером в лаунчере и на сайте будет обратный отсчет до полуночи с фейерверком.\n\nЖелаем тебе и твоей семье счастливого Нового года, а также крепкого здоровья и счастья. Хорошо отпразднуй и будь осторожен с фейерверками!\n\nВаша команда EngelCode ❤️"
+    }
+  ],
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T17:16:38.383Z",
+  "updated": "2026-12-31T17:19:46.251Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
