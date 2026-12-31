@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.18.0",
+          "date": "2026-12-31T18:38:18.026Z",
+          "changelog": "Verfolger-Ansicht: ruhiger Gang, weiches Drehen, Kehrtwende mit Gewicht, sanfte Kamera\nEin- und Ausräumen: Die Hand nimmt jede Packung aus dem offenen Karton und stellt sie ins Fach. Leere Kartons kommen flachgedrückt in die Papiertonne\nTattoos für Hals, Arme, Hände und Gesicht – manche Leute in der Stadt haben auch welche\nHautton frei mischbar, Frisuren sitzen auf jedem Kopf neu, zweites Auge in anderer Farbe geht wieder\nRadmenü mit Gruppen. Das Brecheisen verschwindet, wenn alle Bretter ab sind\nFotomodus neu: übersichtliche Liste, Bildformate, Posen – und Esc beendet ihn\nKasse: Karte liegt auf dem Gerät, viele sagen vorher, wie sie zahlen, Verabschiedungen passen. Der Imbiss bedankt sich\nMüllabfuhr und Lieferwagen: fahren richtig durchs Tor, es schließt gleich danach, und sie kommen sich nicht mehr in die Quere\nAn den Feuertonnen auf dem Weihnachtsmarkt kannst du dich aufwärmen\nGroßhandel: jede Ware groß ansehen, auch gesperrte. Streusalztonne lässt sich verschieben\nAutofahrer halten das Lenkrad richtig und stoßen nicht mehr durchs Dach\nBehoben: Tür bleibt zu, solange ein Brett davor ist. Leute laufen nicht mehr auf der Stelle, gegen den Musiker oder durch Blumenkübel. Das Haus steht nicht mehr auf der Straße. Stimmen und Gitarre sind auch von der Seite gut zu hören, Belohnungstöne sind leiser. Fenster und Türen zuhause stimmen",
+          "_tr": {
+            "changelog_en": "d816f13b9261",
+            "changelog_ru": "d816f13b9261"
+          },
+          "changelog_en": "Third-person view: calmer walk, smooth turning, about-turns with real weight, softer camera\nStocking shelves: your hand takes every pack out of the open box and puts it on the shelf. Empty boxes get flattened and go in the paper bin\nTattoos for neck, arms, hands and face – some people in town have them too\nMix your own skin tone, hairstyles fit every head properly, second eye colour works again\nTool wheel with groups. The crowbar disappears once all boards are off\nNew photo mode: clear list, picture formats, poses – and Esc leaves it\nTill: cards lie on the terminal, many customers say how they will pay, goodbyes make sense. The snack stand says thank you\nBin lorry and delivery truck drive through the gate properly, it closes right behind them, and they no longer get in each other's way\nWarm up at the fire barrels on the Christmas market\nWholesaler: view every product large, even locked ones. The salt barrel can be moved\nDrivers hold the steering wheel properly and no longer poke through the roof\nFixed: the door stays shut while a board is in front of it. People no longer walk on the spot, into the musician or through planters. The house no longer stands on the road. Voices and guitar are clear from the side too, reward sounds are quieter. Windows and doors at home are right",
+          "changelog_ru": "Вид от третьего лица: спокойный шаг, плавные повороты, развороты с весом, мягкая камера\nРаскладка товара: рука берёт каждую упаковку из открытой коробки и ставит на полку. Пустые коробки складываются и летят в бак для бумаги\nТатуировки на шее, руках, кистях и лице – у некоторых жителей они тоже есть\nСвой тон кожи, причёски сидят на каждой голове, второй цвет глаз снова работает\nКолесо инструментов с группами. Лом исчезает, когда все доски сняты\nНовый фоторежим: понятный список, форматы, позы – и выход по Esc\nКасса: карта лежит на терминале, многие сами говорят, как заплатят, прощания уместны. Киоск с едой благодарит\nМусоровоз и грузовик нормально проезжают через ворота, те сразу закрываются, и машины больше не мешают друг другу\nУ огненных бочек на рождественском рынке можно согреться\nОптовик: любой товар можно рассмотреть крупно, даже закрытый. Бочку с солью можно двигать\nВодители правильно держат руль и не торчат сквозь крышу\nИсправлено: дверь закрыта, пока на ней есть доска. Люди не шагают на месте, не врезаются в музыканта и не ходят сквозь кадки. Дом больше не стоит на дороге. Голоса и гитара хорошо слышны и сбоку, звуки наград тише. Окна и двери дома в порядке"
+        },
+        {
           "version": "1.17.0",
           "date": "2026-12-31T07:39:47.741Z",
           "changelog": "Neuer Charakter-Editor: Figur, Gesicht, Haare, Schminke, Schmuck und viel mehr Kleidung. Am Anfang gehört dir nur das Nötigste, den Rest kaufst du am Kleiderschrank\nNeuer Anfang: Tür und Fenster sind mit Brettern vernagelt – hol das Brecheisen aus der Garage und putz den Laden innen und außen\nBargeld nimmst du dem Kunden aus der Hand, dann geht die Kasse von selbst auf. Junge Leute sind fix, Opas lassen sich Zeit\nAusweise ansehen: Grün oder Rot zeigt das Alter. Ab Level 5 tauchen Fälschungen auf, dazu gibt es einen Ausweis-Scanner\nKunden fangen selbst ein Gespräch an und merken, wenn du einfach weggehst\nSackkarre für 4, 6 oder 8 Kartons auf einmal\nFrischmarkt: Ware direkt aus dem Regal in den Korb legen, an der Kasse nur noch bezahlen\nSalztonne im Lager: Sack hinein, Eimer immer wieder auffüllen\nStress und Zigaretten: Pausen helfen. Wer im Laden raucht, bekommt Ärger\nDosenwerfen am Wintermarkt mit echter Physik und Preisen. Dazu mehr Leben in der Stadt: Scheiben kratzen, Pizzabote, Jugendliche, Fotos und viele neue Gespräche\nLaufen, Kopfbewegung, Hände und getragene Ware sehen echter aus, Haare wehen im Wind\nMöbel im Großhandel nach Abteilungen sortiert, echte Vorschaubilder für alles\nBehoben: Feuerzeuge schweben nicht mehr, Leute bleiben nicht mehr am Musiker hängen, Läden machen nach Ladenschluss nicht mehr auf, der Wecker zeigt die richtige Uhrzeit",
@@ -704,41 +715,41 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-31T17:26:18.911Z",
+      "updated": "2026-12-31T18:38:18.026Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.17.0/boellerbude-1.17.0-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.18.0/boellerbude-1.18.0-win-x64.zip"
           ],
-          "size": 533985405,
-          "installedSize": 695035669,
-          "sha256": "df83a7b2aad8e8a18fa6409e70c600ac2cc874972caa9fcca315511b9e7f2ac0",
+          "size": 565031812,
+          "installedSize": 727724501,
+          "sha256": "9ad452da4b311a555166a0b2455c3be8690a1d20a6e7628f2cacd0807c3a055e",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/a682e6ae08fcf0333a9d7089c1036426fa7f5fcd/shield/boellerbude-1.17.0-win-x64.json",
-            "sha256": "0ac13066f0fd77ace55669ae1417ab415461849c4c761c199f867a114c30b1bc",
-            "zip": "df83a7b2aad8e8a18fa6409e70c600ac2cc874972caa9fcca315511b9e7f2ac0"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/320e7049c7f57159ea487bda2eac24e243db8d37/shield/boellerbude-1.18.0-win-x64.json",
+            "sha256": "09c96ddf13d5f5ebc5f532e21a0262df0ce474f7978f62d96e50259aa5922041",
+            "zip": "9ad452da4b311a555166a0b2455c3be8690a1d20a6e7628f2cacd0807c3a055e"
           }
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.17.0/boellerbude-1.17.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.18.0/boellerbude-1.18.0-win-ia32.zip"
           ],
-          "size": 536006909,
-          "installedSize": 707799829,
-          "sha256": "506255ba39fcb448d51846850f36c65b395719d67f622f37fd9fd6f23480a35b",
+          "size": 567043839,
+          "installedSize": 740488661,
+          "sha256": "9da6bf9d305e26761dca2c111b8d2645ea7aad427d2fbad92d054d3ff0036fc3",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/487c45d79dbd4987ce8d3de8ad1268e5cdf0a15f/shield/boellerbude-1.17.0-win-ia32.json",
-            "sha256": "f03565a6ef0360b1d5a1d40bdcad06b0bd1b56adff9f455b580cf0836342103b",
-            "zip": "506255ba39fcb448d51846850f36c65b395719d67f622f37fd9fd6f23480a35b"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/320e7049c7f57159ea487bda2eac24e243db8d37/shield/boellerbude-1.18.0-win-ia32.json",
+            "sha256": "a2570483a49055f8d89feb561a96cf180be4c8e9a0644b0c3c7d36fd50ed59ee",
+            "zip": "9da6bf9d305e26761dca2c111b8d2645ea7aad427d2fbad92d054d3ff0036fc3"
           }
         }
       },
-      "version": "1.17.0",
+      "version": "1.18.0",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -924,7 +935,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T18:14:40.935Z",
+  "updated": "2026-12-31T18:38:18.026Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
