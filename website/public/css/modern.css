@@ -215,3 +215,4 @@ html.inhub { scrollbar-color: #2f2f35 transparent; } html.inhub .page { padding-
 @media (max-width: 860px) { .gwide { grid-template-columns: 1fr; } .gwide .cov { min-height: 0; aspect-ratio: 16 / 9; } .gwb { padding: 20px; } .gwl { max-width: 200px; } }
 @media (max-width: 760px) { .tright .lang select { width: 24px; color: transparent; } .tright .lang select option { color: #fff; background: #141417; } }
 .fl:has(> .fr) { position: relative; } .fl > .fr { position: absolute; right: 0; top: 0; float: none; margin: 0; }
+@media (max-width: 760px) { #nav.open { align-items: stretch; text-align: left; } #nav.open > a { justify-content: flex-start; text-align: left; } }
