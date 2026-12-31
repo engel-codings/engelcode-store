@@ -922,7 +922,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T17:19:46.251Z",
+  "updated": "2026-12-31T17:23:15.866Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1095,8 +1095,7 @@
     "heroGames": [
       "rostwald",
       "orbit",
-      "boellerbude",
-      "rauhnacht"
+      "boellerbude"
     ],
     "heroSeconds": 8,
     "sections": [
@@ -1244,5 +1243,8 @@
     "greet": true,
     "text": "",
     "off": []
+  },
+  "discord": {
+    "appId": "1586516099359576197"
   }
 }
