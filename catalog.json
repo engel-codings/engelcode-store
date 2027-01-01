@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.21.0",
+          "date": "2027-01-01T16:20:09.213Z",
+          "changelog": "Wetter mit Gedächtnis: Schnee bleibt liegen und wird immer höher, vormittags taut er langsam an, und manchmal zieht ein Schneesturm durch\nNiemand läuft mehr durch Wände: Wer nicht weiterkommt, sucht sich einen Weg außen herum\nKollegen drücken an der Bürotür die Klinke und öffnen den Spind mit der Hand. Die Eingangstür geht auch für sie auf\nKunden halten beim Bezahlen eine echte Karte ans Gerät, jeder seine eigene\nKartonstapel kippen um, wenn sie schief stehen oder wenn du dagegen rennst\nFahrräder und E-Scooter: Ständer mit dem Fuß aus- und einklappen, über den abgesenkten Bordstein fahren, immer mit Fahrer\nDer Hof hat jetzt eine Klinkermauer, ein Gittertor und einen Zaun um den Wendeplatz. Der Müllmann schiebt den Container richtig\nMit dem Putzlappen kannst du überall wischen, und die Blumenkübel vor dem Laden lassen sich verschieben\nMüllsäcke und Müll passen in jede Tonne, und mit dem neuen Pfandbeutel trägst du mehr Flaschen\nAusbauten kosten mehr und brauchen Zeit: pro Tag eine Stufe. Ruf und Sterne musst du dir länger erarbeiten\nRuhigeres Gehen, der Mund bewegt sich beim Rauchen, Essen und Trinken, und deine Hand ist besser zu sehen\nDas Pausenmenü hält jetzt wirklich alles an\nBehoben: Rauschen von vorbeifahrenden Autos, Licht durch Wände, ständig durchgebrannte Sicherung, Autos im Gehweg und im Bus, Heizungen in der Fensterbank, fehlender Fuchskorb, schwebender Dreck und falscher Hinweis zur Sicherung",
+          "_tr": {
+            "changelog_en": "adaa327687bd",
+            "changelog_ru": "adaa327687bd"
+          },
+          "changelog_en": "Weather with a memory: snow settles and gets deeper, slowly thaws in the morning, and sometimes a snowstorm passes through\nNobody walks through walls any more: anyone who gets stuck finds a way around\nColleagues press the handle on the office door and open the locker by hand. The entrance door opens for them too\nCustomers hold a real card to the reader when paying, each with their own\nStacks of boxes topple over if they lean or if you run into them\nBicycles and e-scooters: kickstand folded out and in by foot, riding over the lowered kerb, always with a rider\nThe yard now has a brick wall, a barred gate and a fence around the turning area. The bin man really pushes the container\nYou can wipe anywhere with the cloth, and the planters in front of the shop can be moved\nBin bags and litter fit into every bin, and the new deposit bag lets you carry more bottles\nUpgrades cost more and take time: one stage per day. Reputation and stars take longer to earn\nCalmer walking, mouths move when smoking, eating and drinking, and your hand is easier to see\nThe pause menu now really stops everything\nFixed: noise from passing cars, light through walls, fuse blowing all the time, cars in the pavement and in the bus, radiators in the window sill, missing fox basket, floating dirt and the wrong hint about the fuse",
+          "changelog_ru": "Погода с памятью: снег ложится и становится всё глубже, утром медленно тает, а иногда проходит снежная буря\nНикто больше не ходит сквозь стены: кто застрял, находит путь в обход\nКоллеги нажимают на ручку двери офиса и открывают шкафчик рукой. Входная дверь открывается и для них\nПокупатели при оплате подносят к терминалу настоящую карту, у каждого своя\nСтопки коробок падают, если стоят криво или если в них врезаться на бегу\nВелосипеды и самокаты: подножку откидывают и убирают ногой, едут через пониженный бордюр и всегда с водителем\nВо дворе теперь кирпичная стена, решётчатые ворота и забор вокруг площадки. Мусорщик по-настоящему толкает контейнер\nТряпкой можно протирать где угодно, а кадки перед магазином можно передвигать\nМешки и мусор подходят к любому баку, а с новой сумкой для тары унесёшь больше бутылок\nУлучшения стоят дороже и требуют времени: один уровень в день. Репутацию и звёзды нужно зарабатывать дольше\nБолее спокойная походка, рот двигается при курении, еде и питье, а твою руку лучше видно\nМеню паузы теперь правда останавливает всё\nИсправлено: шум проезжающих машин, свет сквозь стены, постоянно сгорающий предохранитель, машины в тротуаре и в автобусе, батареи в подоконнике, пропавшая корзинка лисы, висящая грязь и неверная подсказка о предохранителе"
+        },
+        {
           "version": "1.20.0",
           "date": "2027-01-01T03:32:29.329Z",
           "changelog": "Filmszenen in der Karriere: neun kurze Szenen erzählen die Geschichte rund um Opa Karl, Lenny und Kessler\nAlle Shops haben jetzt Kategorien. Der Großhandel lässt sich sortieren, Streusalz steht in der eigenen Abteilung „Winterdienst“\nStreusalz von Hand: Sack auspacken, in die Salztonne schütten, Eimer vollschaufeln und streuen\nKartons sind echte Gegenstände: Sie stapeln sich, kippen über die Kante und stecken nicht mehr ineinander\nJede Ware hat ihre eigene Größe: andere Mengen pro Karton und pro Regalfach\nDeine Mitarbeiter kommen mit dem Bus, ziehen sich am Spind um und fahren nach der Schicht wieder heim\nKunden kommen mit dem Bus und warten nach dem Einkauf an der Haltestelle. Du kannst sie ansprechen\nBeim Beraten sagst du jetzt wirklich etwas, und der Kunde antwortet darauf\nSchauregale fürs Schaufenster: fünf Modelle zum Freischalten, du stellst deine Ware selbst hinein. Die feste Theke am Fenster ist weg\nFüttern, Anzünden, Verschenken, Wegwerfen: Dinge musst du jetzt wirklich in der Hand haben. Briefe dürfen in jeden Mülleimer\nAlle Leute und du selbst: Mund bewegt sich beim Reden, Augen zwinkern und schauen dorthin, wo sie hinsehen\nAcht neue Ausbauten, zum Beispiel Trinkgeldglas, Kaugummiautomat und Online-Shop, dazu acht neue Artikel\nNeuer Startbildschirm, [F11] oder [Umschalt]+[Enter] schaltet Vollbild um, und die Hinweise stehen klein unten rechts\nBehoben: Absturz beim Farbenmischen, fliegende Bretter und Arme, Wegschieben am Regal, bunte Kisten im Lkw, unsichtbarer Dreck, durchsichtige Mülltonnen und Bildfehler auf der Grafikstufe „Kino“",
@@ -737,41 +748,41 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2027-01-01T03:32:29.329Z",
+      "updated": "2027-01-01T16:20:09.213Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.20.0/boellerbude-1.20.0-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.0/boellerbude-1.21.0-win-x64.zip"
           ],
-          "size": 615555268,
-          "installedSize": 779427053,
-          "sha256": "50f14c691e88e7749aa1b60e04bfe65ecc794dc393a7178014a7b0dede120c29",
+          "size": 615617407,
+          "installedSize": 779492421,
+          "sha256": "76db0a650fa2c0d1c2affec32cb7519985440985fb9c06addb12832e4161397e",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/ff9375d5e29162a71bf5e9783c4635c9030278bf/shield/boellerbude-1.20.0-win-x64.json",
-            "sha256": "6e7eff0abcd5cbcf61239c2f40e620f42f7cbe5f445377a254e04cd5dc0b4339",
-            "zip": "50f14c691e88e7749aa1b60e04bfe65ecc794dc393a7178014a7b0dede120c29"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/e25644f6bd36dd324c195bd584f747520686b1bc/shield/boellerbude-1.21.0-win-x64.json",
+            "sha256": "4a7ebfed0227dd3a1ff2f13deaae7f5c51ea3ccf58ea3d1f4f234a95e36dfe4e",
+            "zip": "76db0a650fa2c0d1c2affec32cb7519985440985fb9c06addb12832e4161397e"
           }
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.20.0/boellerbude-1.20.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.0/boellerbude-1.21.0-win-ia32.zip"
           ],
-          "size": 617586184,
-          "installedSize": 792191213,
-          "sha256": "6c02211a4c0c7e85d95831feeddb3ef3f8cb6e07ad1de686e309e47ec0cf697d",
+          "size": 617644931,
+          "installedSize": 792256581,
+          "sha256": "1c5b0324059608a4fb2168325ca9b0a32c9d1452e5f8c14a927c5394f91824de",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/ff9375d5e29162a71bf5e9783c4635c9030278bf/shield/boellerbude-1.20.0-win-ia32.json",
-            "sha256": "593477d1c0fdce01ec005be6f1764d3c08dce5ab90a9089a96226a5cb6f1dc03",
-            "zip": "6c02211a4c0c7e85d95831feeddb3ef3f8cb6e07ad1de686e309e47ec0cf697d"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/e25644f6bd36dd324c195bd584f747520686b1bc/shield/boellerbude-1.21.0-win-ia32.json",
+            "sha256": "d64fd6ee185e35ca4909b8ec9d76d078b0bb0e7092a37d97b8a6ebb97a7ab990",
+            "zip": "1c5b0324059608a4fb2168325ca9b0a32c9d1452e5f8c14a927c5394f91824de"
           }
         }
       },
-      "version": "1.20.0",
+      "version": "1.21.0",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -957,7 +968,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2027-01-01T03:32:29.329Z",
+  "updated": "2027-01-01T16:20:09.213Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
