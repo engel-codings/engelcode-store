@@ -8,6 +8,7 @@
 
   // [Deutsch, Englisch, Russisch]
   const W = [
+    ["Jeder Look endet 2 Tage nach dem Feiertag. An normalen Tagen sehen Website und Launcher normal aus.", "Each look ends 2 days after the holiday. On normal days the website and launcher look normal.", "Каждое оформление заканчивается через 2 дня после праздника. В обычные дни сайт и лаунчер выглядят как обычно."],
     ["EngelCode Hub herunterladen (Windows)", "Download EngelCode Hub (Windows)", "Скачать EngelCode Hub (Windows)"],
     ["Wartung", "Maintenance", "Техработы"],
     ["Demo", "Demo", "Демо"],
