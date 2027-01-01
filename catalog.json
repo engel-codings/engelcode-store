@@ -1001,7 +1001,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2027-01-01T22:56:02.924Z",
+  "updated": "2027-01-01T23:03:03.926Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -1292,33 +1292,51 @@
   "roadmap": [
     {
       "id": "hub21",
-      "status": "done",
-      "title": "EngelCode Hub 2.1",
-      "title_en": "EngelCode Hub 2.1",
-      "title_ru": "EngelCode Hub 2.1",
-      "text": "Stärkerer Schutz vor Cheats, neuer Hilfe-Bereich und eine ruhigere Startseite.",
-      "text_en": "Stronger protection against cheats, a new help area and a calmer home page.",
-      "text_ru": "Более сильная защита от читов, новый раздел помощи и более спокойная главная страница."
+      "status": "work",
+      "title": "Beta - Release [ Böllerbude ]",
+      "title_en": "Beta Release [Böllerbude]",
+      "title_ru": "Бета-версия [Böllerbude]",
+      "text": "Wir sind daran den BETA - RELEASE einzuführen, seit ihr dafür?",
+      "text_en": "We are in the process of launching the BETA RELEASE. Are you in favor of it?",
+      "text_ru": "Мы собираемся запустить БЕТА-ВЕРСИЮ. Вы за?",
+      "_tr": {
+        "title_en": "1fbb97cf951a",
+        "title_ru": "1fbb97cf951a",
+        "text_en": "33c5a26c9151",
+        "text_ru": "33c5a26c9151"
+      }
     },
     {
       "id": "abo",
       "status": "plan",
       "title": "AboWächter",
-      "title_en": "AboWächter",
+      "title_en": "Subscription Monitor",
       "title_ru": "AboWächter",
       "text": "Die App, die an Abos, Verträge und Kündigungsfristen erinnert.",
-      "text_en": "The app that reminds you of subscriptions, contracts and cancellation deadlines.",
-      "text_ru": "Приложение, которое напоминает о подписках, договорах и сроках отмены."
+      "text_en": "The app that reminds you of subscriptions, contracts and notice periods.",
+      "text_ru": "Приложение, которое напоминает об абонементах, договорах и сроках уведомления о расторжении.",
+      "_tr": {
+        "title_en": "011f74815956",
+        "title_ru": "011f74815956",
+        "text_en": "f590a2fab378",
+        "text_ru": "f590a2fab378"
+      }
     },
     {
       "id": "web",
       "status": "done",
       "title": "Neue Website engelcodehub.de",
       "title_en": "New website engelcodehub.de",
-      "title_ru": "Новый сайт engelcodehub.de",
+      "title_ru": "Новый веб-сайт engelcodehub.de",
       "text": "Alle Spiele, Neuigkeiten, Hilfe und der Launcher an einem Ort.",
-      "text_en": "All games, news, help and the launcher in one place.",
-      "text_ru": "Все игры, новости, помощь и лаунчер в одном месте."
+      "text_en": "All games, news, help, and the launcher in one place.",
+      "text_ru": "Все игры, новости, справка и лаунчер в одном месте.",
+      "_tr": {
+        "title_en": "ea2fc438a700",
+        "title_ru": "ea2fc438a700",
+        "text_en": "d50285278b05",
+        "text_ru": "d50285278b05"
+      }
     }
   ],
   "replies": {
