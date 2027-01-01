@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.21.2",
+          "date": "2027-01-01T20:53:47.120Z",
+          "changelog": "Umgestellte Möbel bleiben jetzt stehen, und ein neuer Spielstand beginnt mit leerem Laden. Gekaufter Ausbau kommt als Paket: Du packst jedes Teil selbst aus und stellst es hin. Heizkörper hängen nicht mehr in Türen. Mit Passanten, Rauchern und Nachbarn kannst du reden. Lager, Laden und Büro sind heller, und die Kino-Grafik rechnet sparsamer",
+          "_tr": {
+            "changelog_en": "1cbeb13adb88",
+            "changelog_ru": "1cbeb13adb88"
+          },
+          "changelog_en": "Furniture you move now stays where you put it, and a new save starts with an empty shop. Upgrades arrive as packages: you unpack every part and place it yourself. Radiators no longer hang in doorways. You can talk to passers-by, smokers and neighbours. Storage room, shop and office are brighter, and the cinema graphics preset needs less power",
+          "changelog_ru": "Переставленная мебель теперь остаётся на месте, а новая игра начинается с пустого магазина. Купленные улучшения приходят в упаковке: вы сами распаковываете и ставите каждую вещь. Радиаторы больше не висят в дверях. Можно говорить с прохожими, курильщиками и соседями. Склад, магазин и офис стали светлее, а графика «Кино» требует меньше ресурсов"
+        },
+        {
           "version": "1.21.1",
           "date": "2027-01-01T18:02:53.907Z",
           "changelog": "Am PC gehst du jetzt zum Stuhl, setzt dich hin, rollst an den Tisch und legst die Hände auf Maus und Tastatur. Neben dem Bildschirm siehst du deinen Arm, und die Maus auf dem Tisch macht jede deiner Mausbewegungen mit. Danach stößt du dich ab, stehst auf und trittst neben den Stuhl. Das Tablet holst du aus dem Rucksack, hältst es mit beiden Händen vor dir und steckst es danach wieder weg. Der Monitor im Büro zeigt jetzt sein Bild: Die schwarze Platte davor ist weg, und ohne Strom im Laden bleibt er dunkel",
@@ -759,41 +770,41 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2027-01-01T18:02:53.907Z",
+      "updated": "2027-01-01T20:53:47.120Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.1/boellerbude-1.21.1-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.2/boellerbude-1.21.2-win-x64.zip"
           ],
-          "size": 615633556,
-          "installedSize": 779511285,
-          "sha256": "2358e32847b171f2df300231ac100b138f43f083b7a131bb65eed6ef0a5f4102",
+          "size": 615658090,
+          "installedSize": 779536741,
+          "sha256": "9c0f5e96ba261ee23095cbf153d0f0dcf02aae56b31214eac5235975d4c7aa58",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/1c9a55ba75abc397ddc1aa2a13c9372e84ef7aa3/shield/boellerbude-1.21.1-win-x64.json",
-            "sha256": "0728fc1df41290fb6fd9c1bf22e31adc2960f48c0d7be8ebff175ebec3d91785",
-            "zip": "2358e32847b171f2df300231ac100b138f43f083b7a131bb65eed6ef0a5f4102"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/e60711b2e0e4a43d35b5ee657022b631a1e33176/shield/boellerbude-1.21.2-win-x64.json",
+            "sha256": "58d2a6f9ae04577ca76573d1fbab478f5c59cd383147c06ce06fe80bc3b4acfe",
+            "zip": "9c0f5e96ba261ee23095cbf153d0f0dcf02aae56b31214eac5235975d4c7aa58"
           }
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.1/boellerbude-1.21.1-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.2/boellerbude-1.21.2-win-ia32.zip"
           ],
-          "size": 617663328,
-          "installedSize": 792275445,
-          "sha256": "3f26a8c3ca70516339df257beb0642c010bf08f675dfa03c00439605378847f7",
+          "size": 617690646,
+          "installedSize": 792300901,
+          "sha256": "2f5cdbedeef9f9822a5cac1d00a8f708b230885fbfa6f7e07ec4cedf37f6b984",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/1c9a55ba75abc397ddc1aa2a13c9372e84ef7aa3/shield/boellerbude-1.21.1-win-ia32.json",
-            "sha256": "9b367b1e98f959d7c63f2e53d9f0a905bd90432681deb5aece918fe7b32c47a3",
-            "zip": "3f26a8c3ca70516339df257beb0642c010bf08f675dfa03c00439605378847f7"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/e60711b2e0e4a43d35b5ee657022b631a1e33176/shield/boellerbude-1.21.2-win-ia32.json",
+            "sha256": "df925569b66a1c008e475787ec38c07c074087254b11401f3d9967c95a90a8b7",
+            "zip": "2f5cdbedeef9f9822a5cac1d00a8f708b230885fbfa6f7e07ec4cedf37f6b984"
           }
         }
       },
-      "version": "1.21.1",
+      "version": "1.21.2",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -979,7 +990,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2027-01-01T20:48:11.971Z",
+  "updated": "2027-01-01T20:53:47.120Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
