@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.21.3",
+          "date": "2027-01-01T22:56:02.924Z",
+          "changelog": "Neu im Werkzeug-Rad: das Verkaufsgerät (ab Level 2). Damit verkaufst du Möbel, Deko, Heizkörper, Thermostate und gekauften Ausbau zum halben Preis. Die Kasse bedient nach Ladenschluss alle Kunden zu Ende, bevor sie Feierabend macht. Beim Raustabben hält das Spiel an, und der Gitarrist kommt erst ab dem dritten Tag",
+          "_tr": {
+            "changelog_en": "2691bb57a495",
+            "changelog_ru": "2691bb57a495"
+          },
+          "changelog_en": "New in the tool wheel: the selling device (from level 2). Use it to sell furniture, decorations, radiators, thermostats and purchased upgrades for half the price. After closing time your cashier serves every remaining customer before going home. The game pauses when you switch to another window, and the guitarist only appears from the third day",
+          "changelog_ru": "Новинка в колесе инструментов: устройство для продажи (с 2 уровня). С ним вы продаёте мебель, декор, радиаторы, термостаты и купленные улучшения за полцены. После закрытия кассир обслуживает всех оставшихся покупателей и только потом уходит. При переключении на другое окно игра останавливается, а гитарист появляется лишь с третьего дня"
+        },
+        {
           "version": "1.21.2",
           "date": "2027-01-01T20:53:47.120Z",
           "changelog": "Umgestellte Möbel bleiben jetzt stehen, und ein neuer Spielstand beginnt mit leerem Laden. Gekaufter Ausbau kommt als Paket: Du packst jedes Teil selbst aus und stellst es hin. Heizkörper hängen nicht mehr in Türen. Mit Passanten, Rauchern und Nachbarn kannst du reden. Lager, Laden und Büro sind heller, und die Kino-Grafik rechnet sparsamer",
@@ -770,41 +781,41 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2027-01-01T20:53:47.120Z",
+      "updated": "2027-01-01T22:56:02.924Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.2/boellerbude-1.21.2-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.3/boellerbude-1.21.3-win-x64.zip"
           ],
-          "size": 615658090,
-          "installedSize": 779536741,
-          "sha256": "9c0f5e96ba261ee23095cbf153d0f0dcf02aae56b31214eac5235975d4c7aa58",
+          "size": 615669441,
+          "installedSize": 779548941,
+          "sha256": "28bb9b4a8e5f8e3cb9534554397c74b33bf840bb5f71a75bda9a499e0afff59f",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/e60711b2e0e4a43d35b5ee657022b631a1e33176/shield/boellerbude-1.21.2-win-x64.json",
-            "sha256": "58d2a6f9ae04577ca76573d1fbab478f5c59cd383147c06ce06fe80bc3b4acfe",
-            "zip": "9c0f5e96ba261ee23095cbf153d0f0dcf02aae56b31214eac5235975d4c7aa58"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/dfd8e02b6e135ebf0de5612b5157b7527c938072/shield/boellerbude-1.21.3-win-x64.json",
+            "sha256": "727026a0aa6e1f6e8049ae82b99a63dd4b4653cd7d28d378fcef7e8e5d3883ca",
+            "zip": "28bb9b4a8e5f8e3cb9534554397c74b33bf840bb5f71a75bda9a499e0afff59f"
           }
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.2/boellerbude-1.21.2-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.21.3/boellerbude-1.21.3-win-ia32.zip"
           ],
-          "size": 617690646,
-          "installedSize": 792300901,
-          "sha256": "2f5cdbedeef9f9822a5cac1d00a8f708b230885fbfa6f7e07ec4cedf37f6b984",
+          "size": 617701130,
+          "installedSize": 792313101,
+          "sha256": "7fb7c208492932e26a758d976e8ccc0679a5a21e8f1c9d98d29f0b188e47c573",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/e60711b2e0e4a43d35b5ee657022b631a1e33176/shield/boellerbude-1.21.2-win-ia32.json",
-            "sha256": "df925569b66a1c008e475787ec38c07c074087254b11401f3d9967c95a90a8b7",
-            "zip": "2f5cdbedeef9f9822a5cac1d00a8f708b230885fbfa6f7e07ec4cedf37f6b984"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/dfd8e02b6e135ebf0de5612b5157b7527c938072/shield/boellerbude-1.21.3-win-ia32.json",
+            "sha256": "8a3b1b8e6d8494971d06916c5551ae104f08e13abfa1b00d120b8e4b9a51f5d9",
+            "zip": "7fb7c208492932e26a758d976e8ccc0679a5a21e8f1c9d98d29f0b188e47c573"
           }
         }
       },
-      "version": "1.21.2",
+      "version": "1.21.3",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -990,7 +1001,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2027-01-01T20:53:47.120Z",
+  "updated": "2027-01-01T22:56:02.924Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
