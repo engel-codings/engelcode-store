@@ -5,28 +5,28 @@
     "tagline": "Alle Spiele von EngelCode an einem Ort."
   },
   "launcher": {
-    "version": "2.5.0",
-    "notes": "Das neue Overlay im Spiel\nFenster: Alles im Overlay kannst du jetzt frei verschieben, größer ziehen und unten in der Leiste ein- und ausblenden. Der Hub merkt sich, wo alles steht.\nFreunde einladen: Lade Freunde direkt im Spiel ein. Das geht bei allen Spielen mit gemeinsamen Runden.\nAuslastung: Prozessor, Grafikkarte, Arbeitsspeicher, Internet und Ping auf einen Blick. Auf Wunsch auch als kleine Zeile beim Spielen.\nMusik: Lied wechseln, anhalten und Lautstärke ändern, ohne das Spiel zu verlassen.\nScreenshots: Ein Klick, und das Bild liegt in deinem Bilder-Ordner.\nNotizen und Erfolge: Schreib dir etwas zum Spiel auf und sieh, welche Erfolge noch fehlen.",
+    "version": "2.5.1",
+    "notes": "Trailer hält jetzt an\nVideos: Startest du ein Spiel oder machst den Launcher zu, hält der Trailer sofort an. Vorher lief er im Hintergrund weiter.\nWeniger Last: Auch Schnee und andere Effekte machen Pause, solange der Launcher zu ist.",
     "mandatory": true,
-    "date": "2026-12-31T23:58:13.588Z",
+    "date": "2027-01-01T00:29:17.330Z",
     "downloads": {
-      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.5.0/EngelCode-Hub-Setup-2.5.0-x64.exe",
-      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.5.0/EngelCode-Hub-Setup-2.5.0-ia32.exe"
+      "x64": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.5.1/EngelCode-Hub-Setup-2.5.1-x64.exe",
+      "ia32": "https://github.com/engel-codings/engelcode-store/releases/download/launcher-v2.5.1/EngelCode-Hub-Setup-2.5.1-ia32.exe"
     },
     "sha256": {
-      "x64": "44f0e550cacab50e52d94fbf33105d948da4b857237cadd81f1f3516d4a54560",
-      "ia32": "e51d501bfe99f6f4e331a79f800858bd661b2ea765b56067f3441d79e620167c"
+      "x64": "44ae15e193d8ed8491260d9f26416fd9a2dfd0847abe27bece649760b5f02d2d",
+      "ia32": "9514b5e8431d1cf584669d43636f492aabfccf17ec510e76107e6a902a1da863"
     },
     "size": {
-      "x64": 112616943,
-      "ia32": 91436369
+      "x64": 112614181,
+      "ia32": 91445133
     },
     "_tr": {
-      "notes_en": "8a4e0aa41033",
-      "notes_ru": "8a4e0aa41033"
+      "notes_en": "7bd23492f3dd",
+      "notes_ru": "7bd23492f3dd"
     },
-    "notes_en": "The new in-game overlay\nWindows: You can now move and resize everything in the overlay and show or hide it from the bar at the bottom. The Hub remembers where everything is.\nInvite friends: Invite friends right from the game. This works in all games with shared sessions.\nPerformance: Processor, graphics card, memory, internet and ping at a glance. If you like, also as a small line while playing.\nMusic: Change tracks, pause and adjust the volume without leaving the game.\nScreenshots: One click and the picture is in your Pictures folder.\nNotes and achievements: Write something down about the game and see which achievements are still missing.",
-    "notes_ru": "Новый оверлей в игре\nОкна: Всё в оверлее теперь можно перемещать, растягивать, показывать и скрывать через панель внизу. Хаб помнит, где что стоит.\nПриглашения: Приглашай друзей прямо из игры. Работает во всех играх с совместными сессиями.\nНагрузка: Процессор, видеокарта, память, интернет и пинг на одном экране. По желанию и небольшой строкой во время игры.\nМузыка: Переключай треки, ставь на паузу и меняй громкость, не выходя из игры.\nСкриншоты: Один клик, и снимок лежит в папке «Изображения».\nЗаметки и достижения: Записывай что-нибудь об игре и смотри, каких достижений ещё не хватает."
+    "notes_en": "Trailers now stop\nVideos: When you start a game or close the launcher, the trailer stops right away. Before, it kept playing in the background.\nLess load: Snow and other effects also pause while the launcher is closed.",
+    "notes_ru": "Трейлер теперь останавливается\nВидео: Если запустить игру или закрыть лаунчер, трейлер сразу остановится. Раньше он продолжал играть в фоне.\nМеньше нагрузки: Снег и другие эффекты тоже на паузе, пока лаунчер закрыт."
   },
   "promos": [
     {
@@ -946,7 +946,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2026-12-31T23:58:13.588Z",
+  "updated": "2027-01-01T00:29:17.330Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
@@ -992,6 +992,14 @@
     }
   ],
   "launcherHistory": [
+    {
+      "version": "2.5.1",
+      "date": "2027-01-01T00:29:17.330Z",
+      "notes": "Trailer hält jetzt an\nVideos: Startest du ein Spiel oder machst den Launcher zu, hält der Trailer sofort an. Vorher lief er im Hintergrund weiter.\nWeniger Last: Auch Schnee und andere Effekte machen Pause, solange der Launcher zu ist.",
+      "notes_en": "Trailers now stop\nVideos: When you start a game or close the launcher, the trailer stops right away. Before, it kept playing in the background.\nLess load: Snow and other effects also pause while the launcher is closed.",
+      "notes_ru": "Трейлер теперь останавливается\nВидео: Если запустить игру или закрыть лаунчер, трейлер сразу остановится. Раньше он продолжал играть в фоне.\nМеньше нагрузки: Снег и другие эффекты тоже на паузе, пока лаунчер закрыт.",
+      "mandatory": true
+    },
     {
       "version": "2.5.0",
       "date": "2026-12-31T23:58:13.588Z",
