@@ -20,7 +20,7 @@
     return `<section class="sec about"><div class="sech"><h2>Was ist EngelCode?</h2></div>
       <div class="aboutgrid"><div><p>EngelCode ist ein kleiner Spieleentwickler aus Deutschland. Hier findest du alle Spiele von EngelCode für Windows-PCs, vom Laden-Simulator bis zum Horrorspiel, dazu Neuigkeiten, Patch Notes und Bewertungen von Spielern.</p>
 </div>
-      <div><h3>Der EngelCode Hub</h3><p>Der EngelCode Hub ist der kostenlose Launcher für alle Spiele von EngelCode. Er installiert die Spiele, hält sie automatisch aktuell, speichert Spielstände in der Cloud und bringt dich mit Freunden und Chat zusammen. Ein Konto reicht für alles.</p><a class="more" href="/download" data-link>Launcher laden →</a></div>
+      <div><h3>Der EngelCode Hub</h3><p>Der EngelCode Hub, kurz Engel Hub, ist der kostenlose Launcher für alle Spiele von EngelCode. Er installiert die Spiele, hält sie automatisch aktuell, speichert Spielstände in der Cloud und bringt dich mit Freunden und Chat zusammen. Ein Konto reicht für alles.</p><a class="more" href="/download" data-link>Launcher laden →</a></div>
       <div><h3>EngelCode Shield</h3><p>EngelCode Shield ist der eingebaute Schutz vor Cheats. Er prüft vor dem Start und beim Spielen, ob Spieldateien verändert wurden oder Cheat-Programme laufen. Private Dateien liest er nicht.</p><a class="more" href="/shield" data-link>Mehr über Shield →</a></div></div></section>`;
   }
 
@@ -29,11 +29,13 @@
     <p class="lead">EngelCode entwickelt eigene PC-Spiele und den EngelCode Hub, den Launcher dazu.</p>
     <h2>Was wir machen</h2><p>Hinter EngelCode steht ein kleines, unabhängiges Projekt aus Deutschland. Die Spiele entstehen Schritt für Schritt, und Rückmeldungen von Spielern fließen direkt in die nächsten Updates ein.</p>
     <h2>Warum ein eigener Launcher?</h2><p>Im EngelCode Hub kommen Updates automatisch, Spielstände sind in der Cloud gesichert und Freunde sind nur einen Klick entfernt. Alles läuft über ein einziges Konto.</p>
+    <h2>So schreibt man uns</h2><p>Der Name ist EngelCode, der Launcher heißt EngelCode Hub. Du suchst nach Engel Code, EngelHub, Engel Hub oder EngelCodeHub? Dann bist du hier richtig, gemeint ist dasselbe.</p>
     <h2>Unsere Spiele</h2><ul>${visible(c).map((g) => `<li><a href="/spiel/${encodeURIComponent(g.id)}" data-link data-notr>${esc(g.title)}</a></li>`).join('')}</ul>
     <h2>Kontakt</h2><p>Fragen, Ideen oder Presseanfragen? Schreib an ${mail(legal(c))} oder nutze den Support.</p><p><a class="btn primary" href="/support" data-link>Zum Support</a></p></div>`;
 
   // ---------- Support ----------
   const FAQ = [
+    ['Ist EngelHub dasselbe wie der EngelCode Hub?', 'Ja. EngelHub oder Engel Hub ist nur die kurze Schreibweise. Der Launcher heißt EngelCode Hub, und das Original gibt es auf engelcodehub.de.'],
     ['Windows warnt beim Installieren. Ist das normal?', 'Ja. Der Launcher ist noch nicht digital signiert, deshalb kennt Windows ihn nicht. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Lade das Setup nur von engelcodehub.de herunter.'],
     ['Warum startet mein Spiel nicht?', 'Starte Spiele immer über den EngelCode Hub. Hilft das nicht, öffne in der Bibliothek die Optionen des Spiels und klicke auf „Reparieren“. Steht dort „Wartungsarbeiten“, ist das Spiel bald wieder da.'],
     ['Ich habe mein Passwort vergessen.', 'Klicke beim Anmelden auf „Vergessen?“ und gib deine E-Mail-Adresse ein. Du bekommst dann einen Link. Schau auch im Spam-Ordner nach.'],
