@@ -344,6 +344,17 @@
       "id": "boellerbude",
       "history": [
         {
+          "version": "1.20.0",
+          "date": "2027-01-01T03:32:29.329Z",
+          "changelog": "Filmszenen in der Karriere: neun kurze Szenen erzählen die Geschichte rund um Opa Karl, Lenny und Kessler\nAlle Shops haben jetzt Kategorien. Der Großhandel lässt sich sortieren, Streusalz steht in der eigenen Abteilung „Winterdienst“\nStreusalz von Hand: Sack auspacken, in die Salztonne schütten, Eimer vollschaufeln und streuen\nKartons sind echte Gegenstände: Sie stapeln sich, kippen über die Kante und stecken nicht mehr ineinander\nJede Ware hat ihre eigene Größe: andere Mengen pro Karton und pro Regalfach\nDeine Mitarbeiter kommen mit dem Bus, ziehen sich am Spind um und fahren nach der Schicht wieder heim\nKunden kommen mit dem Bus und warten nach dem Einkauf an der Haltestelle. Du kannst sie ansprechen\nBeim Beraten sagst du jetzt wirklich etwas, und der Kunde antwortet darauf\nSchauregale fürs Schaufenster: fünf Modelle zum Freischalten, du stellst deine Ware selbst hinein. Die feste Theke am Fenster ist weg\nFüttern, Anzünden, Verschenken, Wegwerfen: Dinge musst du jetzt wirklich in der Hand haben. Briefe dürfen in jeden Mülleimer\nAlle Leute und du selbst: Mund bewegt sich beim Reden, Augen zwinkern und schauen dorthin, wo sie hinsehen\nAcht neue Ausbauten, zum Beispiel Trinkgeldglas, Kaugummiautomat und Online-Shop, dazu acht neue Artikel\nNeuer Startbildschirm, [F11] oder [Umschalt]+[Enter] schaltet Vollbild um, und die Hinweise stehen klein unten rechts\nBehoben: Absturz beim Farbenmischen, fliegende Bretter und Arme, Wegschieben am Regal, bunte Kisten im Lkw, unsichtbarer Dreck, durchsichtige Mülltonnen und Bildfehler auf der Grafikstufe „Kino“",
+          "_tr": {
+            "changelog_en": "fe1bb173957a",
+            "changelog_ru": "fe1bb173957a"
+          },
+          "changelog_en": "Film scenes in career mode: nine short scenes tell the story of Grandpa Karl, Lenny and Kessler\nAll shops now have categories. The wholesaler can be sorted, and road salt has its own “Winter service” department\nRoad salt by hand: unpack the bag, pour it into the salt bin, fill the bucket and grit the pavement\nBoxes are real objects: they stack, tip over edges and no longer get stuck inside each other\nEvery product has its own size: different amounts per box and per shelf slot\nYour staff come by bus, get changed at the locker and go home again after their shift\nCustomers come by bus and wait at the stop after shopping. You can talk to them\nWhen you give advice you now really say something, and the customer answers\nDisplay shelves for the shop window: five models to unlock, you put your goods in yourself. The fixed counter at the window is gone\nFeeding, lighting, giving, throwing away: you now really need the item in your hand. Letters can go in any bin\nEveryone including you: mouths move when talking, eyes blink and look where people are looking\nEight new upgrades, such as the tip jar, gumball machine and online shop, plus eight new products\nNew start screen, [F11] or [Shift]+[Enter] toggles full screen, and hints are now small in the bottom right corner\nFixed: crash when mixing colours, flying boards and arms, being pushed away at the shelf, colourful boxes in the truck, invisible dirt, see-through bins and picture glitches on the “Cinema” graphics level",
+          "changelog_ru": "Киносцены в карьере: девять коротких сцен рассказывают историю о дедушке Карле, Ленни и Кесслере\nВо всех магазинах теперь есть категории. У оптовика есть сортировка, а соль лежит в отделе «Зимняя служба»\nСоль вручную: распакуй мешок, высыпь в бочку, наполни ведро совком и посыпь тротуар\nКоробки стали настоящими предметами: складываются стопкой, падают с края и больше не застревают друг в друге\nУ каждого товара свой размер: разное количество в коробке и на полке\nТвои сотрудники приезжают на автобусе, переодеваются у шкафчика и после смены едут домой\nПокупатели приезжают на автобусе и после покупок ждут на остановке. С ними можно поговорить\nКогда ты советуешь товар, ты теперь правда что-то говоришь, и покупатель отвечает\nВитрины для окна: пять моделей, товар выкладываешь сам. Постоянного прилавка у окна больше нет\nКормить, поджигать, дарить, выбрасывать: предмет теперь правда нужно держать в руке. Письма можно выбросить в любую мусорку\nУ всех людей и у тебя: рот двигается при разговоре, глаза моргают и смотрят туда, куда смотрит человек\nВосемь новых улучшений, например банка для чаевых, автомат с жвачкой и интернет-магазин, и восемь новых товаров\nНовый стартовый экран, [F11] или [Shift]+[Enter] переключает полный экран, а подсказки теперь маленькие справа внизу\nИсправлено: вылет при смешивании цветов, летающие доски и руки, отталкивание у полки, пёстрые коробки в грузовике, невидимая грязь, прозрачные мусорные баки и искажения на уровне графики «Кино»"
+        },
+        {
           "version": "1.19.0",
           "date": "2026-12-31T23:10:10.085Z",
           "changelog": "Neue Grafik: tiefe Abendsonne, nasse Straßen mit Spiegelungen, Laternen mit Lichthof, echte Berge, bessere Haut, Kleidung und Autolack\nNeue Grafikstufe „Kino“ für starke Grafikkarten, dazu einzelne Schalter für Filmlook und Dunst\nRauchen neu: Der Arm bleibt am Körper. Linke Maustaste halten zieht – je länger, desto mehr Rauch\nAnsicht von vorne: [V] mehrmals drücken. Auch mit Karton oder Werkzeug in der Hand kannst du dich rundum anschauen\nTablet wird in den Rucksack gesteckt, am PC richtet man sich erst auf, bevor es weitergeht\nLeute gehen echter: Füße rutschen nicht mehr, beim Umdrehen machen sie kleine Schritte, um Ecken laufen sie im Bogen\nBehoben: Das Fuchskörbchen stellt sich neu hin, falls es in einer Wand oder außerhalb des Ladens steht",
@@ -726,41 +737,41 @@
       "description_ru": "Звонит будильник, сегодня 22 декабря, и дядя Хайнц завещал тебе свой старый магазин фейерверков: пыльный торговый зал, пустой склад и немного денег на стартовый капитал. Через неделю — Новый год. К этому времени магазин должен начать работать.\n\n## Как начать\nТы просыпаешься в своем бунгало, идешь в магазин и выполняешь список дел: подмести, подготовить кассу и полки, распаковать посылки на складе, расставить товар, проставить цены. Затем ты переворачиваешь табличку на ОТКРЫТО.\n\n## Что вас ждет\n- **Твой собственный магазин:** свободно обустраивай торговый зал, склад, офис и двор, оформляй стены и полы с предпросмотром.\n- **От маленькой лавки к большому магазину:** начни с малого и открывай новые товары, стеллажи и площадь – лицензия за лицензией.\n- **Касса, как в супермаркете:** сканирование товаров, подсчет сдачи, ввод данных для оплаты картой, проверка удостоверений личности (F2 только с 18 лет!).\n- **Настоящие петарды:** отдельные изделия с горящим фитилем, вспышкой, дымом и клочками бумаги. А также ракеты, батареи, вулканы и фонтаны.\n- **Пульт управления:** спланируй свой собственный фейерверк на временной шкале и запусти его на глазах у половины города.\n- **Табло с предложениями:** Поставьте штендер на тротуар, напишите на нем информацию о товаре и скидке и привлекайте людей в магазин.\n- **Живой город:** соседи убирают снег, дети катаются на санках, хор поёт на зимнем рынке, уличный музыкант Ленни играет на гитаре, в автобусе едут пассажиры, а вечером в окнах загорается свет.\n- **Твой лис:** покорми лиса у киоска с сосисками и дай ему имя. Он бродит рядом с тобой и иногда ловит вора.\n- **Настоящие голоса:** покупатели, соседи, водители и звонящие говорят по-немецки, по-английски или по-русски – до десяти разных голосов на каждом языке.\n- **Дедушкин золотой дождь:** небольшая побочная история. Найди три листка о последнем фейерверке дедушки Карла и дай ему засиять ещё раз.\n- **Твой персонаж:** фигура, волосы, борода и более 50 предметов одежды — от пуховика до блестящего пиджака. С видом от третьего лица и жестами.\n- **Черный рынок:** Через несколько дней к тебе обращается незнакомец. Дешевый, громкий товар, но будь осторожен с муниципальными властями!\n- **Персонал и расширение:** Нанимайте кассиров, кладовщиков и уборщиков, расширяйте магазин, склад и парковку, конкурируйте с дискаунтером «Пиро-Мега».\n- **Работа руками:** подметай, чисти снег, посыпай солью, мой витрины, носи коробки. Всё вручную.\n- **Твой дом:** бунгало с гаражом, кухней, телевизором, рождественским венком и собственным приложением для стен и полов.\n- **Ночь под Новый год:** С 29 по 31 декабря начинается большой наплыв гостей. В полночь ты запускаешь свой собственный фейерверк над улицей.\n\n## Больше контента\nРасширения из EngelCode Hub можно активировать через меню «DLC и расширения».\n\n**Бесплатно в EngelCode Hub. На немецком, английском и русском языках.**",
       "genre_en": "Simulation · Shop Simulator",
       "genre_ru": "Симулятор · Симулятор магазина",
-      "updated": "2026-12-31T23:10:10.085Z",
+      "updated": "2027-01-01T03:32:29.329Z",
       "options": [],
       "kickMinutes": 5,
       "live": {},
       "builds": {
         "x64": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.19.0/boellerbude-1.19.0-win-x64.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.20.0/boellerbude-1.20.0-win-x64.zip"
           ],
-          "size": 572074052,
-          "installedSize": 735565781,
-          "sha256": "6754124c64b5c8a59dffa3d44e937008923fc4b6d92e18452667f7aed150c99c",
+          "size": 615555268,
+          "installedSize": 779427053,
+          "sha256": "50f14c691e88e7749aa1b60e04bfe65ecc794dc393a7178014a7b0dede120c29",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/9bca3182f643b18b463b840bf41fd5cae8c6451a/shield/boellerbude-1.19.0-win-x64.json",
-            "sha256": "bb9c6cf97ccc2299dc3c13a5810be0d6be81966c0bb2cda852326a20e673d658",
-            "zip": "6754124c64b5c8a59dffa3d44e937008923fc4b6d92e18452667f7aed150c99c"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/ff9375d5e29162a71bf5e9783c4635c9030278bf/shield/boellerbude-1.20.0-win-x64.json",
+            "sha256": "6e7eff0abcd5cbcf61239c2f40e620f42f7cbe5f445377a254e04cd5dc0b4339",
+            "zip": "50f14c691e88e7749aa1b60e04bfe65ecc794dc393a7178014a7b0dede120c29"
           }
         },
         "ia32": {
           "parts": [
-            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.19.0/boellerbude-1.19.0-win-ia32.zip"
+            "https://github.com/engel-codings/engelcode-store/releases/download/boellerbude-v1.20.0/boellerbude-1.20.0-win-ia32.zip"
           ],
-          "size": 574098487,
-          "installedSize": 748329941,
-          "sha256": "fb8d5f67486c804d98bbdb1d6e63e0b4bea96905fd4d3c245b3a5fc88c6023cb",
+          "size": 617586184,
+          "installedSize": 792191213,
+          "sha256": "6c02211a4c0c7e85d95831feeddb3ef3f8cb6e07ad1de686e309e47ec0cf697d",
           "exe": "Boellerbude.exe",
           "files": {
-            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/9bca3182f643b18b463b840bf41fd5cae8c6451a/shield/boellerbude-1.19.0-win-ia32.json",
-            "sha256": "52341b8dea89c18ec974f281d355c3a80e5040c93ffcbea2de50f87cba31548e",
-            "zip": "fb8d5f67486c804d98bbdb1d6e63e0b4bea96905fd4d3c245b3a5fc88c6023cb"
+            "url": "https://raw.githubusercontent.com/engel-codings/engelcode-store/ff9375d5e29162a71bf5e9783c4635c9030278bf/shield/boellerbude-1.20.0-win-ia32.json",
+            "sha256": "593477d1c0fdce01ec005be6f1764d3c08dce5ab90a9089a96226a5cb6f1dc03",
+            "zip": "6c02211a4c0c7e85d95831feeddb3ef3f8cb6e07ad1de686e309e47ec0cf697d"
           }
         }
       },
-      "version": "1.19.0",
+      "version": "1.20.0",
       "beta": {
         "code": "sarah.1710",
         "note": "BETA-PHASE:  Bitte fehler melden!",
@@ -946,7 +957,7 @@
   "owners": [
     "ut9GJlm8XyZZNhBjwZzsA81vnKj2"
   ],
-  "updated": "2027-01-01T02:53:44.000Z",
+  "updated": "2027-01-01T03:32:29.329Z",
   "payments": [
     {
       "id": "pmmxj8hsp0",
